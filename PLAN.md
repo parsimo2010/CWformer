@@ -5,8 +5,7 @@
 > captures design intent and rationale but predates subsequent
 > architectural changes (e.g. conv kernel 31→63, LayerNorm after
 > depthwise conv, extended 5–50 WPM curriculum). For the current
-> architecture and defaults, read `CLAUDE.md` and the code itself;
-> where this document disagrees with the code, the code is correct.
+> architecture and defaults, read the [project guide](AGENTS.md) and the code.
 
 ## Key Goals / Overarching Mission
 
