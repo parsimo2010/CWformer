@@ -24,7 +24,7 @@ CODEC = {"AR": "+", "BT": "=", "AS": "&"}  # Same keyed patterns, one class per 
 EXTRA_TOKENS = {tok: i for i, tok in enumerate(EXTENDED_CODES, vocab.num_classes)}
 EXTRA_BY_ID = {i: tok for tok, i in EXTRA_TOKENS.items()}
 VALID_DAYS = {"2026-11-19", "2026-11-20", "2026-12-05"}
-SPELLING_PROFILES = {"keycode", "context", "pcen", "rhythm"}
+SPELLING_PROFILES = {"keycode", "context", "pcen", "rhythm", "interctc"}
 EXTENDED_PROFILES = SPELLING_PROFILES | {"literal"}
 TEST_CAPTURE = "HDSDR_20261206_170425Z_14046kHz_RF.wav"
 
@@ -235,7 +235,8 @@ def _load_or_build_features(path, clips, profile, output, metadata, workers):
     cfg = mel_config(profile)
     front = Features(cfg)
     clip_ids = [c.id for c in clips]
-    shared_grid = {"loop": "dual", "literal": "dual", "keycode": "keytrack", "pcen": "keytrack", "rhythm": "keytrack"}
+    shared_grid = {"loop": "dual", "literal": "dual", "keycode": "keytrack", "pcen": "keytrack",
+                   "rhythm": "keytrack", "interctc": "keytrack"}
     identity = {"format": 1, "catalog": metadata["sha256"],
                 "profile": shared_grid.get(profile, profile), "ids": clip_ids}
     sidecar, array = output / "index.json", output / "features.npy"

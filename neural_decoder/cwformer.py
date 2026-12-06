@@ -60,6 +60,7 @@ class CWFormerConfig:
     spelling_head: bool = False
     channel_normalization: bool = False
     timing_context: bool = False
+    self_conditioning: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -242,7 +243,7 @@ class CWFormer(nn.Module):
         )
 
         # Conformer encoder
-        self.encoder = ConformerEncoder(config.conformer)
+        self.encoder = ConformerEncoder(config.conformer, config.num_classes if config.self_conditioning else 0)
 
         # CTC output head
         if config.spelling_head:

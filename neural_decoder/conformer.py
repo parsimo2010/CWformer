@@ -433,9 +433,14 @@ class ConformerEncoder(nn.Module):
     and conv buffers for state carry-forward between chunks.
     """
 
-    def __init__(self, config: ConformerConfig):
+    def __init__(self, config: ConformerConfig, intermediate_classes: int = 0):
         super().__init__()
         self.config = config
+        self.mid_logits = self.mid_feedback = None
+        if intermediate_classes:
+            self.mid_logits = nn.Linear(config.d_model, intermediate_classes)
+            self.mid_feedback = nn.Linear(intermediate_classes, config.d_model, bias=False)
+            nn.init.zeros_(self.mid_feedback.weight)
         if config.repeat_last:
             self.refine_gate = nn.Parameter(torch.full((config.d_model,), 0.10))
         self.layers = nn.ModuleList([
@@ -493,6 +498,9 @@ class ConformerEncoder(nn.Module):
                 x, kv_cache=kv_i, conv_buffer=cb_i,
                 pos_offset=pos_offset,
             )
+            if self.mid_logits is not None and i + 1 == len(self.layers) // 2:
+                posterior = self.mid_logits(x).softmax(-1)
+                x = x + self.mid_feedback(posterior)
 
             if i == len(self.layers):
                 x = previous + self.refine_gate.tanh() * (x - previous)

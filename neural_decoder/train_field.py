@@ -38,7 +38,7 @@ def make_model(profile, weights=None):
     model = CWFormer(CWFormerConfig(mel=mel, conformer=encoder, subsample_channels=channels,
                                    subsample_dropout=0.05, num_classes=classes, spelling_head=profile in SPELLING_PROFILES,
                                    channel_normalization=profile == "pcen", timing_context=profile == "rhythm",
-                                   inference_chunk_ms=120))
+                                   self_conditioning=profile == "interctc", inference_chunk_ms=120))
     if weights is not None:
         weights = dict(weights)
         missing = classes - weights["ctc_head.weight"].shape[0]
@@ -49,6 +49,10 @@ def make_model(profile, weights=None):
             weights["ctc_head.bias"] = torch.cat((weights["ctc_head.bias"],
                                                  weights["ctc_head.bias"].new_full((missing,), -8.)))
         # Newly introduced branches retain their initialized weights on transfer.
+        if model.encoder.mid_logits is not None:
+            for name in ("weight", "bias"):
+                weights.setdefault("encoder.mid_logits." + name, weights["ctc_head." + name])
+            weights.setdefault("encoder.mid_feedback.weight", model.encoder.mid_feedback.weight.detach())
         for key, tensor in model.state_dict().items():
             if key.startswith(("spectral_residual.", "carrier.", "ctc_head.spelling.", "ctc_head.mix.", "lookahead.")) or key == "encoder.refine_gate":
                 weights.setdefault(key, tensor)
@@ -340,6 +344,14 @@ def train(args):
         model.carrier.register_forward_hook(retain_supervision)
         fast_params.extend(model.carrier.parameters())
     fast_params.extend(model.spectral_residual.parameters())
+    mid_outputs = []
+    if model.encoder.mid_logits is not None:
+        def retain_mid(module, inputs, output):
+            if module.training:
+                mid_outputs.append(output)
+        model.encoder.mid_logits.register_forward_hook(retain_mid)
+        fast_params.extend(model.encoder.mid_logits.parameters())
+        fast_params.extend(model.encoder.mid_feedback.parameters())
     spell_outputs = []
     if model.lookahead is not None:
         fast_params.extend(model.lookahead.parameters())
@@ -464,6 +476,23 @@ def train(args):
             if is_weak and model.carrier is not None:
                 annotations = [row[3] for row in rows]
                 rows = [row[:3] for row in rows]
+            crop_offsets = [0] * len(rows)
+            if args.receiver_starts:
+                # Match a receiver opened mid-traffic. A field crop has 160 ms of
+                # imposed silence before its first real sample and synthetic word edges.
+                for i, (features, labels, text) in enumerate(rows):
+                    if rng.random() >= args.receiver_starts or not labels or labels[0] != 1 or labels[-1] != 1:
+                        continue
+                    if not (is_replay or is_hybrid):
+                        mel = model.config.mel
+                        offset = round(.16 * mel.sample_rate / (2 * mel.hop_length))
+                        features = features[2 * offset:]
+                        crop_offsets[i] = offset
+                        if annotations and len(annotations[i][0]):
+                            key, pitch = annotations[i]
+                            annotations[i] = (key[2 * offset:], pitch)
+                    rows[i] = (features, labels[1:-1], text)
+                guided = [(i,t,max(0,frame-crop_offsets[i])) for i,t,frame in guided]
             x, lengths, target, target_lengths = pack(rows, rng if not is_replay else None, pad_to=shape)
             x, target = x.to(device), target.to(device)
             rise = min(1.0, step / args.warmup)
@@ -476,6 +505,10 @@ def train(args):
                 log_probs, _ = model.forward_features(x)
             # FP32 CTC is supported on ROCm. No CUDA-only CuDNN length/layout assumptions.
             loss = F.ctc_loss(log_probs.float(), target, lengths, target_lengths, reduction="sum") / max(1, sum(target_lengths))
+            if mid_outputs:
+                mid_scores = mid_outputs.pop().float().log_softmax(-1).transpose(0, 1)
+                loss = loss + args.intermediate_loss * F.ctc_loss(
+                    mid_scores, target, lengths, target_lengths, reduction="sum") / max(1, sum(target_lengths))
             if teacher is not None and not (is_replay or is_hybrid):
                 probs, weights = teacher.batch(clip_ids, lengths, log_probs.shape[0], model.config.num_classes)
                 probs, weights = probs.to(device), weights.to(device)
@@ -487,11 +520,14 @@ def train(args):
                 loss = loss + args.guidance * guided_loss(log_probs, guided, lengths, 2 * marks.frame_ms)
                 if args.word_gap_loss:
                     from neural_decoder.mark_targets import word_gap_loss
-                    windows = [(i, a, b, label) for i, name in enumerate(clip_ids)
+                    windows = [(i, max(0,a-crop_offsets[i]), b-crop_offsets[i], label) for i, name in enumerate(clip_ids)
                                for a, b, label in marks.word_gaps.get(name, ())
-                               if a < lengths[i] and a <= b]
+                               if a-crop_offsets[i] < lengths[i] and max(a,crop_offsets[i]) <= b]
                     if windows:
                         loss = loss + args.word_gap_loss * word_gap_loss(log_probs, lengths, windows)
+            if args.greedy_margin and step % 2 == 0:
+                from neural_decoder.greedy_alignment import greedy_margin
+                loss = loss + args.greedy_margin * greedy_margin(log_probs, rows, lengths)
             if clean_batch is not None:
                 with torch.no_grad(), torch.autocast(device.type, dtype=torch.bfloat16, enabled=use_bf16):
                     soft = clean_teacher.forward_features(clean_batch.to(device))[0].exp()
@@ -544,7 +580,7 @@ def main():
     p.add_argument("--catalog", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--cache", type=Path, required=True)
-    p.add_argument("--profile", choices=("warm", "compact", "dual", "loop", "fine", "literal", "keytrack", "keycode", "context", "pcen", "rhythm"), default="warm")
+    p.add_argument("--profile", choices=("warm", "compact", "dual", "loop", "fine", "literal", "keytrack", "keycode", "context", "pcen", "rhythm", "interctc"), default="warm")
     state = p.add_mutually_exclusive_group()
     state.add_argument("--init", type=Path)
     state.add_argument("--resume", type=Path)
@@ -562,6 +598,9 @@ def main():
     p.add_argument("--guidance", type=float, default=.14, help="Weight of measured emission window loss")
     p.add_argument("--word-gap-loss", type=float, default=0., help="Use reviewed inter-character word boundaries")
     p.add_argument("--sender-timings", action="store_true", help="Synthesize from actual training sender rhythms")
+    p.add_argument("--greedy-margin", type=float, default=0., help="Margin on transcript-constrained CTC paths")
+    p.add_argument("--intermediate-loss", type=float, default=.22, help="Intermediate CTC loss on self-conditioned encoders")
+    p.add_argument("--receiver-starts", type=float, default=0., help="Train without imposed field pre-roll and crop-edge spaces")
     p.add_argument("--clean-teacher", type=Path, help="Frozen clean-view teacher for paired mixed audio")
     p.add_argument("--consistency", type=float, default=.35)
     p.add_argument("--dev-challenge", type=Path, help="Validation-only paired field stress manifest")
@@ -592,11 +631,14 @@ def main():
         p.error("A positive word-gap loss requires --mark-targets")
     if args.sender_timings and (not args.weak_replay or not args.mark_targets):
         p.error("Empirical sender synthesis requires --weak-replay and --mark-targets")
+    if args.greedy_margin < 0:
+        p.error("Greedy margin weight must be nonnegative")
     if args.branch_lr_scale <= 0 or args.element_loss < 0:
         p.error("Check auxiliary loss and branch LR scale")
     if args.teacher and (args.profile != "compact" or args.teacher_weight <= 0):
         p.error("Distillation uses the compact profile and a positive teacher weight")
-    if not all(0 <= v <= 1 for v in (args.weak_replay, args.hybrid, args.replay, args.capture_balance, args.pair_rate)) or min(
+    if not all(0 <= v <= 1 for v in (args.weak_replay, args.hybrid, args.replay, args.capture_balance, args.pair_rate,
+                                      args.receiver_starts)) or min(
                                        args.steps, args.eval_every, args.save_every, args.log_every, args.batch,
                                        args.warmup, args.workers, args.threads) < 1 or args.max_frames < 400:
         p.error("Check update counts, batch limits, worker counts and replay probability")

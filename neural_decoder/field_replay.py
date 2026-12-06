@@ -1,22 +1,27 @@
 """Measure a frozen greedy receiver on independently labeled, time-stamped recordings."""
 
 import argparse
-from collections import Counter
-from contextlib import ExitStack
 import json
-from pathlib import Path
 import platform
 import re
 import time
+from collections import Counter
+from contextlib import ExitStack
+from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 import torch
 
-from neural_decoder.greedy_receiver import CHUNK_MS, THREADS, acoustic_model, receive_file
+from neural_decoder.greedy_receiver import (
+    CHUNK_MS,
+    THREADS,
+    acoustic_model,
+    receive_file,
+)
 from neural_decoder.latency_eval import edit_alignment
 from neural_decoder.select_field import digest
-from neural_decoder.train_field import distance, normalize
+from neural_decoder.train_field import normalize
 
 
 def symbols(text):
@@ -33,18 +38,28 @@ def score_case(case, replay):
     hyp = [s for s, _ in outputs]
     if symbols(observed) != hyp:
         raise ValueError("Emission split inside a keyed symbol")
+    # Audio-frontier time is the same on paced and unpaced replay. It only breaks
+    # ties among minimum-edit paths, including a deletion in a run of equal letters.
+    frontiers = np.asarray(
+        [e["received_frames"] * replay.seconds / replay.frames + case["start"] for _, e in outputs]
+    )
+    ends = np.asarray([c["end"] for c in case["characters"]], dtype=float)
+    penalty = np.nan_to_num(np.abs(ends[:, None] - frontiers[None, :]), nan=0.0)
     errors = [0] * len(ref)
     ledger = []
     pos = 0
-    for i, j in edit_alignment(ref, hyp):
+    for i, j in edit_alignment(ref, hyp, np.rint(1000 * penalty).astype(np.int64)):
         if i is None:
             if errors:
                 errors[min(pos, len(errors) - 1)] += 1
-            mark = dict(status="insertion")
+            mark = {"status": "insertion"}
         else:
             pos = i + 1
             endpoint = case["characters"][i]["end"]
-            mark = dict(index=i, expected=ref[i], end=endpoint)
+            earliest = case["characters"][i].get(
+                "start", case["characters"][i - 1]["end"] if i else case["start"]
+            )
+            mark = {"index": i, "expected": ref[i], "end": endpoint}
             if j is None or ref[i] != hyp[j]:
                 errors[i] += 1
                 mark["status"] = "deletion" if j is None else "substitution"
@@ -52,6 +67,9 @@ def score_case(case, replay):
                 mark["status"] = "eof_only"
             elif endpoint is None:
                 mark["status"] = "unverified_end"
+            elif earliest is not None and frontiers[j] < earliest - 0.020:
+                mark["status"] = "before_reference"
+                errors[i] += 1
             else:
                 mark["status"] = "timed"
                 mark["latency_ms"] = 1000 * (outputs[j][1]["wall_s"] - (endpoint - case["start"]))
@@ -64,12 +82,41 @@ def score_case(case, replay):
         if not 0 < i < len(ref):
             raise ValueError(f"Invalid handoff index: {case['id']} {i}")
         next_turn = next((j for j in case["handoffs"] if j > i), len(ref))
-        stop = min(next_turn, i+3)
-        handoffs.append(dict(index=i, expected=ref[i:stop], edits=sum(errors[i:stop]),
-                             prefix_length=stop-i, exact=not any(errors[i:stop])))
-    return dict(id=case["id"], source=case["source"], tags=case.get("tags", []), expected=expected,
-                observed=observed, edits=distance(expected, observed), characters=len(expected),
-                audio_seconds=replay.seconds, elapsed=replay.elapsed, handoffs=handoffs, ledger=ledger)
+        stop = min(next_turn, i + 3)
+        handoffs.append(
+            {
+                "index": i,
+                "expected": ref[i:stop],
+                "edits": sum(errors[i:stop]),
+                "prefix_length": stop - i,
+                "exact": not any(errors[i:stop]),
+            }
+        )
+    edits = Counter()
+    for i, j in edit_alignment(expected, observed):
+        if i is None:
+            edits["insertions"] += 1
+        elif j is None:
+            edits["deletions"] += 1
+        elif expected[i] != observed[j]:
+            edits["substitutions"] += 1
+    return {
+        "id": case["id"],
+        "source": case["source"],
+        "tags": case.get("tags", []),
+        "expected": expected,
+        "observed": observed,
+        "edits": sum(edits.values()),
+        "edit_types": dict(edits),
+        "characters": len(expected),
+        "audio_seconds": replay.seconds,
+        "input_frames": replay.frames,
+        "source_start": case["start"],
+        "elapsed": replay.elapsed,
+        "handoffs": handoffs,
+        "ledger": ledger,
+        "emissions": replay.events,
+    }
 
 
 def aggregate(rows, paced):
@@ -77,8 +124,18 @@ def aggregate(rows, paced):
     elapsed = sum(r["elapsed"] for r in rows)
     chars = sum(r["characters"] for r in rows)
     edits = sum(r["edits"] for r in rows)
-    summary = dict(cases=len(rows), seconds=seconds, elapsed=elapsed, edits=edits,
-                   characters=chars, cer=edits / chars if chars else None)
+    summary = {
+        "cases": len(rows),
+        "seconds": seconds,
+        "elapsed": elapsed,
+        "edits": edits,
+        "characters": chars,
+        "cer": edits / chars if chars else None,
+    }
+    summary["edit_types"] = {
+        k: sum(r["edit_types"].get(k, 0) for r in rows)
+        for k in ("insertions", "deletions", "substitutions")
+    }
     if not paced:
         summary["rtf"] = elapsed / seconds
         return summary
@@ -86,12 +143,17 @@ def aggregate(rows, paced):
     lags = [m["latency_ms"] for m in ledger if m["status"] == "timed"]
     statuses = Counter(m["status"] for m in ledger)
     handoffs = [h for r in rows for h in r["handoffs"]]
-    summary.update(statuses=dict(statuses), reference_keyed=sum("index" in m for m in ledger),
-                   negative_lags=sum(lag < 0 for lag in lags),
-                   latency_ms_p50_p95_p99=np.percentile(lags, [50, 95, 99]).tolist() if lags else [],
-                   handoffs=len(handoffs), complete_prefixes=sum(h["prefix_length"]==3 for h in handoffs),
-                   exact_three_symbol_prefixes=sum(h["exact"] and h["prefix_length"]==3 for h in handoffs),
-                   shorter_prefixes=[h for h in handoffs if h["prefix_length"]<3])
+    summary.update(
+        statuses=dict(statuses),
+        reference_keyed=sum("index" in m for m in ledger),
+        negative_lags=sum(lag < 0 for lag in lags),
+        correct_in_stream_within_800_ms=sum(0 <= lag < 800 for lag in lags),
+        latency_ms_p50_p95_p99=np.percentile(lags, [50, 95, 99]).tolist() if lags else [],
+        handoffs=len(handoffs),
+        complete_prefixes=sum(h["prefix_length"] == 3 for h in handoffs),
+        exact_three_symbol_prefixes=sum(h["exact"] and h["prefix_length"] == 3 for h in handoffs),
+        shorter_prefixes=[h for h in handoffs if h["prefix_length"] < 3],
+    )
     return summary
 
 
@@ -108,9 +170,15 @@ def main():
     lock = json.loads(args.lock.read_bytes())
     if digest(args.manifest) != lock["manifest"] or digest(args.checkpoint) != lock["checkpoint"]:
         raise ValueError("Model or reference manifest changed since lock")
-    if (lock["chunk_ms"] != CHUNK_MS or lock["threads"] != THREADS or lock["interop_threads"] != 1
-            or lock["torch"] != str(torch.__version__) or lock["libsndfile"] != sf.__libsndfile_version__
-            or lock["numpy"] != np.__version__ or lock["python"] != platform.python_version()):
+    if (
+        lock["chunk_ms"] != CHUNK_MS
+        or lock["threads"] != THREADS
+        or lock["interop_threads"] != 1
+        or lock["torch"] != str(torch.__version__)
+        or lock["libsndfile"] != sf.__libsndfile_version__
+        or lock["numpy"] != np.__version__
+        or lock["python"] != platform.python_version()
+    ):
         raise ValueError("Frozen runtime settings changed")
     manifest = json.loads(args.manifest.read_bytes())
     for entry in manifest["files"]:
@@ -127,8 +195,16 @@ def main():
         transcript = files.enter_context(args.out.with_suffix(".txt").open("w", encoding="utf8"))
         detail = files.enter_context(args.out.with_suffix(".jsonl").open("w", encoding="utf8"))
         for case in manifest["cases"]:
-            replay = receive_file(model, args.audio_root / case["path"], transcript, start=case["start"],
-                                  end=case["end"], channel=case.get("channel", 0), paced=args.paced, record=True)
+            replay = receive_file(
+                model,
+                args.audio_root / case["path"],
+                transcript,
+                start=case["start"],
+                end=case["end"],
+                channel=case.get("channel", 0),
+                paced=args.paced,
+                record=True,
+            )
             transcript.write("\n")
             row = score_case(case, replay)
             if not args.paced:
@@ -136,26 +212,47 @@ def main():
                     mark.pop("latency_ms", None)
                     if mark["status"] == "timed":
                         mark["status"] = "correct"
-                row["block_ms_p50_p95_p99"] = np.percentile(replay.block_seconds, [50, 95, 99]).tolist()
-                row["block_ms_p50_p95_p99"] = [1000*v for v in row["block_ms_p50_p95_p99"]]
+                row["block_ms_p50_p95_p99"] = (
+                    1000 * np.percentile(replay.block_seconds, [50, 95, 99])
+                ).tolist()
+                row["blocks"] = len(replay.block_seconds)
+                row["overruns"] = sum(d > CHUNK_MS / 1000 for d in replay.block_seconds)
+                row["setup_ms"] = 1000 * replay.setup_seconds
+                row["block_work_ms"] = [round(1000*d,4) for d in replay.block_seconds]
             detail.write(json.dumps(row, separators=(",", ":")) + "\n")
             detail.flush()
             rows.append(row)
     summary = aggregate(rows, args.paced)
     groups = sorted({x for r in rows for x in [r["source"], *r["tags"]]})
-    result = dict(lock=digest(args.lock), paced=args.paced, runtime=dict(python=platform.python_version(),
-                  torch=str(torch.__version__), libsndfile=sf.__libsndfile_version__, cpu=platform.processor(),
-                  os=platform.platform(), threads=THREADS, interop_threads=torch.get_num_interop_threads(),
-                  chunk_ms=CHUNK_MS), cold_model_seconds=cold_s,
-                  all=summary, slices={key: aggregate([r for r in rows if key in (r["source"], *r["tags"])],
-                                                      args.paced) for key in groups})
+    result = {
+        "lock": digest(args.lock),
+        "paced": args.paced,
+        "runtime": {
+            "python": platform.python_version(),
+            "torch": str(torch.__version__),
+            "libsndfile": sf.__libsndfile_version__,
+            "cpu": platform.processor(),
+            "os": platform.platform(),
+            "threads": THREADS,
+            "interop_threads": torch.get_num_interop_threads(),
+            "chunk_ms": CHUNK_MS,
+        },
+        "cold_model_seconds": cold_s,
+        "all": summary,
+        "slices": {
+            key: aggregate([r for r in rows if key in (r["source"], *r["tags"])], args.paced)
+            for key in groups
+        },
+    }
     if args.compare:
         other = json.loads(args.compare.read_bytes())
         if other["lock"] != result["lock"] or other["paced"] or not args.paced:
             raise ValueError("Expected the matching unpaced replay")
         with args.compare.with_suffix(".jsonl").open(encoding="utf8") as stream:
-            prior = {r["id"]: r["observed"] for r in map(json.loads, stream)}
-        result["same_copy_as_unpaced"] = prior == {r["id"]: r["observed"] for r in rows}
+            prior = {r["id"]: [e["text"] for e in r["emissions"]] for r in map(json.loads, stream)}
+        result["same_copy_as_unpaced"] = prior == {
+            r["id"]: [e["text"] for e in r["emissions"]] for r in rows
+        }
         if not result["same_copy_as_unpaced"]:
             raise ValueError("Pacing changed the transcription")
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")

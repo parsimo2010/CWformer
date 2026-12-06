@@ -1,16 +1,16 @@
 """Fetch the original receiver recordings and reconstruct both readers' input."""
 
 import argparse
-from hashlib import sha256
 import json
+import wave
+from hashlib import sha256
 from math import gcd
 from pathlib import Path
 from urllib.request import Request, urlopen
-import wave
 
 import numpy as np
-from scipy.signal import resample_poly
 import soundfile as sf
+from scipy.signal import resample_poly
 
 
 def main():
@@ -24,7 +24,9 @@ def main():
     for item in json.loads(Path(__file__).with_name("sources.json").read_bytes()):
         path = sources / (item["id"] + ".mp3")
         if not path.exists():
-            with urlopen(Request(item["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as response:
+            with urlopen(
+                Request(item["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=90
+            ) as response:
                 data = response.read()
             if sha256(data).hexdigest() != item["sha256"]:
                 raise ValueError(f"Archive changed: {item['url']}")

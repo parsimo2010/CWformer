@@ -1,12 +1,12 @@
 """Export capture provenance and reconstruct the published 20 m case/timing manifest."""
 
 import argparse
-from collections import Counter, defaultdict
 import gzip
 import hashlib
 import json
-from pathlib import Path
 import sys
+from collections import Counter, defaultdict
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from neural_decoder.field_data import catalog, read_clip
@@ -47,15 +47,30 @@ def main():
                 if c.split != "valid":
                     raise ValueError("Unexpected challenge origin")
                 groups[(c.split, c.capture)][role + "_uses_in_stress_selection"] += 1
-    audit = [dict(split=s, sha256=h, captures=sorted(parents[h]), **counts)
-             for (s, h), counts in sorted(groups.items())]
+    audit = [
+        dict(split=s, sha256=h, captures=sorted(parents[h]), **counts)
+        for (s, h), counts in sorted(groups.items())
+    ]
     noise = {p.as_posix(): digest(p) for p in sorted(Path("recordings").glob("noise_*.wav"))}
     sources = json.loads(Path(__file__).with_name("sources.json").read_bytes())
-    known = set(parents) | {r["sha256"] for r in raw["recordings"]} | {c.sha for c in clips} | set(noise.values())
+    known = (
+        set(parents)
+        | {r["sha256"] for r in raw["recordings"]}
+        | {c.sha for c in clips}
+        | set(noise.values())
+    )
     if any(r["sha256"] in known for r in sources):
         raise ValueError("An archival source was previously used")
-    write(args.provenance, dict(catalog=meta, captures=audit, training_noise=noise,
-                                challenge=digest(args.challenge), archives=sources))
+    write(
+        args.provenance,
+        {
+            "catalog": meta,
+            "captures": audit,
+            "training_noise": noise,
+            "challenge": digest(args.challenge),
+            "archives": sources,
+        },
+    )
     decisions = args.catalog.parent / "review/dec06-20m/decisions.jsonl.gz"
     with gzip.open(decisions, "rt", encoding="utf8") as stream:
         review = {d["clip_id"]: d for d in map(json.loads, stream) if d["status"] == "scored"}
@@ -68,16 +83,38 @@ def main():
             raise ValueError(f"Catalog/independent review mismatch: {c.id}")
         read_clip(args.catalog.parent, c)
         name = "audio/" + c.id + ".wav"
-        files.append(dict(path=name, sha256=digest(args.catalog.parent / name)))
+        files.append({"path": name, "sha256": digest(args.catalog.parent / name)})
         keys = symbols(c.text)
-        marks = [dict(symbol=s, end=edges[-1][1]) for s, edges in zip(keys, cut["edges"], strict=True)]
-        if any(not (0 <= m["end"] <= c.frames / c.rate + .001) for m in marks):
+        marks = [{"symbol": s, "end": edges[-1][1]} for s, edges in zip(keys, cut["edges"], strict=True)]
+        if any(not (0 <= m["end"] <= c.frames / c.rate + 0.001) for m in marks):
             raise ValueError(f"Endpoint outside labeled waveform: {c.id}")
-        rows.append(dict(id=c.id, source=c.capture, path=name, start=0, end=None, text=c.text,
-                         characters=marks, tags=list(tags(c))))
-    write(args.out, dict(corpus="published-20m", catalog=meta["sha256"], review=digest(decisions),
-                        files=files, cases=rows))
-    print(len(rows), sum(len(r["characters"]) for r in rows), hashlib.sha256(args.out.read_bytes()).hexdigest())
+        rows.append(
+            {
+                "id": c.id,
+                "source": c.capture,
+                "path": name,
+                "start": 0,
+                "end": None,
+                "text": c.text,
+                "characters": marks,
+                "tags": list(tags(c)),
+            }
+        )
+    write(
+        args.out,
+        {
+            "corpus": "published-20m",
+            "catalog": meta["sha256"],
+            "review": digest(decisions),
+            "files": files,
+            "cases": rows,
+        },
+    )
+    print(
+        len(rows),
+        sum(len(r["characters"]) for r in rows),
+        hashlib.sha256(args.out.read_bytes()).hexdigest(),
+    )
 
 
 if __name__ == "__main__":

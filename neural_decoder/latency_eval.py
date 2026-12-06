@@ -43,21 +43,34 @@ def message(text, sr, wpm, tone, snr, rng):
     return wave, ends
 
 
-def edit_alignment(reference, emitted):
-    """Return (reference, output) indices, with None for gaps and diagonal tie breaks."""
-    cost = np.zeros((len(reference) + 1, len(emitted) + 1), dtype=int)
-    cost[:, 0] = np.arange(len(reference) + 1)
-    cost[0] = np.arange(len(emitted) + 1)
-    for i, expected in enumerate(reference, 1):
-        for j, observed in enumerate(emitted, 1):
-            cost[i, j] = min(cost[i-1, j-1] + (expected != observed), cost[i-1, j] + 1, cost[i, j-1] + 1)
+def edit_alignment(reference, emitted, timing_penalty=None):
+    """Minimize edits. Optional sample-time costs resolve ambiguous matched repetitions."""
+    n = len(emitted)
+    trace = np.zeros((len(reference)+1, n+1),dtype=np.uint8)
+    trace[:,0],trace[0,:] = 1,2
+    previous = [(j,0,0) for j in range(n+1)]
+    for i, expected in enumerate(reference,1):
+        current = [(i,0,0)]
+        for j, observed in enumerate(emitted,1):
+            edits, matches, timing = previous[j-1]
+            same = expected == observed
+            if same and timing_penalty is not None:
+                matches -= 1
+                timing += timing_penalty[i-1,j-1]
+            diag = (edits + (not same),matches,timing)
+            up = (previous[j][0]+1,*previous[j][1:])
+            left = (current[-1][0]+1,*current[-1][1:])
+            best = min(diag,up,left)
+            trace[i,j] = 0 if diag == best else 1 if up == best else 2
+            current.append(best)
+        previous = current
     i, j = len(reference), len(emitted)
     pairs = []
     while i or j:
-        if i and j and cost[i, j] == cost[i-1, j-1] + (reference[i-1] != emitted[j-1]):
+        if trace[i,j] == 0:
             pairs.append((i-1, j-1))
             i, j = i-1, j-1
-        elif i and cost[i, j] == cost[i-1, j] + 1:
+        elif trace[i,j] == 1:
             pairs.append((i-1, None))
             i -= 1
         else:
