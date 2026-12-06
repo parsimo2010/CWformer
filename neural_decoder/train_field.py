@@ -37,7 +37,8 @@ def make_model(profile, weights=None):
     classes = max(EXTRA_TOKENS.values()) + 1 if profile in EXTENDED_PROFILES else 53
     model = CWFormer(CWFormerConfig(mel=mel, conformer=encoder, subsample_channels=channels,
                                    subsample_dropout=0.05, num_classes=classes, spelling_head=profile in SPELLING_PROFILES,
-                                   channel_normalization=profile == "pcen", inference_chunk_ms=120))
+                                   channel_normalization=profile == "pcen", timing_context=profile == "rhythm",
+                                   inference_chunk_ms=120))
     if weights is not None:
         weights = dict(weights)
         missing = classes - weights["ctc_head.weight"].shape[0]
@@ -379,11 +380,15 @@ def train(args):
         hybrid = HybridAudio(args.catalog.parent, field.clips, Path(__file__).resolve().parents[1] / "recordings",
                              extended=args.profile in EXTENDED_PROFILES)
     marks = None
+    timings = None
     if args.mark_targets:
         from neural_decoder.mark_targets import MarkTargets, guided_loss
         marks = MarkTargets(args.mark_targets, field, frame_ms=1000 * model.config.mel.hop_length / model.config.mel.sample_rate)
         if hybrid is not None:
             hybrid.marks = marks.rows
+        if args.sender_timings:
+            from neural_decoder.sender_timing import SenderTimings
+            timings = SenderTimings(field.clips, marks.rows)
     teacher = None
     if args.teacher:
         from neural_decoder.field_teacher import Teacher
@@ -437,7 +442,7 @@ def train(args):
                     from neural_decoder.weak_signal import RATE, waveform
                     def generate(s):
                         audio, text, meta = waveform(s, duration, hybrid.noise, extended=args.profile in EXTENDED_PROFILES,
-                                                     alignment=model.carrier is not None)
+                                                     alignment=model.carrier is not None, timings=timings)
                         tokens = encode_reference(text, synthetic=True, extended=args.profile in EXTENDED_PROFILES)
                         row = replay_frontend(args.profile)(audio, RATE, field=False), tokens, text
                         return (*row, meta["alignment"]) if model.carrier is not None else row
@@ -480,6 +485,13 @@ def train(args):
                 loss = loss + args.risk_weight * expected_cer(log_probs, rows, lengths, rng)
             if guided:
                 loss = loss + args.guidance * guided_loss(log_probs, guided, lengths, 2 * marks.frame_ms)
+                if args.word_gap_loss:
+                    from neural_decoder.mark_targets import word_gap_loss
+                    windows = [(i, a, b, label) for i, name in enumerate(clip_ids)
+                               for a, b, label in marks.word_gaps.get(name, ())
+                               if a < lengths[i] and a <= b]
+                    if windows:
+                        loss = loss + args.word_gap_loss * word_gap_loss(log_probs, lengths, windows)
             if clean_batch is not None:
                 with torch.no_grad(), torch.autocast(device.type, dtype=torch.bfloat16, enabled=use_bf16):
                     soft = clean_teacher.forward_features(clean_batch.to(device))[0].exp()
@@ -532,7 +544,7 @@ def main():
     p.add_argument("--catalog", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--cache", type=Path, required=True)
-    p.add_argument("--profile", choices=("warm", "compact", "dual", "loop", "fine", "literal", "keytrack", "keycode", "context", "pcen"), default="warm")
+    p.add_argument("--profile", choices=("warm", "compact", "dual", "loop", "fine", "literal", "keytrack", "keycode", "context", "pcen", "rhythm"), default="warm")
     state = p.add_mutually_exclusive_group()
     state.add_argument("--init", type=Path)
     state.add_argument("--resume", type=Path)
@@ -548,6 +560,8 @@ def main():
     p.add_argument("--risk-weight", type=float, default=0., help="Expected CER weight on every third update")
     p.add_argument("--ema", type=float, default=0., help="EMA decay for validation and inference checkpoints")
     p.add_argument("--guidance", type=float, default=.14, help="Weight of measured emission window loss")
+    p.add_argument("--word-gap-loss", type=float, default=0., help="Use reviewed inter-character word boundaries")
+    p.add_argument("--sender-timings", action="store_true", help="Synthesize from actual training sender rhythms")
     p.add_argument("--clean-teacher", type=Path, help="Frozen clean-view teacher for paired mixed audio")
     p.add_argument("--consistency", type=float, default=.35)
     p.add_argument("--dev-challenge", type=Path, help="Validation-only paired field stress manifest")
@@ -574,6 +588,10 @@ def main():
     args = p.parse_args()
     if not 0 <= args.ema < 1:
         p.error("EMA decay must lie in [0, 1)")
+    if args.word_gap_loss < 0 or (args.word_gap_loss and not args.mark_targets):
+        p.error("A positive word-gap loss requires --mark-targets")
+    if args.sender_timings and (not args.weak_replay or not args.mark_targets):
+        p.error("Empirical sender synthesis requires --weak-replay and --mark-targets")
     if args.branch_lr_scale <= 0 or args.element_loss < 0:
         p.error("Check auxiliary loss and branch LR scale")
     if args.teacher and (args.profile != "compact" or args.teacher_weight <= 0):

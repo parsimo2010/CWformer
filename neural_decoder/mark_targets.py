@@ -80,6 +80,17 @@ class MarkTargets:
         self.tokens = {
             k: [i for i in encode_reference(train[k].text, extended=True) if i != 1] for k in self.rows
         }
+        self.word_gaps = {}
+        for k, r in self.rows.items():
+            tokens = encode_reference(train[k].text, extended=True)[1:-1]
+            positions = [i for i, token in enumerate(tokens) if token != 1]
+            ends = r["ends_ms"]
+            self.word_gaps[k] = [
+                (round((160 + ends[j] + 60) / (2 * frame_ms)),
+                 round((160 + min(ends[j] + 1100, ends[j + 1] + 20)) / (2 * frame_ms)),
+                 positions[j + 1] > positions[j] + 1)
+                for j in range(len(positions) - 1)
+            ]
 
     def batch(self, clip_ids, rows):
         annotations, windows = [], []
@@ -107,6 +118,19 @@ def guided_loss(log_probs, windows, lengths, frame_ms=20.0):
     valid = frames < limits[:, None]
     values = log_probs[frames.clamp(max=len(log_probs) - 1), batch[:, None], token[:, None]]
     return -values.masked_fill(~valid, -1e4).logsumexp(1).clamp(max=0).mean()
+
+
+def word_gap_loss(log_probs, lengths, windows):
+    """Supervise the strongest space emission between consecutive reviewed characters."""
+    batch, start, end, word = torch.tensor(windows, device=log_probs.device).long().T
+    steps = torch.arange(int((end - start).max()) + 1, device=log_probs.device)
+    frames = start[:, None] + steps
+    stop = torch.minimum(end, torch.as_tensor(lengths, device=log_probs.device)[batch] - 1)
+    log_space = log_probs[frames.clamp(0, len(log_probs) - 1), batch[:, None], 1]
+    peak = log_space.masked_fill(frames > stop[:, None], -1e4).amax(dim=1)
+    # log(1 - p) remains finite if the space posterior saturates.
+    no_space = torch.log(-torch.expm1(peak.clamp(max=-1e-6)))
+    return -torch.where(word.bool(), peak, no_space).mean()
 
 
 if __name__ == "__main__":

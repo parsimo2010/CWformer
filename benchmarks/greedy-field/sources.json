@@ -1,0 +1,29 @@
+[
+  {
+    "id": "miami",
+    "event": "N1EA maritime QSO with USCG Miami, mid-1980s",
+    "provenance": "https://www.qsl.net/n1ea/morse_recordings.htm",
+    "url": "https://www.qsl.net/n1ea/NMA_QSO.MP3",
+    "sha256": "1c80059ea0ca22f4f2a18363434caab88d689a9a795a8baf1e7479c385fcdf37",
+    "blind_id": "0ef7a0834591",
+    "review_frames": 3153825
+  },
+  {
+    "id": "florida",
+    "event": "N1EA/MM received by W1YT in Florida, circa 1988",
+    "provenance": "https://www.qsl.net/n1ea/morse_recordings.htm",
+    "url": "https://www.qsl.net/n1ea/n1ea_on_vibroplex.mp3",
+    "sha256": "b4cdfd1e5740f50298a86767bf1f47e329523e59ca01eb015f6f7e3dc3541fa8",
+    "blind_id": "02c917920f0a",
+    "review_frames": 630878
+  },
+  {
+    "id": "forty",
+    "event": "Buss1000 tuning 40 m from Quincy, Illinois, 2013-11-02",
+    "provenance": "https://freesound.org/people/Buss1000/sounds/204968/",
+    "url": "https://cdn.freesound.org/previews/204/204968_3560882-hq.mp3",
+    "sha256": "ee72cd9e21eb6691047e98c25abf5337612d2d8f7090533f202b9367ba48093a",
+    "blind_id": "47f51f69f714",
+    "review_frames": 1123103
+  }
+]

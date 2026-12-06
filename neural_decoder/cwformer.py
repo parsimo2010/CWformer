@@ -59,6 +59,7 @@ class CWFormerConfig:
     inference_chunk_ms: int = 1000   # Default chunk size for streaming (ms)
     spelling_head: bool = False
     channel_normalization: bool = False
+    timing_context: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -227,7 +228,7 @@ class CWFormer(nn.Module):
         # Mel spectrogram frontend
         self.mel_frontend = DualFrontend(config.mel) if config.mel.dual_aperture else MelFrontend(config.mel)
         from neural_decoder.carrier_encoder import CarrierEncoder
-        self.carrier = (CarrierEncoder(config.conformer.d_model, config.channel_normalization)
+        self.carrier = (CarrierEncoder(config.conformer.d_model, config.channel_normalization, config.timing_context)
                         if config.mel.dual_aperture and config.mel.n_mels >= 264 else None)
         self.lookahead = LookaheadAttention() if config.mel.dual_aperture and config.mel.n_mels == 344 else None
         self.spectral_residual = SpectralResidual() if config.mel.dual_aperture else nn.Identity()

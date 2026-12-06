@@ -43,8 +43,8 @@ def message(text, sr, wpm, tone, snr, rng):
     return wave, ends
 
 
-def aligned_matches(reference, emitted):
-    """Recover equal symbols in a minimum-edit alignment, preferring the diagonal on ties."""
+def edit_alignment(reference, emitted):
+    """Return (reference, output) indices, with None for gaps and diagonal tie breaks."""
     cost = np.zeros((len(reference) + 1, len(emitted) + 1), dtype=int)
     cost[:, 0] = np.arange(len(reference) + 1)
     cost[0] = np.arange(len(emitted) + 1)
@@ -52,17 +52,24 @@ def aligned_matches(reference, emitted):
         for j, observed in enumerate(emitted, 1):
             cost[i, j] = min(cost[i-1, j-1] + (expected != observed), cost[i-1, j] + 1, cost[i, j-1] + 1)
     i, j = len(reference), len(emitted)
-    matches = []
+    pairs = []
     while i or j:
         if i and j and cost[i, j] == cost[i-1, j-1] + (reference[i-1] != emitted[j-1]):
-            if reference[i-1] == emitted[j-1]:
-                matches.append((i-1, j-1))
+            pairs.append((i-1, j-1))
             i, j = i-1, j-1
         elif i and cost[i, j] == cost[i-1, j] + 1:
+            pairs.append((i-1, None))
             i -= 1
         else:
+            pairs.append((None, j-1))
             j -= 1
-    return matches[::-1]
+    return pairs[::-1]
+
+
+def aligned_matches(reference, emitted):
+    """Recover equal symbols in a minimum-edit alignment, preferring the diagonal on ties."""
+    return [(i, j) for i, j in edit_alignment(reference, emitted)
+            if i is not None and j is not None and reference[i] == emitted[j]]
 
 
 def main():

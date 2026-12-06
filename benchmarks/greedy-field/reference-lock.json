@@ -1,0 +1,15 @@
+{
+  "locked_utc": "2026-12-06T23:31:10.976511+00:00",
+  "archive_manifest_sha256": "52c98fd09edaa41fed5f2f8d192c6f3e6c2002bd3cd59d49f8f55335a1865568",
+  "published_20m_manifest_sha256": "4f1ab4568b6402e3cc353db5d90e1fa61877e95e74a3d3246c8734f21c92a13c",
+  "files": {
+    "sources.json": "6c677e5e289dd57de11acce2ea470acbf296a2625a96d44747ec6779fc720dfb",
+    "captures.json": "428574d4a9e1e4950904299dd00014f664885c64e100ed279bc0984e4f8ee3b3",
+    "protocol.md": "71968c7c124203e8326382b4e66d08309c4e6d5026052da3b89c3f0bfe9ba42b",
+    "adjudication.json": "435d7c563abff62dc8509dd1d6df5335555498b794bbd77f58982ce5bc3ba564",
+    "readers.json.gz": "665246383af7c5cd278f07f196af2265a39f65ac8ca1f55340a51a569ad17ef4",
+    "archive.json": "52c98fd09edaa41fed5f2f8d192c6f3e6c2002bd3cd59d49f8f55335a1865568",
+    "20m-spotcheck.json.gz": "a4718256d67da67fc2e2c06a484eeab853e5a43be24058ede769729a4e4ca0fc"
+  },
+  "status": "Reference lock before any candidate prediction on the independent sessions."
+}

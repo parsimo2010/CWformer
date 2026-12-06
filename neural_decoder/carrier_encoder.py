@@ -37,7 +37,7 @@ class CarrierEncoder(nn.Module):
     temporal filters model mark/gap timing alongside the full spectral encoder.
     """
 
-    def __init__(self, d_model, pcen=False):
+    def __init__(self, d_model, pcen=False, timing=False):
         super().__init__()
         self.history = (63 if pcen else 31) + 4 * (1 + 4 + 16)
         self.pcen = PerChannelNormalization() if pcen else None
@@ -49,6 +49,14 @@ class CarrierEncoder(nn.Module):
         self.out = nn.Linear(49, d_model)
         nn.init.zeros_(self.out.weight)
         nn.init.zeros_(self.out.bias)
+        self.timing_windows = (5, 12, 30, 80, 160) if timing else ()
+        self.timing = None
+        if timing:
+            self.history += max(self.timing_windows)
+            self.timing = nn.Sequential(nn.Linear(2 * len(self.timing_windows), 40), nn.SiLU(),
+                                        nn.Linear(40, d_model))
+            nn.init.zeros_(self.timing[-1].weight)
+            nn.init.zeros_(self.timing[-1].bias)
 
     def forward(self, frames, history=None):
         joined = frames if history is None else torch.cat((history, frames), 1)
@@ -91,9 +99,22 @@ class CarrierEncoder(nn.Module):
         for layer, norm in zip(self.layers, self.norms):
             x = norm(hidden).transpose(1, 2)
             hidden = hidden + F.silu(layer(F.pad(x, (4 * layer.dilation[0], 0)))).transpose(1, 2)
-        hidden = hidden[:, -frames.size(1) :]
         key = self.key(hidden)
+        rhythm = None
+        if self.timing is not None:
+            # Occupancy and transition rate over several past windows distinguish short element
+            # gaps from long pauses relative to the current sender's speed.
+            prob = key.sigmoid().transpose(1, 2)
+            change = F.pad(torch.diff(prob), (1, 0)).abs()
+            evidence = torch.cat((prob, change), 1)
+            context = [F.avg_pool1d(F.pad(evidence, (n - 1, 0)), n, stride=1)
+                       for n in self.timing_windows]
+            rhythm = self.timing(torch.cat(context, 1).transpose(1, 2)[:, -frames.size(1):])
+        hidden = hidden[:, -frames.size(1) :]
+        key = key[:, -frames.size(1) :]
         embedding = self.out(torch.cat((hidden, key.sigmoid()), -1))
+        if rhythm is not None:
+            embedding = embedding + rhythm
         return embedding, key[..., 0], logits[:, -frames.size(1) :], joined[:, -self.history :].clone()
 
 

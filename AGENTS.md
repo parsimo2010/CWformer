@@ -1,6 +1,8 @@
 # Working on CWformer
 
-CWformer copies the intended Morse station from receiver audio and emits text while the operator is sending. The current baseline is the published field v3 decoder, tag `v0.3.0`, commit `53657f5`. **The proposed next goal is below 9.0% standalone streaming character error rate (CER) on the published 20 m benchmark.** This is the handoff for that run. The user is collecting additional recordings in parallel.
+CWformer copies the intended Morse station from receiver audio and emits text while the operator is sending. The active run starts from `runs/v3-publication/cwformer-field-v3-single.pt` in release `v0.3.0`. Deploy one acoustic network with framewise CTC argmax. Measure on the Windows CPU with two threads and 120 ms blocks. The gates are below 9% corpus CER including spaces, single-stream RTF below 1, and paced p95 final-mark-to-permanent-correct-character delay below 800 ms. The Raspberry Pi 5 figure is an estimate relative to this workstation.
+
+Use all 1,174 clips of the published 20 m capture as the main historical comparison. Its earlier results informed development. Preserve the capture-isolated natural and stress development partitions for selection and lock independent off-air sessions, literal references and acoustic endpoints before first scoring. Keep the receiver running through confirmed sender switches and report the first three incoming keyed symbols. Current work tests measured word-gap supervision, replay with individual training senders' timing distributions, and a multiscale causal keying-context branch. The reference protocol, original-capture inventory and reconstruction scripts live in [benchmarks/greedy-field](benchmarks/greedy-field/).
 
 ## Starting point
 

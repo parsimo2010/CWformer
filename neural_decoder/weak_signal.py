@@ -10,7 +10,7 @@ from qso_corpus import QSOCorpusGenerator
 RATE = 8000
 
 
-def waveform(seed, duration, noise_bank=(), *, regime=None, extended=False, alignment=False):
+def waveform(seed, duration, noise_bank=(), *, regime=None, extended=False, alignment=False, timings=None):
     """Return audio, literal generator text, and component levels before peak scaling.
 
     SNR uses average transmitter key-down power over the independently filtered
@@ -24,6 +24,7 @@ def waveform(seed, duration, noise_bank=(), *, regime=None, extended=False, alig
     key = rng.choice(["straight", "cootie", "bug"]) if jitter > 0.1 else "paddle"
     budget = max(1, min(28, int((duration - 0.6) * wpm / 14)))
     qso = QSOCorpusGenerator(seed=int(rng.integers(2**31)))
+    style = timings.draw(rng) if timings is not None and rng.random() < .75 else None
     for attempt in range(25):
         text = (
             qso.generate(min_len=min(4, budget), max_len=max(4, budget))
@@ -48,6 +49,9 @@ def waveform(seed, duration, noise_bank=(), *, regime=None, extended=False, alig
             rng.uniform(0, 0.12),
             codebook=EXTENDED_CODES if extended else None,
         )
+        if style is not None:
+            from neural_decoder.sender_timing import empirical_elements
+            elements = empirical_elements(text, 1.2 / wpm, style, rng)
         if sum(d for _, d in elements) < duration - 0.55:
             break
         budget = max(1, budget - 1)

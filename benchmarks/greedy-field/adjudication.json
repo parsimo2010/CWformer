@@ -1,0 +1,19 @@
+{
+  "miami": {
+    "bridges": [[113.81,116.72],[123.89,124.35],[213.75,216.75],[279.31,282.67],[292.11,293.80],[301.38,302.92],[314.92,316.66],[332.38,332.72]],
+    "handoffs": [116.72,124.35,216.75,282.67,293.80,302.92,316.66,332.72],
+    "ambiguous_groups": [[216.74,217.51,"Both readers resolve .-... but cannot distinguish A S from the AS prosign."]],
+    "unkeyed": [[218,275.6]],
+    "conditions": {"irregular timing":[[0,14.6],[42.22,59.6],[73.3,85.23],[116.6,124.24],[293.5,302],[316,332.5]],"weak reception":[[9,14.65],[30.4,42.22]]}
+  },
+  "florida": {
+    "bridges": [],
+    "handoffs": [],
+    "conditions": {"irregular timing":[[0,78.8597]],"fading":[[25.8,29.2],[65,66],[72,73]]}
+  },
+  "forty": {
+    "bridges": [],
+    "handoffs": [],
+    "conditions": {"overlapping keyed stations":[[13.35,20.1],[20.02,33.47],[44.9,49.18],[54.55,61.8],[81.37,88.75],[126.7,140.33]],"weak reception":[[13.35,20.07]]}
+  }
+}
