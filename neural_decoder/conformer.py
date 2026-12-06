@@ -211,7 +211,10 @@ class ConformerMHA(nn.Module):
             idx_k = torch.arange(T_k_t, device=x.device, dtype=torch.long)
             # (T_q, 1) - broadcast against (1, T_k) -> (T_q, T_k)
             delta = idx_k.unsqueeze(0) - idx_q.unsqueeze(1)
-            attn_mask = delta > T_cached_t  # (T_q, T_k) bool
+            age = T_cached_t - delta
+            attn_mask = age < 0
+            if self.attention_window is not None:
+                attn_mask = attn_mask | (age > self.attention_window)
 
             # Convert bool mask to float mask for SDPA
             float_mask = torch.zeros_like(attn_mask, dtype=q.dtype)
@@ -253,6 +256,7 @@ class ConvolutionModule(nn.Module):
         super().__init__()
         self.layer_norm = nn.LayerNorm(d_model)
         self.conv_kernel = conv_kernel
+        self.depthwise_nhwc = False
 
         # Pointwise expansion (D → 2D for GLU)
         self.pointwise1 = nn.Conv1d(d_model, 2 * d_model, kernel_size=1)
@@ -304,13 +308,19 @@ class ConvolutionModule(nn.Module):
             # Streaming: prepend buffer from previous chunk
             depthwise_input = torch.cat([conv_buffer, out], dim=2)
             # Save the last pad_len frames of the combined pre-conv input
-            new_conv_buffer = depthwise_input[:, :, -pad_len:].clone()
+            new_conv_buffer = depthwise_input[:, :, depthwise_input.shape[2] - pad_len:].clone()
         else:
             # Training: left-pad with zeros (causal)
             depthwise_input = F.pad(out, (pad_len, 0))
             new_conv_buffer = None
 
-        out = self.depthwise(depthwise_input)  # (B, D, T)
+        if self.depthwise_nhwc:
+            # Same cross-correlation and weights. ROCm can use a faster 2-D NHWC kernel.
+            q = depthwise_input.unsqueeze(2).contiguous(memory_format=torch.channels_last)
+            w = self.depthwise.weight.unsqueeze(2).contiguous(memory_format=torch.channels_last)
+            out = F.conv2d(q, w, self.depthwise.bias, groups=out.shape[1]).squeeze(2)
+        else:
+            out = self.depthwise(depthwise_input)  # (B, D, T)
 
         # LayerNorm wants (B, T, D). Transpose in, norm, transpose back.
         out = out.transpose(1, 2)   # (B, T, D)

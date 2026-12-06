@@ -2,6 +2,9 @@
 
 A causal streaming neural Morse code (CW) decoder. It uses a fully causal Conformer architecture (~19.5M parameters) with CTC loss that processes audio left-to-right with no bidirectional attention, eliminating the window-stitching artifacts of the original [CWNet](https://github.com/parsimo2010/CWNet) bidirectional model.
 
+For the new MorseDecode field-corpus training pipeline, native Windows streaming client and AMD ROCm/WSL setup, see [Field-trained CWformer](docs/field-decoder.md).
+To pick up the architecture and synthetic-plus-real training work, start with the [field decoder handoff](docs/field-handoff.md).
+
 CWformer decodes CW from audio in real time — feed it audio from a USB sound card, a file, or stdin, and it emits decoded text as characters are confirmed. It targets 15–40 WPM across all common key types (straight key, bug, paddle, cootie) at SNR > 5–8 dB, with under 2.5 seconds of latency from audio to character emission. Current results show it performs decently down to 10 WPM and it has been tested up to 35 WPM with good accuracy, suggesting it can meet the 40 WPM goal. Accuracy degrades progressively worse as speed drops below 10 WPM, and at some high speeed the accuracy will degrade due to the 20ms time resolution of the inputs.
 
 ## Who should do what

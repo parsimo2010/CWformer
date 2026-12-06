@@ -74,22 +74,21 @@ def apply_rope(x: Tensor, cos: Tensor, sin: Tensor, offset=0) -> Tensor:
 
     out1 = x1 * cos_s - x2 * sin_s
     out2 = x2 * cos_s + x1 * sin_s
-    return torch.cat([out1, out2], dim=-1)
+    return torch.cat([out1, out2], dim=-1).to(dtype=x.dtype)
 
 
 class RotaryEmbedding(nn.Module):
     """Rotary Position Embedding module.
 
     Precomputes cos/sin tables and applies them to query/key tensors.
-    Tables auto-extend when asked for positions past the current max so
-    long streaming sessions (where pos_offset grows while KV cache stays
-    bounded) don't silently truncate the RoPE slice.
+    Eager inference computes only the current positions beyond the table,
+    keeping memory bounded in long streaming sessions.
     """
 
     def __init__(self, dim: int, max_len: int = 8192, theta: float = 10000.0):
         # max_len 8192 covers up to 163 s of audio at 50 fps CTC frame
-        # rate -- enough for 90 s training samples with margin. Auto-
-        # extends in eager mode if a longer streaming session arrives;
+        # rate -- enough for 90 s training samples with margin. Eager
+        # computes only the needed positions for longer sessions;
         # ONNX export pre-extends to a baked size in quantize_cwformer.py.
         super().__init__()
         self.dim = dim
@@ -120,7 +119,7 @@ class RotaryEmbedding(nn.Module):
 
         Notes
         -----
-        The auto-extend branch below runs only when ``offset`` is a
+        The on-demand branch below runs only when ``offset`` is a
         Python int. For tensor offsets (ONNX export path), the caller
         must ensure the cos/sin tables are pre-extended to cover the
         longest expected session — branching on a data-dependent
@@ -129,8 +128,10 @@ class RotaryEmbedding(nn.Module):
         if not torch.is_tensor(offset):
             needed = offset + q.shape[-2]
             if needed > self.cos.shape[0]:
-                new_len = self.cos.shape[0]
-                while new_len < needed:
-                    new_len *= 2
-                self._build_tables(new_len)
+                exponent = torch.arange(0, self.dim, 2, device=q.device).float() / self.dim
+                freqs = 1.0 / self.theta ** exponent
+                pos = torch.arange(offset, needed, device=q.device).to(torch.float64)
+                angles = torch.outer(pos, freqs.to(torch.float64))
+                cos, sin = angles.cos().float(), angles.sin().float()
+                return apply_rope(q, cos, sin), apply_rope(k, cos, sin)
         return apply_rope(q, self.cos, self.sin, offset), apply_rope(k, self.cos, self.sin, offset)

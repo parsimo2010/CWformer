@@ -189,7 +189,8 @@ class ConvSubsampling(nn.Module):
         else:
             x2_padded = F.pad(x1, (0, 0, 2, 0))
 
-        new_sub_buf2 = x1[:, :, -2:, :].clone()
+        # Preserve the previous frame when the current chunk has one output.
+        new_sub_buf2 = x2_padded[:, :, -2:, :].clone()
 
         x2_padded = F.pad(x2_padded, (1, 1, 0, 0))
         x2 = F.relu(self.conv2(x2_padded))  # (B, C, T//2, freq2)
@@ -260,6 +261,12 @@ class CWFormer(nn.Module):
         # Mel spectrogram
         mel, mel_lengths = self.mel_frontend(audio, audio_lengths)
 
+        return self.forward_features(mel, mel_lengths)
+
+    def forward_features(
+        self, mel: Tensor, mel_lengths: Optional[Tensor] = None,
+    ) -> Tuple[Tensor, Optional[Tensor]]:
+        """Run the encoder on precomputed frontend frames, without SpecAugment."""
         # Conv subsampling (causal)
         x, out_lengths = self.subsampling(mel, mel_lengths)
 
@@ -277,7 +284,7 @@ class CWFormer(nn.Module):
 
         # CTC head
         logits = self.ctc_head(x)                        # (B, T, C)
-        log_probs = F.log_softmax(logits, dim=-1)
+        log_probs = F.log_softmax(logits, dim=-1, dtype=torch.float32)
 
         # Transpose to (T, B, C) for CTC loss
         log_probs = log_probs.transpose(0, 1)
