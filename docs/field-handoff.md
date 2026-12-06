@@ -1,5 +1,7 @@
 # Next session · CW architecture and synthetic-plus-real training
 
+The experiments proposed in this earlier handoff are documented in the [v3 design review](field-v3-design.md) and [measured results](field-v3-results.md).
+
 ## Start in CWformer
 
 Use the existing CWformer checkout as the primary working folder. Run the next session, training commands, and benchmarks from there. There is no need to start in the Windows home directory. If the work expands to editing MorseDecode itself, add its checkout as a second project folder or open a separate session there.

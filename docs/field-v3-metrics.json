@@ -1,0 +1,854 @@
+{
+  "catalog_sha256": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "model_sha256": "7e3662061153b252bb7eec2d1bb6d620d19cfbfb4d408748b0c7031e0b2d5c1e",
+  "acoustic_source": {
+    "path": "runs/v3-acoustic-pilot25.pt",
+    "sha256": "7bfb97e16f729d1764b7801a4ebed6999c69d77603a5c65b8c33daa205aef2f1",
+    "mode": "lm",
+    "value": 0.15
+  },
+  "field_streaming": {
+    "all": {
+      "edits": 922,
+      "characters": 8998,
+      "symbol_edits": 485,
+      "symbols": 7004,
+      "exact": 741,
+      "clips": 1174,
+      "cer": 0.10246721493665259,
+      "ser": 0.06924614505996574
+    },
+    "wpm <=20": {
+      "edits": 706,
+      "characters": 5429,
+      "symbol_edits": 362,
+      "symbols": 4154,
+      "exact": 403,
+      "clips": 726,
+      "cer": 0.13004236507644135,
+      "ser": 0.08714492055849783
+    },
+    "snr >10": {
+      "edits": 309,
+      "characters": 5365,
+      "symbol_edits": 98,
+      "symbols": 4216,
+      "exact": 480,
+      "clips": 649,
+      "cer": 0.0575955265610438,
+      "ser": 0.023244781783681213
+    },
+    "wpm 20-35": {
+      "edits": 209,
+      "characters": 3542,
+      "symbol_edits": 121,
+      "symbols": 2834,
+      "exact": 338,
+      "clips": 445,
+      "cer": 0.059006211180124224,
+      "ser": 0.04269583627381793
+    },
+    "snr <=5": {
+      "edits": 409,
+      "characters": 1444,
+      "symbol_edits": 295,
+      "symbols": 1119,
+      "exact": 78,
+      "clips": 234,
+      "cer": 0.2832409972299169,
+      "ser": 0.26362823949955316
+    },
+    "snr 5-10": {
+      "edits": 204,
+      "characters": 2189,
+      "symbol_edits": 92,
+      "symbols": 1669,
+      "exact": 183,
+      "clips": 291,
+      "cer": 0.09319323892188214,
+      "ser": 0.05512282804074296
+    },
+    "element jitter >10%": {
+      "edits": 155,
+      "characters": 437,
+      "symbol_edits": 98,
+      "symbols": 330,
+      "exact": 25,
+      "clips": 81,
+      "cer": 0.35469107551487417,
+      "ser": 0.296969696969697
+    },
+    "QRM tagged": {
+      "edits": 18,
+      "characters": 92,
+      "symbol_edits": 11,
+      "symbols": 73,
+      "exact": 5,
+      "clips": 14,
+      "cer": 0.1956521739130435,
+      "ser": 0.1506849315068493
+    },
+    "wpm 35-45": {
+      "edits": 7,
+      "characters": 27,
+      "symbol_edits": 2,
+      "symbols": 16,
+      "exact": 0,
+      "clips": 3,
+      "cer": 0.25925925925925924,
+      "ser": 0.125
+    }
+  },
+  "whole_clip": {
+    "all": {
+      "edits": 922,
+      "characters": 8998,
+      "symbol_edits": 485,
+      "symbols": 7004,
+      "exact": 741,
+      "clips": 1174,
+      "cer": 0.10246721493665259,
+      "ser": 0.06924614505996574
+    },
+    "wpm <=20": {
+      "edits": 706,
+      "characters": 5429,
+      "symbol_edits": 362,
+      "symbols": 4154,
+      "exact": 403,
+      "clips": 726,
+      "cer": 0.13004236507644135,
+      "ser": 0.08714492055849783
+    },
+    "snr >10": {
+      "edits": 309,
+      "characters": 5365,
+      "symbol_edits": 98,
+      "symbols": 4216,
+      "exact": 480,
+      "clips": 649,
+      "cer": 0.0575955265610438,
+      "ser": 0.023244781783681213
+    },
+    "wpm 20-35": {
+      "edits": 209,
+      "characters": 3542,
+      "symbol_edits": 121,
+      "symbols": 2834,
+      "exact": 338,
+      "clips": 445,
+      "cer": 0.059006211180124224,
+      "ser": 0.04269583627381793
+    },
+    "snr <=5": {
+      "edits": 409,
+      "characters": 1444,
+      "symbol_edits": 295,
+      "symbols": 1119,
+      "exact": 78,
+      "clips": 234,
+      "cer": 0.2832409972299169,
+      "ser": 0.26362823949955316
+    },
+    "snr 5-10": {
+      "edits": 204,
+      "characters": 2189,
+      "symbol_edits": 92,
+      "symbols": 1669,
+      "exact": 183,
+      "clips": 291,
+      "cer": 0.09319323892188214,
+      "ser": 0.05512282804074296
+    },
+    "element jitter >10%": {
+      "edits": 155,
+      "characters": 437,
+      "symbol_edits": 98,
+      "symbols": 330,
+      "exact": 25,
+      "clips": 81,
+      "cer": 0.35469107551487417,
+      "ser": 0.296969696969697
+    },
+    "QRM tagged": {
+      "edits": 18,
+      "characters": 92,
+      "symbol_edits": 11,
+      "symbols": 73,
+      "exact": 5,
+      "clips": 14,
+      "cer": 0.1956521739130435,
+      "ser": 0.1506849315068493
+    },
+    "wpm 35-45": {
+      "edits": 7,
+      "characters": 27,
+      "symbol_edits": 2,
+      "symbols": 16,
+      "exact": 0,
+      "clips": 3,
+      "cer": 0.25925925925925924,
+      "ser": 0.125
+    }
+  },
+  "classical": {
+    "all": {
+      "edits": 1218,
+      "characters": 8998,
+      "symbol_edits": 718,
+      "symbols": 7004,
+      "exact": 772,
+      "clips": 1174,
+      "cer": 0.13536341409202046,
+      "ser": 0.10251284980011421
+    },
+    "wpm <=20": {
+      "edits": 952,
+      "characters": 5429,
+      "symbol_edits": 567,
+      "symbols": 4154,
+      "exact": 430,
+      "clips": 726,
+      "cer": 0.1753545772702155,
+      "ser": 0.1364949446316803
+    },
+    "snr >10": {
+      "edits": 358,
+      "characters": 5365,
+      "symbol_edits": 147,
+      "symbols": 4216,
+      "exact": 501,
+      "clips": 649,
+      "cer": 0.06672879776328053,
+      "ser": 0.03486717267552182
+    },
+    "wpm 20-35": {
+      "edits": 255,
+      "characters": 3542,
+      "symbol_edits": 149,
+      "symbols": 2834,
+      "exact": 341,
+      "clips": 445,
+      "cer": 0.07199322416713722,
+      "ser": 0.05257586450247001
+    },
+    "snr <=5": {
+      "edits": 605,
+      "characters": 1444,
+      "symbol_edits": 447,
+      "symbols": 1119,
+      "exact": 79,
+      "clips": 234,
+      "cer": 0.41897506925207756,
+      "ser": 0.39946380697050937
+    },
+    "snr 5-10": {
+      "edits": 255,
+      "characters": 2189,
+      "symbol_edits": 124,
+      "symbols": 1669,
+      "exact": 192,
+      "clips": 291,
+      "cer": 0.11649154865235267,
+      "ser": 0.07429598562013182
+    },
+    "element jitter >10%": {
+      "edits": 201,
+      "characters": 437,
+      "symbol_edits": 142,
+      "symbols": 330,
+      "exact": 35,
+      "clips": 81,
+      "cer": 0.459954233409611,
+      "ser": 0.4303030303030303
+    },
+    "QRM tagged": {
+      "edits": 27,
+      "characters": 92,
+      "symbol_edits": 17,
+      "symbols": 73,
+      "exact": 7,
+      "clips": 14,
+      "cer": 0.29347826086956524,
+      "ser": 0.2328767123287671
+    },
+    "wpm 35-45": {
+      "edits": 11,
+      "characters": 27,
+      "symbol_edits": 2,
+      "symbols": 16,
+      "exact": 1,
+      "clips": 3,
+      "cer": 0.4074074074074074,
+      "ser": 0.125
+    }
+  },
+  "optional_assisted_whole_clip": {
+    "all": {
+      "edits": 867,
+      "characters": 8998,
+      "symbol_edits": 428,
+      "symbols": 7004,
+      "exact": 815,
+      "clips": 1174,
+      "cer": 0.09635474549899978,
+      "ser": 0.061107938320959454
+    },
+    "wpm <=20": {
+      "edits": 658,
+      "characters": 5429,
+      "symbol_edits": 319,
+      "symbols": 4154,
+      "exact": 458,
+      "clips": 726,
+      "cer": 0.12120095781911955,
+      "ser": 0.07679345209436687
+    },
+    "snr >10": {
+      "edits": 306,
+      "characters": 5365,
+      "symbol_edits": 103,
+      "symbols": 4216,
+      "exact": 510,
+      "clips": 649,
+      "cer": 0.05703634669151911,
+      "ser": 0.024430740037950663
+    },
+    "wpm 20-35": {
+      "edits": 199,
+      "characters": 3542,
+      "symbol_edits": 107,
+      "symbols": 2834,
+      "exact": 356,
+      "clips": 445,
+      "cer": 0.05618294748729531,
+      "ser": 0.037755822159491886
+    },
+    "snr <=5": {
+      "edits": 390,
+      "characters": 1444,
+      "symbol_edits": 265,
+      "symbols": 1119,
+      "exact": 90,
+      "clips": 234,
+      "cer": 0.27008310249307477,
+      "ser": 0.23681858802502234
+    },
+    "snr 5-10": {
+      "edits": 171,
+      "characters": 2189,
+      "symbol_edits": 60,
+      "symbols": 1669,
+      "exact": 215,
+      "clips": 291,
+      "cer": 0.07811786203746003,
+      "ser": 0.035949670461354104
+    },
+    "element jitter >10%": {
+      "edits": 154,
+      "characters": 437,
+      "symbol_edits": 100,
+      "symbols": 330,
+      "exact": 32,
+      "clips": 81,
+      "cer": 0.3524027459954233,
+      "ser": 0.30303030303030304
+    },
+    "QRM tagged": {
+      "edits": 15,
+      "characters": 92,
+      "symbol_edits": 8,
+      "symbols": 73,
+      "exact": 8,
+      "clips": 14,
+      "cer": 0.16304347826086957,
+      "ser": 0.1095890410958904
+    },
+    "wpm 35-45": {
+      "edits": 10,
+      "characters": 27,
+      "symbol_edits": 2,
+      "symbols": 16,
+      "exact": 1,
+      "clips": 3,
+      "cer": 0.37037037037037035,
+      "ser": 0.125
+    }
+  },
+  "stress": {
+    "all": {
+      "edits": 238,
+      "characters": 1221,
+      "symbol_edits": 169,
+      "symbols": 990,
+      "exact": 80,
+      "clips": 192,
+      "cer": 0.19492219492219492,
+      "ser": 0.1707070707070707
+    },
+    "added-noise": {
+      "edits": 84,
+      "characters": 407,
+      "symbol_edits": 63,
+      "symbols": 330,
+      "exact": 21,
+      "clips": 64,
+      "cer": 0.20638820638820637,
+      "ser": 0.19090909090909092
+    },
+    "adjacent-station": {
+      "edits": 31,
+      "characters": 407,
+      "symbol_edits": 18,
+      "symbols": 330,
+      "exact": 46,
+      "clips": 64,
+      "cer": 0.07616707616707617,
+      "ser": 0.05454545454545454
+    },
+    "uneven-tempo-noise": {
+      "edits": 123,
+      "characters": 407,
+      "symbol_edits": 88,
+      "symbols": 330,
+      "exact": 13,
+      "clips": 64,
+      "cer": 0.3022113022113022,
+      "ser": 0.26666666666666666
+    }
+  },
+  "synthetic": {
+    "clean": {
+      "edits": 2,
+      "characters": 469,
+      "exact": 47,
+      "clips": 48,
+      "cer": 0.0042643923240938165
+    },
+    "weak": {
+      "edits": 177,
+      "characters": 469,
+      "exact": 2,
+      "clips": 48,
+      "cer": 0.3773987206823028
+    },
+    "uneven": {
+      "edits": 28,
+      "characters": 469,
+      "exact": 34,
+      "clips": 48,
+      "cer": 0.05970149253731343
+    },
+    "qrm": {
+      "edits": 8,
+      "characters": 469,
+      "exact": 45,
+      "clips": 48,
+      "cer": 0.017057569296375266
+    },
+    "combined": {
+      "edits": 246,
+      "characters": 469,
+      "exact": 0,
+      "clips": 48,
+      "cer": 0.5245202558635395
+    },
+    "extended": {
+      "edits": 42,
+      "characters": 632,
+      "exact": 36,
+      "clips": 48,
+      "cer": 0.06645569620253164
+    }
+  },
+  "paired_against": {
+    "old_neural": {
+      "fewer": 292,
+      "tied": 787,
+      "more": 95
+    },
+    "classical": {
+      "fewer": 239,
+      "tied": 696,
+      "more": 239
+    }
+  },
+  "batch_stream_transcript_differences": 0,
+  "cpu": {
+    "checkpoint_sha256": "7e3662061153b252bb7eec2d1bb6d620d19cfbfb4d408748b0c7031e0b2d5c1e",
+    "catalog_sha256": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+    "split": "test",
+    "clips": 36,
+    "workers": 1,
+    "threads": 2,
+    "chunk_ms": 120,
+    "chunks": 1723,
+    "chunk_ms_percentiles": [
+      27.118099998915568,
+      40.88708999188384,
+      51.41237799602094
+    ],
+    "overruns": 0,
+    "finish_ms_p95": 149.09149999220972,
+    "compute_rtf": 0.2720170809507513,
+    "audio_seconds": 204.80125,
+    "boundaries": 0,
+    "negative_30s": {
+      "silence": "",
+      "noise": "",
+      "carrier": "",
+      "impulsive": ""
+    },
+    "w1aw": [
+      {
+        "code": "260204",
+        "condition": "original",
+        "characters": 139,
+        "edits": 0,
+        "endpoints": 0
+      },
+      {
+        "code": "260204",
+        "condition": "fade-noise",
+        "characters": 139,
+        "edits": 56,
+        "endpoints": 0
+      },
+      {
+        "code": "260217",
+        "condition": "original",
+        "characters": 176,
+        "edits": 0,
+        "endpoints": 0
+      },
+      {
+        "code": "260217",
+        "condition": "fade-noise",
+        "characters": 176,
+        "edits": 65,
+        "endpoints": 0
+      }
+    ]
+  },
+  "continuous_joined_turns": {
+    "edits": 89,
+    "characters": 524,
+    "cer": 0.16984732824427481
+  },
+  "emission": {
+    "exact_cases": 22,
+    "cases": 24,
+    "matched_in_stream": 272,
+    "reference_marks": 272,
+    "matched_lag_ms_p50_p95_p99": [
+      544.3577999953416,
+      724.8939750017305,
+      840.3298410042481
+    ],
+    "scored_characters": 252,
+    "lag_ms_p50_p95_p99": [
+      543.685,
+      734.0445,
+      840.5251
+    ]
+  },
+  "handoffs": {
+    "v3": {
+      "all": {
+        "sessions": 46,
+        "switches": 184,
+        "characters": 1676,
+        "edits": 223,
+        "prefix_symbols": 552,
+        "prefix_edits": 81,
+        "prefix_exact": 136,
+        "cold_prefix_edits": 40,
+        "cold_prefix_exact": 159,
+        "no_matching_symbol": 1,
+        "leading_unmatched_symbols": 59
+      },
+      "matched-pitch-speed": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 234,
+        "edits": 5,
+        "prefix_symbols": 96,
+        "prefix_edits": 0,
+        "prefix_exact": 32,
+        "cold_prefix_edits": 0,
+        "cold_prefix_exact": 32,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 0
+      },
+      "pitch-speed-jump": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 233,
+        "edits": 28,
+        "prefix_symbols": 96,
+        "prefix_edits": 20,
+        "prefix_exact": 14,
+        "cold_prefix_edits": 1,
+        "cold_prefix_exact": 31,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 16
+      },
+      "adjacent-keyed-station": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 236,
+        "edits": 6,
+        "prefix_symbols": 96,
+        "prefix_edits": 0,
+        "prefix_exact": 32,
+        "cold_prefix_edits": 1,
+        "cold_prefix_exact": 31,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 0
+      },
+      "field-RF-matched": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 292,
+        "edits": 36,
+        "prefix_symbols": 96,
+        "prefix_edits": 8,
+        "prefix_exact": 27,
+        "cold_prefix_edits": 6,
+        "cold_prefix_exact": 29,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 7
+      },
+      "field-RF-changed": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 347,
+        "edits": 73,
+        "prefix_symbols": 96,
+        "prefix_edits": 26,
+        "prefix_exact": 21,
+        "cold_prefix_edits": 12,
+        "cold_prefix_exact": 24,
+        "no_matching_symbol": 1,
+        "leading_unmatched_symbols": 29
+      },
+      "recorded-operators-original": {
+        "sessions": 3,
+        "switches": 12,
+        "characters": 167,
+        "edits": 37,
+        "prefix_symbols": 36,
+        "prefix_edits": 14,
+        "prefix_exact": 6,
+        "cold_prefix_edits": 8,
+        "cold_prefix_exact": 8,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 3
+      },
+      "recorded-operators-shared-700-Hz": {
+        "sessions": 3,
+        "switches": 12,
+        "characters": 167,
+        "edits": 38,
+        "prefix_symbols": 36,
+        "prefix_edits": 13,
+        "prefix_exact": 4,
+        "cold_prefix_edits": 12,
+        "cold_prefix_exact": 4,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 4
+      }
+    },
+    "april": {
+      "all": {
+        "sessions": 46,
+        "switches": 184,
+        "characters": 1676,
+        "edits": 700,
+        "prefix_symbols": 552,
+        "prefix_edits": 222,
+        "prefix_exact": 93,
+        "cold_prefix_edits": 240,
+        "cold_prefix_exact": 68,
+        "no_matching_symbol": 44,
+        "leading_unmatched_symbols": 302
+      },
+      "matched-pitch-speed": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 234,
+        "edits": 26,
+        "prefix_symbols": 96,
+        "prefix_edits": 0,
+        "prefix_exact": 32,
+        "cold_prefix_edits": 12,
+        "cold_prefix_exact": 22,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 0
+      },
+      "pitch-speed-jump": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 233,
+        "edits": 112,
+        "prefix_symbols": 96,
+        "prefix_edits": 53,
+        "prefix_exact": 10,
+        "cold_prefix_edits": 10,
+        "cold_prefix_exact": 22,
+        "no_matching_symbol": 14,
+        "leading_unmatched_symbols": 80
+      },
+      "adjacent-keyed-station": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 236,
+        "edits": 107,
+        "prefix_symbols": 96,
+        "prefix_edits": 39,
+        "prefix_exact": 18,
+        "cold_prefix_edits": 77,
+        "cold_prefix_exact": 1,
+        "no_matching_symbol": 8,
+        "leading_unmatched_symbols": 44
+      },
+      "field-RF-matched": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 292,
+        "edits": 125,
+        "prefix_symbols": 96,
+        "prefix_edits": 30,
+        "prefix_exact": 19,
+        "cold_prefix_edits": 58,
+        "cold_prefix_exact": 8,
+        "no_matching_symbol": 5,
+        "leading_unmatched_symbols": 37
+      },
+      "field-RF-changed": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 347,
+        "edits": 222,
+        "prefix_symbols": 96,
+        "prefix_edits": 66,
+        "prefix_exact": 5,
+        "cold_prefix_edits": 71,
+        "cold_prefix_exact": 3,
+        "no_matching_symbol": 14,
+        "leading_unmatched_symbols": 92
+      },
+      "recorded-operators-original": {
+        "sessions": 3,
+        "switches": 12,
+        "characters": 167,
+        "edits": 65,
+        "prefix_symbols": 36,
+        "prefix_edits": 21,
+        "prefix_exact": 5,
+        "cold_prefix_edits": 8,
+        "cold_prefix_exact": 4,
+        "no_matching_symbol": 3,
+        "leading_unmatched_symbols": 40
+      },
+      "recorded-operators-shared-700-Hz": {
+        "sessions": 3,
+        "switches": 12,
+        "characters": 167,
+        "edits": 43,
+        "prefix_symbols": 36,
+        "prefix_edits": 13,
+        "prefix_exact": 4,
+        "cold_prefix_edits": 4,
+        "cold_prefix_exact": 8,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 9
+      }
+    }
+  },
+  "natural_development_handoffs": {
+    "v3": {
+      "all": {
+        "sessions": 4,
+        "switches": 4,
+        "characters": 299,
+        "edits": 19,
+        "prefix_symbols": 12,
+        "prefix_edits": 3,
+        "prefix_exact": 3,
+        "cold_prefix_edits": 0,
+        "cold_prefix_exact": 4,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 0
+      },
+      "development-on-air": {
+        "sessions": 4,
+        "switches": 4,
+        "characters": 299,
+        "edits": 19,
+        "prefix_symbols": 12,
+        "prefix_edits": 3,
+        "prefix_exact": 3,
+        "cold_prefix_edits": 0,
+        "cold_prefix_exact": 4,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 0
+      }
+    },
+    "april": {
+      "all": {
+        "sessions": 4,
+        "switches": 4,
+        "characters": 299,
+        "edits": 48,
+        "prefix_symbols": 12,
+        "prefix_edits": 6,
+        "prefix_exact": 1,
+        "cold_prefix_edits": 6,
+        "cold_prefix_exact": 2,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 2
+      },
+      "development-on-air": {
+        "sessions": 4,
+        "switches": 4,
+        "characters": 299,
+        "edits": 48,
+        "prefix_symbols": 12,
+        "prefix_edits": 6,
+        "prefix_exact": 1,
+        "cold_prefix_edits": 6,
+        "cold_prefix_exact": 2,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 2
+      }
+    }
+  },
+  "greedy_field": {
+    "edits": 987,
+    "characters": 8998,
+    "symbol_edits": 497,
+    "symbols": 7004,
+    "exact": 717,
+    "clips": 1174,
+    "cer": 0.10969104245387865,
+    "ser": 0.07095945174186179
+  },
+  "greedy_emission": {
+    "exact_cases": 23,
+    "cases": 24,
+    "matched_in_stream": 272,
+    "reference_marks": 272,
+    "matched_lag_ms_p50_p95_p99": [
+      206.75129999988783,
+      346.6109999909534,
+      386.98268800406373
+    ],
+    "scored_characters": 263,
+    "lag_ms_p50_p95_p99": [
+      206.76,
+      346.643,
+      387.0102
+    ]
+  }
+}

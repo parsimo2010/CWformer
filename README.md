@@ -1,16 +1,25 @@
 # CWformer
 
-A causal streaming neural Morse code (CW) decoder. It uses a fully causal Conformer architecture (~19.5M parameters) with CTC loss that processes audio left-to-right with no bidirectional attention, eliminating the window-stitching artifacts of the original [CWNet](https://github.com/parsimo2010/CWNet) bidirectional model.
+CWformer field v3 decodes a CW station from receiver audio and emits characters as they are confirmed. The native 8 kHz model learns the carrier and key timing alongside a streaming Conformer. It accepts WAV files, live sound devices and PCM pipes.
 
-For the new MorseDecode field-corpus training pipeline, native Windows streaming client and AMD ROCm/WSL setup, see [Field-trained CWformer](docs/field-decoder.md).
-To pick up the architecture and synthetic-plus-real training work, start with the [field decoder handoff](docs/field-handoff.md).
+## Run the field v3 decoder
 
-CWformer decodes CW from audio in real time — feed it audio from a USB sound card, a file, or stdin, and it emits decoded text as characters are confirmed. It targets 15–40 WPM across all common key types (straight key, bug, paddle, cootie) at SNR > 5–8 dB, with under 2.5 seconds of latency from audio to character emission. Current results show it performs decently down to 10 WPM and it has been tested up to 35 WPM with good accuracy, suggesting it can meet the 40 WPM goal. Accuracy degrades progressively worse as speed drops below 10 WPM, and at some high speeed the accuracy will degrade due to the 20ms time resolution of the inputs.
+Use Python 3.11 or later in a checkout of this repository. Install CPU or GPU PyTorch for your machine. Live inference runs on the CPU. The release checkpoint includes the selected text-decoding settings.
 
-## Who should do what
+```bash
+python -m pip install torch numpy scipy soundfile sounddevice
+gh release download v0.3.0 -R parsimo2010/CWformer -p cwformer-field-v3.pt
+python -m neural_decoder.listen_field cwformer-field-v3.pt --wav recording.wav
+python -m neural_decoder.listen_field cwformer-field-v3.pt --device
+```
 
-- **If you just want to decode CW:** download the latest release (a zipped ONNX model + a small inference script) and follow "Running the decoder" below. You do not need this repository.
-- **If you want to train your own model or hack on the architecture:** clone this repo and follow "Training your own model".
+Use `--device N` and `--channel N` to select the receiver input. For raw mono signed 16-bit little-endian PCM use `--stdin --input-rate 48000` with the actual input rate. Use `--beam 1` for greedy decoding. [Download the weights](https://github.com/parsimo2010/CWformer/releases/tag/v0.3.0) · [Accuracy, difficult conditions and latency](docs/field-v3-results.md) · [Architecture, training and reproduction](docs/field-v3-design.md).
+
+The v3 evaluation includes continuous multi-sender sessions with near-identical pitch and speed, abrupt changes, and an adjacent keyed station. The listening set contains mono WAVs, literal references and the start and end of each turn. [Download the handoff listening set](https://github.com/parsimo2010/CWformer/releases/download/v0.3.0/cwformer-handoff-samples.zip).
+
+## Earlier ONNX decoder
+
+The following sections describe the v0.2.0 ONNX model and its original synthetic training pipeline. The first real-corpus adaptation is documented in the [earlier field results](docs/field-results.md).
 
 ## How It Works
 
@@ -29,15 +38,15 @@ Audio (16 kHz mono)
 
 This path uses the pre-trained ONNX model. It runs on a Raspberry Pi 5, a laptop, or anything with Python 3.10+.
 
-### 1. Download and unpack the latest release
+### 1. Download and unpack v0.2.0
 
 ```bash
 mkdir -p ~/cwformer && cd ~/cwformer
-curl -L -o cwformer-onnx.zip https://github.com/parsimo2010/CWformer/releases/latest/download/cwformer-onnx.zip
+curl -L -o cwformer-onnx.zip https://github.com/parsimo2010/CWformer/releases/download/v0.2.0/cwformer-onnx.zip
 unzip -o cwformer-onnx.zip
 ```
 
-The zip always lives at the same URL, so this one-liner never changes between releases.
+This URL pins the earlier ONNX release.
 
 ### 2. Run the install script
 

@@ -59,6 +59,7 @@ class ConformerConfig:
     # through QSO handoffs. Empirically, holding more than ~5 s of KV
     # state across a fist+pitch+AGC change locks the model onto the
     # previous operator's tokens.
+    repeat_last: bool = False
     max_cache_len: int = 250
 
 
@@ -170,18 +171,20 @@ class ConformerMHA(nn.Module):
             # sequence is configured. Otherwise fall back to full causal
             # via is_causal=True (Flash Attention kernel).
             if window is not None and window < T - 1:
-                # Build (T, T) causal-window mask. Query at position q
-                # attends to key at position k iff 0 <= q - k <= window.
-                idx = torch.arange(T, device=x.device)
-                delta = idx.unsqueeze(1) - idx.unsqueeze(0)  # (T, T)
-                allowed = (delta >= 0) & (delta <= window)
-                # SDPA expects a float additive mask: 0 where allowed,
-                # -inf where masked.
-                attn_mask = torch.zeros(T, T, dtype=q.dtype, device=x.device)
-                attn_mask = attn_mask.masked_fill(~allowed, float("-inf"))
-                out = F.scaled_dot_product_attention(
-                    q, k, v, attn_mask=attn_mask, dropout_p=dropout_p,
-                )  # (B, H, T, d_k)
+                # Tile the queries so long passages use O(T * window) attention work.
+                # Include the same number of past keys as the streaming cache.
+                pieces = []
+                for start in range(0, T, 256):
+                    end = min(start + 256, T)
+                    lo = max(0, start - window)
+                    qpos = torch.arange(start, end, device=x.device)
+                    kpos = torch.arange(lo, end, device=x.device)
+                    delta = qpos[:, None] - kpos[None, :]
+                    allowed = (delta >= 0) & (delta <= window)
+                    pieces.append(F.scaled_dot_product_attention(
+                        q[:, :, start:end], k[:, :, lo:end], v[:, :, lo:end],
+                        attn_mask=allowed, dropout_p=dropout_p))
+                out = torch.cat(pieces, dim=2)
             else:
                 out = F.scaled_dot_product_attention(
                     q, k, v, dropout_p=dropout_p, is_causal=True,
@@ -433,6 +436,8 @@ class ConformerEncoder(nn.Module):
     def __init__(self, config: ConformerConfig):
         super().__init__()
         self.config = config
+        if config.repeat_last:
+            self.refine_gate = nn.Parameter(torch.full((config.d_model,), 0.10))
         self.layers = nn.ModuleList([
             ConformerBlock(
                 d_model=config.d_model,
@@ -478,7 +483,9 @@ class ConformerEncoder(nn.Module):
         new_kv_caches = [] if kv_caches is not None else None
         new_conv_buffers = [] if conv_buffers is not None else None
 
-        for i, layer in enumerate(self.layers):
+        for i in range(len(self.layers) + int(self.config.repeat_last)):
+            layer = self.layers[min(i, len(self.layers) - 1)]
+            previous = x
             kv_i = kv_caches[i] if kv_caches is not None else None
             cb_i = conv_buffers[i] if conv_buffers is not None else None
 
@@ -486,6 +493,9 @@ class ConformerEncoder(nn.Module):
                 x, kv_cache=kv_i, conv_buffer=cb_i,
                 pos_offset=pos_offset,
             )
+
+            if i == len(self.layers):
+                x = previous + self.refine_gate.tanh() * (x - previous)
 
             if new_kv_caches is not None:
                 new_kv_caches.append(new_kv)

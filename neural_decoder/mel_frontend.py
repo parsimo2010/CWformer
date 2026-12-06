@@ -40,6 +40,8 @@ class MelFrontendConfig:
     f_min: float = 200.0         # Min frequency for mel filterbank
     f_max: float = 1400.0        # Max frequency (covers 500-900 Hz tone + filter skirts)
 
+    dual_aperture: bool = False
+
     # SpecAugment parameters (Park et al., 2019)
     spec_augment: bool = True    # Enable during training
     freq_mask_count: int = 2     # Number of frequency masks

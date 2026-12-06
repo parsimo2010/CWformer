@@ -4,6 +4,7 @@
 numpy
 scipy
 soundfile
+filelock
 torch
 torchaudio
 tqdm

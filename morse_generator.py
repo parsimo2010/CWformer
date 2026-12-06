@@ -546,6 +546,7 @@ def text_to_elements(
     speed_drift_max: float = 0.0,
     farnsworth_stretch: float = 1.0,
     multi_op_speed_range: Optional[Tuple[float, float]] = None,
+    codebook: Optional[Dict[str, str]] = None,
 ) -> List[Element]:
     """Convert text to (is_tone, duration_seconds) element pairs.
 
@@ -617,6 +618,7 @@ def text_to_elements(
         drift_phase = 0.0
         drift_amplitude = 0.0
 
+    table = MORSE_TABLE if codebook is None else MORSE_TABLE | codebook
     words = [w for w in text.split(" ") if w]
     n_words = len(words)
 
@@ -729,12 +731,12 @@ def text_to_elements(
         # Apply multi-op speed factor
         local_ud = local_ud * _multi_op_factor
 
-        chars: List[str] = [word] if word in MORSE_TABLE else list(word)
+        chars: List[str] = [word] if word in table else list(word)
 
         for c_idx, ch in enumerate(chars):
-            if ch not in MORSE_TABLE:
+            if ch not in table:
                 continue
-            code = MORSE_TABLE[ch]
+            code = table[ch]
             cplx = _char_complexity(code)
 
             for e_idx, sym in enumerate(code):

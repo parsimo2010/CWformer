@@ -1,5 +1,7 @@
 # December 6, 2026 field decoder results
 
+This report covers the earlier 16 kHz adaptation. The subsequent native 8 kHz redesign has a separate [v3 accuracy and latency report](field-v3-results.md).
+
 **Build on CWformer. Keep MorseDecode as the more accurate default on the available field evidence.** CWformer has the best true-streaming architecture of the three neural repositories. On these recordings the released CWNet model initially had better accuracy than the released CWformer. The result justifies choosing CWformer by architecture and retraining it, not by assuming the newer release already decoded better.
 
 ## Accuracy

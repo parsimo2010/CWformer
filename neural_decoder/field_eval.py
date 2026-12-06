@@ -14,7 +14,7 @@ import numpy as np
 import torch
 
 from neural_decoder.field_data import Features, catalog, decode_token, read_clip, resample
-from neural_decoder.listen_field import OnlineCW, PrefixCTC, adjust_scores
+from neural_decoder.listen_field import OnlineCW, PrefixCTC, adjust_scores, decoding_options
 from neural_decoder.train_field import distance, greedy, load_model, normalize, pack
 
 
@@ -25,6 +25,11 @@ def tags(c):
         yield "wpm <=20" if wpm <= 20 else "wpm 20-35" if wpm <= 35 else "wpm 35-45" if wpm <= 45 else "wpm >45"
     if snr is not None:
         yield "snr <=5" if snr <= 5 else "snr 5-10" if snr <= 10 else "snr >10"
+    if c.jitter is not None and c.jitter > 10:
+        yield "element jitter >10%"
+    for condition in ("added-noise", "adjacent-station", "uneven-tempo-noise"):
+        if condition in c.tags:
+            yield condition
     for tag in c.tags:
         if "qrm" in tag.lower():
             yield "QRM tagged"
@@ -45,12 +50,13 @@ def score(clips, guesses):
             r["symbols"] += len(aa)
             r["exact"] += a == b
             r["clips"] += 1
-    return {k: v | {"cer": v["edits"] / v["characters"], "ser": v["symbol_edits"] / v["symbols"]}
+    return {k: v | {"cer": v["edits"] / v["characters"] if v["characters"] else None,
+                    "ser": v["symbol_edits"] / v["symbols"] if v["symbols"] else None}
             for k, v in rows.items()}
 
 
 @torch.inference_mode()
-def batched_scores(catalog_path, clips, model, *, max_batch=20, max_frames=6000):
+def batched_scores(catalog_path, clips, model, *, max_batch=20, max_frames=6000, focus_mix=0.):
     front = Features(model.config.mel)
     device = next(model.parameters()).device
     sr, hop = front.cfg.sample_rate, front.cfg.hop_length
@@ -63,33 +69,48 @@ def batched_scores(catalog_path, clips, model, *, max_batch=20, max_frames=6000)
                     end - start + 1) * ((clips[end].frames / clips[end].rate + 0.48) * sr / hop + 1) <= max_frames:
                 end += 1
             examples = clips[start:end]
-            feats = pool.map(lambda c: front(read_clip(catalog_path.parent, c), c.rate), examples)
-            x, lengths, _, _ = pack([(f, [], c.id) for f, c in zip(feats, examples)], align=16)
-            outputs = model.forward_features(x.to(device))[0].transpose(0, 1).cpu().numpy()
+            def infer(view):
+                def features(c):
+                    audio = read_clip(catalog_path.parent, c)
+                    if view:
+                        from neural_decoder.tracking_filter import focused_audio
+                        audio = focused_audio(resample(audio, c.rate, sr), sr)
+                        return front(audio, sr)
+                    return front(audio, c.rate)
+                feats = pool.map(features, examples)
+                x, lengths, _, _ = pack([(f, [], c.id) for f, c in zip(feats, examples)], align=16)
+                outputs = model.forward_features(x.to(device))[0].transpose(0, 1).cpu().numpy()
+                return outputs, lengths
+            outputs, lengths = infer(False)
+            if focus_mix:
+                from neural_decoder.tracking_filter import combine
+                focused, _ = infer(True)
+                outputs = combine(outputs, focused, focus_mix)
             for clip, probs, n in zip(examples, outputs, lengths):
                 yield clip.id, probs[:n].copy()
             start = end
 
 
-def transcribe(scores, model, beam, blank_bias=0.0, space_bias=0.0):
+def transcribe(scores, model, beam, blank_bias=0.0, space_bias=0.0, prior=None, prior_weight=0.):
     sr, hop = model.config.mel.sample_rate, model.config.mel.hop_length
     probs = adjust_scores(scores, blank_bias, space_bias)
     if beam == 1:
         return greedy(probs.argmax(-1))
-    decoder = PrefixCTC(beam, max(1, round(330 / (2000 * hop / sr))))
+    decoder = PrefixCTC(beam, max(1, round(330 / (2000 * hop / sr))), prior, prior_weight)
     return "".join(decode_token(tok) for tok in decoder.feed(probs) + decoder.flush())
 
 
-def batch(catalog_path, clips, model, beam, *, blank_bias=0.0, space_bias=0.0):
-    return {id_: transcribe(p, model, beam, blank_bias, space_bias)
+def batch(catalog_path, clips, model, beam, *, blank_bias=0.0, space_bias=0.0, prior=None, prior_weight=0.):
+    return {id_: transcribe(p, model, beam, blank_bias, space_bias, prior, prior_weight)
             for id_, p in batched_scores(catalog_path, clips, model)}
 
 
-def streaming(catalog_path, clips, model, beam, chunk_ms, *, blank_bias=0.0, space_bias=0.0):
+def streaming(catalog_path, clips, model, beam, chunk_ms, *, blank_bias=0.0, space_bias=0.0, prior=None, prior_weight=0.):
     guessed, times = {}, []
     audio_seconds = 0.0
     for clip in clips:
-        decoder = OnlineCW(model, chunk_ms, beam, seeded_crop=True, blank_bias=blank_bias, space_bias=space_bias)
+        decoder = OnlineCW(model, chunk_ms, beam, seeded_crop=True, blank_bias=blank_bias, space_bias=space_bias,
+                           prior=prior, prior_weight=prior_weight)
         sr = decoder.cfg.sample_rate
         audio = resample(read_clip(catalog_path.parent, clip), clip.rate, sr)
         audio_seconds += len(audio) / sr
@@ -112,13 +133,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--catalog", type=Path, required=True)
     p.add_argument("--split", choices=("valid", "test", "original_holdout"), default="valid")
+    p.add_argument("--challenge", type=Path, help="Score this split's generated stress manifest")
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument("--checkpoint", type=Path)
     src.add_argument("--predictions", type=Path)
     p.add_argument("--write-predictions", type=Path)
     p.add_argument("--report", type=Path)
     p.add_argument("--stream", action="store_true")
-    p.add_argument("--beam", type=int, default=1)
+    p.add_argument("--beam", type=int)
+    p.add_argument("--text-prior", type=Path)
+    p.add_argument("--prior-weight", type=float)
     p.add_argument("--blank-bias", type=float, default=0.0)
     p.add_argument("--space-bias", type=float, default=0.0)
     p.add_argument("--chunk-ms", type=int, default=120)
@@ -126,11 +150,16 @@ def main():
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--limit", type=int, help="Deterministically subsample equally spaced clip indices for timing only")
     args = p.parse_args()
-    if min(args.beam, args.chunk_ms, args.threads) < 1 or (args.limit is not None and args.limit < 1):
+    if min(args.beam if args.beam is not None else 1, args.chunk_ms, args.threads) < 1 or (args.limit is not None and args.limit < 1):
         p.error("Beam, chunk size, threads and clip limit must be positive")
     torch.set_num_threads(args.threads)
     clips, meta = catalog(args.catalog)
     clips = [c for c in clips if c.split == args.split]
+    source = args.catalog
+    if args.challenge:
+        from neural_decoder.field_challenge import load_challenge
+        clips, _ = load_challenge(args.challenge, meta["sha256"], args.split)
+        source = args.challenge
     if args.limit is not None:
         idx = np.linspace(0, len(clips) - 1, min(len(clips), args.limit), dtype=int)
         clips = [clips[i] for i in idx]
@@ -139,10 +168,12 @@ def main():
     if args.checkpoint:
         model = load_model(args.checkpoint, torch.device(args.device))
         opts = dict(blank_bias=args.blank_bias, space_bias=args.space_bias)
+        opts.update(decoding_options(model, args.beam, args.text_prior, args.prior_weight))
+        args.beam = opts.pop("beam")
         if args.stream:
-            guesses, performance = streaming(args.catalog, clips, model, args.beam, args.chunk_ms, **opts)
+            guesses, performance = streaming(source, clips, model, args.beam, args.chunk_ms, **opts)
         else:
-            guesses = batch(args.catalog, clips, model, args.beam, **opts)
+            guesses = batch(source, clips, model, args.beam, **opts)
     else:
         guesses = {}
         for line in args.predictions.read_text(encoding="utf-8-sig").splitlines():
@@ -153,7 +184,7 @@ def main():
         missing = {c.id for c in clips} - guesses.keys()
         if missing:
             raise ValueError(f"Missing {len(missing)} clip predictions")
-    report = {"split": args.split, "catalog": meta, "input": str(args.checkpoint or args.predictions),
+    report = {"split": args.split, "catalog": meta, "challenge": str(args.challenge) if args.challenge else None, "input": str(args.checkpoint or args.predictions),
               "mode": "stream" if args.stream else "batch" if args.checkpoint else "provided",
               "beam": args.beam, "blank_bias": args.blank_bias, "space_bias": args.space_bias,
               "device": args.device, "threads": args.threads,

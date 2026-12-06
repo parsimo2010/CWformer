@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from pathlib import Path
 import re
 import time
 
@@ -9,7 +10,7 @@ import numpy as np
 import torch
 
 from morse_generator import MORSE_TABLE
-from neural_decoder.listen_field import OnlineCW
+from neural_decoder.listen_field import live_decoder
 from neural_decoder.train_field import load_model, normalize
 
 
@@ -42,25 +43,55 @@ def message(text, sr, wpm, tone, snr, rng):
     return wave, ends
 
 
+def aligned_matches(reference, emitted):
+    """Recover equal symbols in a minimum-edit alignment, preferring the diagonal on ties."""
+    cost = np.zeros((len(reference) + 1, len(emitted) + 1), dtype=int)
+    cost[:, 0] = np.arange(len(reference) + 1)
+    cost[0] = np.arange(len(emitted) + 1)
+    for i, expected in enumerate(reference, 1):
+        for j, observed in enumerate(emitted, 1):
+            cost[i, j] = min(cost[i-1, j-1] + (expected != observed), cost[i-1, j] + 1, cost[i, j-1] + 1)
+    i, j = len(reference), len(emitted)
+    matches = []
+    while i or j:
+        if i and j and cost[i, j] == cost[i-1, j-1] + (reference[i-1] != emitted[j-1]):
+            if reference[i-1] == emitted[j-1]:
+                matches.append((i-1, j-1))
+            i, j = i-1, j-1
+        elif i and cost[i, j] == cost[i-1, j] + 1:
+            i -= 1
+        else:
+            j -= 1
+    return matches[::-1]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("checkpoint")
     p.add_argument("--chunk-ms", type=int, default=120)
-    p.add_argument("--beam", type=int, default=1)
+    p.add_argument("--beam", type=int)
+    p.add_argument("--text-prior")
+    p.add_argument("--prior-weight", type=float)
     p.add_argument("--blank-bias", type=float, default=0.0)
     p.add_argument("--space-bias", type=float, default=0.0)
+    p.add_argument("--focus-mix", type=float, default=0.)
     p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--out", type=Path)
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     model = load_model(a.checkpoint, torch.device("cpu"))
+    from neural_decoder.listen_field import decoding_options
+    options = decoding_options(model, a.beam, a.text_prior, a.prior_weight)
     sr = model.config.mel.sample_rate
     rng = np.random.default_rng(2931)
-    report = []
+    report, matched_lags = [], []
+    total_marks = 0
     for wpm in (12, 22, 35, 50):
         for snr in (16, 4):
             for phrase in ("CQ DE N0XYZ N0XYZ", "R 5NN UTU 73", "HH5 EESI J1XH"):
                 wave, ends = message(phrase, sr, wpm, 705, snr, rng)
-                decoder = OnlineCW(model, a.chunk_ms, a.beam, blank_bias=a.blank_bias, space_bias=a.space_bias)
+                decoder = live_decoder(model, a.chunk_ms, focus_mix=a.focus_mix, blank_bias=a.blank_bias,
+                                       space_bias=a.space_bias, **options)
                 events, output = [], ""
                 for i in range(0, len(wave), decoder.n):
                     begin = time.perf_counter()
@@ -68,15 +99,25 @@ def main():
                     cost = time.perf_counter() - begin
                     events.extend([min(i+decoder.n, len(wave)) / sr + cost] * len(re.findall(r"<[A-Z]+>|[^ ]", new)))
                     output += new
+                tokens = re.findall(r"<[A-Z]+>|[^ ]", output)
+                matches = aligned_matches(phrase.replace(" ", ""), tokens)
+                matched_lags.extend(1000 * (events[j] - ends[i] / sr) for i, j in matches)
+                total_marks += len(ends)
                 output += decoder.flush()
                 exact = normalize(output) == phrase and len(events) == len(ends)
                 lag = [round(1000*(t - e / sr), 2) for t, e in zip(events, ends)] if exact else []
                 report.append({"wpm": wpm, "awgn_db": snr, "expected": phrase,
                                "observed": normalize(output), "exact_in_stream": exact, "lags_ms": lag})
     lags = [x for row in report for x in row["lags_ms"]]
-    print(json.dumps({"exact_cases": sum(row["exact_in_stream"] for row in report), "cases": len(report),
+    result = json.dumps({"exact_cases": sum(row["exact_in_stream"] for row in report), "cases": len(report),
+                      "matched_in_stream": len(matched_lags), "reference_marks": total_marks,
+                      "matched_lag_ms_p50_p95_p99": np.percentile(matched_lags,[50,95,99]).tolist() if matched_lags else None,
                       "scored_characters": len(lags), "lag_ms_p50_p95_p99": np.percentile(lags, [50,95,99]).tolist()
-                      if lags else None, "cases_detail": report}, indent=2))
+                      if lags else None, "cases_detail": report}, indent=2)
+    if a.out:
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(result + "\n", encoding="utf8")
+    print(result)
 
 
 if __name__ == "__main__":

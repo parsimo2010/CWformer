@@ -30,6 +30,7 @@ import torch.nn.functional as F
 from torch import Tensor
 
 import vocab
+from neural_decoder.dual_frontend import DualFrontend, SpectralResidual, LookaheadAttention
 from neural_decoder.conformer import ConformerConfig, ConformerEncoder
 from neural_decoder.mel_frontend import MelFrontendConfig, MelFrontend
 
@@ -56,6 +57,8 @@ class CWFormerConfig:
 
     # Streaming inference
     inference_chunk_ms: int = 1000   # Default chunk size for streaming (ms)
+    spelling_head: bool = False
+    channel_normalization: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -222,11 +225,16 @@ class CWFormer(nn.Module):
         self.config = config
 
         # Mel spectrogram frontend
-        self.mel_frontend = MelFrontend(config.mel)
+        self.mel_frontend = DualFrontend(config.mel) if config.mel.dual_aperture else MelFrontend(config.mel)
+        from neural_decoder.carrier_encoder import CarrierEncoder
+        self.carrier = (CarrierEncoder(config.conformer.d_model, config.channel_normalization)
+                        if config.mel.dual_aperture and config.mel.n_mels >= 264 else None)
+        self.lookahead = LookaheadAttention() if config.mel.dual_aperture and config.mel.n_mels == 344 else None
+        self.spectral_residual = SpectralResidual() if config.mel.dual_aperture else nn.Identity()
 
         # Conv subsampling
         self.subsampling = ConvSubsampling(
-            n_mels=config.mel.n_mels,
+            n_mels=40 if config.mel.dual_aperture else config.mel.n_mels,
             d_model=config.conformer.d_model,
             channels=config.subsample_channels,
             dropout=config.subsample_dropout,
@@ -236,7 +244,11 @@ class CWFormer(nn.Module):
         self.encoder = ConformerEncoder(config.conformer)
 
         # CTC output head
-        self.ctc_head = nn.Linear(config.conformer.d_model, config.num_classes)
+        if config.spelling_head:
+            from neural_decoder.morse_head import MorseHead
+            self.ctc_head = MorseHead(config.conformer.d_model, config.num_classes)
+        else:
+            self.ctc_head = nn.Linear(config.conformer.d_model, config.num_classes)
 
     def forward(
         self,
@@ -263,12 +275,22 @@ class CWFormer(nn.Module):
 
         return self.forward_features(mel, mel_lengths)
 
+    def acoustic_frames(self, mel):
+        frames = self.spectral_residual(mel)
+        if self.lookahead is not None:
+            frames = frames + self.lookahead(mel)
+        return frames
+
     def forward_features(
         self, mel: Tensor, mel_lengths: Optional[Tensor] = None,
     ) -> Tuple[Tensor, Optional[Tensor]]:
         """Run the encoder on precomputed frontend frames, without SpecAugment."""
         # Conv subsampling (causal)
-        x, out_lengths = self.subsampling(mel, mel_lengths)
+        x, out_lengths = self.subsampling(self.acoustic_frames(mel), mel_lengths)
+
+        if self.carrier is not None:
+            evidence, _, _, _ = self.carrier(mel)
+            x = x + evidence[:, ::2]
 
         # Clamp out_lengths to actual tensor length for downstream
         # CTC-loss consumers (guards against length formula rounding).
@@ -305,7 +327,7 @@ class CWFormer(nn.Module):
             'pos_offset' : 0
         """
         cfg = self.config.conformer
-        n_layers = cfg.n_layers
+        n_layers = cfg.n_layers + int(cfg.repeat_last)
         d_model = cfg.d_model
         n_heads = cfg.n_heads
         d_k = d_model // n_heads
@@ -358,14 +380,22 @@ class CWFormer(nn.Module):
 
         # Conv subsampling (causal, streaming)
         x, new_sub_buf1, new_sub_buf2 = self.subsampling.forward_streaming(
-            mel_chunk, state['sub_buf1'], state['sub_buf2'],
+            self.acoustic_frames(mel_chunk), state['sub_buf1'], state['sub_buf2'],
         )
+
+        carrier_state = None
+        if self.carrier is not None:
+            evidence, _, _, carrier_state = self.carrier(mel_chunk, state.get("carrier_state"))
+            previous = state["sub_buf1"]
+            offset = int(previous is not None and previous.shape[2] == 1)
+            x = x + evidence[:, offset::2]
 
         T_out = x.shape[1]
         if T_out == 0:
             new_state = dict(state)
             new_state['sub_buf1'] = new_sub_buf1
             new_state['sub_buf2'] = new_sub_buf2
+            new_state['carrier_state'] = carrier_state
             return torch.zeros(0, x.shape[0], self.config.num_classes,
                                device=x.device), new_state
 
@@ -415,6 +445,7 @@ class CWFormer(nn.Module):
             'sub_buf2': new_sub_buf2,
             'stft_buffer': state.get('stft_buffer'),
             'pos_offset': pos_offset + T_out,
+            'carrier_state': carrier_state,
         }
 
         return log_probs, new_state
