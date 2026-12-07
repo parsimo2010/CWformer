@@ -1,0 +1,3935 @@
+{
+  "seed": 431619,
+  "partition": "held field and synthetic",
+  "catalog_sha256": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "checkpoint_sha256": "f8697d9c31cf612ee080ad22b82ce4424ba2886b7a396df366db07c521481d68",
+  "april_sha256": null,
+  "results": {
+    "v3": {
+      "all": {
+        "sessions": 46,
+        "switches": 184,
+        "characters": 1676,
+        "edits": 193,
+        "prefix_symbols": 552,
+        "prefix_edits": 68,
+        "prefix_exact": 140,
+        "cold_prefix_edits": 37,
+        "cold_prefix_exact": 163,
+        "no_matching_symbol": 1,
+        "leading_unmatched_symbols": 40
+      },
+      "matched-pitch-speed": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 234,
+        "edits": 5,
+        "prefix_symbols": 96,
+        "prefix_edits": 0,
+        "prefix_exact": 32,
+        "cold_prefix_edits": 0,
+        "cold_prefix_exact": 32,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 0
+      },
+      "pitch-speed-jump": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 233,
+        "edits": 27,
+        "prefix_symbols": 96,
+        "prefix_edits": 15,
+        "prefix_exact": 19,
+        "cold_prefix_edits": 0,
+        "cold_prefix_exact": 32,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 10
+      },
+      "adjacent-keyed-station": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 236,
+        "edits": 6,
+        "prefix_symbols": 96,
+        "prefix_edits": 0,
+        "prefix_exact": 32,
+        "cold_prefix_edits": 1,
+        "cold_prefix_exact": 31,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 0
+      },
+      "field-RF-matched": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 292,
+        "edits": 33,
+        "prefix_symbols": 96,
+        "prefix_edits": 8,
+        "prefix_exact": 27,
+        "cold_prefix_edits": 8,
+        "cold_prefix_exact": 28,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 7
+      },
+      "field-RF-changed": {
+        "sessions": 8,
+        "switches": 32,
+        "characters": 347,
+        "edits": 65,
+        "prefix_symbols": 96,
+        "prefix_edits": 21,
+        "prefix_exact": 20,
+        "cold_prefix_edits": 12,
+        "cold_prefix_exact": 24,
+        "no_matching_symbol": 1,
+        "leading_unmatched_symbols": 17
+      },
+      "recorded-operators-original": {
+        "sessions": 3,
+        "switches": 12,
+        "characters": 167,
+        "edits": 25,
+        "prefix_symbols": 36,
+        "prefix_edits": 11,
+        "prefix_exact": 6,
+        "cold_prefix_edits": 8,
+        "cold_prefix_exact": 8,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 2
+      },
+      "recorded-operators-shared-700-Hz": {
+        "sessions": 3,
+        "switches": 12,
+        "characters": 167,
+        "edits": 32,
+        "prefix_symbols": 36,
+        "prefix_edits": 13,
+        "prefix_exact": 4,
+        "cold_prefix_edits": 8,
+        "cold_prefix_exact": 8,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 4
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "matched-pitch-speed/00",
+      "rate": 8000,
+      "seconds": 18.789625,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "ZPV90",
+          "pitch_hz": 659.4,
+          "wpm": 20.851728446047247,
+          "start": 0,
+          "end": 36478,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "QPL9",
+          "pitch_hz": 662.4,
+          "wpm": 21.551728446047246,
+          "start": 38558,
+          "end": 63394,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "SNLVXL",
+          "pitch_hz": 659.4,
+          "wpm": 20.851728446047247,
+          "start": 65870,
+          "end": 95040,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "4DTUU",
+          "pitch_hz": 662.4,
+          "wpm": 21.551728446047246,
+          "start": 97627,
+          "end": 118761,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "27SMW",
+          "pitch_hz": 659.4,
+          "wpm": 20.851728446047247,
+          "start": 121915,
+          "end": 150317,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "ZPV90 QPL9 SNLVXL 4DTUU 27SMW",
+          "handoffs": [
+            {
+              "prefix": "QPL",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "QPL9"
+            },
+            {
+              "prefix": "SNL",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "SNLVXL"
+            },
+            {
+              "prefix": "4DT",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "4DTUU"
+            },
+            {
+              "prefix": "27S",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "27SMW"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "matched-pitch-speed/01",
+      "rate": 8000,
+      "seconds": 15.476875,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "WANCH",
+          "pitch_hz": 719.1,
+          "wpm": 23.393971651777328,
+          "start": 0,
+          "end": 20190,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "254D",
+          "pitch_hz": 722.1,
+          "wpm": 24.093971651777327,
+          "start": 22290,
+          "end": 41878,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "K3GWIL",
+          "pitch_hz": 719.1,
+          "wpm": 23.393971651777328,
+          "start": 44283,
+          "end": 71805,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "2RJK",
+          "pitch_hz": 722.1,
+          "wpm": 24.093971651777327,
+          "start": 73838,
+          "end": 93327,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "D2JFUI",
+          "pitch_hz": 719.1,
+          "wpm": 23.393971651777328,
+          "start": 95441,
+          "end": 123815,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "WANCH 254D K3GWIL 2RJK D2JFUI",
+          "handoffs": [
+            {
+              "prefix": "254",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "254D"
+            },
+            {
+              "prefix": "K3G",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "K3GWIL"
+            },
+            {
+              "prefix": "2RJ",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "2RJK"
+            },
+            {
+              "prefix": "D2J",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "D2JFUI"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "matched-pitch-speed/02",
+      "rate": 8000,
+      "seconds": 14.178875,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "84K0L",
+          "pitch_hz": 752.7,
+          "wpm": 24.955431651924922,
+          "start": 0,
+          "end": 29003,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "E6CM5",
+          "pitch_hz": 755.7,
+          "wpm": 25.65543165192492,
+          "start": 31688,
+          "end": 50597,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "RIDI6",
+          "pitch_hz": 752.7,
+          "wpm": 24.955431651924922,
+          "start": 52234,
+          "end": 69030,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "V954",
+          "pitch_hz": 755.7,
+          "wpm": 25.65543165192492,
+          "start": 72418,
+          "end": 91718,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "9S3H",
+          "pitch_hz": 752.7,
+          "wpm": 24.955431651924922,
+          "start": 93632,
+          "end": 113431,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "84K0L E6CM5 RIDI6 V954 9S3H",
+          "handoffs": [
+            {
+              "prefix": "E6C",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "E6CM5"
+            },
+            {
+              "prefix": "RID",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "RIDI6"
+            },
+            {
+              "prefix": "V95",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "V954"
+            },
+            {
+              "prefix": "9S3",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "9S3H"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "matched-pitch-speed/03",
+      "rate": 8000,
+      "seconds": 17.193625,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "EAMPVT",
+          "pitch_hz": 686.4,
+          "wpm": 22.71797166741801,
+          "start": 0,
+          "end": 21579,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "L6XJT",
+          "pitch_hz": 689.4,
+          "wpm": 23.41797166741801,
+          "start": 24344,
+          "end": 47487,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "KRZ6G8",
+          "pitch_hz": 686.4,
+          "wpm": 22.71797166741801,
+          "start": 49585,
+          "end": 82103,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "6LBHL",
+          "pitch_hz": 689.4,
+          "wpm": 23.41797166741801,
+          "start": 83647,
+          "end": 106087,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "K493L",
+          "pitch_hz": 686.4,
+          "wpm": 22.71797166741801,
+          "start": 107610,
+          "end": 137549,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "EAMPVT L6XJT KRZ6G86LBHLK493L",
+          "handoffs": [
+            {
+              "prefix": "L6X",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "L6XJT"
+            },
+            {
+              "prefix": "KRZ",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "KRZ6G8"
+            },
+            {
+              "prefix": "6LB",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "6LBHL"
+            },
+            {
+              "prefix": "K49",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "K493L"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "matched-pitch-speed/04",
+      "rate": 8000,
+      "seconds": 16.93225,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "9LMWM2",
+          "pitch_hz": 625.0,
+          "wpm": 22.31913846599994,
+          "start": 0,
+          "end": 34155,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "FG4D",
+          "pitch_hz": 628.0,
+          "wpm": 23.01913846599994,
+          "start": 35783,
+          "end": 53768,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "40R4VW",
+          "pitch_hz": 625.0,
+          "wpm": 22.31913846599994,
+          "start": 56027,
+          "end": 91109,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "2EVXG",
+          "pitch_hz": 628.0,
+          "wpm": 23.01913846599994,
+          "start": 93761,
+          "end": 116683,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "6MEK",
+          "pitch_hz": 625.0,
+          "wpm": 22.31913846599994,
+          "start": 119400,
+          "end": 135458,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "9LMWM2FG4D 40R4VW 2EVXG 6MEK",
+          "handoffs": [
+            {
+              "prefix": "FG4",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "FG4D"
+            },
+            {
+              "prefix": "40R",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "40R4VW"
+            },
+            {
+              "prefix": "2EV",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "2EVXG"
+            },
+            {
+              "prefix": "6ME",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "6MEK"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "matched-pitch-speed/05",
+      "rate": 8000,
+      "seconds": 18.21375,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "QGPIJS",
+          "pitch_hz": 668.4,
+          "wpm": 21.89148611201164,
+          "start": 0,
+          "end": 30478,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "NER8R2",
+          "pitch_hz": 671.4,
+          "wpm": 22.59148611201164,
+          "start": 32476,
+          "end": 58747,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "RXRPKM",
+          "pitch_hz": 668.4,
+          "wpm": 21.89148611201164,
+          "start": 61047,
+          "end": 90571,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "WYUL",
+          "pitch_hz": 671.4,
+          "wpm": 22.59148611201164,
+          "start": 93900,
+          "end": 112684,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "GL0WG",
+          "pitch_hz": 668.4,
+          "wpm": 21.89148611201164,
+          "start": 116102,
+          "end": 145710,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "QGPIJS NER8R2 RXRPKM WYUL GL0WG",
+          "handoffs": [
+            {
+              "prefix": "NER",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "NER8R2"
+            },
+            {
+              "prefix": "RXR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "RXRPKM"
+            },
+            {
+              "prefix": "WYU",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "WYUL"
+            },
+            {
+              "prefix": "GL0",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "GL0WG"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "matched-pitch-speed/06",
+      "rate": 8000,
+      "seconds": 18.00475,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "0W4J68",
+          "pitch_hz": 606.1,
+          "wpm": 24.18076372329025,
+          "start": 0,
+          "end": 37348,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "Q09RNK",
+          "pitch_hz": 609.1,
+          "wpm": 24.88076372329025,
+          "start": 38883,
+          "end": 69667,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "LWXG",
+          "pitch_hz": 606.1,
+          "wpm": 24.18076372329025,
+          "start": 71352,
+          "end": 90043,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "1EZFED",
+          "pitch_hz": 609.1,
+          "wpm": 24.88076372329025,
+          "start": 91586,
+          "end": 114186,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "WAST04",
+          "pitch_hz": 606.1,
+          "wpm": 24.18076372329025,
+          "start": 117103,
+          "end": 144038,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "0W4J68Q09RNK LWXG1EZFED WAST04",
+          "handoffs": [
+            {
+              "prefix": "Q09",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "Q09RNK"
+            },
+            {
+              "prefix": "LWX",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "LWXG"
+            },
+            {
+              "prefix": "1EZ",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "1EZFED"
+            },
+            {
+              "prefix": "WAS",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "WAST04"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "matched-pitch-speed/07",
+      "rate": 8000,
+      "seconds": 16.279,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "3G96",
+          "pitch_hz": 687.8,
+          "wpm": 23.863958562161805,
+          "start": 0,
+          "end": 23985,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "C316",
+          "pitch_hz": 690.8,
+          "wpm": 24.563958562161805,
+          "start": 26975,
+          "end": 48781,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "G221",
+          "pitch_hz": 687.8,
+          "wpm": 23.863958562161805,
+          "start": 50840,
+          "end": 77203,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "LP3B",
+          "pitch_hz": 690.8,
+          "wpm": 24.563958562161805,
+          "start": 79038,
+          "end": 98072,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "DYFAO6",
+          "pitch_hz": 687.8,
+          "wpm": 23.863958562161805,
+          "start": 101214,
+          "end": 130232,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "3G96 C316 G221 LP3B DYFAO6",
+          "handoffs": [
+            {
+              "prefix": "C31",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "C316"
+            },
+            {
+              "prefix": "G22",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "G221"
+            },
+            {
+              "prefix": "LP3",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "LP3B"
+            },
+            {
+              "prefix": "DYF",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "DYFAO6"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pitch-speed-jump/00",
+      "rate": 8000,
+      "seconds": 18.16625,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "85QY",
+          "pitch_hz": 673.2,
+          "wpm": 18.779427581924,
+          "start": 0,
+          "end": 30038,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "MR6J4",
+          "pitch_hz": 848.2,
+          "wpm": 36.38514093997775,
+          "start": 33440,
+          "end": 48822,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "SRHUM8",
+          "pitch_hz": 673.2,
+          "wpm": 18.779427581924,
+          "start": 51084,
+          "end": 83481,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "HVRP4",
+          "pitch_hz": 848.2,
+          "wpm": 36.38514093997775,
+          "start": 86442,
+          "end": 100988,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "1UW7KV",
+          "pitch_hz": 673.2,
+          "wpm": 18.779427581924,
+          "start": 104374,
+          "end": 145330,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "85QY AR6J4 T RHUM8HVRP4 T1UW7KV",
+          "handoffs": [
+            {
+              "prefix": "MR6",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "MR6J4"
+            },
+            {
+              "prefix": "SRH",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "SRHUM8"
+            },
+            {
+              "prefix": "HVR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "HVRP4"
+            },
+            {
+              "prefix": "1UW",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "1UW7KV"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pitch-speed-jump/01",
+      "rate": 8000,
+      "seconds": 17.44525,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "KG74W0",
+          "pitch_hz": 699.3,
+          "wpm": 17.36742596132522,
+          "start": 0,
+          "end": 47287,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "EQJPS6",
+          "pitch_hz": 874.3,
+          "wpm": 33.649387800067615,
+          "start": 49869,
+          "end": 68932,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "SEV7",
+          "pitch_hz": 699.3,
+          "wpm": 17.36742596132522,
+          "start": 71729,
+          "end": 92420,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "RTLGK",
+          "pitch_hz": 874.3,
+          "wpm": 33.649387800067615,
+          "start": 94938,
+          "end": 108632,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "LD2P",
+          "pitch_hz": 699.3,
+          "wpm": 17.36742596132522,
+          "start": 111308,
+          "end": 139562,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "KG74W0 EQJPS6 TS T V7RTLGK LD2P",
+          "handoffs": [
+            {
+              "prefix": "EQJ",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "EQJPS6"
+            },
+            {
+              "prefix": "SEV",
+              "errors": 2,
+              "cold_errors": 0,
+              "cold_text": "SEV7"
+            },
+            {
+              "prefix": "RTL",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "RTLGK"
+            },
+            {
+              "prefix": "LD2",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "LD2P"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pitch-speed-jump/02",
+      "rate": 8000,
+      "seconds": 15.480375,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "E5MEB",
+          "pitch_hz": 619.9,
+          "wpm": 19.049552698883527,
+          "start": 0,
+          "end": 19623,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "24378P",
+          "pitch_hz": 794.9,
+          "wpm": 36.908508354086834,
+          "start": 22399,
+          "end": 44746,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "PHSSD",
+          "pitch_hz": 619.9,
+          "wpm": 19.049552698883527,
+          "start": 46325,
+          "end": 70182,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "674F",
+          "pitch_hz": 794.9,
+          "wpm": 36.908508354086834,
+          "start": 72465,
+          "end": 85418,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "1YLUIV",
+          "pitch_hz": 619.9,
+          "wpm": 19.049552698883527,
+          "start": 87043,
+          "end": 123843,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "E5MEB 24378P PHSSD 674F 1YLUIV",
+          "handoffs": [
+            {
+              "prefix": "243",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "24378P"
+            },
+            {
+              "prefix": "PHS",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PHSSD"
+            },
+            {
+              "prefix": "674",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "674F"
+            },
+            {
+              "prefix": "1YL",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "1YLUIV"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pitch-speed-jump/03",
+      "rate": 8000,
+      "seconds": 16.80575,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "U2EC5",
+          "pitch_hz": 673.2,
+          "wpm": 16.99281824225486,
+          "start": 0,
+          "end": 31257,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "X8H7Q",
+          "pitch_hz": 848.2,
+          "wpm": 32.92358534436879,
+          "start": 32911,
+          "end": 51954,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "JHMG3",
+          "pitch_hz": 673.2,
+          "wpm": 16.99281824225486,
+          "start": 53817,
+          "end": 88299,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "7YX6",
+          "pitch_hz": 848.2,
+          "wpm": 32.92358534436879,
+          "start": 90933,
+          "end": 106561,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "M8NB",
+          "pitch_hz": 673.2,
+          "wpm": 16.99281824225486,
+          "start": 108958,
+          "end": 134446,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "U2EC5V8H7Q TJHMG37YX6 M8NB",
+          "handoffs": [
+            {
+              "prefix": "X8H",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "X8H7Q"
+            },
+            {
+              "prefix": "JHM",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "JHMG3"
+            },
+            {
+              "prefix": "7YX",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "7YX6"
+            },
+            {
+              "prefix": "M8N",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "M8NB"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pitch-speed-jump/04",
+      "rate": 8000,
+      "seconds": 19.7885,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "Y83R",
+          "pitch_hz": 668.4,
+          "wpm": 17.66759859406185,
+          "start": 0,
+          "end": 31179,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "SXLQYN",
+          "pitch_hz": 843.4,
+          "wpm": 34.23097227599483,
+          "start": 34381,
+          "end": 53058,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "6FGKZ",
+          "pitch_hz": 668.4,
+          "wpm": 17.66759859406185,
+          "start": 56369,
+          "end": 89427,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "950QZY",
+          "pitch_hz": 843.4,
+          "wpm": 34.23097227599483,
+          "start": 91998,
+          "end": 117524,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "9608",
+          "pitch_hz": 668.4,
+          "wpm": 17.66759859406185,
+          "start": 119468,
+          "end": 158308,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "Y83R SXLQYN 6FGKZ850QZY 608",
+          "handoffs": [
+            {
+              "prefix": "SXL",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "SXLQYN"
+            },
+            {
+              "prefix": "6FG",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "6FGKZ"
+            },
+            {
+              "prefix": "950",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "950QZY"
+            },
+            {
+              "prefix": "960",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "9608"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pitch-speed-jump/05",
+      "rate": 8000,
+      "seconds": 16.97225,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "ZJYT",
+          "pitch_hz": 722.6,
+          "wpm": 15.43845150997696,
+          "start": 0,
+          "end": 30675,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "2UXC",
+          "pitch_hz": 897.6,
+          "wpm": 29.91199980058036,
+          "start": 33337,
+          "end": 49023,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "TC4U",
+          "pitch_hz": 722.6,
+          "wpm": 15.43845150997696,
+          "start": 50872,
+          "end": 76316,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "P8V8",
+          "pitch_hz": 897.6,
+          "wpm": 29.91199980058036,
+          "start": 79607,
+          "end": 97818,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "E5RW4T",
+          "pitch_hz": 722.6,
+          "wpm": 15.43845150997696,
+          "start": 101074,
+          "end": 135778,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "ZJYT PUXC T C4U P8V8 T T5RW4T",
+          "handoffs": [
+            {
+              "prefix": "2UX",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "2UXC"
+            },
+            {
+              "prefix": "TC4",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "TC4U"
+            },
+            {
+              "prefix": "P8V",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "P8V8"
+            },
+            {
+              "prefix": "E5R",
+              "errors": 2,
+              "cold_errors": 0,
+              "cold_text": "E 5RW4T"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pitch-speed-jump/06",
+      "rate": 8000,
+      "seconds": 17.444875,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "R7AT",
+          "pitch_hz": 723.1,
+          "wpm": 19.36537052985899,
+          "start": 0,
+          "end": 18666,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "6AFOV4",
+          "pitch_hz": 898.1,
+          "wpm": 37.520405401601785,
+          "start": 20874,
+          "end": 38166,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "1NUSQ7",
+          "pitch_hz": 723.1,
+          "wpm": 19.36537052985899,
+          "start": 41123,
+          "end": 78763,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "SQDXTJ",
+          "pitch_hz": 898.1,
+          "wpm": 37.520405401601785,
+          "start": 80969,
+          "end": 97175,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "FDS8F0",
+          "pitch_hz": 723.1,
+          "wpm": 19.36537052985899,
+          "start": 100243,
+          "end": 139559,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "R7AT 5AFOV4 1NUSQ7SQDXTJ FDS8F0",
+          "handoffs": [
+            {
+              "prefix": "6AF",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "6AFOV4"
+            },
+            {
+              "prefix": "1NU",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "1NUSQ7"
+            },
+            {
+              "prefix": "SQD",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "SQDXTJ"
+            },
+            {
+              "prefix": "FDS",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "FDS8F0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pitch-speed-jump/07",
+      "rate": 8000,
+      "seconds": 17.008375,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "ULAT",
+          "pitch_hz": 710.0,
+          "wpm": 18.01340260211143,
+          "start": 0,
+          "end": 17870,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "KIU3P",
+          "pitch_hz": 885.0,
+          "wpm": 34.900967541590894,
+          "start": 21208,
+          "end": 35655,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "XJDBL",
+          "pitch_hz": 710.0,
+          "wpm": 18.01340260211143,
+          "start": 37435,
+          "end": 69761,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "E9A060",
+          "pitch_hz": 885.0,
+          "wpm": 34.900967541590894,
+          "start": 72511,
+          "end": 95167,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "15I3CS",
+          "pitch_hz": 710.0,
+          "wpm": 18.01340260211143,
+          "start": 96829,
+          "end": 136067,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "ULAT KIU3P XJDBL9A060 T5I3CS",
+          "handoffs": [
+            {
+              "prefix": "KIU",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "KIU3P"
+            },
+            {
+              "prefix": "XJD",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "XJDBL"
+            },
+            {
+              "prefix": "E9A",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "E9A060"
+            },
+            {
+              "prefix": "15I",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "15I3CS"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adjacent-keyed-station/00",
+      "rate": 8000,
+      "seconds": 15.8925,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "JJ1S",
+          "pitch_hz": 639.1,
+          "wpm": 24.646369165771652,
+          "start": 0,
+          "end": 22447,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "2VM5",
+          "pitch_hz": 662.1,
+          "wpm": 25.34636916577165,
+          "start": 25467,
+          "end": 43047,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "NO42",
+          "pitch_hz": 639.1,
+          "wpm": 24.646369165771652,
+          "start": 45113,
+          "end": 65142,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "7L554J",
+          "pitch_hz": 662.1,
+          "wpm": 25.34636916577165,
+          "start": 68371,
+          "end": 97815,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "C6S5QM",
+          "pitch_hz": 639.1,
+          "wpm": 24.646369165771652,
+          "start": 99495,
+          "end": 127140,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "JJ1S 2VM5 NO42 7L554JC6S5QM",
+          "handoffs": [
+            {
+              "prefix": "2VM",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "2VM5"
+            },
+            {
+              "prefix": "NO4",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "NO42"
+            },
+            {
+              "prefix": "7L5",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "7L554J"
+            },
+            {
+              "prefix": "C6S",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "C6S5QM"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adjacent-keyed-station/01",
+      "rate": 8000,
+      "seconds": 14.506125,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "NAFK",
+          "pitch_hz": 726.0,
+          "wpm": 24.17033755180164,
+          "start": 0,
+          "end": 14900,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "8GFFR",
+          "pitch_hz": 749.0,
+          "wpm": 24.87033755180164,
+          "start": 16607,
+          "end": 39041,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "PKV5N",
+          "pitch_hz": 726.0,
+          "wpm": 24.17033755180164,
+          "start": 41379,
+          "end": 63146,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "5IREL",
+          "pitch_hz": 749.0,
+          "wpm": 24.87033755180164,
+          "start": 66370,
+          "end": 82055,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "1FOLR6",
+          "pitch_hz": 726.0,
+          "wpm": 24.17033755180164,
+          "start": 84462,
+          "end": 116049,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "NAFK8GFFR PKV5N 5IREL 1FOLRB",
+          "handoffs": [
+            {
+              "prefix": "8GF",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "8GFFR"
+            },
+            {
+              "prefix": "PKV",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PKV5N"
+            },
+            {
+              "prefix": "5IR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "5IREL"
+            },
+            {
+              "prefix": "1FO",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "1FOLR6"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adjacent-keyed-station/02",
+      "rate": 8000,
+      "seconds": 16.743875,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "0JP0",
+          "pitch_hz": 726.2,
+          "wpm": 21.84677714642239,
+          "start": 0,
+          "end": 31774,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "ZDGZ5",
+          "pitch_hz": 749.2,
+          "wpm": 22.54677714642239,
+          "start": 34111,
+          "end": 58698,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "ST8S",
+          "pitch_hz": 726.2,
+          "wpm": 21.84677714642239,
+          "start": 60754,
+          "end": 77216,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "2ZMFE7",
+          "pitch_hz": 749.2,
+          "wpm": 22.54677714642239,
+          "start": 80544,
+          "end": 109398,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "C1SH",
+          "pitch_hz": 726.2,
+          "wpm": 21.84677714642239,
+          "start": 112337,
+          "end": 133951,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "0JP0 ZDGZ5 ST8S 2ZMFE7 C1SH",
+          "handoffs": [
+            {
+              "prefix": "ZDG",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "ZDGZ5"
+            },
+            {
+              "prefix": "ST8",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "ST8S"
+            },
+            {
+              "prefix": "2ZM",
+              "errors": 0,
+              "cold_errors": 1,
+              "cold_text": "JZMFE7"
+            },
+            {
+              "prefix": "C1S",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "C1SH"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adjacent-keyed-station/03",
+      "rate": 8000,
+      "seconds": 18.519375,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "CBLTES",
+          "pitch_hz": 714.2,
+          "wpm": 22.251624058255945,
+          "start": 0,
+          "end": 22848,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "6YLAH0",
+          "pitch_hz": 737.2,
+          "wpm": 22.951624058255945,
+          "start": 25996,
+          "end": 57048,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "PFX63K",
+          "pitch_hz": 714.2,
+          "wpm": 22.251624058255945,
+          "start": 60324,
+          "end": 94463,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "XUHG",
+          "pitch_hz": 737.2,
+          "wpm": 22.951624058255945,
+          "start": 96526,
+          "end": 113724,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "6A9Z1",
+          "pitch_hz": 714.2,
+          "wpm": 22.251624058255945,
+          "start": 116421,
+          "end": 148155,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "CBLTES 6YLAH0 PFX63K XUHG 6A9Z1",
+          "handoffs": [
+            {
+              "prefix": "6YL",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "6YLAH0"
+            },
+            {
+              "prefix": "PFX",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PFX63K"
+            },
+            {
+              "prefix": "XUH",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "XUHG"
+            },
+            {
+              "prefix": "6A9",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "6A9Z1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adjacent-keyed-station/04",
+      "rate": 8000,
+      "seconds": 14.993375,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "T2YD",
+          "pitch_hz": 606.2,
+          "wpm": 22.137203534216177,
+          "start": 0,
+          "end": 20522,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "KEOMI",
+          "pitch_hz": 629.2,
+          "wpm": 22.837203534216176,
+          "start": 23824,
+          "end": 41450,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "MCMD",
+          "pitch_hz": 606.2,
+          "wpm": 22.137203534216177,
+          "start": 44633,
+          "end": 62520,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "3DTHKR",
+          "pitch_hz": 629.2,
+          "wpm": 22.837203534216176,
+          "start": 64624,
+          "end": 89144,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "1V6H4",
+          "pitch_hz": 606.2,
+          "wpm": 22.137203534216177,
+          "start": 90678,
+          "end": 119947,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "T2YD KEOMI MCMD 3DTHKR1V6H4",
+          "handoffs": [
+            {
+              "prefix": "KEO",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "KEOMI"
+            },
+            {
+              "prefix": "MCM",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "MCMD"
+            },
+            {
+              "prefix": "3DT",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "3DTHKR"
+            },
+            {
+              "prefix": "1V6",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "1V6H4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adjacent-keyed-station/05",
+      "rate": 8000,
+      "seconds": 19.912125,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "252YH2",
+          "pitch_hz": 688.2,
+          "wpm": 24.257558577094866,
+          "start": 0,
+          "end": 35197,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "O41NJC",
+          "pitch_hz": 711.2,
+          "wpm": 24.957558577094865,
+          "start": 37869,
+          "end": 67669,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "X2H0FK",
+          "pitch_hz": 688.2,
+          "wpm": 24.257558577094866,
+          "start": 69566,
+          "end": 103487,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "8NOXMG",
+          "pitch_hz": 711.2,
+          "wpm": 24.957558577094865,
+          "start": 106480,
+          "end": 133172,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "N04FS",
+          "pitch_hz": 688.2,
+          "wpm": 24.257558577094866,
+          "start": 134919,
+          "end": 159297,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "252YH2 O41NJC X2H0FK 8NOXMG N04FS",
+          "handoffs": [
+            {
+              "prefix": "O41",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "O41NJC"
+            },
+            {
+              "prefix": "X2H",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "X2H0FK"
+            },
+            {
+              "prefix": "8NO",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "8NOXMG"
+            },
+            {
+              "prefix": "N04",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "N04FS"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adjacent-keyed-station/06",
+      "rate": 8000,
+      "seconds": 19.248375,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "L7DGL",
+          "pitch_hz": 765.8,
+          "wpm": 20.484896665896198,
+          "start": 0,
+          "end": 27731,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "QK7Q",
+          "pitch_hz": 788.8,
+          "wpm": 21.184896665896197,
+          "start": 29827,
+          "end": 54366,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "6UF28S",
+          "pitch_hz": 765.8,
+          "wpm": 20.484896665896198,
+          "start": 57059,
+          "end": 93281,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "4AFN7G",
+          "pitch_hz": 788.8,
+          "wpm": 21.184896665896197,
+          "start": 96079,
+          "end": 124655,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "B43NU",
+          "pitch_hz": 765.8,
+          "wpm": 20.484896665896198,
+          "start": 127183,
+          "end": 153987,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "L7DGL QK7Q 6UF28S 4AFN7G B43NU",
+          "handoffs": [
+            {
+              "prefix": "QK7",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "QK7Q"
+            },
+            {
+              "prefix": "6UF",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "6UF28S"
+            },
+            {
+              "prefix": "4AF",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "4AFN7G"
+            },
+            {
+              "prefix": "B43",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "B43NU"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adjacent-keyed-station/07",
+      "rate": 8000,
+      "seconds": 19.289875,
+      "turns": [
+        {
+          "source": "paddle A",
+          "text": "T8ILJ",
+          "pitch_hz": 671.9,
+          "wpm": 21.405257863125613,
+          "start": 0,
+          "end": 24887,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "QL1SAY",
+          "pitch_hz": 694.9,
+          "wpm": 22.105257863125612,
+          "start": 27118,
+          "end": 60147,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "RKO29K",
+          "pitch_hz": 671.9,
+          "wpm": 21.405257863125613,
+          "start": 62051,
+          "end": 99678,
+          "clip_id": null
+        },
+        {
+          "source": "hand-timed B",
+          "text": "VN26",
+          "pitch_hz": 694.9,
+          "wpm": 22.105257863125612,
+          "start": 102983,
+          "end": 123252,
+          "clip_id": null
+        },
+        {
+          "source": "paddle A",
+          "text": "784NG",
+          "pitch_hz": 671.9,
+          "wpm": 21.405257863125613,
+          "start": 125015,
+          "end": 154319,
+          "clip_id": null
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "T8ILJ QL1SAYRKO29K VN26784NG",
+          "handoffs": [
+            {
+              "prefix": "QL1",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "QL1SAY"
+            },
+            {
+              "prefix": "RKO",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "RKO29K"
+            },
+            {
+              "prefix": "VN2",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "VN26"
+            },
+            {
+              "prefix": "784",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "784NG"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-matched/00",
+      "rate": 8000,
+      "seconds": 17.926875,
+      "turns": [
+        {
+          "source": "RF 14045997.0 Hz",
+          "text": "R T 7",
+          "pitch_hz": 607.4,
+          "wpm": 23.0,
+          "start": 0,
+          "end": 15738,
+          "clip_id": "hdsdr-20m-170a9283eb6c-34114223-0"
+        },
+        {
+          "source": "RF 14062507.4 Hz",
+          "text": "R K6YK",
+          "pitch_hz": 605.5,
+          "wpm": 22.2,
+          "start": 17509,
+          "end": 46575,
+          "clip_id": "hdsdr-20m-f8c0a6713c7f-21459763-0"
+        },
+        {
+          "source": "RF 14067986.5 Hz",
+          "text": "M D 6 V W",
+          "pitch_hz": 605.5,
+          "wpm": 19.8,
+          "start": 48895,
+          "end": 86753,
+          "clip_id": "hdsdr-20m-8d7b84a0bca7-1365247-0"
+        },
+        {
+          "source": "RF 14062507.5 Hz",
+          "text": "1AW/",
+          "pitch_hz": 605.5,
+          "wpm": 21.9,
+          "start": 88914,
+          "end": 112068,
+          "clip_id": "hdsdr-20m-124ba3be9c24-19640443-0"
+        },
+        {
+          "source": "RF 14050040.7 Hz",
+          "text": "33N33",
+          "pitch_hz": 605.5,
+          "wpm": 23.9,
+          "start": 114461,
+          "end": 143415,
+          "clip_id": "hdsdr-20m-2c98f0d2d0ec-14755595-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "R T 7R K6YK MD 6 V W 1AW/ 33N33",
+          "handoffs": [
+            {
+              "prefix": "RK6",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "R K6YK"
+            },
+            {
+              "prefix": "MD6",
+              "errors": 0,
+              "cold_errors": 1,
+              "cold_text": "ML6 VW"
+            },
+            {
+              "prefix": "1AW",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "1AW/"
+            },
+            {
+              "prefix": "33N",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "33N33"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-matched/01",
+      "rate": 8000,
+      "seconds": 21.7745,
+      "turns": [
+        {
+          "source": "RF 14062507.4 Hz",
+          "text": "A7NDR?",
+          "pitch_hz": 539.1,
+          "wpm": 22.1,
+          "start": 0,
+          "end": 29546,
+          "clip_id": "hdsdr-20m-6d51f6a32b75-22928003-0"
+        },
+        {
+          "source": "RF 14045999.9 Hz",
+          "text": "NN 7 O",
+          "pitch_hz": 541.0,
+          "wpm": 23.2,
+          "start": 32850,
+          "end": 60388,
+          "clip_id": "hdsdr-20m-7b7f17768520-33833575-0"
+        },
+        {
+          "source": "RF 14062508.3 Hz",
+          "text": "FB RRRNCNC 7",
+          "pitch_hz": 541.0,
+          "wpm": 22.2,
+          "start": 63415,
+          "end": 122329,
+          "clip_id": "hdsdr-20m-3b831cc2ab76-883851-0"
+        },
+        {
+          "source": "RF 14054510.9 Hz",
+          "text": "N 4 V",
+          "pitch_hz": 541.0,
+          "wpm": 19.9,
+          "start": 125689,
+          "end": 151947,
+          "clip_id": "hdsdr-20m-db17a208c5d1-8264943-0"
+        },
+        {
+          "source": "RF 14034923.7 Hz",
+          "text": "SE HW",
+          "pitch_hz": 541.0,
+          "wpm": 18.8,
+          "start": 154374,
+          "end": 174196,
+          "clip_id": "hdsdr-20m-2364f35c8f86-6290761-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "A7NDR? NN 7 O FB RRRNCNC 7 N 4 V SE HW",
+          "handoffs": [
+            {
+              "prefix": "NN7",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "NN 7 O"
+            },
+            {
+              "prefix": "FBR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "FB RRRNCNC 7"
+            },
+            {
+              "prefix": "N4V",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "N 4 V"
+            },
+            {
+              "prefix": "SEH",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "SE HW"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-matched/02",
+      "rate": 8000,
+      "seconds": 16.599625,
+      "turns": [
+        {
+          "source": "RF 14050010.2 Hz",
+          "text": "AK5X",
+          "pitch_hz": 664.1,
+          "wpm": 27.2,
+          "start": 0,
+          "end": 15844,
+          "clip_id": "hdsdr-20m-f26f412abe07-33363106-0"
+        },
+        {
+          "source": "RF 14034376.7 Hz",
+          "text": "CQ C",
+          "pitch_hz": 666.0,
+          "wpm": 28.9,
+          "start": 18793,
+          "end": 33931,
+          "clip_id": "hdsdr-20m-fa95ed14e335-34546183-0"
+        },
+        {
+          "source": "RF 14028005.3 Hz",
+          "text": "N FBE S TNX FEN T",
+          "pitch_hz": 666.0,
+          "wpm": 26.1,
+          "start": 36524,
+          "end": 81464,
+          "clip_id": "hdsdr-20m-20d7d244c432-15142850-0"
+        },
+        {
+          "source": "RF 14050014.5 Hz",
+          "text": "5 3 N M",
+          "pitch_hz": 664.1,
+          "wpm": 23.2,
+          "start": 83324,
+          "end": 110432,
+          "clip_id": "hdsdr-20m-8b0293b0a34d-19155170-0"
+        },
+        {
+          "source": "RF 14062487.4 Hz",
+          "text": "N 5BN",
+          "pitch_hz": 664.1,
+          "wpm": 21.1,
+          "start": 113419,
+          "end": 132797,
+          "clip_id": "hdsdr-20m-95a9d2cd19b5-8605475-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "AK5X CQ C R FBE S TNX FEN A 5 3 N M N5BN",
+          "handoffs": [
+            {
+              "prefix": "CQC",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "CQ C"
+            },
+            {
+              "prefix": "NFB",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "N FBE S TNX FEN A"
+            },
+            {
+              "prefix": "53N",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "5 3 N M"
+            },
+            {
+              "prefix": "N5B",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "N 5BN"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-matched/03",
+      "rate": 8000,
+      "seconds": 28.597,
+      "turns": [
+        {
+          "source": "RF 14057012.9 Hz",
+          "text": "CEV C",
+          "pitch_hz": 960.9,
+          "wpm": 11.8,
+          "start": 0,
+          "end": 34976,
+          "clip_id": "hdsdr-20m-37848df4a1fe-33792840-0"
+        },
+        {
+          "source": "RF 14033348.6 Hz",
+          "text": "DE NN0D K",
+          "pitch_hz": 953.1,
+          "wpm": 14.1,
+          "start": 38088,
+          "end": 91784,
+          "clip_id": "hdsdr-20m-d93c20d655d6-31512248-0"
+        },
+        {
+          "source": "RF 14027975.3 Hz",
+          "text": "5 5 9 5",
+          "pitch_hz": 960.9,
+          "wpm": 15.9,
+          "start": 94915,
+          "end": 137523,
+          "clip_id": "hdsdr-20m-13a23c256e37-399912-0"
+        },
+        {
+          "source": "RF 14033341.7 Hz",
+          "text": "ALINCO D",
+          "pitch_hz": 960.9,
+          "wpm": 13.9,
+          "start": 139601,
+          "end": 189745,
+          "clip_id": "hdsdr-20m-546e0444f81b-30917624-0"
+        },
+        {
+          "source": "RF 14062604.8 Hz",
+          "text": "K G 6 G",
+          "pitch_hz": 960.9,
+          "wpm": 15.0,
+          "start": 191848,
+          "end": 228776,
+          "clip_id": "hdsdr-20m-8a4a88475a20-15641992-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "N C9N0D K 5 5 9 5TDI NCON K G 6 G",
+          "handoffs": [
+            {
+              "prefix": "DEN",
+              "errors": 3,
+              "cold_errors": 2,
+              "cold_text": "T NN0D K"
+            },
+            {
+              "prefix": "559",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "5 5 9 5"
+            },
+            {
+              "prefix": "ALI",
+              "errors": 2,
+              "cold_errors": 3,
+              "cold_text": "DRNCO D"
+            },
+            {
+              "prefix": "KG6",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "K G 6G"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-matched/04",
+      "rate": 8000,
+      "seconds": 24.221625,
+      "turns": [
+        {
+          "source": "RF 14034925.2 Hz",
+          "text": "SODRIVING",
+          "pitch_hz": 916.0,
+          "wpm": 18.8,
+          "start": 0,
+          "end": 41062,
+          "clip_id": "hdsdr-20m-5f75ce1392c9-11110365-0"
+        },
+        {
+          "source": "RF 14033349.1 Hz",
+          "text": "BTBTLK KN",
+          "pitch_hz": 914.1,
+          "wpm": 16.8,
+          "start": 42863,
+          "end": 92847,
+          "clip_id": "hdsdr-20m-51c164e6088d-32896120-0"
+        },
+        {
+          "source": "RF 14064999.2 Hz",
+          "text": "3N TNX 73EE",
+          "pitch_hz": 914.1,
+          "wpm": 19.6,
+          "start": 95336,
+          "end": 146594,
+          "clip_id": "hdsdr-20m-4101b0cf0ceb-30096703-0"
+        },
+        {
+          "source": "RF 14062507.4 Hz",
+          "text": "CQ C",
+          "pitch_hz": 916.0,
+          "wpm": 22.2,
+          "start": 149902,
+          "end": 169592,
+          "clip_id": "hdsdr-20m-9b4ec1aefcba-25818707-0"
+        },
+        {
+          "source": "RF 14069010.6 Hz",
+          "text": "CQ C",
+          "pitch_hz": 914.1,
+          "wpm": 19.8,
+          "start": 171531,
+          "end": 193773,
+          "clip_id": "hdsdr-20m-2f16e07b68ff-6807887-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "SODRIVING B TB TLK KN 3N TNX 73 EE CQ C CQ C",
+          "handoffs": [
+            {
+              "prefix": "BTB",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "BTBTLK KN"
+            },
+            {
+              "prefix": "3NT",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "3N TNX 73 EE"
+            },
+            {
+              "prefix": "CQC",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "CQ C"
+            },
+            {
+              "prefix": "CQC",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "CQ C"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-matched/05",
+      "rate": 8000,
+      "seconds": 16.681875,
+      "turns": [
+        {
+          "source": "RF 14062487.4 Hz",
+          "text": "N 5BN",
+          "pitch_hz": 664.1,
+          "wpm": 21.1,
+          "start": 0,
+          "end": 19378,
+          "clip_id": "hdsdr-20m-95a9d2cd19b5-8605475-0"
+        },
+        {
+          "source": "RF 14050014.5 Hz",
+          "text": "5 3 N M",
+          "pitch_hz": 664.1,
+          "wpm": 23.2,
+          "start": 21376,
+          "end": 48484,
+          "clip_id": "hdsdr-20m-8b0293b0a34d-19155170-0"
+        },
+        {
+          "source": "RF 14062507.2 Hz",
+          "text": "Q DE",
+          "pitch_hz": 666.0,
+          "wpm": 22.0,
+          "start": 50662,
+          "end": 64360,
+          "clip_id": "hdsdr-20m-59be4d3296ea-35054891-0"
+        },
+        {
+          "source": "RF 14052009.2 Hz",
+          "text": "HE 5 N 5",
+          "pitch_hz": 664.1,
+          "wpm": 19.0,
+          "start": 67143,
+          "end": 103533,
+          "clip_id": "hdsdr-20m-31c07d8ce85f-28764653-0"
+        },
+        {
+          "source": "RF 14034924.5 Hz",
+          "text": "7NBMD",
+          "pitch_hz": 666.0,
+          "wpm": 18.7,
+          "start": 106387,
+          "end": 133455,
+          "clip_id": "hdsdr-20m-6f497c803bff-3845106-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "N 5BN 5 3 N M Q DE ESE 5 N 5 7NBMD",
+          "handoffs": [
+            {
+              "prefix": "53N",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "5 3 N M"
+            },
+            {
+              "prefix": "QDE",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "Q DE"
+            },
+            {
+              "prefix": "HE5",
+              "errors": 1,
+              "cold_errors": 2,
+              "cold_text": "ESE 5 N 5"
+            },
+            {
+              "prefix": "7NB",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "7NBMD"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-matched/06",
+      "rate": 8000,
+      "seconds": 19.54625,
+      "turns": [
+        {
+          "source": "RF 14046000.0 Hz",
+          "text": "NN?",
+          "pitch_hz": 960.9,
+          "wpm": 23.2,
+          "start": 0,
+          "end": 13426,
+          "clip_id": "hdsdr-20m-477af2c0ee0c-33523751-0"
+        },
+        {
+          "source": "RF 14062507.8 Hz",
+          "text": "CACA73N DE",
+          "pitch_hz": 960.9,
+          "wpm": 22.1,
+          "start": 15358,
+          "end": 58960,
+          "clip_id": "hdsdr-20m-b81a273f9b83-8016811-0"
+        },
+        {
+          "source": "RF 14067986.7 Hz",
+          "text": "D 6 V K",
+          "pitch_hz": 960.9,
+          "wpm": 19.9,
+          "start": 60582,
+          "end": 92152,
+          "clip_id": "hdsdr-20m-944cd09c9b9b-1660671-0"
+        },
+        {
+          "source": "RF 14063991.8 Hz",
+          "text": "6JW",
+          "pitch_hz": 959.0,
+          "wpm": 17.9,
+          "start": 95509,
+          "end": 118181,
+          "clip_id": "hdsdr-20m-e97a2d1e2500-11322392-0"
+        },
+        {
+          "source": "RF 14033343.1 Hz",
+          "text": "QTH SP",
+          "pitch_hz": 960.9,
+          "wpm": 15.4,
+          "start": 120402,
+          "end": 156370,
+          "clip_id": "hdsdr-20m-e9b0b703a19d-29139816-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "NN? CACA73N DE D 6 V K 6JW QTH5A",
+          "handoffs": [
+            {
+              "prefix": "CAC",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "CACA73N DE"
+            },
+            {
+              "prefix": "D6V",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "D6VK"
+            },
+            {
+              "prefix": "6JW",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "6JW"
+            },
+            {
+              "prefix": "QTH",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "QTH SV"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-matched/07",
+      "rate": 8000,
+      "seconds": 18.53625,
+      "turns": [
+        {
+          "source": "RF 14033348.6 Hz",
+          "text": "ER D",
+          "pitch_hz": 914.1,
+          "wpm": 17.0,
+          "start": 0,
+          "end": 15768,
+          "clip_id": "hdsdr-20m-a01b461b05a3-31779600-0"
+        },
+        {
+          "source": "RF 14067986.5 Hz",
+          "text": "D 6 V K",
+          "pitch_hz": 916.0,
+          "wpm": 20.0,
+          "start": 18142,
+          "end": 48332,
+          "clip_id": "hdsdr-20m-8d7b84a0bca7-1437721-0"
+        },
+        {
+          "source": "RF 14062507.7 Hz",
+          "text": "D 73DEW1",
+          "pitch_hz": 914.1,
+          "wpm": 22.1,
+          "start": 49946,
+          "end": 89260,
+          "clip_id": "hdsdr-20m-7026c62f78b9-19460031-0"
+        },
+        {
+          "source": "RF 14054510.9 Hz",
+          "text": "M 7 S Z",
+          "pitch_hz": 914.1,
+          "wpm": 20.0,
+          "start": 92314,
+          "end": 130580,
+          "clip_id": "hdsdr-20m-05568b4fc93a-7686003-0"
+        },
+        {
+          "source": "RF 14062507.1 Hz",
+          "text": "WI?",
+          "pitch_hz": 914.1,
+          "wpm": 22.1,
+          "start": 133176,
+          "end": 148290,
+          "clip_id": "hdsdr-20m-d134315a3171-33936287-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "E R D D6VKD73DEW1 M 7 S Z WI?",
+          "handoffs": [
+            {
+              "prefix": "D6V",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "D 6 VK"
+            },
+            {
+              "prefix": "D73",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "D 73DEW1"
+            },
+            {
+              "prefix": "M7S",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "M 7 S Z"
+            },
+            {
+              "prefix": "WI?",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "WI ?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-changed/00",
+      "rate": 8000,
+      "seconds": 23.575625,
+      "turns": [
+        {
+          "source": "RF 14043996.1 Hz",
+          "text": "U N 6 H U",
+          "pitch_hz": 959.0,
+          "wpm": 19.7,
+          "start": 0,
+          "end": 52538,
+          "clip_id": "hdsdr-20m-370b61c2af98-23051611-0"
+        },
+        {
+          "source": "RF 14056012.9 Hz",
+          "text": "RST 5 9",
+          "pitch_hz": 855.5,
+          "wpm": 13.3,
+          "start": 55477,
+          "end": 105357,
+          "clip_id": "hdsdr-20m-67414469c694-1199720-0"
+        },
+        {
+          "source": "RF 14034925.8 Hz",
+          "text": "73EE",
+          "pitch_hz": 666.0,
+          "wpm": 18.7,
+          "start": 107516,
+          "end": 126364,
+          "clip_id": "hdsdr-20m-bdf490ba9cc6-13413512-0"
+        },
+        {
+          "source": "RF 14056013.0 Hz",
+          "text": "N MN",
+          "pitch_hz": 539.1,
+          "wpm": 13.6,
+          "start": 128309,
+          "end": 149429,
+          "clip_id": "hdsdr-20m-4d096cf214c6-1488040-0"
+        },
+        {
+          "source": "RF 14046000.0 Hz",
+          "text": "QSOKDEK7",
+          "pitch_hz": 855.5,
+          "wpm": 22.9,
+          "start": 151107,
+          "end": 188605,
+          "clip_id": "hdsdr-20m-1f9f41110b59-33434743-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "U N 6 H U RST H973EE N MNQSOKBK7",
+          "handoffs": [
+            {
+              "prefix": "RST",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "RST 59"
+            },
+            {
+              "prefix": "73E",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "73EE"
+            },
+            {
+              "prefix": "NMN",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "N MN"
+            },
+            {
+              "prefix": "QSO",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "QSOKDEK7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-changed/01",
+      "rate": 8000,
+      "seconds": 24.911875,
+      "turns": [
+        {
+          "source": "RF 14068020.6 Hz",
+          "text": "P L E A S UR",
+          "pitch_hz": 730.5,
+          "wpm": 20.1,
+          "start": 0,
+          "end": 43004,
+          "clip_id": "hdsdr-20m-943738fda86f-6209074-0"
+        },
+        {
+          "source": "RF 14062508.0 Hz",
+          "text": "/7 DEAG",
+          "pitch_hz": 916.0,
+          "wpm": 14.6,
+          "start": 46356,
+          "end": 90388,
+          "clip_id": "hdsdr-20m-83c4e87a7844-28286584-0"
+        },
+        {
+          "source": "RF 14054510.9 Hz",
+          "text": "N MA",
+          "pitch_hz": 730.5,
+          "wpm": 20.0,
+          "start": 93101,
+          "end": 111959,
+          "clip_id": "hdsdr-20m-c6676cbc3eb6-8293371-0"
+        },
+        {
+          "source": "RF 14033344.0 Hz",
+          "text": "D NNMOD K",
+          "pitch_hz": 914.1,
+          "wpm": 13.6,
+          "start": 113588,
+          "end": 164596,
+          "clip_id": "hdsdr-20m-13eff03acab2-27437824-0"
+        },
+        {
+          "source": "RF 14062507.4 Hz",
+          "text": "N 0 K?",
+          "pitch_hz": 539.1,
+          "wpm": 22.2,
+          "start": 167661,
+          "end": 199295,
+          "clip_id": "hdsdr-20m-e1cac8cfc205-24558059-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "P L E A S UR /7 DEAG N MADNN0D K N0 K?",
+          "handoffs": [
+            {
+              "prefix": "/7D",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "/7DEAG"
+            },
+            {
+              "prefix": "NMA",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "N MA"
+            },
+            {
+              "prefix": "DNN",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "DNN0D K"
+            },
+            {
+              "prefix": "N0K",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "N 0 K?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-changed/02",
+      "rate": 8000,
+      "seconds": 29.690875,
+      "turns": [
+        {
+          "source": "RF 14062507.5 Hz",
+          "text": "N 33N",
+          "pitch_hz": 855.5,
+          "wpm": 22.3,
+          "start": 0,
+          "end": 24426,
+          "clip_id": "hdsdr-20m-d5f2bd7906f8-18399031-0"
+        },
+        {
+          "source": "RF 14033379.7 Hz",
+          "text": "MIN HAS BEEN U",
+          "pitch_hz": 605.5,
+          "wpm": 17.1,
+          "start": 26993,
+          "end": 90161,
+          "clip_id": "hdsdr-20m-47be2b6b358e-24227368-0"
+        },
+        {
+          "source": "RF 14027957.5 Hz",
+          "text": "DE W5UW K",
+          "pitch_hz": 474.6,
+          "wpm": 30.0,
+          "start": 91843,
+          "end": 116441,
+          "clip_id": "hdsdr-20m-72e4dd421b2d-14402637-0"
+        },
+        {
+          "source": "RF 14033379.7 Hz",
+          "text": "HAD A SCARE",
+          "pitch_hz": 853.5,
+          "wpm": 17.4,
+          "start": 117962,
+          "end": 174410,
+          "clip_id": "hdsdr-20m-f6cfa43bad92-23687912-0"
+        },
+        {
+          "source": "RF 14060009.9 Hz",
+          "text": "EK1NIC",
+          "pitch_hz": 666.0,
+          "wpm": 10.8,
+          "start": 176183,
+          "end": 237527,
+          "clip_id": "hdsdr-20m-8c31ff1f790f-19313432-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "N 33N MIN HAS BEEN UDEW5UW K JAD A SCARET K 1NIC",
+          "handoffs": [
+            {
+              "prefix": "MIN",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "MIN HAS BEEN U"
+            },
+            {
+              "prefix": "DEW",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "DE W5UW K"
+            },
+            {
+              "prefix": "HAD",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "HAD A SCARE"
+            },
+            {
+              "prefix": "EK1",
+              "errors": 1,
+              "cold_errors": 1,
+              "cold_text": "T K1NIC"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-changed/03",
+      "rate": 8000,
+      "seconds": 25.509,
+      "turns": [
+        {
+          "source": "RF 14062507.2 Hz",
+          "text": "5NN5NNMTMT",
+          "pitch_hz": 730.5,
+          "wpm": 22.0,
+          "start": 0,
+          "end": 38386,
+          "clip_id": "hdsdr-20m-58dc6354a79f-33368783-0"
+        },
+        {
+          "source": "RF 14048003.0 Hz",
+          "text": "EEBES5",
+          "pitch_hz": 605.5,
+          "wpm": 15.4,
+          "start": 40245,
+          "end": 65189,
+          "clip_id": "hdsdr-20m-4d1485239a00-26516264-0"
+        },
+        {
+          "source": "RF 14062507.4 Hz",
+          "text": "DE W1A",
+          "pitch_hz": 474.6,
+          "wpm": 22.2,
+          "start": 66942,
+          "end": 91000,
+          "clip_id": "hdsdr-20m-9b4ec1aefcba-25848035-0"
+        },
+        {
+          "source": "RF 14057023.2 Hz",
+          "text": "IN DE WH5<AS> N",
+          "pitch_hz": 605.5,
+          "wpm": 15.7,
+          "start": 93408,
+          "end": 150952,
+          "clip_id": "hdsdr-20m-0ef189b6221e-26763880-0"
+        },
+        {
+          "source": "RF 14062508.3 Hz",
+          "text": "TUJAGS UR33",
+          "pitch_hz": 855.5,
+          "wpm": 22.2,
+          "start": 153134,
+          "end": 204072,
+          "clip_id": "hdsdr-20m-03ea7d064f2e-592675-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "5NN5NNMT MT G DE W1A N BN W 54VN TUJAGS UR33",
+          "handoffs": [
+            {
+              "prefix": "EEB",
+              "errors": 3,
+              "cold_errors": 3,
+              "cold_text": "C35"
+            },
+            {
+              "prefix": "DEW",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "DE W1A"
+            },
+            {
+              "prefix": "IND",
+              "errors": 2,
+              "cold_errors": 2,
+              "cold_text": "NNXW55VEN"
+            },
+            {
+              "prefix": "TUJ",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "TUJAGS UR 33"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-changed/04",
+      "rate": 8000,
+      "seconds": 25.180625,
+      "turns": [
+        {
+          "source": "RF 14027957.6 Hz",
+          "text": "U 73 DE W5UW",
+          "pitch_hz": 605.5,
+          "wpm": 24.0,
+          "start": 0,
+          "end": 44844,
+          "clip_id": "hdsdr-20m-71d038714126-15442414-0"
+        },
+        {
+          "source": "RF 14057012.9 Hz",
+          "text": "M Q DE W",
+          "pitch_hz": 914.1,
+          "wpm": 13.3,
+          "start": 47479,
+          "end": 98527,
+          "clip_id": "hdsdr-20m-4b46cde8f9dd-34292016-0"
+        },
+        {
+          "source": "RF 14028047.4 Hz",
+          "text": "55N IN IN",
+          "pitch_hz": 728.5,
+          "wpm": 18.9,
+          "start": 101301,
+          "end": 137055,
+          "clip_id": "hdsdr-20m-c5d288fd962e-4566915-0"
+        },
+        {
+          "source": "RF 14060005.0 Hz",
+          "text": "LXQ",
+          "pitch_hz": 474.6,
+          "wpm": 9.7,
+          "start": 139515,
+          "end": 179803,
+          "clip_id": "hdsdr-20m-3b69dce7a85a-20002552-0"
+        },
+        {
+          "source": "RF 14062507.1 Hz",
+          "text": "OL?",
+          "pitch_hz": 960.9,
+          "wpm": 22.2,
+          "start": 182875,
+          "end": 201445,
+          "clip_id": "hdsdr-20m-0269848fb6a1-30405139-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "U 73 DE W5UW TT TK DE W 55N IN IN EL XQL?",
+          "handoffs": [
+            {
+              "prefix": "MQD",
+              "errors": 4,
+              "cold_errors": 1,
+              "cold_text": "TMQ DE W"
+            },
+            {
+              "prefix": "55N",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "55N IN IN"
+            },
+            {
+              "prefix": "LXQ",
+              "errors": 1,
+              "cold_errors": 1,
+              "cold_text": "ELXQ"
+            },
+            {
+              "prefix": "OL?",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "OL ?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-changed/05",
+      "rate": 8000,
+      "seconds": 22.8695,
+      "turns": [
+        {
+          "source": "RF 14062508.3 Hz",
+          "text": "RRKC6D ?",
+          "pitch_hz": 916.0,
+          "wpm": 22.2,
+          "start": 0,
+          "end": 41738,
+          "clip_id": "hdsdr-20m-585b24b59164-2137587-0"
+        },
+        {
+          "source": "RF 14060009.8 Hz",
+          "text": "D I O",
+          "pitch_hz": 789.1,
+          "wpm": 11.3,
+          "start": 44708,
+          "end": 79268,
+          "clip_id": "hdsdr-20m-61ef1e30f42f-19024984-0"
+        },
+        {
+          "source": "RF 14062507.8 Hz",
+          "text": "UDON UR",
+          "pitch_hz": 539.1,
+          "wpm": 22.0,
+          "start": 81984,
+          "end": 108826,
+          "clip_id": "hdsdr-20m-21e44a6014e7-7756643-0"
+        },
+        {
+          "source": "RF 14033348.1 Hz",
+          "text": "<AR>WB",
+          "pitch_hz": 910.2,
+          "wpm": 14.8,
+          "start": 111782,
+          "end": 137702,
+          "clip_id": "hdsdr-20m-71fc03f13de2-29473896-0"
+        },
+        {
+          "source": "RF 14068020.6 Hz",
+          "text": "P L E A S UR",
+          "pitch_hz": 730.5,
+          "wpm": 20.1,
+          "start": 139952,
+          "end": 182956,
+          "clip_id": "hdsdr-20m-943738fda86f-6209074-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "RRKC6D ? TD QOUDON UR ' WB LL EA SVR",
+          "handoffs": [
+            {
+              "prefix": "DIO",
+              "errors": 2,
+              "cold_errors": 1,
+              "cold_text": "DSO"
+            },
+            {
+              "prefix": "UDO",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "UDON UR"
+            },
+            {
+              "prefix": "<AR>WB",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "<AR> WB"
+            },
+            {
+              "prefix": "PLE",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "P L E A S UR"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-changed/06",
+      "rate": 8000,
+      "seconds": 27.983625,
+      "turns": [
+        {
+          "source": "RF 14033341.7 Hz",
+          "text": "T 45 WATTS T",
+          "pitch_hz": 474.6,
+          "wpm": 13.9,
+          "start": 0,
+          "end": 61272,
+          "clip_id": "hdsdr-20m-0f4f8ebc303e-31015616-0"
+        },
+        {
+          "source": "RF 14069010.7 Hz",
+          "text": "IC 761",
+          "pitch_hz": 730.5,
+          "wpm": 19.8,
+          "start": 63230,
+          "end": 103240,
+          "clip_id": "hdsdr-20m-bd92a2089825-8356975-0"
+        },
+        {
+          "source": "RF 14060009.5 Hz",
+          "text": "7 UM",
+          "pitch_hz": 474.6,
+          "wpm": 10.9,
+          "start": 105578,
+          "end": 135322,
+          "clip_id": "hdsdr-20m-185e03e3b5c6-12055320-0"
+        },
+        {
+          "source": "RF 14033378.9 Hz",
+          "text": "UN DE",
+          "pitch_hz": 664.1,
+          "wpm": 17.1,
+          "start": 137706,
+          "end": 160258,
+          "clip_id": "hdsdr-20m-5152284c1394-25917568-0"
+        },
+        {
+          "source": "RF 14060009.4 Hz",
+          "text": "TH GAGA",
+          "pitch_hz": 541.0,
+          "wpm": 9.4,
+          "start": 162365,
+          "end": 223869,
+          "clip_id": "hdsdr-20m-af00317779ae-8575752-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "N 45 WATTS IIC 761 7U2 UNDE THGAGA",
+          "handoffs": [
+            {
+              "prefix": "IC7",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "IC 761"
+            },
+            {
+              "prefix": "7UM",
+              "errors": 1,
+              "cold_errors": 1,
+              "cold_text": "7 U2"
+            },
+            {
+              "prefix": "UND",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "U N DE"
+            },
+            {
+              "prefix": "THG",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "THGA GA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "field-RF-changed/07",
+      "rate": 8000,
+      "seconds": 27.126625,
+      "turns": [
+        {
+          "source": "RF 14067986.5 Hz",
+          "text": "D 6 V K",
+          "pitch_hz": 791.0,
+          "wpm": 19.8,
+          "start": 0,
+          "end": 30874,
+          "clip_id": "hdsdr-20m-cdd36d248b31-4576759-0"
+        },
+        {
+          "source": "RF 14055008.7 Hz",
+          "text": "TTT NA",
+          "pitch_hz": 664.1,
+          "wpm": 14.8,
+          "start": 33904,
+          "end": 64512,
+          "clip_id": "hdsdr-20m-50fb403c6fc7-21313832-0"
+        },
+        {
+          "source": "RF 14062508.3 Hz",
+          "text": "/7 W1AW/7 K",
+          "pitch_hz": 914.1,
+          "wpm": 22.2,
+          "start": 66449,
+          "end": 130259,
+          "clip_id": "hdsdr-20m-4615a59f1ce9-1204603-0"
+        },
+        {
+          "source": "RF 14033379.8 Hz",
+          "text": "VE <BT> IT",
+          "pitch_hz": 730.5,
+          "wpm": 17.1,
+          "start": 133328,
+          "end": 166136,
+          "clip_id": "hdsdr-20m-1f2adf4a40de-24432352-0"
+        },
+        {
+          "source": "RF 14062506.9 Hz",
+          "text": "TU FBFBKSKS",
+          "pitch_hz": 474.6,
+          "wpm": 22.1,
+          "start": 168611,
+          "end": 217013,
+          "clip_id": "hdsdr-20m-e7dd9ba7f12c-32051691-0"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "D 6 V K ! NA/7 W1AW/7 K VE <BT> IT TU FBFBKSKS",
+          "handoffs": [
+            {
+              "prefix": "TTT",
+              "errors": 3,
+              "cold_errors": 2,
+              "cold_text": "TN NA"
+            },
+            {
+              "prefix": "/7W",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "/7 W1AW/7 K"
+            },
+            {
+              "prefix": "VE<BT>",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "VE <BT> IT"
+            },
+            {
+              "prefix": "TUF",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "TU FBFBKSKS"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recorded-operators-original/00",
+      "rate": 8000,
+      "seconds": 32.087125,
+      "turns": [
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 781.2,
+          "wpm": 22.1,
+          "start": 0,
+          "end": 23840,
+          "clip_id": "dod-23735-hand-key-456000"
+        },
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 625.0,
+          "wpm": 22.0,
+          "start": 27144,
+          "end": 100184,
+          "clip_id": "freesound-165450-offair-402000"
+        },
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 703.1,
+          "wpm": null,
+          "start": 102385,
+          "end": 155985,
+          "clip_id": "freesound-347147-paddle-4000"
+        },
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 781.2,
+          "wpm": 22.1,
+          "start": 157872,
+          "end": 181712,
+          "clip_id": "dod-23735-hand-key-456000"
+        },
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 625.0,
+          "wpm": 22.0,
+          "start": 183657,
+          "end": 256697,
+          "clip_id": "freesound-165450-offair-402000"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "GXYP PWR SUPPLY SEEMS STTS SOI SOS NXYP PWR SUPPLY SEEMS",
+          "handoffs": [
+            {
+              "prefix": "PWR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PWR SUPPLY SEEMS"
+            },
+            {
+              "prefix": "SOS",
+              "errors": 2,
+              "cold_errors": 2,
+              "cold_text": "SKTS STOI SOES"
+            },
+            {
+              "prefix": "GXY",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "GXYP"
+            },
+            {
+              "prefix": "PWR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PWR SUPPLY SEEMS"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recorded-operators-original/01",
+      "rate": 8000,
+      "seconds": 35.83925,
+      "turns": [
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 625.0,
+          "wpm": 22.0,
+          "start": 0,
+          "end": 73040,
+          "clip_id": "freesound-165450-offair-402000"
+        },
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 703.1,
+          "wpm": null,
+          "start": 75094,
+          "end": 128694,
+          "clip_id": "freesound-347147-paddle-4000"
+        },
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 781.2,
+          "wpm": 22.1,
+          "start": 132042,
+          "end": 155882,
+          "clip_id": "dod-23735-hand-key-456000"
+        },
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 625.0,
+          "wpm": 22.0,
+          "start": 158089,
+          "end": 231129,
+          "clip_id": "freesound-165450-offair-402000"
+        },
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 703.1,
+          "wpm": null,
+          "start": 233114,
+          "end": 286714,
+          "clip_id": "freesound-347147-paddle-4000"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "PWR SUPPLY SEEMS STT E STOI SE GXYP PWR SUPPLY SEEMS STTS SOE SOS",
+          "handoffs": [
+            {
+              "prefix": "SOS",
+              "errors": 3,
+              "cold_errors": 2,
+              "cold_text": "SKTS STOI SOES"
+            },
+            {
+              "prefix": "GXY",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "GXYP"
+            },
+            {
+              "prefix": "PWR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PWR SUPPLY SEEMS"
+            },
+            {
+              "prefix": "SOS",
+              "errors": 2,
+              "cold_errors": 2,
+              "cold_text": "SKTS STOI SOES"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recorded-operators-original/02",
+      "rate": 8000,
+      "seconds": 29.8665,
+      "turns": [
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 703.1,
+          "wpm": null,
+          "start": 0,
+          "end": 53600,
+          "clip_id": "freesound-347147-paddle-4000"
+        },
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 781.2,
+          "wpm": 22.1,
+          "start": 55400,
+          "end": 79240,
+          "clip_id": "dod-23735-hand-key-456000"
+        },
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 625.0,
+          "wpm": 22.0,
+          "start": 82576,
+          "end": 155616,
+          "clip_id": "freesound-165450-offair-402000"
+        },
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 703.1,
+          "wpm": null,
+          "start": 158240,
+          "end": 211840,
+          "clip_id": "freesound-347147-paddle-4000"
+        },
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 781.2,
+          "wpm": 22.1,
+          "start": 215092,
+          "end": 238932,
+          "clip_id": "dod-23735-hand-key-456000"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "SKTS STOI SOES GXYP PWR SUPPLY SEEMS STTS SOI SOES NXYP",
+          "handoffs": [
+            {
+              "prefix": "GXY",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "GXYP"
+            },
+            {
+              "prefix": "PWR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PWR SUPPLY SEEMS"
+            },
+            {
+              "prefix": "SOS",
+              "errors": 2,
+              "cold_errors": 2,
+              "cold_text": "SKTS STOI SOES"
+            },
+            {
+              "prefix": "GXY",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "GXYP"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recorded-operators-shared-700-Hz/00",
+      "rate": 8000,
+      "seconds": 32.310625,
+      "turns": [
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 700.0,
+          "wpm": 22.1,
+          "start": 0,
+          "end": 23840,
+          "clip_id": "dod-23735-hand-key-456000"
+        },
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 700.0,
+          "wpm": 22.0,
+          "start": 27113,
+          "end": 100153,
+          "clip_id": "freesound-165450-offair-402000"
+        },
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 700.0,
+          "wpm": null,
+          "start": 103455,
+          "end": 157055,
+          "clip_id": "freesound-347147-paddle-4000"
+        },
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 700.0,
+          "wpm": 22.1,
+          "start": 159384,
+          "end": 183224,
+          "clip_id": "dod-23735-hand-key-456000"
+        },
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 700.0,
+          "wpm": 22.0,
+          "start": 185445,
+          "end": 258485,
+          "clip_id": "freesound-165450-offair-402000"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "GXYP PWR SUPPLY SEEMS STTS STOI SOEE NXYP PWR SUPPLY SEEMS",
+          "handoffs": [
+            {
+              "prefix": "PWR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PWR SUPPLY SEEMS"
+            },
+            {
+              "prefix": "SOS",
+              "errors": 2,
+              "cold_errors": 2,
+              "cold_text": "STTS STOI SOES"
+            },
+            {
+              "prefix": "GXY",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "GXYP"
+            },
+            {
+              "prefix": "PWR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PWR SUPPLY SEEMS"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recorded-operators-shared-700-Hz/01",
+      "rate": 8000,
+      "seconds": 35.822,
+      "turns": [
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 700.0,
+          "wpm": 22.0,
+          "start": 0,
+          "end": 73040,
+          "clip_id": "freesound-165450-offair-402000"
+        },
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 700.0,
+          "wpm": null,
+          "start": 76379,
+          "end": 129979,
+          "clip_id": "freesound-347147-paddle-4000"
+        },
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 700.0,
+          "wpm": 22.1,
+          "start": 131802,
+          "end": 155642,
+          "clip_id": "dod-23735-hand-key-456000"
+        },
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 700.0,
+          "wpm": 22.0,
+          "start": 158190,
+          "end": 231230,
+          "clip_id": "freesound-165450-offair-402000"
+        },
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 700.0,
+          "wpm": null,
+          "start": 232976,
+          "end": 286576,
+          "clip_id": "freesound-347147-paddle-4000"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "PWR SUPPLY SEEMS STT E STOI SOE NXYP PWR SUPPLY SEEMS STTS STOE SOES",
+          "handoffs": [
+            {
+              "prefix": "SOS",
+              "errors": 3,
+              "cold_errors": 2,
+              "cold_text": "STTS STOI SOES"
+            },
+            {
+              "prefix": "GXY",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "GXYP"
+            },
+            {
+              "prefix": "PWR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PWR SUPPLY SEEMS"
+            },
+            {
+              "prefix": "SOS",
+              "errors": 2,
+              "cold_errors": 2,
+              "cold_text": "STTS STOI SOES"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recorded-operators-shared-700-Hz/02",
+      "rate": 8000,
+      "seconds": 29.429625,
+      "turns": [
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 700.0,
+          "wpm": null,
+          "start": 0,
+          "end": 53600,
+          "clip_id": "freesound-347147-paddle-4000"
+        },
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 700.0,
+          "wpm": 22.1,
+          "start": 55717,
+          "end": 79557,
+          "clip_id": "dod-23735-hand-key-456000"
+        },
+        {
+          "source": "freesound-165450-offair-402000",
+          "text": "PWR SUPPLY SEEMS",
+          "pitch_hz": 700.0,
+          "wpm": 22.0,
+          "start": 81518,
+          "end": 154558,
+          "clip_id": "freesound-165450-offair-402000"
+        },
+        {
+          "source": "freesound-347147-paddle",
+          "text": "SOS SOS SOS",
+          "pitch_hz": 700.0,
+          "wpm": null,
+          "start": 156172,
+          "end": 209772,
+          "clip_id": "freesound-347147-paddle-4000"
+        },
+        {
+          "source": "dod-23735-hand-key",
+          "text": "GXYP",
+          "pitch_hz": 700.0,
+          "wpm": 22.1,
+          "start": 211597,
+          "end": 235437,
+          "clip_id": "dod-23735-hand-key-456000"
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "STTS STOI SOES NXYP PWR SUPPLY SEEMS STTS STOE SOES NXYP",
+          "handoffs": [
+            {
+              "prefix": "GXY",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "GXYP"
+            },
+            {
+              "prefix": "PWR",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "PWR SUPPLY SEEMS"
+            },
+            {
+              "prefix": "SOS",
+              "errors": 2,
+              "cold_errors": 2,
+              "cold_text": "STTS STOI SOES"
+            },
+            {
+              "prefix": "GXY",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "GXYP"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
