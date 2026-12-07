@@ -3952,7 +3952,7 @@
       {
         "arm": "context",
         "logged_final_step": 4500,
-        "median_logged_updates_per_second": null,
+        "median_logged_updates_per_second": 4.312154520623376,
         "validation": [],
         "log": "runs/continuous-field/trials/context/log.txt",
         "sha256": "19f19529bb7b275c69ed8c8842ecc88906a17610a92340795dfce181f3da0a2b"
@@ -3960,7 +3960,7 @@
       {
         "arm": "context-marks",
         "logged_final_step": 4500,
-        "median_logged_updates_per_second": null,
+        "median_logged_updates_per_second": 4.616677115365769,
         "validation": [],
         "log": "runs/continuous-field/trials/context-marks/log.txt",
         "sha256": "2f87a5f4e92f778b58a51dcb14b3c166ea4a25129cc6bbc662257d5ba784f8dc"
@@ -3968,7 +3968,7 @@
       {
         "arm": "crop",
         "logged_final_step": 4500,
-        "median_logged_updates_per_second": null,
+        "median_logged_updates_per_second": 3.063910667925463,
         "validation": [],
         "log": "runs/continuous-field/trials/crop/log.txt",
         "sha256": "46ac5ec9a99ace9c43193bf38bd9e34122f7c974ae40ebfd367394d9af4ce9c5"
@@ -3978,7 +3978,7 @@
       {
         "arm": "mixed",
         "logged_final_step": 4500,
-        "median_logged_updates_per_second": null,
+        "median_logged_updates_per_second": 3.92572760670361,
         "validation": [],
         "log": "runs/greedy-risk/trials/mixed/log.txt",
         "sha256": "3579ac69935ead25c172e2f3c73799de175eb91991073c12e512fc293f75d466"
@@ -3986,7 +3986,7 @@
       {
         "arm": "risk",
         "logged_final_step": 4500,
-        "median_logged_updates_per_second": null,
+        "median_logged_updates_per_second": 4.81279041049908,
         "validation": [],
         "log": "runs/greedy-risk/trials/risk/log.txt",
         "sha256": "d5e3fc1a83e266652f15c9f26af83022bdc5389788c0578b0c60abaa969bf1ab"
@@ -3994,7 +3994,7 @@
       {
         "arm": "spacing",
         "logged_final_step": 4500,
-        "median_logged_updates_per_second": null,
+        "median_logged_updates_per_second": 5.31484385949475,
         "validation": [],
         "log": "runs/greedy-risk/trials/spacing/log.txt",
         "sha256": "43374703b496ee2a4e672af42ce036ab313aaea81844671dd0e6917bd1b1bbed"

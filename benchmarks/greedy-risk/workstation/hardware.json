@@ -1,0 +1,18 @@
+{
+  "manufacturer": "CORSAIR",
+  "model": "CORSAIR AI WORKSTATION 300",
+  "operating_system": "Microsoft Windows 11 Home",
+  "operating_system_version": "10.0.26300",
+  "architecture": "AMD64",
+  "processor": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "physical_cores": 16,
+  "logical_processors": 32,
+  "l3_cache_kib": 65536,
+  "installed_memory_bytes": 137438953472,
+  "windows_visible_memory_bytes": 68340748288,
+  "configured_memory_mt_s": 8000,
+  "power_scheme": "Balanced",
+  "deployment_device": "CPU",
+  "training_device": "AMD Radeon 8060S under WSL, ROCm",
+  "measurement_sources": ["Win32_ComputerSystem", "Win32_Processor", "Win32_OperatingSystem", "Win32_PhysicalMemory", "powercfg /GETACTIVESCHEME"]
+}

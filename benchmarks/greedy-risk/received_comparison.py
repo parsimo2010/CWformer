@@ -1,0 +1,124 @@
+"""Compare the frozen receiver with released greedy v3 on the registered off-air pool."""
+
+import argparse
+import json
+import math
+from collections import Counter
+from itertools import combinations_with_replacement
+from pathlib import Path
+
+from received_pool import read, reference, sha
+
+
+def original_intervals(sessions):
+    # Count each ordered bootstrap draw exactly. Grouping by the repeated source
+    # indices keeps the eight-session calculation small without Monte Carlo error.
+    rows = list(sessions.values())
+    n = len(rows)
+    weighted = []
+    for draw in combinations_with_replacement(range(n), n):
+        chars, previous, selected = [
+            sum(rows[i][k] for i in draw) for k in ("characters", "v3_edits", "edits")
+        ]
+        if chars == 0:
+            continue
+        count = math.factorial(n) // math.prod(
+            math.factorial(v) for v in Counter(draw).values()
+        )
+        weighted.append(
+            (100 * selected / chars, 100 * (selected - previous) / chars, count)
+        )
+    total = sum(r[2] for r in weighted)
+
+    def interval(column):
+        ordered = sorted(weighted, key=lambda r: r[column])
+        bounds = []
+        for probability in (0.025, 0.975):
+            mass = 0
+            for r in ordered:
+                mass += r[2]
+                if mass >= probability * total:
+                    bounds.append(r[column])
+                    break
+        return bounds
+
+    return dict(
+        selected_cer_percent_95=interval(0),
+        paired_delta_percentage_points_95=interval(1),
+        nonempty_draws=total,
+        all_draws=n**n,
+    )
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, default=Path("runs/greedy-risk/final"))
+    p.add_argument("--out", type=Path, required=True)
+    args = p.parse_args()
+    registered = Path(__file__).with_name("received-pool.json")
+    pool = read(registered)
+    if pool != reference():
+        raise ValueError("The received-only membership changed")
+    sessions, cases = {}, Counter()
+    for stem, directory in (
+        ("confirmation", "conversation-released-comparison"),
+        ("replication", "released-comparison"),
+    ):
+        ids = {r["id"] for r in pool["cases"] if r["corpus"] == stem}
+        lock = args.root / "frozen" / (stem + "-lock.json")
+        old = args.root / directory
+        comparison = read(old / "comparison.json")
+        if comparison["selected_lock"] != sha(lock) or read(lock)[
+            "received_pool_sha256"
+        ] != sha(registered):
+            raise ValueError("Paired results came from a different registered receiver")
+        mode = stem + "-unpaced.jsonl"
+        with (old / mode).open(encoding="utf8") as f, (args.root / mode).open(
+            encoding="utf8"
+        ) as g:
+            for previous, selected in zip(
+                map(json.loads, f), map(json.loads, g), strict=True
+            ):
+                for k in ("id", "source", "expected", "characters", "input_frames"):
+                    if previous[k] != selected[k]:
+                        raise ValueError(
+                            "The two receivers had different inputs or references"
+                        )
+                if selected["id"] not in ids:
+                    continue
+                ids.remove(selected["id"])
+                sessions.setdefault(selected["source"], Counter()).update(
+                    cases=1,
+                    characters=selected["characters"],
+                    v3_edits=previous["edits"],
+                    edits=selected["edits"],
+                )
+                change = selected["edits"] - previous["edits"]
+                outcome = (
+                    "equal" if change == 0 else ("fewer" if change < 0 else "more")
+                )
+                cases[outcome] += 1
+        if ids:
+            raise ValueError("Missing received-only passages")
+    totals = sum(sessions.values(), Counter())
+    fast = read(args.root / "received-results.json")["unpaced"]
+    if (totals["edits"], totals["characters"], totals["cases"]) != (
+        fast["edits"],
+        fast["characters"],
+        fast["cases"],
+    ):
+        raise ValueError(
+            "Paired statistics disagree with the official received-only score"
+        )
+    result = dict(
+        received_pool=sha(registered),
+        totals=totals,
+        paired_cases=cases,
+        sessions=sessions,
+        exact_session_bootstrap=original_intervals(sessions),
+    )
+    args.out.write_bytes((json.dumps(result, indent=2) + "\n").encode())
+
+
+if __name__ == "__main__":
+    main()

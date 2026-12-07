@@ -17,7 +17,11 @@ def scan(log):
     if not steps:
         raise ValueError(f"No optimizer records in {log}")
     valid = [dict(step=r["step"], **r["valid"]) for r in rows if "valid" in r]
-    rates = [r["steps_per_s"] for r in rows if r.get("steps_per_s", 0) > 0]
+    rates = [
+        rate
+        for r in rows
+        if (rate := r.get("steps_per_s", r.get("steps_per_second", 0))) > 0
+    ]
     return dict(
         arm=log.parent.name,
         logged_final_step=steps[-1],
@@ -47,9 +51,16 @@ def main():
             studies[study] = [scan(log) for log in logs]
             for log in logs:
                 bundle.write(log, log.as_posix())
-    updates = {name: sum(r["logged_final_step"] for r in runs) for name, runs in studies.items()}
-    report = dict(runs=sum(map(len, studies.values())), updates=sum(updates.values()),
-                  updates_by_study=updates, studies=studies)
+    updates = {
+        name: sum(r["logged_final_step"] for r in runs)
+        for name, runs in studies.items()
+    }
+    report = dict(
+        runs=sum(map(len, studies.values())),
+        updates=sum(updates.values()),
+        updates_by_study=updates,
+        studies=studies,
+    )
     args.out.write_bytes((json.dumps(report, indent=2) + "\n").encode())
     print(report["runs"], report["updates"], updates)
 
