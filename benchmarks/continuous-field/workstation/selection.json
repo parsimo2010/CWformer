@@ -1,0 +1,1223 @@
+{
+  "partial": false,
+  "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "candidates": [
+    {
+      "path": "runs/receiver-views/trials/receiver-wide/best.pt",
+      "sha256": "d8f2042d8eaeb9d97371f720b26e44ef27f21bf915b1e70099c8ff65c6e14d28",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 206,
+          "characters": 4537,
+          "symbol_edits": 112,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.04540445228124311,
+          "ser": 0.030973451327433628,
+          "cache": "968fd4991e1ffcb136fc4785e4e4e2e74293464578ac11df1fd2dfc351f8b897.json"
+        },
+        "stress": {
+          "edits": 351,
+          "characters": 1689,
+          "symbol_edits": 286,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.20781527531083482,
+          "ser": 0.2037037037037037,
+          "cache": "7c01f1591b28e16f408885e5dd8d711d291138bbdf718fc0f2a095836486d29d.json"
+        },
+        "rf": {
+          "edits": 589,
+          "characters": 4368,
+          "symbol_edits": 444,
+          "symbols": 3600,
+          "exact": 536,
+          "clips": 768,
+          "cer": 0.13484432234432234,
+          "ser": 0.12333333333333334,
+          "cache": "842a8c5fede76fec67e734e49ee3e58335219927792d0cbf33cb0a28c12cef80.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "5b95fbdf1abc697e3cf55ffbdcb5f870baf3ea1fccfeb4338c7b94b1f09feec3.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 226,
+          "characters": 1645,
+          "cer": 0.13738601823708207,
+          "cache": "85a372adbd8ffcb6261ebddc4d408bf347ea1514a994f6e88677eaea86c5fdd5.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 119,
+          "characters": 2565,
+          "cer": 0.04639376218323587,
+          "cache": "2f170c63c5b75789b310446c3aad43d0af0243962948d3d1d9c8cb5cd7683d49.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 113,
+          "characters": 522,
+          "cer": 0.2164750957854406,
+          "cache": "3a377677a0bce430ebf5773a274b9b11cd587f5db0bfdc4137ee70c492be039f.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 101,
+          "characters": 490,
+          "cer": 0.20612244897959184,
+          "cache": "5f00a515cf8a62851151b2b0dd475ed0067359b0861a98a51c0f7c8e8fafacb3.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 41,
+          "characters": 352,
+          "cer": 0.11647727272727272,
+          "cache": "267e88863b1079368fbd73a7467d4b20e85d4800e82a11c87ee35f68dd5483ec.json"
+        }
+      },
+      "objective": 0.0968665141433198,
+      "cross_station_objective": 0.12078823047174397,
+      "step": 0,
+      "continuous_objective": 0.1321967859485245
+    },
+    {
+      "path": "runs/v3-publication/cwformer-field-v3-single.pt",
+      "sha256": "22573152ef644ec95bc0633c6accc4a6f0a9a48fb1b4855aeafc56365bbccef5",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738325,
+      "development": {
+        "natural": {
+          "edits": 224,
+          "characters": 4537,
+          "symbol_edits": 122,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.049371831606788624,
+          "ser": 0.03373893805309734,
+          "cache": "2bf83c7b22de4e479e925d28226d1279740eb3a0da7db85b1c5ced039e28a196.json"
+        },
+        "stress": {
+          "edits": 366,
+          "characters": 1689,
+          "symbol_edits": 300,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.216696269982238,
+          "ser": 0.21367521367521367,
+          "cache": "ac3cbd56200bfa316c6295585c125745d48d1ebef72c489cd046451fc4823363.json"
+        },
+        "rf": {
+          "edits": 2140,
+          "characters": 4368,
+          "symbol_edits": 1753,
+          "symbols": 3600,
+          "exact": 294,
+          "clips": 768,
+          "cer": 0.4899267399267399,
+          "ser": 0.48694444444444446,
+          "cache": "fcbf25f8d6a82f17fd9d957364671f2088132d2d104b7511598ee1eaa86f2a90.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 28,
+          "characters": 361,
+          "cer": 0.07756232686980609,
+          "cache": "7d262371902434378cbbb800ace35085cabf8a9d701e5ef0d8d7ca8c37fbce1d.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 262,
+          "characters": 1645,
+          "cer": 0.15927051671732523,
+          "cache": "10870fbbe9367bbce7a8a4ddfeb975efe927c4e22895e6b57c7509423186460b.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 122,
+          "characters": 2565,
+          "cer": 0.047563352826510724,
+          "cache": "95fc89bb56208559ce4673e5cece26d67e843e79c7368598c4be4b761b220d00.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 114,
+          "characters": 522,
+          "cer": 0.21839080459770116,
+          "cache": "848c2ffbf474f6db25a1f06a484bbaced60982a116e1c0753bbf885a62bb2abf.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 104,
+          "characters": 490,
+          "cer": 0.21224489795918366,
+          "cache": "0ea7d3a8d6359f078b6be85cfddd377cd7638ec1b18db1fb69db5eae281ecbe4.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 41,
+          "characters": 352,
+          "cer": 0.11647727272727272,
+          "cache": "166a616666cc674f936c6d82e1c5b3530f7dada2a84311c4b2b28b22023cc166.json"
+        }
+      },
+      "objective": 0.155733990609535,
+      "cross_station_objective": 0.16826535340716825,
+      "step": 0,
+      "continuous_objective": 0.17236669113384484
+    },
+    {
+      "path": "runs/receiver-views/trials/contest-reception/final-ema.pt",
+      "sha256": "f1fb02cd94a6c3d57aaa19c3f9b258e905afdb82b996a9a24914eb5b9a9a88b6",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 194,
+          "characters": 4537,
+          "symbol_edits": 106,
+          "symbols": 3616,
+          "exact": 284,
+          "clips": 362,
+          "cer": 0.042759532730879436,
+          "ser": 0.0293141592920354,
+          "cache": "83bec172e1e39e43d824009ea352ac37c2fec916db4439fb9c0b1a764075a8a9.json"
+        },
+        "stress": {
+          "edits": 376,
+          "characters": 1689,
+          "symbol_edits": 297,
+          "symbols": 1404,
+          "exact": 62,
+          "clips": 192,
+          "cer": 0.22261693309650682,
+          "ser": 0.21153846153846154,
+          "cache": "746dd6782f2ad414301d2c00c7f5f23356cb27728dd1fe354a7f93fd9df22ca0.json"
+        },
+        "rf": {
+          "edits": 542,
+          "characters": 4368,
+          "symbol_edits": 419,
+          "symbols": 3600,
+          "exact": 544,
+          "clips": 768,
+          "cer": 0.12408424908424909,
+          "ser": 0.11638888888888889,
+          "cache": "887d8d80a29f264146a03467b76884d76806b35966a93d73fc53af92a798ea39.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 22,
+          "characters": 361,
+          "cer": 0.060941828254847646,
+          "cache": "b161252d8390d4dc626e2d1ec798331c1e6d5927d47861df598783bf183af477.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 221,
+          "characters": 1645,
+          "cer": 0.13434650455927052,
+          "cache": "900fe3c83ef3598c4948ad730e65eb20454c914d531c1dc6466aee5031bdf573.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 108,
+          "characters": 2565,
+          "cer": 0.042105263157894736,
+          "cache": "8efe1a252687ecb69212413da119724b10ba19846002bfb580235da10eb15804.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 34,
+          "characters": 522,
+          "cer": 0.06513409961685823,
+          "cache": "8b498e66ee489c9257e4a998a535e87efb40f7a01c5e5cb69b0a3c3c1b6329a1.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 122,
+          "characters": 490,
+          "cer": 0.24897959183673468,
+          "cache": "e20ab9f177ecfdf13b08bd483d1b6778c494f8613e613a0edb0ab016bfc3e488.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 33,
+          "characters": 352,
+          "cer": 0.09375,
+          "cache": "f08e57582be852202d7bc596e2a44b158ebe8386e252bae8f95d040229e22f30.json"
+        }
+      },
+      "objective": 0.09638547014597909,
+      "cross_station_objective": 0.09013519604015494,
+      "step": 0,
+      "continuous_objective": 0.11120519790170341
+    },
+    {
+      "path": "runs/continuous-field/trials/crop/ema-1500.pt",
+      "sha256": "dcd42de33fe7915ac5f0403f42a5c4f3d193f86ffc89af547c1bb72170ec93fb",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 209,
+          "characters": 4537,
+          "symbol_edits": 109,
+          "symbols": 3616,
+          "exact": 286,
+          "clips": 362,
+          "cer": 0.046065682168834034,
+          "ser": 0.03014380530973451,
+          "cache": "91fa43c37412e0dcf8c7f0c5d8a7c37d437ea39a38952afafb581d0ca5076e26.json"
+        },
+        "stress": {
+          "edits": 355,
+          "characters": 1689,
+          "symbol_edits": 285,
+          "symbols": 1404,
+          "exact": 66,
+          "clips": 192,
+          "cer": 0.21018354055654234,
+          "ser": 0.202991452991453,
+          "cache": "6f3c73cb5fbff06e6121bfb6c5f26df2436b5b39ddce86d300b6b81afbe8b40d.json"
+        },
+        "rf": {
+          "edits": 603,
+          "characters": 4368,
+          "symbol_edits": 485,
+          "symbols": 3600,
+          "exact": 543,
+          "clips": 768,
+          "cer": 0.13804945054945056,
+          "ser": 0.13472222222222222,
+          "cache": "ed4fdb95c55fcd003c2d5658d479f37e727422b1acf3f8b477ca66af83f7ee5f.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 24,
+          "characters": 361,
+          "cer": 0.0664819944598338,
+          "cache": "fcf00c5e5febb733842e1ebeb0dc22097f42d8a6bc47eeaa79a08129826360b4.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 207,
+          "characters": 1645,
+          "cer": 0.12583586626139817,
+          "cache": "ae4c88cc6893a01c90a290274a78e9de3564f9959387c076c66f51cb10659976.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 116,
+          "characters": 2565,
+          "cer": 0.045224171539961014,
+          "cache": "8a355e19437c97bbe0473dce995b11043b98ec31c1049b52a03b2e978dc62eb1.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 42,
+          "characters": 522,
+          "cer": 0.08045977011494253,
+          "cache": "a314bc3bee2c3728552cc18e51d072d6876e320ffe05ecdf2d8191ed5c76b95e.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 101,
+          "characters": 490,
+          "cer": 0.20612244897959184,
+          "cache": "293e7cc026f92d43c82495ffd3775b351bf90245de5bc918ee40fb924192ca66.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 38,
+          "characters": 352,
+          "cer": 0.10795454545454546,
+          "cache": "15f367ef239534e8dadb418815ce3c5d83745f7333d13de03d5ac699b3c6130b.json"
+        }
+      },
+      "objective": 0.0976540683912027,
+      "cross_station_objective": 0.09421520873595067,
+      "step": 1500,
+      "continuous_objective": 0.11049781230941827
+    },
+    {
+      "path": "runs/continuous-field/trials/crop/ema-3000.pt",
+      "sha256": "88c5c1d3adc1aebdc93b74c42492013a59d0b25baccee2b4c4332c3e59117d27",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 212,
+          "characters": 4537,
+          "symbol_edits": 109,
+          "symbols": 3616,
+          "exact": 291,
+          "clips": 362,
+          "cer": 0.04672691205642495,
+          "ser": 0.03014380530973451,
+          "cache": "6e0a2fdf5b57a80b27510861098853f95f4e6e310e6cb1a687a9da6c9fc031c3.json"
+        },
+        "stress": {
+          "edits": 347,
+          "characters": 1689,
+          "symbol_edits": 283,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.2054470100651273,
+          "ser": 0.20156695156695156,
+          "cache": "df11c1527e8cc4f08b7d929ec7705ed9bc8d74aef204efbd090c6b4c0b5c73d1.json"
+        },
+        "rf": {
+          "edits": 612,
+          "characters": 4368,
+          "symbol_edits": 488,
+          "symbols": 3600,
+          "exact": 539,
+          "clips": 768,
+          "cer": 0.1401098901098901,
+          "ser": 0.13555555555555557,
+          "cache": "008bd463da878592112212c7ac7c96977738462b4fbcd0aad1596231fcb462a6.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 26,
+          "characters": 361,
+          "cer": 0.07202216066481995,
+          "cache": "1470f140f072ae0e5cfc4eafef20105682aeaf05465f7c2cd92439b898f362be.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 234,
+          "characters": 1645,
+          "cer": 0.14224924012158055,
+          "cache": "9944db8010ee046afaa62edf500755b5db7197a7b1bf982b97996d4a2e26520d.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 131,
+          "characters": 2565,
+          "cer": 0.05107212475633528,
+          "cache": "1d019b350e484a3c5f627fd72c5143d06a872f647ad504a8b0953609c66aa2fe.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 40,
+          "characters": 522,
+          "cer": 0.07662835249042145,
+          "cache": "8d3377fa8ed5b6bf35fd5443fad81421a47b4ad1eae35080f7147dd1c8dc9cf9.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 102,
+          "characters": 490,
+          "cer": 0.20816326530612245,
+          "cache": "d327da84e83651a6de3a24419e6b7b14880e26cc40d74eb8e0d05dd540ab8f68.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 39,
+          "characters": 352,
+          "cer": 0.11079545454545454,
+          "cache": "ca0dd7e5002be369e87764e865a4679a8d6478676583648dc7ccf58f3cbf1efe.json"
+        }
+      },
+      "objective": 0.09873651783485825,
+      "cross_station_objective": 0.0943148847659709,
+      "step": 3000,
+      "continuous_objective": 0.11210061325246201
+    },
+    {
+      "path": "runs/continuous-field/trials/crop/ema-4500.pt",
+      "sha256": "8b8aba3be0c30131b81c37b2aa8656db4250a8045bcac7660c5be7c8883d7957",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 210,
+          "characters": 4537,
+          "symbol_edits": 115,
+          "symbols": 3616,
+          "exact": 287,
+          "clips": 362,
+          "cer": 0.04628609213136434,
+          "ser": 0.031803097345132744,
+          "cache": "e4ec201bd0d32170dd3f56c1e2edd2d70159a9b702f24a34d0f00632617d0082.json"
+        },
+        "stress": {
+          "edits": 349,
+          "characters": 1689,
+          "symbol_edits": 281,
+          "symbols": 1404,
+          "exact": 72,
+          "clips": 192,
+          "cer": 0.20663114268798105,
+          "ser": 0.20014245014245013,
+          "cache": "b6a337a88039605729f467ced57b5ad1bc597aff3ee359e591e47cc67a780582.json"
+        },
+        "rf": {
+          "edits": 601,
+          "characters": 4368,
+          "symbol_edits": 488,
+          "symbols": 3600,
+          "exact": 540,
+          "clips": 768,
+          "cer": 0.1375915750915751,
+          "ser": 0.13555555555555557,
+          "cache": "fdab4a12b98cb7d27c41abd423dfa7cbec6ed25a0d479db1c9ed501c07a60535.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 27,
+          "characters": 361,
+          "cer": 0.07479224376731301,
+          "cache": "17bce832df3c5ac3dbd99075947bb74fb30e16563faa75c118538bbf4320c995.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 237,
+          "characters": 1645,
+          "cer": 0.14407294832826747,
+          "cache": "8cf90dfdd88817bdc0f9b23318c8999a3db6b49f37fd1c4447f40871d8b21b2e.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 116,
+          "characters": 2565,
+          "cer": 0.045224171539961014,
+          "cache": "a15dcdf595a8d95aec07b4541af3568a93d6acc01174f904a0a4aa742553cc77.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 42,
+          "characters": 522,
+          "cer": 0.08045977011494253,
+          "cache": "3fde2548bdcfa7fb05c56b860d40fdf93769a09b44bace0c82ac6c22a329914c.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 98,
+          "characters": 490,
+          "cer": 0.2,
+          "cache": "029c4c85186925f1bc098b0ed52bc4ed7a4b00e2c2dd2b6560997e8c9b0a1c43.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 37,
+          "characters": 352,
+          "cer": 0.10511363636363637,
+          "cache": "d2309eb7924ae09bbdf5f38d0c1dd01dd3a2f1f72abc94cb42443ae7467da2e7.json"
+        }
+      },
+      "objective": 0.09831247904879171,
+      "cross_station_objective": 0.09474193726202189,
+      "step": 4500,
+      "continuous_objective": 0.11039924886360977
+    },
+    {
+      "path": "runs/continuous-field/trials/context/ema-1500.pt",
+      "sha256": "3e44087acfc80594d1faaeffbd18ce461ac3d094841aa080bc1999acb8bb1f73",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 249,
+          "characters": 4537,
+          "symbol_edits": 126,
+          "symbols": 3616,
+          "exact": 278,
+          "clips": 362,
+          "cer": 0.05488208067004629,
+          "ser": 0.03484513274336283,
+          "cache": "8a54f8fedb33926a9419c161d9f2ceca0e97f3685c6cce3af5106be07e819e4a.json"
+        },
+        "stress": {
+          "edits": 374,
+          "characters": 1689,
+          "symbol_edits": 307,
+          "symbols": 1404,
+          "exact": 67,
+          "clips": 192,
+          "cer": 0.22143280047365305,
+          "ser": 0.21866096866096865,
+          "cache": "5bae4a299e9e3a257a5069b5bf5c8fcd7344f2c5698cdf8d878962bf07b8df8c.json"
+        },
+        "rf": {
+          "edits": 679,
+          "characters": 4368,
+          "symbol_edits": 516,
+          "symbols": 3600,
+          "exact": 518,
+          "clips": 768,
+          "cer": 0.15544871794871795,
+          "ser": 0.14333333333333334,
+          "cache": "5330250d5773eb66a037cc16e0ea7504ab01adc1b4def2649e519a64e3ea41fb.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 24,
+          "characters": 361,
+          "cer": 0.0664819944598338,
+          "cache": "9fb84588a49c33df0c57b08b0696d0f7dfec238d9abfedcd67e499250f74d853.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 186,
+          "characters": 1645,
+          "cer": 0.11306990881458967,
+          "cache": "29d5a0a566287c241d5825a14f82840fac29c65beaf384ad2ae4f5dde376c576.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 109,
+          "characters": 2565,
+          "cer": 0.04249512670565302,
+          "cache": "2cde291f5bc3826a7de972fc6eeb5c36ca76e66f523d01eea5d37518ad140b19.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 51,
+          "characters": 522,
+          "cer": 0.09770114942528736,
+          "cache": "264ee604648c4875d8c02b1033fac12a069457267124923ac6599d91f44f6d5a.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 97,
+          "characters": 490,
+          "cer": 0.19795918367346937,
+          "cache": "c192b1dfcf98f682035d314aef4813439bf2940fddcbf978daff59b3aafc16e9.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 36,
+          "characters": 352,
+          "cer": 0.10227272727272728,
+          "cache": "c74b721bc1ff589582917afa8e5fe190bf29bf8b497b3affceb50b27902a1757.json"
+        }
+      },
+      "objective": 0.10614725962106528,
+      "cross_station_objective": 0.1044580375819097,
+      "step": 1500,
+      "continuous_objective": 0.11526021095583458
+    },
+    {
+      "path": "runs/continuous-field/trials/context/ema-3000.pt",
+      "sha256": "fba84e8ba9ac819656c0dab9e2cd080f418342a7dd78328e52dca02c59a9ca47",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 214,
+          "characters": 4537,
+          "symbol_edits": 116,
+          "symbols": 3616,
+          "exact": 286,
+          "clips": 362,
+          "cer": 0.047167731981485564,
+          "ser": 0.032079646017699116,
+          "cache": "2dc95dfee6eb94edc68e7805af928fbb9577138ce8ace7a0ad3c3e52b8c4d64f.json"
+        },
+        "stress": {
+          "edits": 350,
+          "characters": 1689,
+          "symbol_edits": 296,
+          "symbols": 1404,
+          "exact": 70,
+          "clips": 192,
+          "cer": 0.20722320899940794,
+          "ser": 0.21082621082621084,
+          "cache": "def773b526d3aba9e7c6865c076d065f811cf6be4ef750a88ed03a91d67c2dad.json"
+        },
+        "rf": {
+          "edits": 656,
+          "characters": 4368,
+          "symbol_edits": 519,
+          "symbols": 3600,
+          "exact": 526,
+          "clips": 768,
+          "cer": 0.15018315018315018,
+          "ser": 0.14416666666666667,
+          "cache": "ed73a8ee4004c40cf606786f2667995deb417d1ff88e6320ee16623d33f38d65.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "a940bb8c911ffa777430141aa54d64b2bcdc54a58be58cde8c0242a3e3236bc4.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 186,
+          "characters": 1645,
+          "cer": 0.11306990881458967,
+          "cache": "3a590eb4498ed7ee223795e55f3e02959202c53f4f79fac9d9741f6faeece1fa.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 108,
+          "characters": 2565,
+          "cer": 0.042105263157894736,
+          "cache": "02452b8daaa3c98a1b11f0b3aa44619105fc52e5226f22b7328cc321b541eec8.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 45,
+          "characters": 522,
+          "cer": 0.08620689655172414,
+          "cache": "9807be73c55e19e660a9ed44fb1ba2ccf7dacf897488fca23e70e1def7726fe0.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 100,
+          "characters": 490,
+          "cer": 0.20408163265306123,
+          "cache": "846bfc47560fccaa962c365d24ea57e22a3aa973d5c08814c6a169a94e51e9fc.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 36,
+          "characters": 352,
+          "cer": 0.10227272727272728,
+          "cache": "b1dc7374e754b27c089df9b617a9f7ab3bd5afaabbe8153bfc4017ea87ba79d5.json"
+        }
+      },
+      "objective": 0.09850033448458816,
+      "cross_station_objective": 0.09604164689801536,
+      "step": 3000,
+      "continuous_objective": 0.11039603628504573
+    },
+    {
+      "path": "runs/continuous-field/trials/context/ema-4500.pt",
+      "sha256": "9beb158cb4575a5ccccca76ffbbccdb90e07c3058877ad1129666941d4eb870d",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 214,
+          "characters": 4537,
+          "symbol_edits": 113,
+          "symbols": 3616,
+          "exact": 289,
+          "clips": 362,
+          "cer": 0.047167731981485564,
+          "ser": 0.03125,
+          "cache": "425a84342efaae955288d818530e313db77647ce637795111659374c5cd028ac.json"
+        },
+        "stress": {
+          "edits": 338,
+          "characters": 1689,
+          "symbol_edits": 287,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.20011841326228538,
+          "ser": 0.20441595441595442,
+          "cache": "00a49ed738ad5cc4ce93b60773c77ff7c363e63eb8c03646f17e91f1956a59a5.json"
+        },
+        "rf": {
+          "edits": 649,
+          "characters": 4368,
+          "symbol_edits": 509,
+          "symbols": 3600,
+          "exact": 528,
+          "clips": 768,
+          "cer": 0.14858058608058608,
+          "ser": 0.1413888888888889,
+          "cache": "709d8adcd307825137cd2faa798cf5f4c0cc0f018ea8b2c00a9cb03ec7616c18.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 21,
+          "characters": 361,
+          "cer": 0.05817174515235457,
+          "cache": "336c92668c1437787a522c4b80b1cab7e204cb5ad5bd4fdd895db477b08dc133.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 177,
+          "characters": 1645,
+          "cer": 0.10759878419452888,
+          "cache": "7ce9bf0f671c85c014ed89e6f69a56cc461d7b6c7d6bd1b56711eb2e4e84df45.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 112,
+          "characters": 2565,
+          "cer": 0.04366471734892788,
+          "cache": "c7d290bb3aa27d2ca24f60e2226a8ecb6293fb6ce62cebb5c3be3de621710eae.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 47,
+          "characters": 522,
+          "cer": 0.09003831417624521,
+          "cache": "9c8c2e28c551029a2b272d84ca6a30aa8ecdcc7b9b375324e1f8f47435d9c36d.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 97,
+          "characters": 490,
+          "cer": 0.19795918367346937,
+          "cache": "9a4c4587ce13e392d2536b96db6bb5dad02c4fbd17280e2f6c82141550816371.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 39,
+          "characters": 352,
+          "cer": 0.11079545454545454,
+          "cache": "b214b01a541eae015cfee4bf048be01a1e242099038af6a22c59395fc2f9e2a9.json"
+        }
+      },
+      "objective": 0.09636639889007835,
+      "cross_station_objective": 0.09510078194731172,
+      "step": 4500,
+      "continuous_objective": 0.11010667244922007
+    },
+    {
+      "path": "runs/continuous-field/trials/context-marks/ema-1500.pt",
+      "sha256": "8592bc45f01e243ec408fe72dfbb92d2339243c63e24aeb0802afe38b3fd3510",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 226,
+          "characters": 4537,
+          "symbol_edits": 112,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.04981265153184924,
+          "ser": 0.030973451327433628,
+          "cache": "a6c3f8b686e0b2159e21cf25dbe15a00a8f1d05abf873936fccc88b6811e305c.json"
+        },
+        "stress": {
+          "edits": 355,
+          "characters": 1689,
+          "symbol_edits": 293,
+          "symbols": 1404,
+          "exact": 68,
+          "clips": 192,
+          "cer": 0.21018354055654234,
+          "ser": 0.20868945868945868,
+          "cache": "fe9f828c6e8d7a0ba5a3330b1f3a994b73ae8381fc1cc07f468e7963c2540193.json"
+        },
+        "rf": {
+          "edits": 657,
+          "characters": 4368,
+          "symbol_edits": 513,
+          "symbols": 3600,
+          "exact": 529,
+          "clips": 768,
+          "cer": 0.1504120879120879,
+          "ser": 0.1425,
+          "cache": "3eb540709d1d5d4040b9c510f0d8af9795ca8eed762d14f1f5065e8404ca8c3b.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 24,
+          "characters": 361,
+          "cer": 0.0664819944598338,
+          "cache": "a8fed7ef935e61b401c5ecffb46bbefae190dbafc82394cbf65d2d9ea702d69a.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 185,
+          "characters": 1645,
+          "cer": 0.11246200607902736,
+          "cache": "56fe30b79a19869b644db9ccf70cb236aa2a14de9f41af2132cc912a2deef294.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 102,
+          "characters": 2565,
+          "cer": 0.03976608187134503,
+          "cache": "43bcd5ea4ac0247d672ae4a92207b42d53571b7c5f3f6e10e50509503c54c2e2.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 51,
+          "characters": 522,
+          "cer": 0.09770114942528736,
+          "cache": "8447936278464488945c31a14ff6cc856af4ca542c0ba84ddb966f9cc3b0ea58.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 99,
+          "characters": 490,
+          "cer": 0.20204081632653062,
+          "cache": "680c95e90a64b7a958e13dc839c66de70ab59ae5c45a891ca551e30dffdb5613.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 35,
+          "characters": 352,
+          "cer": 0.09943181818181818,
+          "cache": "3d1e9e55aff79749704ae8cc691859b0b4a50ce097f811de58eb919aa5e9098d.json"
+        }
+      },
+      "objective": 0.10044035118455659,
+      "cross_station_objective": 0.09989251083270276,
+      "step": 1500,
+      "continuous_objective": 0.11226908405343998
+    },
+    {
+      "path": "runs/continuous-field/trials/context-marks/ema-3000.pt",
+      "sha256": "695064f84aaf467ad87ec4a573572e40e3e9aabe6e6710bbca6e85f9891411f0",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 220,
+          "characters": 4537,
+          "symbol_edits": 116,
+          "symbols": 3616,
+          "exact": 284,
+          "clips": 362,
+          "cer": 0.048490191756667404,
+          "ser": 0.032079646017699116,
+          "cache": "ed98d1b7a0e14481d4ae042c226e380027ec4f24a96f4f8e15fc829b5e9aefd1.json"
+        },
+        "stress": {
+          "edits": 359,
+          "characters": 1689,
+          "symbol_edits": 295,
+          "symbols": 1404,
+          "exact": 66,
+          "clips": 192,
+          "cer": 0.21255180580224986,
+          "ser": 0.2101139601139601,
+          "cache": "1053883c75cf5ad462dbc88359899e5988320de4e4b840b41aa0e491add0c841.json"
+        },
+        "rf": {
+          "edits": 671,
+          "characters": 4368,
+          "symbol_edits": 518,
+          "symbols": 3600,
+          "exact": 525,
+          "clips": 768,
+          "cer": 0.15361721611721613,
+          "ser": 0.1438888888888889,
+          "cache": "3239c14a9c5be6c1cb10ab882bf9eb0c065d2e0bf773cda2ec8eaff3b675539f.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 24,
+          "characters": 361,
+          "cer": 0.0664819944598338,
+          "cache": "66830b3cccba940fe8170646de021b4a8179ab45e5638d42002706bc67603599.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 185,
+          "characters": 1645,
+          "cer": 0.11246200607902736,
+          "cache": "a83d652badfdae84ca9ff737c3db5c941cc383e3235db2fba8569aded7a4e526.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 96,
+          "characters": 2565,
+          "cer": 0.03742690058479532,
+          "cache": "b80b8d76d6f1a58f32c45a7150a6685047ec35d61ac6c090de28e4891c0b51bc.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 44,
+          "characters": 522,
+          "cer": 0.0842911877394636,
+          "cache": "4664790254121d482de66c88d9efa694a8f26ec20aba2fe69a3150af40d2283a.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 104,
+          "characters": 490,
+          "cer": 0.21224489795918366,
+          "cache": "db258c25073f49c5e40b56aa4acac3763ccb02eee9d6074d9c53255e610a574c.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 35,
+          "characters": 352,
+          "cer": 0.09943181818181818,
+          "cache": "9c2bc9a2fc77aea7800e710b73c0b6b17fb221adf5b2365289c74b3751d2291f.json"
+        }
+      },
+      "objective": 0.10061658451254891,
+      "cross_station_objective": 0.09735150515793187,
+      "step": 3000,
+      "continuous_objective": 0.11158438580944494
+    },
+    {
+      "path": "runs/continuous-field/trials/context-marks/ema-4500.pt",
+      "sha256": "fd8650d12e3284126f87c1f644ed84e8b3b9921aa261a835f4d06e68b0e134ee",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 220,
+          "characters": 4537,
+          "symbol_edits": 114,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.048490191756667404,
+          "ser": 0.03152654867256637,
+          "cache": "b414fd8ef62dbeef2a6540fd9084e873ee8d862d4f112989485aade015f06b76.json"
+        },
+        "stress": {
+          "edits": 339,
+          "characters": 1689,
+          "symbol_edits": 277,
+          "symbols": 1404,
+          "exact": 70,
+          "clips": 192,
+          "cer": 0.20071047957371227,
+          "ser": 0.1972934472934473,
+          "cache": "6562cf981138dd4df37218113f1df98cde2800d319ade497d2fb5303d7cfef2f.json"
+        },
+        "rf": {
+          "edits": 654,
+          "characters": 4368,
+          "symbol_edits": 507,
+          "symbols": 3600,
+          "exact": 523,
+          "clips": 768,
+          "cer": 0.14972527472527472,
+          "ser": 0.14083333333333334,
+          "cache": "dc0417d3b6b1f0a875699b574e800b6a0576a991bd20caafa982055b03bcfd75.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "4e43f285affe812b369f748099c6b3f09339daaf6b1107ed7fb40fc2f740a530.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 187,
+          "characters": 1645,
+          "cer": 0.11367781155015197,
+          "cache": "6d0699e7cd03d6ac26389bf4fe43e0a07e5ed0fc6a6b7d3129373d315c4dde5a.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 108,
+          "characters": 2565,
+          "cer": 0.042105263157894736,
+          "cache": "f8987aaa3a781f3441951ed29b3fcd1c1be3317c86eb4e4063331ce37ef7ea76.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 47,
+          "characters": 522,
+          "cer": 0.09003831417624521,
+          "cache": "bd818117ef07bdd5adf010b101cd59462178d19f2556d8e96d0f0390e931657d.json"
+        },
+        "conversation-20240114": {
+          "clips": 162,
+          "edits": 103,
+          "characters": 490,
+          "cer": 0.21020408163265306,
+          "cache": "a4e047073b0583a23488d38ae6f264cf5e765dcd198b4a43e01f9790c05d0076.json"
+        },
+        "conversation-20250202": {
+          "clips": 55,
+          "edits": 36,
+          "characters": 352,
+          "cer": 0.10227272727272728,
+          "cache": "0694779c16fdac8c3eb7dec92d2960beb0a5ffbc5c20a344edddb3425368f2e2.json"
+        }
+      },
+      "objective": 0.09782073230513674,
+      "cross_station_objective": 0.09626424867935844,
+      "step": 4500,
+      "continuous_objective": 0.11141520221177838
+    }
+  ],
+  "neural": {
+    "path": "runs/continuous-field/trials/context/ema-4500.pt",
+    "sha256": "9beb158cb4575a5ccccca76ffbbccdb90e07c3058877ad1129666941d4eb870d",
+    "mode": "greedy",
+    "value": 1,
+    "params": 19738441,
+    "development": {
+      "natural": {
+        "edits": 214,
+        "characters": 4537,
+        "symbol_edits": 113,
+        "symbols": 3616,
+        "exact": 289,
+        "clips": 362,
+        "cer": 0.047167731981485564,
+        "ser": 0.03125,
+        "cache": "425a84342efaae955288d818530e313db77647ce637795111659374c5cd028ac.json"
+      },
+      "stress": {
+        "edits": 338,
+        "characters": 1689,
+        "symbol_edits": 287,
+        "symbols": 1404,
+        "exact": 71,
+        "clips": 192,
+        "cer": 0.20011841326228538,
+        "ser": 0.20441595441595442,
+        "cache": "00a49ed738ad5cc4ce93b60773c77ff7c363e63eb8c03646f17e91f1956a59a5.json"
+      },
+      "rf": {
+        "edits": 649,
+        "characters": 4368,
+        "symbol_edits": 509,
+        "symbols": 3600,
+        "exact": 528,
+        "clips": 768,
+        "cer": 0.14858058608058608,
+        "ser": 0.1413888888888889,
+        "cache": "709d8adcd307825137cd2faa798cf5f4c0cc0f018ea8b2c00a9cb03ec7616c18.json"
+      },
+      "dec5": {
+        "clips": 37,
+        "edits": 21,
+        "characters": 361,
+        "cer": 0.05817174515235457,
+        "cache": "336c92668c1437787a522c4b80b1cab7e204cb5ad5bd4fdd895db477b08dc133.json"
+      },
+      "new-20m": {
+        "clips": 369,
+        "edits": 177,
+        "characters": 1645,
+        "cer": 0.10759878419452888,
+        "cache": "7ce9bf0f671c85c014ed89e6f69a56cc461d7b6c7d6bd1b56711eb2e4e84df45.json"
+      },
+      "new-40m": {
+        "clips": 873,
+        "edits": 112,
+        "characters": 2565,
+        "cer": 0.04366471734892788,
+        "cache": "c7d290bb3aa27d2ca24f60e2226a8ecb6293fb6ce62cebb5c3be3de621710eae.json"
+      },
+      "club": {
+        "clips": 80,
+        "edits": 47,
+        "characters": 522,
+        "cer": 0.09003831417624521,
+        "cache": "9c8c2e28c551029a2b272d84ca6a30aa8ecdcc7b9b375324e1f8f47435d9c36d.json"
+      },
+      "conversation-20240114": {
+        "clips": 162,
+        "edits": 97,
+        "characters": 490,
+        "cer": 0.19795918367346937,
+        "cache": "9a4c4587ce13e392d2536b96db6bb5dad02c4fbd17280e2f6c82141550816371.json"
+      },
+      "conversation-20250202": {
+        "clips": 55,
+        "edits": 39,
+        "characters": 352,
+        "cer": 0.11079545454545454,
+        "cache": "b214b01a541eae015cfee4bf048be01a1e242099038af6a22c59395fc2f9e2a9.json"
+      }
+    },
+    "objective": 0.09636639889007835,
+    "cross_station_objective": 0.09510078194731172,
+    "step": 4500,
+    "continuous_objective": 0.11010667244922007,
+    "startup_silence_ms": 160
+  },
+  "protocol": "b8dbe2e171028b08f3a7a51009860435ffd5280038de203f7f769013144963c1",
+  "inputs": {
+    "natural": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+    "stress": "836e8cfc94e94ec61834064a03db631a9fc0b25592454c9c13798d9269f34a2d",
+    "rf": "d49adfd6a1e5dfcf322057e2ceade1e5ccaa0fe7823c6dd9fd584d93b31d74ce",
+    "dec5": "d36e819e5abb1a9f7900021643c218576e9b5aae182d797861d5ebeebfbe5648",
+    "new-20m": "795cbf28c71c7602c3bb358d776b68c6c92d75afa456cbf006e1c5935e379627",
+    "new-40m": "a222b76c9041874283173ce55193fa024f8e6ff231d291a47bd0572338a0c399",
+    "club": "df74e57db774bd9f0dfcf6899f1f298a80f09287f6b2ebd61218a319e84ac7d5",
+    "conversation-20240114": "79ea5615082978a4a965c9612ee1ed4b5fb1a2c6e6f4971f623c38aa64650b0d",
+    "conversation-20250202": "79ea5615082978a4a965c9612ee1ed4b5fb1a2c6e6f4971f623c38aa64650b0d"
+  },
+  "previous_selection": "7e9e05e9446235a50043310744c22520b1e11f23d3945bc885954f66d3ce94a1",
+  "startup_development": {
+    "options": [
+      {
+        "startup_silence_ms": 0,
+        "scores": {
+          "natural": {
+            "edits": 336,
+            "characters": 4537,
+            "symbol_edits": 205,
+            "symbols": 3616,
+            "exact": 205,
+            "clips": 362,
+            "cer": 0.07405774741018294,
+            "ser": 0.05669247787610619
+          },
+          "stress": {
+            "edits": 448,
+            "characters": 1689,
+            "symbol_edits": 370,
+            "symbols": 1404,
+            "exact": 35,
+            "clips": 192,
+            "cer": 0.26524570751924215,
+            "ser": 0.26353276353276356
+          }
+        },
+        "objective": 0.1314141354429007
+      },
+      {
+        "startup_silence_ms": 160,
+        "scores": {
+          "natural": {
+            "edits": 214,
+            "characters": 4537,
+            "symbol_edits": 113,
+            "symbols": 3616,
+            "exact": 289,
+            "clips": 362,
+            "cer": 0.047167731981485564,
+            "ser": 0.03125
+          },
+          "stress": {
+            "edits": 338,
+            "characters": 1689,
+            "symbol_edits": 287,
+            "symbols": 1404,
+            "exact": 71,
+            "clips": 192,
+            "cer": 0.20011841326228538,
+            "ser": 0.20441595441595442
+          }
+        },
+        "objective": 0.09305293636572551
+      }
+    ],
+    "selected": 160,
+    "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+    "challenge": "836e8cfc94e94ec61834064a03db631a9fc0b25592454c9c13798d9269f34a2d"
+  }
+}
