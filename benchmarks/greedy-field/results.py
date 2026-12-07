@@ -71,6 +71,8 @@ def summarize(root, stem):
     }
     return {
         "unpaced": a,
+        "cold_model_load_seconds": unpaced["cold_model_seconds"],
+        "rtf_including_one_cold_model_load": (a["elapsed"] + unpaced["cold_model_seconds"]) / a["seconds"],
         "paced": b,
         "same_copy": True,
         "gates": gates,

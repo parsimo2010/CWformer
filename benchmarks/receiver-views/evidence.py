@@ -14,6 +14,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from neural_decoder.rf_pairs import sha256
+from neural_decoder.field_replay import aggregate
 from neural_decoder.select_receiver import LOCAL_ARMS, PHASE_ARMS, RF_ARMS
 from neural_decoder.select_contests import ARMS as CONTEST_ARMS
 from neural_decoder.train_field import distance, normalize
@@ -81,6 +82,24 @@ def audit_stations(manifest, ledger):
         }
         for k, v in slices.items()
     }
+
+
+def complete_turns(manifest, final):
+    groups = defaultdict(set)
+    for case in read(manifest)["cases"]:
+        modes = {key["station_mode"] for key in case["characters"]}
+        group = "mixed" if len(modes) > 1 else next(iter(modes), "unkeyed")
+        groups[group].add(case["id"])
+    groups["received carrier and unkeyed"] = groups["received carrier"] | groups["unkeyed"]
+    summary = {}
+    for paced in (False, True):
+        mode = "paced" if paced else "unpaced"
+        with (final / ("replication-" + mode + ".jsonl")).open(encoding="utf8") as f:
+            rows = {r["id"]: r for r in map(json.loads, f)}
+        for group, ids in groups.items():
+            by_mode = summary.setdefault(group, {})
+            by_mode[mode] = aggregate([rows[k] for k in sorted(ids)], paced)
+    return summary
 
 
 def keyed_and_space(ledger):
@@ -201,6 +220,9 @@ def main():
         (json.dumps(modes, indent=2) + "\n").encode()
     )
     paths.append(final / "replication-station-modes.json")
+    received = final / "replication-complete-turns.json"
+    received.write_bytes((json.dumps(complete_turns(HERE / "replication.json", final), indent=2) + "\n").encode())
+    paths.append(received)
     tokenized = {
         name: keyed_and_space(final / (name + "-paced.jsonl"))
         for name in ("replication", "archive", "20m")
