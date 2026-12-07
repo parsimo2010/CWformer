@@ -1,0 +1,339 @@
+{
+  "lock": "ae99092b67b5f1b3e10f322861ec6310fd07937b47eabb4a4bc9b3ed867558ac",
+  "scorer_sha256": "7845854f0dc1a15ee1ef1f3639b8155f4ddff439624425778683baadc7cbd39b",
+  "review_eof_padding_frames": {},
+  "paced": true,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cpu",
+    "libsndfile": "1.2.2",
+    "cpu": "AMD64 Family 26 Model 112 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 2,
+    "interop_threads": 1,
+    "chunk_ms": 120,
+    "startup_silence_ms": 160
+  },
+  "cold_model_seconds": 0.29723559999547433,
+  "all": {
+    "cases": 1174,
+    "seconds": 5454.81875,
+    "elapsed": 5659.664227199726,
+    "edits": 1031,
+    "characters": 8998,
+    "cer": 0.11458101800400089,
+    "edit_types": {
+      "insertions": 279,
+      "deletions": 401,
+      "substitutions": 351
+    },
+    "statuses": {
+      "timed": 5444,
+      "eof_only": 1114,
+      "substitution": 311,
+      "deletion": 135,
+      "insertion": 85
+    },
+    "reference_keyed": 7004,
+    "negative_lags": 7,
+    "correct_in_stream_within_800_ms": 5407,
+    "latency_ms_p50_p95_p99": [
+      310.2414000025018,
+      424.3691849907453,
+      571.2346979960961
+    ],
+    "handoffs": 0,
+    "complete_prefixes": 0,
+    "exact_three_symbol_prefixes": 0,
+    "shorter_prefixes": []
+  },
+  "slices": {
+    "0cc40ca0a4a88ccf34d5f911716a1a0beff5641cdb80dcb926a60f083dc05c73": {
+      "cases": 1174,
+      "seconds": 5454.81875,
+      "elapsed": 5659.664227199726,
+      "edits": 1031,
+      "characters": 8998,
+      "cer": 0.11458101800400089,
+      "edit_types": {
+        "insertions": 279,
+        "deletions": 401,
+        "substitutions": 351
+      },
+      "statuses": {
+        "timed": 5444,
+        "eof_only": 1114,
+        "substitution": 311,
+        "deletion": 135,
+        "insertion": 85
+      },
+      "reference_keyed": 7004,
+      "negative_lags": 7,
+      "correct_in_stream_within_800_ms": 5407,
+      "latency_ms_p50_p95_p99": [
+        310.2414000025018,
+        424.3691849907453,
+        571.2346979960961
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "QRM tagged": {
+      "cases": 14,
+      "seconds": 63.805,
+      "elapsed": 65.58327200001804,
+      "edits": 22,
+      "characters": 92,
+      "cer": 0.2391304347826087,
+      "edit_types": {
+        "insertions": 9,
+        "deletions": 5,
+        "substitutions": 8
+      },
+      "statuses": {
+        "timed": 52,
+        "eof_only": 12,
+        "substitution": 6,
+        "deletion": 3,
+        "insertion": 2
+      },
+      "reference_keyed": 73,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 52,
+      "latency_ms_p50_p95_p99": [
+        312.90450000343844,
+        396.08470500013783,
+        457.65780499808045
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "element jitter >10%": {
+      "cases": 81,
+      "seconds": 280.67775,
+      "elapsed": 301.87305389998073,
+      "edits": 180,
+      "characters": 437,
+      "cer": 0.41189931350114417,
+      "edit_types": {
+        "insertions": 28,
+        "deletions": 73,
+        "substitutions": 79
+      },
+      "statuses": {
+        "insertion": 23,
+        "timed": 179,
+        "substitution": 71,
+        "eof_only": 56,
+        "deletion": 24
+      },
+      "reference_keyed": 330,
+      "negative_lags": 1,
+      "correct_in_stream_within_800_ms": 175,
+      "latency_ms_p50_p95_p99": [
+        348.75489999586716,
+        467.58661999325267,
+        1726.1338479944786
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "snr 5-10": {
+      "cases": 291,
+      "seconds": 1325.9735,
+      "elapsed": 1382.1934465001104,
+      "edits": 232,
+      "characters": 2189,
+      "cer": 0.10598446779351302,
+      "edit_types": {
+        "insertions": 65,
+        "deletions": 97,
+        "substitutions": 70
+      },
+      "statuses": {
+        "timed": 1299,
+        "eof_only": 287,
+        "insertion": 23,
+        "deletion": 23,
+        "substitution": 60
+      },
+      "reference_keyed": 1669,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 1286,
+      "latency_ms_p50_p95_p99": [
+        323.34239999612333,
+        440.1525699969497,
+        797.4530079968789
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "snr <=5": {
+      "cases": 234,
+      "seconds": 872.23425,
+      "elapsed": 920.2420122999029,
+      "edits": 466,
+      "characters": 1444,
+      "cer": 0.32271468144044324,
+      "edit_types": {
+        "insertions": 50,
+        "deletions": 208,
+        "substitutions": 208
+      },
+      "statuses": {
+        "timed": 658,
+        "substitution": 188,
+        "deletion": 100,
+        "eof_only": 173,
+        "insertion": 41
+      },
+      "reference_keyed": 1119,
+      "negative_lags": 5,
+      "correct_in_stream_within_800_ms": 644,
+      "latency_ms_p50_p95_p99": [
+        352.90260000189335,
+        465.53709999530656,
+        1187.3206930057859
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "snr >10": {
+      "cases": 649,
+      "seconds": 3256.611,
+      "elapsed": 3357.228768399713,
+      "edits": 333,
+      "characters": 5365,
+      "cer": 0.06206896551724138,
+      "edit_types": {
+        "insertions": 164,
+        "deletions": 96,
+        "substitutions": 73
+      },
+      "statuses": {
+        "timed": 3487,
+        "eof_only": 654,
+        "insertion": 21,
+        "substitution": 63,
+        "deletion": 12
+      },
+      "reference_keyed": 4216,
+      "negative_lags": 2,
+      "correct_in_stream_within_800_ms": 3477,
+      "latency_ms_p50_p95_p99": [
+        297.46269999747165,
+        401.4030799945816,
+        479.77394599926174
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "wpm 20-35": {
+      "cases": 445,
+      "seconds": 1904.01975,
+      "elapsed": 1989.542900099841,
+      "edits": 203,
+      "characters": 3542,
+      "cer": 0.05731225296442688,
+      "edit_types": {
+        "insertions": 51,
+        "deletions": 81,
+        "substitutions": 71
+      },
+      "statuses": {
+        "timed": 2295,
+        "eof_only": 433,
+        "substitution": 63,
+        "deletion": 43,
+        "insertion": 13
+      },
+      "reference_keyed": 2834,
+      "negative_lags": 2,
+      "correct_in_stream_within_800_ms": 2277,
+      "latency_ms_p50_p95_p99": [
+        282.26179999811586,
+        380.95953999877656,
+        575.8990079929566
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "wpm 35-45": {
+      "cases": 3,
+      "seconds": 4.954750000000001,
+      "elapsed": 5.235723500009044,
+      "edits": 5,
+      "characters": 27,
+      "cer": 0.18518518518518517,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 4,
+        "substitutions": 1
+      },
+      "statuses": {
+        "eof_only": 4,
+        "timed": 11,
+        "substitution": 1
+      },
+      "reference_keyed": 16,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 11,
+      "latency_ms_p50_p95_p99": [
+        255.92600000754473,
+        370.1908000060939,
+        401.18224000773625
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "wpm <=20": {
+      "cases": 726,
+      "seconds": 3545.84425,
+      "elapsed": 3664.885603599876,
+      "edits": 823,
+      "characters": 5429,
+      "cer": 0.1515932952661632,
+      "edit_types": {
+        "insertions": 228,
+        "deletions": 316,
+        "substitutions": 279
+      },
+      "statuses": {
+        "timed": 3138,
+        "eof_only": 677,
+        "deletion": 92,
+        "substitution": 247,
+        "insertion": 72
+      },
+      "reference_keyed": 4154,
+      "negative_lags": 5,
+      "correct_in_stream_within_800_ms": 3119,
+      "latency_ms_p50_p95_p99": [
+        331.019849996257,
+        435.4901500047535,
+        555.8125610069244
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    }
+  },
+  "same_copy_as_unpaced": true
+}

@@ -1,0 +1,389 @@
+{
+  "lock": "d7f0af3ccf90c614db286d5f835f7eec0ae26fa73c1f2c5aac7388c1105728d4",
+  "scorer_sha256": "7845854f0dc1a15ee1ef1f3639b8155f4ddff439624425778683baadc7cbd39b",
+  "review_eof_padding_frames": {
+    "forty-138181": 2
+  },
+  "paced": true,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cpu",
+    "libsndfile": "1.2.2",
+    "cpu": "AMD64 Family 26 Model 112 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 2,
+    "interop_threads": 1,
+    "chunk_ms": 120,
+    "startup_silence_ms": 160
+  },
+  "cold_model_seconds": 0.23137060001317877,
+  "all": {
+    "cases": 63,
+    "seconds": 424.3618820861678,
+    "elapsed": 430.4407480999944,
+    "edits": 286,
+    "characters": 619,
+    "cer": 0.4620355411954766,
+    "edit_types": {
+      "insertions": 36,
+      "deletions": 207,
+      "substitutions": 43
+    },
+    "statuses": {
+      "timed": 266,
+      "eof_only": 27,
+      "substitution": 34,
+      "insertion": 23,
+      "deletion": 156,
+      "before_reference": 1
+    },
+    "reference_keyed": 484,
+    "negative_lags": 0,
+    "correct_in_stream_within_800_ms": 261,
+    "latency_ms_p50_p95_p99": [
+      263.0287000025842,
+      370.3759249960399,
+      25609.06872500246
+    ],
+    "handoffs": 4,
+    "complete_prefixes": 4,
+    "exact_three_symbol_prefixes": 0,
+    "shorter_prefixes": []
+  },
+  "slices": {
+    "fading": {
+      "cases": 3,
+      "seconds": 40.38448979591837,
+      "elapsed": 40.69012010000006,
+      "edits": 0,
+      "characters": 108,
+      "cer": 0.0,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 0,
+        "substitutions": 0
+      },
+      "statuses": {
+        "timed": 85,
+        "eof_only": 1
+      },
+      "reference_keyed": 86,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 85,
+      "latency_ms_p50_p95_p99": [
+        240.506099998953,
+        311.40893999464794,
+        324.6888599903605
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "florida": {
+      "cases": 6,
+      "seconds": 73.5409977324263,
+      "elapsed": 74.14059370000905,
+      "edits": 5,
+      "characters": 206,
+      "cer": 0.024271844660194174,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 3,
+        "substitutions": 1
+      },
+      "statuses": {
+        "timed": 148,
+        "eof_only": 4,
+        "substitution": 1
+      },
+      "reference_keyed": 153,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 148,
+      "latency_ms_p50_p95_p99": [
+        245.1602999929463,
+        313.8401050009673,
+        332.67447700403807
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "forty": {
+      "cases": 23,
+      "seconds": 58.22582766439909,
+      "elapsed": 60.29782999998133,
+      "edits": 67,
+      "characters": 112,
+      "cer": 0.5982142857142857,
+      "edit_types": {
+        "insertions": 11,
+        "deletions": 33,
+        "substitutions": 23
+      },
+      "statuses": {
+        "timed": 37,
+        "deletion": 26,
+        "eof_only": 8,
+        "substitution": 19,
+        "before_reference": 1,
+        "insertion": 8
+      },
+      "reference_keyed": 91,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 37,
+      "latency_ms_p50_p95_p99": [
+        266.39049999986497,
+        377.11541999894814,
+        384.59975599242597
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "hand-keyed": {
+      "cases": 6,
+      "seconds": 73.5409977324263,
+      "elapsed": 74.14059370000905,
+      "edits": 5,
+      "characters": 206,
+      "cer": 0.024271844660194174,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 3,
+        "substitutions": 1
+      },
+      "statuses": {
+        "timed": 148,
+        "eof_only": 4,
+        "substitution": 1
+      },
+      "reference_keyed": 153,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 148,
+      "latency_ms_p50_p95_p99": [
+        245.1602999929463,
+        313.8401050009673,
+        332.67447700403807
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "irregular timing": {
+      "cases": 28,
+      "seconds": 242.58705215419502,
+      "elapsed": 245.4064495000057,
+      "edits": 167,
+      "characters": 415,
+      "cer": 0.40240963855421685,
+      "edit_types": {
+        "insertions": 10,
+        "deletions": 141,
+        "substitutions": 16
+      },
+      "statuses": {
+        "timed": 182,
+        "eof_only": 15,
+        "substitution": 13,
+        "insertion": 7,
+        "deletion": 105
+      },
+      "reference_keyed": 315,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 177,
+      "latency_ms_p50_p95_p99": [
+        254.19115000899194,
+        336.4307799980084,
+        28937.83397700829
+      ],
+      "handoffs": 3,
+      "complete_prefixes": 3,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "miami": {
+      "cases": 34,
+      "seconds": 292.5950566893424,
+      "elapsed": 296.002324400004,
+      "edits": 214,
+      "characters": 301,
+      "cer": 0.7109634551495017,
+      "edit_types": {
+        "insertions": 24,
+        "deletions": 171,
+        "substitutions": 19
+      },
+      "statuses": {
+        "timed": 81,
+        "eof_only": 15,
+        "substitution": 14,
+        "insertion": 15,
+        "deletion": 130
+      },
+      "reference_keyed": 240,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 76,
+      "latency_ms_p50_p95_p99": [
+        290.0368999977445,
+        3627.853200009909,
+        42117.4837800068
+      ],
+      "handoffs": 4,
+      "complete_prefixes": 4,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "moderate QRM": {
+      "cases": 3,
+      "seconds": 6.021496598639455,
+      "elapsed": 6.312627300008899,
+      "edits": 11,
+      "characters": 12,
+      "cer": 0.9166666666666666,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 10,
+        "substitutions": 1
+      },
+      "statuses": {
+        "deletion": 8,
+        "eof_only": 1,
+        "substitution": 1
+      },
+      "reference_keyed": 10,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 0,
+      "latency_ms_p50_p95_p99": [],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "multiple-stations": {
+      "cases": 23,
+      "seconds": 58.22582766439909,
+      "elapsed": 60.29782999998133,
+      "edits": 67,
+      "characters": 112,
+      "cer": 0.5982142857142857,
+      "edit_types": {
+        "insertions": 11,
+        "deletions": 33,
+        "substitutions": 23
+      },
+      "statuses": {
+        "timed": 37,
+        "deletion": 26,
+        "eof_only": 8,
+        "substitution": 19,
+        "before_reference": 1,
+        "insertion": 8
+      },
+      "reference_keyed": 91,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 37,
+      "latency_ms_p50_p95_p99": [
+        266.39049999986497,
+        377.11541999894814,
+        384.59975599242597
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "overlapping keyed stations": {
+      "cases": 19,
+      "seconds": 47.724331065759635,
+      "elapsed": 49.43707189997076,
+      "edits": 61,
+      "characters": 92,
+      "cer": 0.6630434782608695,
+      "edit_types": {
+        "insertions": 11,
+        "deletions": 30,
+        "substitutions": 20
+      },
+      "statuses": {
+        "deletion": 24,
+        "eof_only": 7,
+        "substitution": 16,
+        "before_reference": 1,
+        "insertion": 8,
+        "timed": 26
+      },
+      "reference_keyed": 74,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 26,
+      "latency_ms_p50_p95_p99": [
+        264.6361500019658,
+        369.38529999793167,
+        384.68449999194297
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "unkeyed": {
+      "cases": 1,
+      "seconds": 57.4090022675737,
+      "elapsed": 57.513359499993385,
+      "edits": 13,
+      "characters": 0,
+      "cer": null,
+      "edit_types": {
+        "insertions": 13,
+        "deletions": 0,
+        "substitutions": 0
+      },
+      "statuses": {
+        "insertion": 7
+      },
+      "reference_keyed": 0,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 0,
+      "latency_ms_p50_p95_p99": [],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "weak reception": {
+      "cases": 6,
+      "seconds": 13.417482993197279,
+      "elapsed": 14.058457199993427,
+      "edits": 7,
+      "characters": 21,
+      "cer": 0.3333333333333333,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 3,
+        "substitutions": 4
+      },
+      "statuses": {
+        "substitution": 4,
+        "timed": 11,
+        "eof_only": 2,
+        "deletion": 2
+      },
+      "reference_keyed": 19,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 11,
+      "latency_ms_p50_p95_p99": [
+        276.9734000095632,
+        357.0489499989176,
+        378.1002699995622
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    }
+  },
+  "same_copy_as_unpaced": true
+}

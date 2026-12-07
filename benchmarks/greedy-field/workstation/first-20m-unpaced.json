@@ -1,0 +1,160 @@
+{
+  "lock": "ae99092b67b5f1b3e10f322861ec6310fd07937b47eabb4a4bc9b3ed867558ac",
+  "scorer_sha256": "7845854f0dc1a15ee1ef1f3639b8155f4ddff439624425778683baadc7cbd39b",
+  "review_eof_padding_frames": {},
+  "paced": false,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cpu",
+    "libsndfile": "1.2.2",
+    "cpu": "AMD64 Family 26 Model 112 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 2,
+    "interop_threads": 1,
+    "chunk_ms": 120,
+    "startup_silence_ms": 160
+  },
+  "cold_model_seconds": 0.18498010000621434,
+  "all": {
+    "cases": 1174,
+    "seconds": 5454.81875,
+    "elapsed": 2073.2418160001544,
+    "edits": 1031,
+    "characters": 8998,
+    "cer": 0.11458101800400089,
+    "edit_types": {
+      "insertions": 279,
+      "deletions": 401,
+      "substitutions": 351
+    },
+    "rtf": 0.3800752895777067
+  },
+  "slices": {
+    "0cc40ca0a4a88ccf34d5f911716a1a0beff5641cdb80dcb926a60f083dc05c73": {
+      "cases": 1174,
+      "seconds": 5454.81875,
+      "elapsed": 2073.2418160001544,
+      "edits": 1031,
+      "characters": 8998,
+      "cer": 0.11458101800400089,
+      "edit_types": {
+        "insertions": 279,
+        "deletions": 401,
+        "substitutions": 351
+      },
+      "rtf": 0.3800752895777067
+    },
+    "QRM tagged": {
+      "cases": 14,
+      "seconds": 63.805,
+      "elapsed": 20.109996400016826,
+      "edits": 22,
+      "characters": 92,
+      "cer": 0.2391304347826087,
+      "edit_types": {
+        "insertions": 9,
+        "deletions": 5,
+        "substitutions": 8
+      },
+      "rtf": 0.31517900478045335
+    },
+    "element jitter >10%": {
+      "cases": 81,
+      "seconds": 280.67775,
+      "elapsed": 105.11405160008871,
+      "edits": 180,
+      "characters": 437,
+      "cer": 0.41189931350114417,
+      "edit_types": {
+        "insertions": 28,
+        "deletions": 73,
+        "substitutions": 79
+      },
+      "rtf": 0.3745008344982412
+    },
+    "snr 5-10": {
+      "cases": 291,
+      "seconds": 1325.9735,
+      "elapsed": 522.5449566001043,
+      "edits": 232,
+      "characters": 2189,
+      "cer": 0.10598446779351302,
+      "edit_types": {
+        "insertions": 65,
+        "deletions": 97,
+        "substitutions": 70
+      },
+      "rtf": 0.3940840119354605
+    },
+    "snr <=5": {
+      "cases": 234,
+      "seconds": 872.23425,
+      "elapsed": 318.7537291000772,
+      "edits": 466,
+      "characters": 1444,
+      "cer": 0.32271468144044324,
+      "edit_types": {
+        "insertions": 50,
+        "deletions": 208,
+        "substitutions": 208
+      },
+      "rtf": 0.36544509585593227
+    },
+    "snr >10": {
+      "cases": 649,
+      "seconds": 3256.611,
+      "elapsed": 1231.9431302999728,
+      "edits": 333,
+      "characters": 5365,
+      "cer": 0.06206896551724138,
+      "edit_types": {
+        "insertions": 164,
+        "deletions": 96,
+        "substitutions": 73
+      },
+      "rtf": 0.3782899248021864
+    },
+    "wpm 20-35": {
+      "cases": 445,
+      "seconds": 1904.01975,
+      "elapsed": 750.984376600114,
+      "edits": 203,
+      "characters": 3542,
+      "cer": 0.05731225296442688,
+      "edit_types": {
+        "insertions": 51,
+        "deletions": 81,
+        "substitutions": 71
+      },
+      "rtf": 0.39442047625825
+    },
+    "wpm 35-45": {
+      "cases": 3,
+      "seconds": 4.954750000000001,
+      "elapsed": 2.4662722000066424,
+      "edits": 5,
+      "characters": 27,
+      "cer": 0.18518518518518517,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 4,
+        "substitutions": 1
+      },
+      "rtf": 0.49775916040297535
+    },
+    "wpm <=20": {
+      "cases": 726,
+      "seconds": 3545.84425,
+      "elapsed": 1319.7911672000337,
+      "edits": 823,
+      "characters": 5429,
+      "cer": 0.1515932952661632,
+      "edit_types": {
+        "insertions": 228,
+        "deletions": 316,
+        "substitutions": 279
+      },
+      "rtf": 0.37220787889937174
+    }
+  }
+}
