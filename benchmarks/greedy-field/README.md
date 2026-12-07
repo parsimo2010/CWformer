@@ -79,3 +79,5 @@ After both replays, run the historical handoff fixtures and collect the training
 python -m neural_decoder.handoff_eval --catalog data/morsedecode-cw/corpus.json --checkpoint "$model" --threads 2 --out "$root/handoffs.json"
 python benchmarks/greedy-field/evidence.py --root "$root" --out "$root/greedy-field-evidence.zip"
 ```
+
+The first unpaced archive replay stopped at the Quincy EOF. Its 8 kHz review window ends 34 microseconds beyond the native MP3, after the last keyed mark. The scorer now checks every window before replay and caps sub-review-sample trailing padding at physical EOF. The report records the two native frames trimmed, the scorer hash and the original reference lock. The complete replay uses the same selected weights and literal references. The other 62 archive intervals and all 1,174 historical clips retain their declared bounds.

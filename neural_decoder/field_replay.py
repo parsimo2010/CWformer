@@ -28,6 +28,22 @@ def symbols(text):
     return re.findall(r"<[A-Z]+>|[^ ]", normalize(text))
 
 
+def native_end(case, info):
+    """Resolve a review-grid EOF to the physical last sample before starting replay."""
+    first = round(case["start"] * info.samplerate)
+    stop = info.frames if case["end"] is None else round(case["end"] * info.samplerate)
+    if not 0 <= first < min(stop, info.frames):
+        raise ValueError(f"Invalid native replay window {case['id']}")
+    if stop <= info.frames:
+        return case["end"], 0
+    duration = info.frames / info.samplerate
+    if case["end"] - duration > 1 / 8000 or any(
+        c["end"] is not None and c["end"] > duration for c in case["characters"]
+    ):
+        raise ValueError(f"Reference extends outside native audio {case['id']}")
+    return duration, stop - info.frames
+
+
 def score_case(case, replay):
     expected = normalize(case["text"])
     observed = normalize("".join(e["text"] for e in replay.events))
@@ -181,11 +197,14 @@ def main():
     ):
         raise ValueError("Frozen runtime settings changed")
     manifest = json.loads(args.manifest.read_bytes())
+    formats = {}
     for entry in manifest["files"]:
         if digest(args.audio_root / entry["path"]) != entry["sha256"]:
             raise ValueError(f"Input file changed: {entry['path']}")
+        formats[entry["path"]] = sf.info(args.audio_root / entry["path"])
     if not manifest["cases"] or len({r["id"] for r in manifest["cases"]}) != len(manifest["cases"]):
         raise ValueError("Empty manifest or duplicate replay identifiers")
+    bounds = {c["id"]: native_end(c, formats[c["path"]]) for c in manifest["cases"]}
     startup = time.perf_counter()
     model = acoustic_model(args.checkpoint)
     cold_s = time.perf_counter() - startup
@@ -203,7 +222,7 @@ def main():
                 args.audio_root / case["path"],
                 transcript,
                 start=case["start"],
-                end=case["end"],
+                end=bounds[case["id"]][0],
                 channel=case.get("channel", 0),
                 paced=args.paced,
                 record=True,
@@ -229,6 +248,8 @@ def main():
     groups = sorted({x for r in rows for x in [r["source"], *r["tags"]]})
     result = {
         "lock": digest(args.lock),
+        "scorer_sha256": digest(Path(__file__)),
+        "review_eof_padding_frames": {k: n for k, (_, n) in bounds.items() if n},
         "paced": args.paced,
         "runtime": {
             "python": platform.python_version(),
