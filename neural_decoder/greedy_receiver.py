@@ -46,7 +46,10 @@ def receive(model, read, rate, sink, *, paced=False, record=False, origin=None):
     if rate <= 0:
         raise ValueError("Input sample rate must be positive")
     origin = time.perf_counter() if origin is None else origin
-    decoder = OnlineCW(model, CHUNK_MS, beam=1, seeded_crop=False)
+    initial_ms = getattr(model, "decoder_defaults", {}).get("startup_silence_ms", 0)
+    if initial_ms not in (0, 160):
+        raise ValueError("Unrecognized frozen receiver startup")
+    decoder = OnlineCW(model, CHUNK_MS, beam=1, seeded_crop=initial_ms == 160)
     converter = StreamingResampler(rate, decoder.cfg.sample_rate)
     block_size = max(1, round(rate * CHUNK_MS / 1000))
     replay = Replay()

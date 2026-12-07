@@ -2,6 +2,7 @@ import io
 from itertools import product
 
 import numpy as np
+import pytest
 import torch
 
 from neural_decoder.carrier_encoder import CarrierEncoder
@@ -13,7 +14,8 @@ from neural_decoder.mark_targets import word_gap_loss
 from neural_decoder.sender_timing import empirical_elements
 
 
-def test_receiver_waits_for_last_sample_and_times_after_delivery(monkeypatch):
+@pytest.mark.parametrize("startup_ms", [0, 160])
+def test_receiver_waits_for_last_sample_and_times_after_delivery(monkeypatch, startup_ms):
     from types import SimpleNamespace
 
     from neural_decoder import greedy_receiver as rx
@@ -24,7 +26,7 @@ def test_receiver_waits_for_last_sample_and_times_after_delivery(monkeypatch):
 
     class FakeDecoder:
         def __init__(self, model, ms, *, beam, seeded_crop):
-            assert ms == 120 and beam == 1 and not seeded_crop
+            assert ms == 120 and beam == 1 and seeded_crop == (startup_ms == 160)
             self.cfg = SimpleNamespace(sample_rate=1000)
 
         def feed(self, block):
@@ -39,7 +41,8 @@ def test_receiver_waits_for_last_sample_and_times_after_delivery(monkeypatch):
 
     monkeypatch.setattr(rx, "OnlineCW", FakeDecoder)
     blocks = iter([np.zeros(120), np.zeros(37), np.empty(0)])
-    replay = receive(None, lambda _: next(blocks), 1000, Sink(), paced=True, record=True)
+    model = SimpleNamespace(decoder_defaults={"startup_silence_ms": startup_ms})
+    replay = receive(model, lambda _: next(blocks), 1000, Sink(), paced=True, record=True)
     assert replay.frames == 157
     np.testing.assert_allclose([e["wall_s"] for e in replay.events], [0.126, 0.163, 0.169])
     assert [e["eof"] for e in replay.events] == [False, False, True]

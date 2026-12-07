@@ -69,6 +69,18 @@ def main():
         "--out",
         output,
     )
+    if not args.completed_only:
+        module(
+            "calibrate_startup",
+            "--selection",
+            output,
+            "--out",
+            output,
+            "--catalog",
+            args.catalog,
+            "--challenge",
+            args.challenge,
+        )
 
 
 if __name__ == "__main__":

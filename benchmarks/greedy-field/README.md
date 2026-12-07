@@ -1,6 +1,6 @@
 # Greedy field evaluation
 
-CWformer reads one mono receiver channel. The benchmark uses one permanent-output greedy CTC stream, 120 ms input blocks, two PyTorch CPU threads and one interop thread. The microphone-equivalent startup, streaming sample-rate conversion, acoustic frontend, Conformer state, argmax, output writes and EOF finalization are common to live PCM and replay. [Receiver](../../neural_decoder/greedy_receiver.py) · [Benchmark](../../neural_decoder/field_replay.py)
+CWformer reads one mono receiver channel. The benchmark uses one permanent-output greedy CTC stream, 120 ms input blocks, two PyTorch CPU threads and one interop thread. Live PCM and replay share the same initial acoustic state, streaming sample-rate conversion, acoustic frontend, Conformer state, argmax, output writes and EOF finalization. Select the initial state on development audio and initialize only once per open stream, including multi-sender recordings. [Receiver](../../neural_decoder/greedy_receiver.py) · [Benchmark](../../neural_decoder/field_replay.py) · [Startup comparison](startup-study.md)
 
 ## Capture history
 

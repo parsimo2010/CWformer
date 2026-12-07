@@ -29,11 +29,14 @@ def main():
         if digest(folder / name) != expected:
             raise ValueError(f"A pre-locked reference changed: {name}")
     winner = json.loads(args.selection.read_bytes())["neural"]
+    defaults = {"beam": 1}
+    if "startup_silence_ms" in winner:
+        defaults["startup_silence_ms"] = winner["startup_silence_ms"]
     ckpt = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     if (
         ckpt.get("source_sha256") != winner["sha256"]
         or winner["mode"] != "greedy"
-        or ckpt.get("decoder_defaults") != {"beam": 1}
+        or ckpt.get("decoder_defaults") != defaults
         or "prior_state" in ckpt
         or "members" in ckpt
         or ckpt.get("profile") == "ensemble"
@@ -41,6 +44,8 @@ def main():
         raise ValueError("Package differs from the standalone greedy development winner")
     shared = {
         "checkpoint": digest(args.checkpoint),
+        "startup_silence_ms": defaults.get("startup_silence_ms", 0),
+        "startup_protocol": digest(folder / "startup-study.md"),
         "source": winner["sha256"],
         "selection": digest(args.selection),
         "reference_lock": digest(folder / "reference-lock.json"),

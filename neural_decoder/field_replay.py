@@ -189,6 +189,9 @@ def main():
     startup = time.perf_counter()
     model = acoustic_model(args.checkpoint)
     cold_s = time.perf_counter() - startup
+    startup_ms = model.decoder_defaults.get("startup_silence_ms", 0)
+    if startup_ms != lock.get("startup_silence_ms", 0):
+        raise ValueError("Frozen acoustic startup differs from the model")
     args.out.parent.mkdir(exist_ok=True, parents=True)
     rows = []
     with ExitStack() as files:
@@ -236,6 +239,7 @@ def main():
             "threads": THREADS,
             "interop_threads": torch.get_num_interop_threads(),
             "chunk_ms": CHUNK_MS,
+            "startup_silence_ms": startup_ms,
         },
         "cold_model_seconds": cold_s,
         "all": summary,

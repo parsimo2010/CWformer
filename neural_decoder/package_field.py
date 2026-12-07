@@ -27,6 +27,10 @@ def main():
         if k in snapshot:
             result[k] = snapshot[k]
     result["decoder_defaults"] = dict(beam=5 if row["mode"] == "lm" else row["value"])
+    if "startup_silence_ms" in row:
+        if row["mode"] != "greedy" or row["startup_silence_ms"] not in (0,160):
+            raise ValueError("Unsupported development-selected greedy startup")
+        result["decoder_defaults"]["startup_silence_ms"] = row["startup_silence_ms"]
     result["source_sha256"] = row["sha256"]
     if row["mode"] == "lm":
         prior = Path(row["text_prior"])
