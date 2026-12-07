@@ -19,6 +19,7 @@ spec = importlib.util.spec_from_file_location(
 receiver = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(receiver)
 read = receiver.read
+from conditions import overlay
 
 
 def main():
@@ -110,9 +111,28 @@ def main():
                 stem + "-unpaced.jsonl",
             )
         )
+        evaluated = ref
+        if stem == "confirmation":
+            aux = HERE / "conditions-lock.json"
+            if sha256(aux) != which["condition_lock"] or any(
+                sha256(HERE / name) != digest
+                for name, digest in read(aux)["files"].items()
+            ):
+                raise ValueError("Received-mode reference changed after freeze")
+            evaluated = final / "confirmation-station-reference.json"
+            evaluated.write_bytes(
+                (
+                    json.dumps(
+                        overlay(ref, read(HERE / "confirmation-conditions.json")),
+                        separators=(",", ":"),
+                    )
+                    + "\n"
+                ).encode()
+            )
+            files.extend((evaluated, aux))
         details[stem] = dict(
-            keyed=receiver.audit_stations(ref, final / (stem + "-paced.jsonl")),
-            passages=receiver.complete_turns(ref, final, stem),
+            keyed=receiver.audit_stations(evaluated, final / (stem + "-paced.jsonl")),
+            passages=receiver.complete_turns(evaluated, final, stem),
             per_session=read(final / (stem + "-paced.json"))["slices"],
         )
     files.extend(

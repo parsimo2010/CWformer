@@ -123,6 +123,13 @@ def main():
         return
     if read(ref_lock) != verified:
         raise ValueError("A previously locked reference changed")
+    aux = HERE / "conditions-lock.json"
+    if any(
+        sha256(HERE / name) != digest for name, digest in read(aux)["files"].items()
+    ):
+        raise ValueError(
+            "Received-mode annotations differ from their independent freeze"
+        )
     selection = root / "selection.json"
     study = read(selection)
     if (
@@ -167,6 +174,7 @@ def main():
                 corpus=name,
                 reference_lock=sha256(lock),
                 manifest=sha256(manifest),
+                condition_lock=sha256(aux) if name == "confirmation" else None,
             ),
         )
 
