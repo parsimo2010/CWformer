@@ -1,0 +1,137 @@
+{
+  "received carrier": {
+    "reference_keyed": 450,
+    "outcomes": {
+      "deletion": 58,
+      "timed": 355,
+      "eof_only": 27,
+      "substitution": 9,
+      "before_reference": 1
+    },
+    "paced_p95_ms": 306.38518999166996
+  },
+  "sidetone": {
+    "reference_keyed": 357,
+    "outcomes": {
+      "deletion": 149,
+      "substitution": 12,
+      "before_reference": 2,
+      "timed": 192,
+      "eof_only": 2
+    },
+    "paced_p95_ms": 300.236719996019
+  },
+  "overlap": {
+    "reference_keyed": 28,
+    "outcomes": {
+      "deletion": 10,
+      "timed": 16,
+      "eof_only": 1,
+      "substitution": 1
+    },
+    "paced_p95_ms": 331.5393749972486
+  },
+  "irregular_or_faded": {
+    "reference_keyed": 3,
+    "outcomes": {
+      "deletion": 1,
+      "timed": 2
+    },
+    "paced_p95_ms": 222.98287499967273
+  },
+  "within_turn_speed_change": {
+    "reference_keyed": 14,
+    "outcomes": {
+      "deletion": 9,
+      "timed": 5
+    },
+    "paced_p95_ms": 251.23056000411452
+  },
+  "slower_dits": {
+    "reference_keyed": 6,
+    "outcomes": {
+      "timed": 6
+    },
+    "paced_p95_ms": 239.84252500480352
+  },
+  "moderate QRM": {
+    "reference_keyed": 23,
+    "outcomes": {
+      "deletion": 7,
+      "timed": 8,
+      "eof_only": 8
+    },
+    "paced_p95_ms": 324.00091999541587
+  },
+  "adjacent_station": {
+    "reference_keyed": 10,
+    "outcomes": {
+      "eof_only": 2,
+      "timed": 2,
+      "deletion": 5,
+      "substitution": 1
+    },
+    "paced_p95_ms": 419.66042500612275
+  },
+  "weak": {
+    "reference_keyed": 20,
+    "outcomes": {
+      "timed": 6,
+      "deletion": 12,
+      "eof_only": 1,
+      "substitution": 1
+    },
+    "paced_p95_ms": 268.19082499275737
+  },
+  "similar_pitch": {
+    "reference_keyed": 34,
+    "outcomes": {
+      "timed": 27,
+      "deletion": 5,
+      "substitution": 2
+    },
+    "paced_p95_ms": 273.67049999176896
+  },
+  "noise": {
+    "reference_keyed": 16,
+    "outcomes": {
+      "substitution": 2,
+      "timed": 13,
+      "deletion": 1
+    },
+    "paced_p95_ms": 253.02963999842763
+  },
+  "fading": {
+    "reference_keyed": 28,
+    "outcomes": {
+      "timed": 14,
+      "eof_only": 6,
+      "deletion": 5,
+      "substitution": 2,
+      "before_reference": 1
+    },
+    "paced_p95_ms": 317.58986000359073
+  },
+  "rate_change": {
+    "reference_keyed": 5,
+    "outcomes": {
+      "timed": 5
+    },
+    "paced_p95_ms": 254.8248400002194
+  },
+  "abrupt_entry": {
+    "reference_keyed": 3,
+    "outcomes": {
+      "timed": 3
+    },
+    "paced_p95_ms": 239.29975999107
+  },
+  "irregular_gaps": {
+    "reference_keyed": 4,
+    "outcomes": {
+      "timed": 3,
+      "eof_only": 1
+    },
+    "paced_p95_ms": 280.0276300011319
+  }
+}

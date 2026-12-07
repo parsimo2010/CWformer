@@ -1,0 +1,349 @@
+{
+  "lock": "19f15d2bc6eedabb3a42adabc290ff01c4c9a777d2934c45547961da9c846666",
+  "scorer_sha256": "d58c8923248e074e05547a9d859ef576196cd82777198724b648474acbbe712f",
+  "review_eof_padding_frames": {},
+  "paced": true,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cpu",
+    "libsndfile": "1.2.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0",
+    "cpu": "AMD64 Family 26 Model 112 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 2,
+    "interop_threads": 1,
+    "chunk_ms": 120,
+    "startup_silence_ms": 160
+  },
+  "cold_model_seconds": 0.1387723000079859,
+  "all": {
+    "cases": 1174,
+    "seconds": 5454.81875,
+    "elapsed": 5544.978259900046,
+    "edits": 925,
+    "characters": 8998,
+    "cer": 0.10280062236052456,
+    "edit_types": {
+      "insertions": 185,
+      "deletions": 514,
+      "substitutions": 226
+    },
+    "statuses": {
+      "timed": 5435,
+      "eof_only": 1111,
+      "deletion": 253,
+      "substitution": 203,
+      "insertion": 36,
+      "before_reference": 2
+    },
+    "reference_keyed": 7004,
+    "negative_lags": 6,
+    "correct_in_stream_within_800_ms": 5428,
+    "latency_ms_p50_p95_p99": [
+      280.5988000057402,
+      381.177079995966,
+      427.37348000642385
+    ],
+    "handoffs": 0,
+    "complete_prefixes": 0,
+    "exact_three_symbol_prefixes": 0,
+    "shorter_prefixes": []
+  },
+  "slices": {
+    "0cc40ca0a4a88ccf34d5f911716a1a0beff5641cdb80dcb926a60f083dc05c73": {
+      "cases": 1174,
+      "seconds": 5454.81875,
+      "elapsed": 5544.978259900046,
+      "edits": 925,
+      "characters": 8998,
+      "cer": 0.10280062236052456,
+      "edit_types": {
+        "insertions": 185,
+        "deletions": 514,
+        "substitutions": 226
+      },
+      "statuses": {
+        "timed": 5435,
+        "eof_only": 1111,
+        "deletion": 253,
+        "substitution": 203,
+        "insertion": 36,
+        "before_reference": 2
+      },
+      "reference_keyed": 7004,
+      "negative_lags": 6,
+      "correct_in_stream_within_800_ms": 5428,
+      "latency_ms_p50_p95_p99": [
+        280.5988000057402,
+        381.177079995966,
+        427.37348000642385
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "QRM tagged": {
+      "cases": 14,
+      "seconds": 63.805,
+      "elapsed": 64.86733079998521,
+      "edits": 17,
+      "characters": 92,
+      "cer": 0.18478260869565216,
+      "edit_types": {
+        "insertions": 6,
+        "deletions": 4,
+        "substitutions": 7
+      },
+      "statuses": {
+        "timed": 52,
+        "eof_only": 12,
+        "substitution": 6,
+        "deletion": 3,
+        "insertion": 1
+      },
+      "reference_keyed": 73,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 52,
+      "latency_ms_p50_p95_p99": [
+        285.2077999999166,
+        368.8526849941583,
+        385.26771699442656
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "element jitter >10%": {
+      "cases": 81,
+      "seconds": 280.67775,
+      "elapsed": 286.8797621000558,
+      "edits": 166,
+      "characters": 437,
+      "cer": 0.37986270022883295,
+      "edit_types": {
+        "insertions": 19,
+        "deletions": 101,
+        "substitutions": 46
+      },
+      "statuses": {
+        "timed": 175,
+        "eof_only": 61,
+        "insertion": 10,
+        "substitution": 44,
+        "deletion": 49,
+        "before_reference": 1
+      },
+      "reference_keyed": 330,
+      "negative_lags": 1,
+      "correct_in_stream_within_800_ms": 174,
+      "latency_ms_p50_p95_p99": [
+        313.242400001851,
+        426.1939000055425,
+        470.36622799606266
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "snr 5-10": {
+      "cases": 291,
+      "seconds": 1325.9735,
+      "elapsed": 1347.8629119000834,
+      "edits": 221,
+      "characters": 2189,
+      "cer": 0.10095934216537232,
+      "edit_types": {
+        "insertions": 40,
+        "deletions": 134,
+        "substitutions": 47
+      },
+      "statuses": {
+        "timed": 1295,
+        "eof_only": 284,
+        "deletion": 48,
+        "substitution": 42,
+        "insertion": 8
+      },
+      "reference_keyed": 1669,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 1295,
+      "latency_ms_p50_p95_p99": [
+        290.2388000001666,
+        389.8906399983099,
+        435.5477440007146
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "snr <=5": {
+      "cases": 234,
+      "seconds": 872.23425,
+      "elapsed": 890.2495126997965,
+      "edits": 442,
+      "characters": 1444,
+      "cer": 0.3060941828254848,
+      "edit_types": {
+        "insertions": 25,
+        "deletions": 288,
+        "substitutions": 129
+      },
+      "statuses": {
+        "deletion": 183,
+        "timed": 643,
+        "substitution": 114,
+        "eof_only": 177,
+        "insertion": 11,
+        "before_reference": 2
+      },
+      "reference_keyed": 1119,
+      "negative_lags": 4,
+      "correct_in_stream_within_800_ms": 638,
+      "latency_ms_p50_p95_p99": [
+        321.2260000003733,
+        415.57484999934655,
+        457.9545119994671
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "snr >10": {
+      "cases": 649,
+      "seconds": 3256.611,
+      "elapsed": 3306.8658353001665,
+      "edits": 262,
+      "characters": 5365,
+      "cer": 0.04883504193849021,
+      "edit_types": {
+        "insertions": 120,
+        "deletions": 92,
+        "substitutions": 50
+      },
+      "statuses": {
+        "timed": 3497,
+        "eof_only": 650,
+        "deletion": 22,
+        "substitution": 47,
+        "insertion": 17
+      },
+      "reference_keyed": 4216,
+      "negative_lags": 2,
+      "correct_in_stream_within_800_ms": 3495,
+      "latency_ms_p50_p95_p99": [
+        271.8243000133662,
+        360.304039999005,
+        402.31573999419794
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "wpm 20-35": {
+      "cases": 445,
+      "seconds": 1904.01975,
+      "elapsed": 1938.2982295000256,
+      "edits": 222,
+      "characters": 3542,
+      "cer": 0.06267645398080181,
+      "edit_types": {
+        "insertions": 33,
+        "deletions": 139,
+        "substitutions": 50
+      },
+      "statuses": {
+        "timed": 2282,
+        "eof_only": 426,
+        "deletion": 78,
+        "substitution": 47,
+        "insertion": 7,
+        "before_reference": 1
+      },
+      "reference_keyed": 2834,
+      "negative_lags": 4,
+      "correct_in_stream_within_800_ms": 2278,
+      "latency_ms_p50_p95_p99": [
+        257.4770999943139,
+        332.0729649971355,
+        366.01633799758525
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "wpm 35-45": {
+      "cases": 3,
+      "seconds": 4.954750000000001,
+      "elapsed": 5.186345000009169,
+      "edits": 8,
+      "characters": 27,
+      "cer": 0.2962962962962963,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 7,
+        "substitutions": 1
+      },
+      "statuses": {
+        "deletion": 2,
+        "eof_only": 3,
+        "timed": 10,
+        "substitution": 1
+      },
+      "reference_keyed": 16,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 10,
+      "latency_ms_p50_p95_p99": [
+        253.9580000024289,
+        369.1172750037512,
+        396.016655004106
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    },
+    "wpm <=20": {
+      "cases": 726,
+      "seconds": 3545.84425,
+      "elapsed": 3601.4936854000116,
+      "edits": 695,
+      "characters": 5429,
+      "cer": 0.12801620924663842,
+      "edit_types": {
+        "insertions": 152,
+        "deletions": 368,
+        "substitutions": 175
+      },
+      "statuses": {
+        "timed": 3143,
+        "eof_only": 682,
+        "deletion": 173,
+        "substitution": 155,
+        "insertion": 29,
+        "before_reference": 1
+      },
+      "reference_keyed": 4154,
+      "negative_lags": 2,
+      "correct_in_stream_within_800_ms": 3140,
+      "latency_ms_p50_p95_p99": [
+        299.4994999967746,
+        396.6023799888673,
+        442.3353500004155
+      ],
+      "handoffs": 0,
+      "complete_prefixes": 0,
+      "exact_three_symbol_prefixes": 0,
+      "shorter_prefixes": []
+    }
+  },
+  "same_copy_as_unpaced": true
+}

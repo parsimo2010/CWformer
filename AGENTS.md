@@ -29,13 +29,19 @@ For the greedy goal, compare against **943 edits / 8,998 characters (10.48% CER)
 
 V3 uses native 8 kHz audio, three spectral windows (14, 25 and 64 ms), a 10 ms hop and 50 output frames per second. Two 12-layer streaming Conformers share the frontend. The default combines the Morse-spelling model (75%) and the carrier/keying model (25%) before a width-five prefix beam with a small neural character prior. Use the bundled search settings to reproduce v3. MorseDecode supplies reviewed audio, an independent baseline and an optional passage decoder. Score the standalone neural path for the proposed goal. [Design and training](docs/field-v3-design.md) · [Measured results](docs/field-v3-results.md) · [Machine-readable metrics](docs/field-v3-metrics.json)
 
-## Where to spend the next training run
+## Development priorities recorded for field v3
 
 1. **Word spacing.** In 170 imperfect field-test clips the entire sequence of non-space characters was correct. Those clips accounted for 231 of the 922 edits. On development recordings, measure inserted and omitted spaces by sender speed, local gap duration and signal strength. Test a word-boundary predictor that uses recent mark and gap lengths, and sample real senders' spacing distributions in the synthetic generator. Keep ordinary spaces in the official CER.
 2. **Reacquisition after a handoff.** With abrupt pitch and speed changes, v3 copied 14 of 32 incoming prefixes exactly in the continuous stream. A fresh start on identical incoming audio yielded 31 of 32. Test whether acoustic evidence of a change can shorten the influence of the previous sender. Include similar-pitch senders, uninterrupted single-sender passages and a weaker adjacent station so that breaking into a word gap or switching to interference counts against the candidate.
 3. **Weak and uneven copy.** Replay real receiver noise, drifting or fading signals, irregular hand timing and interfering keyed stations. Compare changes under the same training budget and check both field and synthetic validation. Repeat the strongest comparisons with multiple seeds. In the v3 spelling stage, natural validation CER was 5.03% at step 2,100 and 5.44% at step 4,500. A longer schedule is an experiment in its own right.
 
 The existing corpus is sufficient to begin. For new recordings, retain continuous audio, the reference station, source sample boundaries and literal copy with uncertain intervals marked. Assign whole original captures to partitions before extracting clips, changing tempo or mixing noise and stations. Reserve complete new sessions from different operators or receivers for a blind comparison.
+
+## Follow-up after field v4
+
+The published 20 m capture still needs 65 fewer edits to reach under 9%. On the 45 clips combining SNR ≤5 dB with element jitter >10%, field v4 made 126 errors in 246 display characters. In the constant-SNR development control, uniform attenuation changed copy from 20/654 errors at original levels to 78/654 at −36 dB. These are concrete targets for any subsequent training comparison. Preserve the v4 checkpoint and full published regression as baselines. [Measured limits and study comparisons](docs/field-greedy-results.md)
+
+The `experiment/local-carriers` branch has additional independently read 20 m and 40 m training material and three unscored public observing stations. Its locked RF reference contains 1,529 display characters over 322 passages. Keep these stations outside training and selection. Continue using verified natural handoff tests alongside those RF passages. [Sealed RF identities and counts](https://github.com/parsimo2010/CWformer/blob/df4dd4b/benchmarks/local-carriers/rf-reference-lock.json)
 
 ## Training and evaluation
 

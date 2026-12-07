@@ -18,5 +18,10 @@
     "sha256": "6321e24ffe34b0ea4ee81575d2477716d4b99fba06d529ef03fda38707bb86fd",
     "bytes": 237305797,
     "use": "Training and packaging reproduction"
+  },
+  "cwformer-prior-study-evidence.zip": {
+    "sha256": "a61486c1b264423752891d067bb6321fec460537638f409fb0e7b6e8118cdaaf",
+    "bytes": 5178260,
+    "use": "Predictions, timings and training evidence from the two earlier frozen studies"
   }
 }

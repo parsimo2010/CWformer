@@ -18,6 +18,12 @@ To audit the published measurements offline, download `greedy-risk-evidence.zip`
 python benchmarks/greedy-risk/check_evidence.py greedy-risk-evidence.zip cwformer-field-greedy.pt
 ```
 
+The supplemental `cwformer-prior-study-evidence.zip` contains both earlier frozen studies' ledgers, development selections and training traces. To reconstruct it after reproducing those studies, run the following from the checkout. The verifier recomputes the unpaced edit counts and checks that the complete paced and unpaced delivered strings agree on each passage.
+
+```powershell
+python benchmarks/greedy-risk/prior_evidence.py --out runs/greedy-risk/final/cwformer-prior-study-evidence.zip --receipt runs/greedy-risk/final/prior-study-receipt.json
+```
+
 The following checkout supplies the 1,174 historical receiver WAVs. The optional argument adds their unpaced micro-CER to the same report. The benchmark only reads PCM from this directory.
 
 ```powershell

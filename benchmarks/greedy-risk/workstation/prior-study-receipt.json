@@ -1,0 +1,229 @@
+{
+  "archive": "cwformer-prior-study-evidence.zip",
+  "sha256": "a61486c1b264423752891d067bb6321fec460537638f409fb0e7b6e8118cdaaf",
+  "bytes": 5178260,
+  "studies": {
+    "first-study.zip": {
+      "checkpoint": "f8697d9c31cf612ee080ad22b82ce4424ba2886b7a396df366db07c521481d68",
+      "archive_sha256": "a06c3c28e5da27a6e4b29624bfc1c72f0715c2d2d0e24e07414a1e11c6e06b62",
+      "verified_member_hashes": 39,
+      "results": {
+        "archive": {
+          "unpaced": {
+            "cases": 63,
+            "edits": 286,
+            "characters": 619,
+            "cer": 0.4620355411954766,
+            "rtf": 0.27920008111359074
+          },
+          "paced": {
+            "cases": 63,
+            "seconds": 424.3618820861678,
+            "elapsed": 430.4407480999944,
+            "edits": 286,
+            "characters": 619,
+            "cer": 0.4620355411954766,
+            "edit_types": {
+              "insertions": 36,
+              "deletions": 207,
+              "substitutions": 43
+            },
+            "statuses": {
+              "timed": 266,
+              "eof_only": 27,
+              "substitution": 34,
+              "insertion": 23,
+              "deletion": 156,
+              "before_reference": 1
+            },
+            "reference_keyed": 484,
+            "negative_lags": 0,
+            "correct_in_stream_within_800_ms": 261,
+            "latency_ms_p50_p95_p99": [
+              263.0287000025842,
+              370.3759249960399,
+              25609.06872500246
+            ],
+            "handoffs": 4,
+            "complete_prefixes": 4,
+            "exact_three_symbol_prefixes": 0,
+            "shorter_prefixes": []
+          }
+        },
+        "20m": {
+          "unpaced": {
+            "cases": 1174,
+            "edits": 1031,
+            "characters": 8998,
+            "cer": 0.11458101800400089,
+            "rtf": 0.3800752895777067
+          },
+          "paced": {
+            "cases": 1174,
+            "seconds": 5454.81875,
+            "elapsed": 5659.664227199726,
+            "edits": 1031,
+            "characters": 8998,
+            "cer": 0.11458101800400089,
+            "edit_types": {
+              "insertions": 279,
+              "deletions": 401,
+              "substitutions": 351
+            },
+            "statuses": {
+              "timed": 5444,
+              "eof_only": 1114,
+              "substitution": 311,
+              "deletion": 135,
+              "insertion": 85
+            },
+            "reference_keyed": 7004,
+            "negative_lags": 7,
+            "correct_in_stream_within_800_ms": 5407,
+            "latency_ms_p50_p95_p99": [
+              310.2414000025018,
+              424.3691849907453,
+              571.2346979960961
+            ],
+            "handoffs": 0,
+            "complete_prefixes": 0,
+            "exact_three_symbol_prefixes": 0,
+            "shorter_prefixes": []
+          }
+        }
+      }
+    },
+    "receiver-study.zip": {
+      "checkpoint": "6c03e9f1d82946364ff3243b39288730f8739b42523abfac4a050fa533f37306",
+      "archive_sha256": "3ecc08db9fc962ccb60637f8e542491cb5b8fcdd35a68939ccbb61fd05816afd",
+      "verified_member_hashes": 362,
+      "results": {
+        "replication": {
+          "unpaced": {
+            "cases": 96,
+            "edits": 293,
+            "characters": 992,
+            "cer": 0.29536290322580644,
+            "rtf": 0.17932967651289633
+          },
+          "paced": {
+            "cases": 96,
+            "seconds": 476.4281632653061,
+            "elapsed": 483.7363086000696,
+            "edits": 293,
+            "characters": 992,
+            "cer": 0.29536290322580644,
+            "edit_types": {
+              "insertions": 15,
+              "deletions": 254,
+              "substitutions": 24
+            },
+            "statuses": {
+              "deletion": 207,
+              "timed": 547,
+              "substitution": 21,
+              "eof_only": 29,
+              "before_reference": 3,
+              "insertion": 7
+            },
+            "reference_keyed": 807,
+            "negative_lags": 0,
+            "correct_in_stream_within_800_ms": 546,
+            "latency_ms_p50_p95_p99": [
+              233.02069999112973,
+              301.4916599937351,
+              356.81344200452014
+            ],
+            "handoffs": 55,
+            "complete_prefixes": 55,
+            "exact_three_symbol_prefixes": 28,
+            "shorter_prefixes": []
+          }
+        },
+        "archive": {
+          "unpaced": {
+            "cases": 63,
+            "edits": 165,
+            "characters": 619,
+            "cer": 0.2665589660743134,
+            "rtf": 0.15372723459350482
+          },
+          "paced": {
+            "cases": 63,
+            "seconds": 424.3618820861678,
+            "elapsed": 429.24598850002803,
+            "edits": 165,
+            "characters": 619,
+            "cer": 0.2665589660743134,
+            "edit_types": {
+              "insertions": 48,
+              "deletions": 30,
+              "substitutions": 87
+            },
+            "statuses": {
+              "timed": 368,
+              "deletion": 17,
+              "eof_only": 26,
+              "substitution": 73,
+              "insertion": 14
+            },
+            "reference_keyed": 484,
+            "negative_lags": 3,
+            "correct_in_stream_within_800_ms": 363,
+            "latency_ms_p50_p95_p99": [
+              254.67324999591767,
+              361.6269300013257,
+              415.4411629988379
+            ],
+            "handoffs": 4,
+            "complete_prefixes": 4,
+            "exact_three_symbol_prefixes": 2,
+            "shorter_prefixes": []
+          }
+        },
+        "20m": {
+          "unpaced": {
+            "cases": 1174,
+            "edits": 925,
+            "characters": 8998,
+            "cer": 0.10280062236052456,
+            "rtf": 0.15456618962816648
+          },
+          "paced": {
+            "cases": 1174,
+            "seconds": 5454.81875,
+            "elapsed": 5544.978259900046,
+            "edits": 925,
+            "characters": 8998,
+            "cer": 0.10280062236052456,
+            "edit_types": {
+              "insertions": 185,
+              "deletions": 514,
+              "substitutions": 226
+            },
+            "statuses": {
+              "timed": 5435,
+              "eof_only": 1111,
+              "deletion": 253,
+              "substitution": 203,
+              "insertion": 36,
+              "before_reference": 2
+            },
+            "reference_keyed": 7004,
+            "negative_lags": 6,
+            "correct_in_stream_within_800_ms": 5428,
+            "latency_ms_p50_p95_p99": [
+              280.5988000057402,
+              381.177079995966,
+              427.37348000642385
+            ],
+            "handoffs": 0,
+            "complete_prefixes": 0,
+            "exact_three_symbol_prefixes": 0,
+            "shorter_prefixes": []
+          }
+        }
+      }
+    }
+  }
+}
