@@ -1,0 +1,331 @@
+{
+  "lock": "f6733c02f7386730406a3898d2ba6ec06be6eb80360b5d2244a5f3cced08b429",
+  "scorer_sha256": "d58c8923248e074e05547a9d859ef576196cd82777198724b648474acbbe712f",
+  "review_eof_padding_frames": {},
+  "paced": false,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cpu",
+    "libsndfile": "1.2.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0",
+    "cpu": "AMD64 Family 26 Model 112 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 2,
+    "interop_threads": 1,
+    "chunk_ms": 120,
+    "startup_silence_ms": 160
+  },
+  "cold_model_seconds": 0.13705669999762904,
+  "all": {
+    "cases": 96,
+    "seconds": 476.4281632653061,
+    "elapsed": 85.4377084000007,
+    "edits": 293,
+    "characters": 992,
+    "cer": 0.29536290322580644,
+    "edit_types": {
+      "insertions": 15,
+      "deletions": 254,
+      "substitutions": 24
+    },
+    "rtf": 0.17932967651289633
+  },
+  "slices": {
+    "abrupt_entry": {
+      "cases": 1,
+      "seconds": 23.171065759637187,
+      "elapsed": 3.3169652999931714,
+      "edits": 6,
+      "characters": 54,
+      "cer": 0.1111111111111111,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 4,
+        "substitutions": 1
+      },
+      "rtf": 0.14315117545310133
+    },
+    "adjacent_station": {
+      "cases": 6,
+      "seconds": 18.10721088435374,
+      "elapsed": 3.396557899977779,
+      "edits": 6,
+      "characters": 34,
+      "cer": 0.17647058823529413,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 5,
+        "substitutions": 1
+      },
+      "rtf": 0.18758040217627944
+    },
+    "arrl-dx-cw-2022": {
+      "cases": 31,
+      "seconds": 142.01333333333332,
+      "elapsed": 26.896376500008046,
+      "edits": 228,
+      "characters": 308,
+      "cer": 0.7402597402597403,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 219,
+        "substitutions": 9
+      },
+      "rtf": 0.18939331870252593
+    },
+    "arrl-sweepstakes-cw-2023": {
+      "cases": 29,
+      "seconds": 146.25242630385486,
+      "elapsed": 25.465632299994468,
+      "edits": 24,
+      "characters": 297,
+      "cer": 0.08080808080808081,
+      "edit_types": {
+        "insertions": 2,
+        "deletions": 20,
+        "substitutions": 2
+      },
+      "rtf": 0.1741210928500217
+    },
+    "cq-ww-cw-2022": {
+      "cases": 31,
+      "seconds": 155.98222222222222,
+      "elapsed": 28.113093400010257,
+      "edits": 29,
+      "characters": 322,
+      "cer": 0.09006211180124224,
+      "edit_types": {
+        "insertions": 12,
+        "deletions": 9,
+        "substitutions": 8
+      },
+      "rtf": 0.18023267651590802
+    },
+    "fading": {
+      "cases": 10,
+      "seconds": 28.536145124716555,
+      "elapsed": 6.1844952999963425,
+      "edits": 22,
+      "characters": 58,
+      "cer": 0.3793103448275862,
+      "edit_types": {
+        "insertions": 5,
+        "deletions": 13,
+        "substitutions": 4
+      },
+      "rtf": 0.21672497364192503
+    },
+    "g6nhu-1": {
+      "cases": 2,
+      "seconds": 16.70018140589569,
+      "elapsed": 2.5952892000059364,
+      "edits": 0,
+      "characters": 32,
+      "cer": 0.0,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 0,
+        "substitutions": 0
+      },
+      "rtf": 0.15540485081735206
+    },
+    "g6nhu-2": {
+      "cases": 3,
+      "seconds": 15.48,
+      "elapsed": 2.3673169999819947,
+      "edits": 12,
+      "characters": 33,
+      "cer": 0.36363636363636365,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 6,
+        "substitutions": 5
+      },
+      "rtf": 0.1529274547791986
+    },
+    "irregular_gaps": {
+      "cases": 2,
+      "seconds": 4.65968253968254,
+      "elapsed": 1.0823552000074415,
+      "edits": 8,
+      "characters": 12,
+      "cer": 0.6666666666666666,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 8,
+        "substitutions": 0
+      },
+      "rtf": 0.23228088840601177
+    },
+    "irregular_or_faded": {
+      "cases": 1,
+      "seconds": 2.3859410430839003,
+      "elapsed": 0.4721811999916099,
+      "edits": 1,
+      "characters": 3,
+      "cer": 0.3333333333333333,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 1,
+        "substitutions": 0
+      },
+      "rtf": 0.19790145333235123
+    },
+    "moderate QRM": {
+      "cases": 18,
+      "seconds": 42.11147392290249,
+      "elapsed": 8.465338399997563,
+      "edits": 26,
+      "characters": 90,
+      "cer": 0.28888888888888886,
+      "edit_types": {
+        "insertions": 2,
+        "deletions": 21,
+        "substitutions": 3
+      },
+      "rtf": 0.2010221350954343
+    },
+    "noise": {
+      "cases": 2,
+      "seconds": 24.81201814058957,
+      "elapsed": 3.87083069999062,
+      "edits": 12,
+      "characters": 52,
+      "cer": 0.23076923076923078,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 6,
+        "substitutions": 5
+      },
+      "rtf": 0.15600628203871866
+    },
+    "overlap": {
+      "cases": 12,
+      "seconds": 44.66167800453515,
+      "elapsed": 8.921994099990116,
+      "edits": 57,
+      "characters": 85,
+      "cer": 0.6705882352941176,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 53,
+        "substitutions": 4
+      },
+      "rtf": 0.19976844799884447
+    },
+    "rate_change": {
+      "cases": 1,
+      "seconds": 5.176417233560091,
+      "elapsed": 1.0186896000086563,
+      "edits": 3,
+      "characters": 14,
+      "cer": 0.21428571428571427,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 3,
+        "substitutions": 0
+      },
+      "rtf": 0.1967943374819596
+    },
+    "received carrier": {
+      "cases": 71,
+      "seconds": 403.49841269841266,
+      "elapsed": 70.00977610005066,
+      "edits": 247,
+      "characters": 874,
+      "cer": 0.2826086956521739,
+      "edit_types": {
+        "insertions": 12,
+        "deletions": 213,
+        "substitutions": 22
+      },
+      "rtf": 0.17350694301833142
+    },
+    "sidetone": {
+      "cases": 38,
+      "seconds": 293.9974603174603,
+      "elapsed": 49.916684799973154,
+      "edits": 256,
+      "characters": 650,
+      "cer": 0.39384615384615385,
+      "edit_types": {
+        "insertions": 11,
+        "deletions": 223,
+        "substitutions": 22
+      },
+      "rtf": 0.1697861088530248
+    },
+    "similar_pitch": {
+      "cases": 6,
+      "seconds": 81.25233560090703,
+      "elapsed": 11.508713599992916,
+      "edits": 24,
+      "characters": 182,
+      "cer": 0.13186813186813187,
+      "edit_types": {
+        "insertions": 2,
+        "deletions": 17,
+        "substitutions": 5
+      },
+      "rtf": 0.14164163423585874
+    },
+    "slower_dits": {
+      "cases": 1,
+      "seconds": 23.57950113378685,
+      "elapsed": 3.881430800000089,
+      "edits": 32,
+      "characters": 47,
+      "cer": 0.6808510638297872,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 30,
+        "substitutions": 2
+      },
+      "rtf": 0.16461038670739403
+    },
+    "unkeyed receiver": {
+      "cases": 10,
+      "seconds": 20.77092970521542,
+      "elapsed": 4.581922299985308,
+      "edits": 1,
+      "characters": 0,
+      "cer": null,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 0,
+        "substitutions": 0
+      },
+      "rtf": 0.22059302905612468
+    },
+    "weak": {
+      "cases": 7,
+      "seconds": 59.68489795918367,
+      "elapsed": 8.710693900007755,
+      "edits": 21,
+      "characters": 129,
+      "cer": 0.16279069767441862,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 19,
+        "substitutions": 1
+      },
+      "rtf": 0.14594468949188252
+    },
+    "within_turn_speed_change": {
+      "cases": 2,
+      "seconds": 16.857233560090705,
+      "elapsed": 2.868251500010956,
+      "edits": 35,
+      "characters": 44,
+      "cer": 0.7954545454545454,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 34,
+        "substitutions": 1
+      },
+      "rtf": 0.17014959719141026
+    }
+  }
+}

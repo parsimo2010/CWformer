@@ -1,0 +1,69 @@
+{
+  "baseline": {
+    "cases": 96,
+    "seconds": 476.4281632653061,
+    "elapsed": 85.52952729999379,
+    "edits": 386,
+    "characters": 992,
+    "cer": 0.38911290322580644,
+    "edit_types": {
+      "insertions": 48,
+      "deletions": 287,
+      "substitutions": 51
+    },
+    "rtf": 0.17952240000632666
+  },
+  "selected": {
+    "cases": 96,
+    "seconds": 476.4281632653061,
+    "elapsed": 85.4377084000007,
+    "edits": 293,
+    "characters": 992,
+    "cer": 0.29536290322580644,
+    "edit_types": {
+      "insertions": 15,
+      "deletions": 254,
+      "substitutions": 24
+    },
+    "rtf": 0.17932967651289633
+  },
+  "selected_lock": "f6733c02f7386730406a3898d2ba6ec06be6eb80360b5d2244a5f3cced08b429",
+  "baseline_lock": "64612a5c51ba05e34dfeee7572a34ff8696dfdb040baa429538f30911ec66a9d",
+  "paired_cases": {
+    "fewer_edits": 29,
+    "equal": 64,
+    "more": 3
+  },
+  "sessions": {
+    "arrl-dx-cw-2022": {
+      "characters": 308,
+      "baseline_edits": 239,
+      "selected_edits": 228
+    },
+    "arrl-sweepstakes-cw-2023": {
+      "characters": 297,
+      "baseline_edits": 29,
+      "selected_edits": 24
+    },
+    "g6nhu-2": {
+      "characters": 33,
+      "baseline_edits": 17,
+      "selected_edits": 12
+    },
+    "cq-ww-cw-2022": {
+      "characters": 322,
+      "baseline_edits": 98,
+      "selected_edits": 29
+    },
+    "g6nhu-1": {
+      "characters": 32,
+      "baseline_edits": 3,
+      "selected_edits": 0
+    }
+  },
+  "paired_delta_percentage_points_cluster_bootstrap_95": [
+    -20.350404312668463,
+    -2.5162337662337664
+  ],
+  "bootstrap": "Exact resampling of five original sessions with replacement. The sessions came from two operators."
+}

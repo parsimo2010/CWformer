@@ -1,0 +1,193 @@
+{
+  "lock": "1a893a9bba189cc2de18f8f72ad33b24c63db995330016f9cf8ddd075772d979",
+  "scorer_sha256": "d58c8923248e074e05547a9d859ef576196cd82777198724b648474acbbe712f",
+  "review_eof_padding_frames": {
+    "forty-138181": 2
+  },
+  "paced": false,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cpu",
+    "libsndfile": "1.2.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0",
+    "cpu": "AMD64 Family 26 Model 112 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 2,
+    "interop_threads": 1,
+    "chunk_ms": 120,
+    "startup_silence_ms": 160
+  },
+  "cold_model_seconds": 0.13658130000112578,
+  "all": {
+    "cases": 63,
+    "seconds": 424.3618820861678,
+    "elapsed": 65.23597860000154,
+    "edits": 165,
+    "characters": 619,
+    "cer": 0.2665589660743134,
+    "edit_types": {
+      "insertions": 48,
+      "deletions": 30,
+      "substitutions": 87
+    },
+    "rtf": 0.15372723459350482
+  },
+  "slices": {
+    "fading": {
+      "cases": 3,
+      "seconds": 40.38448979591837,
+      "elapsed": 6.630818499994348,
+      "edits": 0,
+      "characters": 108,
+      "cer": 0.0,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 0,
+        "substitutions": 0
+      },
+      "rtf": 0.16419220679778204
+    },
+    "florida": {
+      "cases": 6,
+      "seconds": 73.5409977324263,
+      "elapsed": 12.320372499976656,
+      "edits": 4,
+      "characters": 206,
+      "cer": 0.019417475728155338,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 2,
+        "substitutions": 1
+      },
+      "rtf": 0.16753066833283192
+    },
+    "forty": {
+      "cases": 23,
+      "seconds": 58.22582766439909,
+      "elapsed": 10.315105700021377,
+      "edits": 44,
+      "characters": 112,
+      "cer": 0.39285714285714285,
+      "edit_types": {
+        "insertions": 9,
+        "deletions": 9,
+        "substitutions": 26
+      },
+      "rtf": 0.17715687545869482
+    },
+    "hand-keyed": {
+      "cases": 6,
+      "seconds": 73.5409977324263,
+      "elapsed": 12.320372499976656,
+      "edits": 4,
+      "characters": 206,
+      "cer": 0.019417475728155338,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 2,
+        "substitutions": 1
+      },
+      "rtf": 0.16753066833283192
+    },
+    "irregular timing": {
+      "cases": 28,
+      "seconds": 242.58705215419502,
+      "elapsed": 37.36352629995963,
+      "edits": 103,
+      "characters": 415,
+      "cer": 0.24819277108433735,
+      "edit_types": {
+        "insertions": 35,
+        "deletions": 11,
+        "substitutions": 57
+      },
+      "rtf": 0.15402110693117432
+    },
+    "miami": {
+      "cases": 34,
+      "seconds": 292.5950566893424,
+      "elapsed": 42.60050040000351,
+      "edits": 117,
+      "characters": 301,
+      "cer": 0.38870431893687707,
+      "edit_types": {
+        "insertions": 38,
+        "deletions": 19,
+        "substitutions": 60
+      },
+      "rtf": 0.14559542079083665
+    },
+    "moderate QRM": {
+      "cases": 3,
+      "seconds": 6.021496598639455,
+      "elapsed": 1.2557485999859637,
+      "edits": 6,
+      "characters": 12,
+      "cer": 0.5,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 3,
+        "substitutions": 3
+      },
+      "rtf": 0.20854426792663097
+    },
+    "multiple-stations": {
+      "cases": 23,
+      "seconds": 58.22582766439909,
+      "elapsed": 10.315105700021377,
+      "edits": 44,
+      "characters": 112,
+      "cer": 0.39285714285714285,
+      "edit_types": {
+        "insertions": 9,
+        "deletions": 9,
+        "substitutions": 26
+      },
+      "rtf": 0.17715687545869482
+    },
+    "overlapping keyed stations": {
+      "cases": 19,
+      "seconds": 47.724331065759635,
+      "elapsed": 8.37158420002379,
+      "edits": 43,
+      "characters": 92,
+      "cer": 0.4673913043478261,
+      "edit_types": {
+        "insertions": 9,
+        "deletions": 9,
+        "substitutions": 25
+      },
+      "rtf": 0.1754154330311835
+    },
+    "unkeyed": {
+      "cases": 1,
+      "seconds": 57.4090022675737,
+      "elapsed": 8.102434100001119,
+      "edits": 0,
+      "characters": 0,
+      "cer": null,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 0,
+        "substitutions": 0
+      },
+      "rtf": 0.14113525370528193
+    },
+    "weak reception": {
+      "cases": 6,
+      "seconds": 13.417482993197279,
+      "elapsed": 2.173741400009021,
+      "edits": 9,
+      "characters": 21,
+      "cer": 0.42857142857142855,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 2,
+        "substitutions": 6
+      },
+      "rtf": 0.16200813528969013
+    }
+  }
+}
