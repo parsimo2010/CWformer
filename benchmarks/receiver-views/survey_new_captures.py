@@ -188,7 +188,11 @@ def main():
         "surveys": surveys,
         "channels": mapping,
     }
-    (args.out / "survey.json").write_bytes((json.dumps(data, separators=(",", ":")) + "\n").encode())
+    if sha(args.capture) != source_sha:
+        raise ValueError("The native recording changed while its receiver windows were being rendered")
+    temporary = args.out / "survey.partial"
+    temporary.write_bytes((json.dumps(data, separators=(",", ":")) + "\n").encode())
+    temporary.replace(args.out / "survey.json")
 
 
 if __name__ == "__main__":
