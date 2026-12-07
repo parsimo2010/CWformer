@@ -1,0 +1,26 @@
+{
+  "replication": {
+    "windows": 8,
+    "cases": 96,
+    "checked": 104,
+    "worst_difference": 5.960464477539063e-08,
+    "frames_over_tenth_lsb": 0,
+    "exceptions": {}
+  },
+  "confirmation": {
+    "windows": 12,
+    "cases": 298,
+    "checked": 310,
+    "worst_difference": 1.7881393432617188e-07,
+    "frames_over_tenth_lsb": 0,
+    "exceptions": {}
+  },
+  "development": {
+    "windows": 4,
+    "cases": 217,
+    "checked": 221,
+    "worst_difference": 1.1920928955078125e-07,
+    "frames_over_tenth_lsb": 0,
+    "exceptions": {}
+  }
+}
