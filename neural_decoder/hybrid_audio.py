@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from scipy.signal import butter, hilbert, sosfilt, welch
+from scipy.signal import butter, hilbert, sosfilt, sosfiltfilt, welch
 import soundfile as sf
 
 from config import create_default_config
@@ -41,6 +41,44 @@ def carrier(audio, rate):
     return f[keep][np.argmax(power[keep])]
 
 
+def keying_tempo(audio, speed, rate):
+    """Stretch a narrowband keying envelope and keep the carrier at its measured frequency."""
+    if not len(audio) or speed == 1:
+        return audio.copy()
+    if len(audio) < 48:
+        return np.interp(
+            np.arange(round(len(audio) / speed)) * speed, np.arange(len(audio)), audio
+        ).astype(np.float32)
+    freq, power = welch(audio, fs=rate, nperseg=min(2048, len(audio)), nfft=8192)
+    allowed = np.flatnonzero((freq >= 156) & (freq < min(3891, rate / 2)))
+    k = allowed[power[allowed].argmax()]
+    local = (abs(freq - freq[k]) <= 150) & (abs(freq - freq[k]) > 15)
+    has_tone = power[k] > max(1e-14, 16 * np.median(power[local]))
+    residual = audio
+    if has_tone:
+        # Interpolate the actual carrier peak before demodulating. Stretching a
+        # nominal-tuning error would also translate the reconstructed pitch.
+        a, b, c = np.log(np.maximum(power[k - 1 : k + 2], 1e-24))
+        curvature = a - 2 * b + c
+        shift = np.clip((a - c) / (2 * curvature), -0.5, 0.5) if curvature < 0 else 0
+        omega = 2 * np.pi * (freq[k] + shift * (freq[1] - freq[0])) / rate
+        phase = np.exp(1j * omega * np.arange(len(audio)))
+        envelope = sosfiltfilt(
+            butter(4, 110, fs=rate, btype="lowpass", output="sos"),
+            hilbert(audio) * phase.conj(),
+        )
+        residual = (audio - (envelope * phase).real).astype(np.float32)
+    stretched = change_tempo(residual, speed, rate)
+    energy = float(np.mean(stretched * stretched))
+    if energy > 1e-16:
+        stretched *= np.sqrt(np.mean(residual * residual) / energy)
+    if has_tone:
+        t = np.arange(len(stretched))
+        env = np.interp(t * speed, np.arange(len(envelope)), envelope)
+        stretched += (env * np.exp(1j * omega * t)).real.astype(np.float32)
+    return stretched
+
+
 def mix(target, other, db, rng):
     """Set active overlap RMS ratio. Leave the original target length intact."""
     count = min(len(target), len(other))
@@ -54,7 +92,8 @@ def mix(target, other, db, rng):
 
 
 class HybridAudio:
-    def __init__(self, root, clips, noise_dir, extended=False):
+    def __init__(self, root, clips, noise_dir, extended=False, preserve_keying=False):
+        self.tempo = keying_tempo if preserve_keying else change_tempo
         self.root = root
         self.extended = extended
         self.marks = {}
@@ -114,7 +153,7 @@ class HybridAudio:
                 target, 8000, self.marks[clip.id], speed if matched_speed else rng.uniform(0.7, 1.6), rng
             )
         elif speed != 1:
-            target = change_tempo(target, speed, 8000)
+            target = self.tempo(target, speed, 8000)
         tokens = encode_reference(text, extended=self.extended)
         if mode == 1:
             turns = rng.integers(2, 5) if stress else 2
@@ -166,7 +205,7 @@ class HybridAudio:
             if mode in (6, 8):
                 blocks = np.array_split(target, max(1, round(len(target) / rng.uniform(2400, 6400))))
                 target = np.concatenate(
-                    [change_tempo(block, rng.uniform(0.77, 1.28), 8000) for block in blocks]
+                    [self.tempo(block, rng.uniform(0.77, 1.28), 8000) for block in blocks]
                 )
             clean = target
             noise = rng.normal(size=len(target))

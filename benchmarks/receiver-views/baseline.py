@@ -160,6 +160,12 @@ def main():
             for k, n in counts.items()
         },
         "paired_delta_percentage_points_cluster_bootstrap_95": interval,
+        "selected_cer_percent_cluster_bootstrap_95": np.percentile(
+            100 * summed[:, 2] / summed[:, 0], [2.5, 97.5]
+        ).tolist(),
+        "baseline_cer_percent_cluster_bootstrap_95": np.percentile(
+            100 * summed[:, 1] / summed[:, 0], [2.5, 97.5]
+        ).tolist(),
         "bootstrap": (
             "Exact resampling of six distinct recording dates with replacement from one receiver archive."
             if args.conversations

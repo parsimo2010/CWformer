@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export MIOPEN_FIND_MODE=FAST OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HSA_ENABLE_DXG_DETECTION=1
+test -f benchmarks/greedy-risk/keying-tempo-audit.json
 for arm in mixed spacing risk; do
     out="runs/greedy-risk/trials/$arm"
     mkdir -p "$out"

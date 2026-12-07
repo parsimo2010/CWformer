@@ -85,7 +85,10 @@ def train(args):
     )
     if risk_study:
         experiment = Path("benchmarks/greedy-risk")
-        refs.append(experiment / "protocol.md")
+        refs.extend(
+            experiment / name
+            for name in ("protocol.md", "tempo-amendment.md", "keying-tempo-audit.json")
+        )
         if args.arm in ("spacing", "risk"):
             gap_file = experiment / "training-gaps.json"
             gaps = json.loads(gap_file.read_bytes())
@@ -118,7 +121,11 @@ def train(args):
     if (model.config.mel.sample_rate, model.config.mel.hop_length) != (8000, 80):
         raise ValueError("Measured CTC windows require the 8 kHz / 10 ms feature grid")
     hybrid = HybridAudio(
-        args.catalog.parent, field.clips, Path("recordings"), extended=True
+        args.catalog.parent,
+        field.clips,
+        Path("recordings"),
+        extended=True,
+        preserve_keying=risk_study,
     )
     marks = MarkTargets(args.marks, field)
     hybrid.marks = marks.rows
