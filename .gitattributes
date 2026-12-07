@@ -2,3 +2,5 @@
 benchmarks/greedy-field/*.json text eol=lf
 benchmarks/greedy-field/*.jsonl text eol=lf
 benchmarks/greedy-field/*.md text eol=lf
+benchmarks/greedy-field/**/*.json text eol=lf
+benchmarks/greedy-field/**/*.md text eol=lf
