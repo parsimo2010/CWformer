@@ -248,10 +248,16 @@ def main():
         help="Compressed blind reads for reproduction",
     )
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument(
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument(
         "--train-ids",
         type=Path,
         help="Frozen list of manually reviewed training channels",
+    )
+    selection.add_argument(
+        "--all-training",
+        action="store_true",
+        help="Use the entire surveyed training partition",
     )
     args = p.parse_args()
     replication = (args.root / "map.json").exists()
@@ -270,7 +276,7 @@ def main():
         corpus = "prospective-five-session-replication"
     else:
         survey = json.loads((args.root / "survey.json").read_bytes())
-        if (survey["split"] == "train") != bool(args.train_ids):
+        if (survey["split"] == "train") != bool(args.train_ids or args.all_training):
             raise ValueError(
                 "Use the preselected training review IDs only in the training partition"
             )
