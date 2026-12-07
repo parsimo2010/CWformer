@@ -3,11 +3,17 @@
 import argparse
 import json
 import math
+import sys
 from collections import Counter
 from itertools import combinations_with_replacement
 from pathlib import Path
 
+import numpy as np
+
 from received_pool import read, reference, sha
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "greedy-field"))
+from results import PI_SLOWDOWN, simulated_pi_lags
 
 
 def original_intervals(sessions):
@@ -60,6 +66,7 @@ def main():
     if pool != reference():
         raise ValueError("The received-only membership changed")
     sessions, cases = {}, Counter()
+    simulated = []
     for stem, directory in (
         ("confirmation", "conversation-released-comparison"),
         ("replication", "released-comparison"),
@@ -73,20 +80,23 @@ def main():
         ] != sha(registered):
             raise ValueError("Paired results came from a different registered receiver")
         mode = stem + "-unpaced.jsonl"
-        with (old / mode).open(encoding="utf8") as f, (args.root / mode).open(
-            encoding="utf8"
-        ) as g:
-            for previous, selected in zip(
-                map(json.loads, f), map(json.loads, g), strict=True
+        with (
+            (old / mode).open(encoding="utf8") as f,
+            (args.root / mode).open(encoding="utf8") as g,
+            (args.root / (stem + "-paced.jsonl")).open(encoding="utf8") as h,
+        ):
+            for previous, selected, live in zip(
+                map(json.loads, f), map(json.loads, g), map(json.loads, h), strict=True
             ):
                 for k in ("id", "source", "expected", "characters", "input_frames"):
-                    if previous[k] != selected[k]:
+                    if previous[k] != selected[k] or selected[k] != live[k]:
                         raise ValueError(
                             "The two receivers had different inputs or references"
                         )
                 if selected["id"] not in ids:
                     continue
                 ids.remove(selected["id"])
+                simulated.extend(simulated_pi_lags(selected, live))
                 sessions.setdefault(selected["source"], Counter()).update(
                     cases=1,
                     characters=selected["characters"],
@@ -116,6 +126,12 @@ def main():
         paired_cases=cases,
         sessions=sessions,
         exact_session_bootstrap=original_intervals(sessions),
+        pi5_cpu_estimate=dict(
+            workstation_to_pi_slowdown=PI_SLOWDOWN,
+            estimated_rtf=fast["rtf"] * PI_SLOWDOWN,
+            simulated_p95_ms=float(np.percentile(simulated, 95)) if simulated else None,
+            simulated_correct_keys=len(simulated),
+        ),
     )
     args.out.write_bytes((json.dumps(result, indent=2) + "\n").encode())
 

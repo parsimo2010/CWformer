@@ -18,6 +18,29 @@ def rows(path):
         yield from map(json.loads, f)
 
 
+PI_SLOWDOWN = 2979 / 785
+
+
+def simulated_pi_lags(fast, live):
+    """Scale measured CPU work while retaining the original paced block arrivals."""
+    rate = round(fast["input_frames"] / fast["audio_seconds"])
+    block = round(rate * 0.120)
+    finish = fast["setup_ms"] * 0.001 * PI_SLOWDOWN
+    delivered = {}
+    for i, work in enumerate(fast["block_work_ms"], 1):
+        frames = min(i * block, fast["input_frames"])
+        finish = max(frames / rate, finish) + 0.001 * work * PI_SLOWDOWN
+        delivered[frames] = finish
+    when = []
+    for event in fast["emissions"]:
+        tokens = re.findall(r"<[A-Z]+>|[^ ]", event["text"])
+        when.extend([event["received_frames"]] * len(tokens))
+    return [
+        1000 * (delivered[when[m["output_index"]]] - (m["end"] - live["source_start"]))
+        for m in live["ledger"] if m["status"] == "timed"
+    ]
+
+
 def summarize(root, stem):
     unpaced_file = root / (stem + "-unpaced.json")
     paced_file = root / (stem + "-paced.json")
@@ -29,7 +52,7 @@ def summarize(root, stem):
         raise ValueError("Score changed between modes")
     # These are single-core scores on the same Geekbench 6.4 benchmark family. Apply
     # the ratio to busy CPU work only; source time and radio symbol duration stay fixed.
-    slowdown = 2979 / 785
+    slowdown = PI_SLOWDOWN
     lags = []
     with (
         (root / (stem + "-misses.csv")).open("w", encoding="utf8", newline="") as missed,
@@ -42,25 +65,9 @@ def summarize(root, stem):
         for fast, live in zip(rows(unpaced_file), rows(paced_file), strict=True):
             if fast["id"] != live["id"]:
                 raise ValueError("Replay order changed")
-            rate = round(fast["input_frames"] / fast["audio_seconds"])
-            block = round(rate * 0.120)
-            finish = fast["setup_ms"] * 0.001 * slowdown
-            delivered = {}
-            for i, work in enumerate(fast["block_work_ms"], 1):
-                frames = min(i * block, fast["input_frames"])
-                finish = max(frames / rate, finish) + 0.001 * work * slowdown
-                delivered[frames] = finish
-            # Copy indices exclude spaces; a prosign consumes one keyed index.
-            when = []
-            for event in fast["emissions"]:
-                tokens = re.findall(r"<[A-Z]+>|[^ ]", event["text"])
-                when.extend([event["received_frames"]] * len(tokens))
+            lags.extend(simulated_pi_lags(fast, live))
             for m in live["ledger"]:
                 status = m["status"]
-                if status == "timed":
-                    lags.append(
-                        1000 * (delivered[when[m["output_index"]]] - (m["end"] - live["source_start"]))
-                    )
                 if status in ("substitution", "deletion", "before_reference", "unverified_end", "eof_only"):
                     writers[int(status == "eof_only")].writerow({"case": live["id"], **m})
     measured = b["latency_ms_p50_p95_p99"]
