@@ -1,0 +1,823 @@
+{
+  "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "stress_sha256": "836e8cfc94e94ec61834064a03db631a9fc0b25592454c9c13798d9269f34a2d",
+  "torch": "2.11.0+cpu",
+  "device": "cpu",
+  "precision": "float32",
+  "candidates": [
+    {
+      "path": "runs/v3-publication/cwformer-field-v3-single.pt",
+      "sha256": "22573152ef644ec95bc0633c6accc4a6f0a9a48fb1b4855aeafc56365bbccef5",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 224,
+          "characters": 4537,
+          "symbol_edits": 122,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.049371831606788624,
+          "ser": 0.03373893805309734
+        },
+        "stress": {
+          "edits": 366,
+          "characters": 1689,
+          "symbol_edits": 300,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.216696269982238,
+          "ser": 0.21367521367521367
+        }
+      },
+      "objective": 0.09956916311942343
+    },
+    {
+      "path": "runs/strict-field/train/seed-284113-gap-0.14/best.pt",
+      "sha256": "549055c6d64971273b602c0d332b500bb8baca6faa0114a8de59b1fba5e200b4",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 219,
+          "characters": 4537,
+          "symbol_edits": 126,
+          "symbols": 3616,
+          "exact": 282,
+          "clips": 362,
+          "cer": 0.048269781794137094,
+          "ser": 0.03484513274336283
+        },
+        "stress": {
+          "edits": 352,
+          "characters": 1689,
+          "symbol_edits": 290,
+          "symbols": 1404,
+          "exact": 70,
+          "clips": 192,
+          "cer": 0.20840734162226168,
+          "ser": 0.20655270655270655
+        }
+      },
+      "objective": 0.09631104974257446
+    },
+    {
+      "path": "runs/strict-field/train/seed-284113-gap-0.14/final-ema.pt",
+      "sha256": "c718f046b12106e8f6aee689a8dfd646c8f5b323f1424f8bd786a68f703dfc78",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 225,
+          "characters": 4537,
+          "symbol_edits": 125,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.049592241569318934,
+          "ser": 0.03456858407079646
+        },
+        "stress": {
+          "edits": 362,
+          "characters": 1689,
+          "symbol_edits": 294,
+          "symbols": 1404,
+          "exact": 70,
+          "clips": 192,
+          "cer": 0.2143280047365305,
+          "ser": 0.2094017094017094
+        }
+      },
+      "objective": 0.09901297051948241
+    },
+    {
+      "path": "runs/strict-field/train/seed-284113-gap-0/best.pt",
+      "sha256": "89706e218ab18b8407e1ef04376c32906e1580e39915ac448f3ec89c412cad70",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 216,
+          "characters": 4537,
+          "symbol_edits": 118,
+          "symbols": 3616,
+          "exact": 282,
+          "clips": 362,
+          "cer": 0.04760855190654618,
+          "ser": 0.03263274336283186
+        },
+        "stress": {
+          "edits": 354,
+          "characters": 1689,
+          "symbol_edits": 295,
+          "symbols": 1404,
+          "exact": 69,
+          "clips": 192,
+          "cer": 0.20959147424511546,
+          "ser": 0.2101139601139601
+        }
+      },
+      "objective": 0.09620342860811695
+    },
+    {
+      "path": "runs/strict-field/train/seed-284113-gap-0/final-ema.pt",
+      "sha256": "3b4364467e21ea82eead8fcdbbf4fe60128ee5d1e9b8221cf6f0cd511a2489f9",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 229,
+          "characters": 4537,
+          "symbol_edits": 132,
+          "symbols": 3616,
+          "exact": 282,
+          "clips": 362,
+          "cer": 0.05047388141944016,
+          "ser": 0.03650442477876106
+        },
+        "stress": {
+          "edits": 365,
+          "characters": 1689,
+          "symbol_edits": 302,
+          "symbols": 1404,
+          "exact": 69,
+          "clips": 192,
+          "cer": 0.21610420367081112,
+          "ser": 0.2150997150997151
+        }
+      },
+      "objective": 0.10016297809485145
+    },
+    {
+      "path": "runs/strict-field/train/seed-837349-gap-0.14/best.pt",
+      "sha256": "7c9a4d7bcc10b3ba2a612529e514c85028bca93ec2b35c8afc795c235c645942",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 218,
+          "characters": 4537,
+          "symbol_edits": 121,
+          "symbols": 3616,
+          "exact": 282,
+          "clips": 362,
+          "cer": 0.04804937183160679,
+          "ser": 0.03346238938053098
+        },
+        "stress": {
+          "edits": 357,
+          "characters": 1689,
+          "symbol_edits": 298,
+          "symbols": 1404,
+          "exact": 72,
+          "clips": 192,
+          "cer": 0.2113676731793961,
+          "ser": 0.21225071225071226
+        }
+      },
+      "objective": 0.09704486223594357
+    },
+    {
+      "path": "runs/strict-field/train/seed-837349-gap-0.14/final-ema.pt",
+      "sha256": "8375eb9a6eb284a98b3c39f702ad538951fdb1fef2e5f906945824250d6aa5fb",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 225,
+          "characters": 4537,
+          "symbol_edits": 127,
+          "symbols": 3616,
+          "exact": 278,
+          "clips": 362,
+          "cer": 0.049592241569318934,
+          "ser": 0.0351216814159292
+        },
+        "stress": {
+          "edits": 366,
+          "characters": 1689,
+          "symbol_edits": 305,
+          "symbols": 1404,
+          "exact": 72,
+          "clips": 192,
+          "cer": 0.216696269982238,
+          "ser": 0.21723646723646722
+        }
+      },
+      "objective": 0.09972345009319467
+    },
+    {
+      "path": "runs/strict-field/train/seed-837349-gap-0/best.pt",
+      "sha256": "88cb9c3058ef60b86c4e014d3216c44965cd4a3e2a65f2b6732400e4a0abf270",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 225,
+          "characters": 4537,
+          "symbol_edits": 128,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.049592241569318934,
+          "ser": 0.035398230088495575
+        },
+        "stress": {
+          "edits": 354,
+          "characters": 1689,
+          "symbol_edits": 299,
+          "symbols": 1404,
+          "exact": 75,
+          "clips": 192,
+          "cer": 0.20959147424511546,
+          "ser": 0.21296296296296297
+        }
+      },
+      "objective": 0.09759201137205789
+    },
+    {
+      "path": "runs/strict-field/train/seed-837349-gap-0/final-ema.pt",
+      "sha256": "15bca978210652cc7ecac3d4178db6d3145200c1f9fdfe2a68ec9050b6f36acb",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 232,
+          "characters": 4537,
+          "symbol_edits": 129,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.05113511130703108,
+          "ser": 0.03567477876106195
+        },
+        "stress": {
+          "edits": 357,
+          "characters": 1689,
+          "symbol_edits": 299,
+          "symbols": 1404,
+          "exact": 73,
+          "clips": 192,
+          "cer": 0.2113676731793961,
+          "ser": 0.21296296296296297
+        }
+      },
+      "objective": 0.09920487986874058
+    },
+    {
+      "path": "runs/strict-field/train/keycode-empirical/best.pt",
+      "sha256": "87c4a9c0b206736974e1cedbd95c7183e9d3e552934581ef687aa96add5af56d",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 219,
+          "characters": 4537,
+          "symbol_edits": 116,
+          "symbols": 3616,
+          "exact": 278,
+          "clips": 362,
+          "cer": 0.048269781794137094,
+          "ser": 0.032079646017699116
+        },
+        "stress": {
+          "edits": 356,
+          "characters": 1689,
+          "symbol_edits": 286,
+          "symbols": 1404,
+          "exact": 69,
+          "clips": 192,
+          "cer": 0.2107756068679692,
+          "ser": 0.2037037037037037
+        }
+      },
+      "objective": 0.09702152931628671
+    },
+    {
+      "path": "runs/strict-field/train/keycode-empirical/final-ema.pt",
+      "sha256": "1ee3353e8a270e86ae73c67d3a837e64549d320f7ad78ccb1db494908fa9ca73",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 238,
+          "characters": 4537,
+          "symbol_edits": 136,
+          "symbols": 3616,
+          "exact": 276,
+          "clips": 362,
+          "cer": 0.05245757108221292,
+          "ser": 0.03761061946902655
+        },
+        "stress": {
+          "edits": 363,
+          "characters": 1689,
+          "symbol_edits": 292,
+          "symbols": 1404,
+          "exact": 69,
+          "clips": 192,
+          "cer": 0.21492007104795738,
+          "ser": 0.20797720797720798
+        }
+      },
+      "objective": 0.10119632107193624
+    },
+    {
+      "path": "runs/strict-field/train/rhythm-empirical/best.pt",
+      "sha256": "8c70cd888eb593265d48e2a15cefe191d69e20a1a50f3fe7af56f51e696b6d37",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 224,
+          "characters": 4537,
+          "symbol_edits": 122,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.049371831606788624,
+          "ser": 0.03373893805309734
+        },
+        "stress": {
+          "edits": 366,
+          "characters": 1689,
+          "symbol_edits": 300,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.216696269982238,
+          "ser": 0.21367521367521367
+        }
+      },
+      "objective": 0.09956916311942343
+    },
+    {
+      "path": "runs/strict-field/train/rhythm-empirical/final-ema.pt",
+      "sha256": "5d636e547e11d9606161c9dd6c2da2cb806c72c0054476dced6a7e36e64b01b9",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 247,
+          "characters": 4537,
+          "symbol_edits": 137,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.054441260744985676,
+          "ser": 0.037887168141592924
+        },
+        "stress": {
+          "edits": 374,
+          "characters": 1689,
+          "symbol_edits": 303,
+          "symbols": 1404,
+          "exact": 68,
+          "clips": 192,
+          "cer": 0.22143280047365305,
+          "ser": 0.21581196581196582
+        }
+      },
+      "objective": 0.10453872266358588
+    },
+    {
+      "path": "runs/strict-field/train/rhythm-control/best.pt",
+      "sha256": "25d40add87cc4629283dad875ec3746d9286e6caa30eb24ade340b778326c0cb",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 224,
+          "characters": 4537,
+          "symbol_edits": 122,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.049371831606788624,
+          "ser": 0.03373893805309734
+        },
+        "stress": {
+          "edits": 366,
+          "characters": 1689,
+          "symbol_edits": 300,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.216696269982238,
+          "ser": 0.21367521367521367
+        }
+      },
+      "objective": 0.09956916311942343
+    },
+    {
+      "path": "runs/strict-field/train/rhythm-control/final-ema.pt",
+      "sha256": "933d88d9b807061d0406f84410629c5056bf5526053de23a7488ca57e7ceff71",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 243,
+          "characters": 4537,
+          "symbol_edits": 133,
+          "symbols": 3616,
+          "exact": 279,
+          "clips": 362,
+          "cer": 0.05355962089486445,
+          "ser": 0.036780973451327435
+        },
+        "stress": {
+          "edits": 381,
+          "characters": 1689,
+          "symbol_edits": 319,
+          "symbols": 1404,
+          "exact": 64,
+          "clips": 192,
+          "cer": 0.2255772646536412,
+          "ser": 0.2272079772079772
+        }
+      },
+      "objective": 0.10516491402249747
+    },
+    {
+      "path": "runs/strict-field/train/argmax-control/best.pt",
+      "sha256": "95bd885921ecf773f68c203f840b9ed34c69ecf3feb859a990214f60655adbb1",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 218,
+          "characters": 4537,
+          "symbol_edits": 121,
+          "symbols": 3616,
+          "exact": 281,
+          "clips": 362,
+          "cer": 0.04804937183160679,
+          "ser": 0.03346238938053098
+        },
+        "stress": {
+          "edits": 347,
+          "characters": 1689,
+          "symbol_edits": 284,
+          "symbols": 1404,
+          "exact": 70,
+          "clips": 192,
+          "cer": 0.2054470100651273,
+          "ser": 0.2022792022792023
+        }
+      },
+      "objective": 0.09526866330166293
+    },
+    {
+      "path": "runs/strict-field/train/argmax-control/final-ema.pt",
+      "sha256": "356a848b1fda64c5be8b64a4e062913501b292c97b4437e7ab13f6ec4bf1e4ef",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 227,
+          "characters": 4537,
+          "symbol_edits": 125,
+          "symbols": 3616,
+          "exact": 277,
+          "clips": 362,
+          "cer": 0.05003306149437955,
+          "ser": 0.03456858407079646
+        },
+        "stress": {
+          "edits": 354,
+          "characters": 1689,
+          "symbol_edits": 288,
+          "symbols": 1404,
+          "exact": 66,
+          "clips": 192,
+          "cer": 0.20959147424511546,
+          "ser": 0.20512820512820512
+        }
+      },
+      "objective": 0.0979005853196003
+    },
+    {
+      "path": "runs/strict-field/train/argmax-edges/best.pt",
+      "sha256": "43f75779d1093bacf33c8702f5ff0b41c3318415eda469ee466a3db46527f9d4",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 219,
+          "characters": 4537,
+          "symbol_edits": 116,
+          "symbols": 3616,
+          "exact": 278,
+          "clips": 362,
+          "cer": 0.048269781794137094,
+          "ser": 0.032079646017699116
+        },
+        "stress": {
+          "edits": 356,
+          "characters": 1689,
+          "symbol_edits": 286,
+          "symbols": 1404,
+          "exact": 69,
+          "clips": 192,
+          "cer": 0.2107756068679692,
+          "ser": 0.2037037037037037
+        }
+      },
+      "objective": 0.09702152931628671
+    },
+    {
+      "path": "runs/strict-field/train/argmax-edges/final-ema.pt",
+      "sha256": "9a6baa41b2b3919b5c840f8de88530f90431a6b63babf9aef15ef7cc46766637",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 594,
+          "characters": 4537,
+          "symbol_edits": 136,
+          "symbols": 3616,
+          "exact": 231,
+          "clips": 362,
+          "cer": 0.13092351774300198,
+          "ser": 0.03761061946902655
+        },
+        "stress": {
+          "edits": 442,
+          "characters": 1689,
+          "symbol_edits": 285,
+          "symbols": 1404,
+          "exact": 54,
+          "clips": 192,
+          "cer": 0.2616933096506809,
+          "ser": 0.202991452991453
+        }
+      },
+      "objective": 0.17015445531530565
+    },
+    {
+      "path": "runs/strict-field/train/argmax-margin/best.pt",
+      "sha256": "238e905215101a452eb9de4a7ec4c6e444dc7a93906580bd750926c06272b7bd",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 219,
+          "characters": 4537,
+          "symbol_edits": 116,
+          "symbols": 3616,
+          "exact": 278,
+          "clips": 362,
+          "cer": 0.048269781794137094,
+          "ser": 0.032079646017699116
+        },
+        "stress": {
+          "edits": 356,
+          "characters": 1689,
+          "symbol_edits": 286,
+          "symbols": 1404,
+          "exact": 69,
+          "clips": 192,
+          "cer": 0.2107756068679692,
+          "ser": 0.2037037037037037
+        }
+      },
+      "objective": 0.09702152931628671
+    },
+    {
+      "path": "runs/strict-field/train/argmax-margin/final-ema.pt",
+      "sha256": "9dad5a85a2add05b0a8e6bc9864dd013c1e85817dc4840c483e3459e685719e3",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 535,
+          "characters": 4537,
+          "symbol_edits": 134,
+          "symbols": 3616,
+          "exact": 234,
+          "clips": 362,
+          "cer": 0.1179193299537139,
+          "ser": 0.03705752212389381
+        },
+        "stress": {
+          "edits": 432,
+          "characters": 1689,
+          "symbol_edits": 291,
+          "symbols": 1404,
+          "exact": 54,
+          "clips": 192,
+          "cer": 0.2557726465364121,
+          "ser": 0.20726495726495728
+        }
+      },
+      "objective": 0.15927532492852337
+    },
+    {
+      "path": "runs/strict-field/train/conditioning-keycode/best.pt",
+      "sha256": "82f37a1cae4d530000ab69baa7bc2b9091d0d02e1c16323fd191074272cb6a1e",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 224,
+          "characters": 4537,
+          "symbol_edits": 122,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.049371831606788624,
+          "ser": 0.03373893805309734
+        },
+        "stress": {
+          "edits": 366,
+          "characters": 1689,
+          "symbol_edits": 300,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.216696269982238,
+          "ser": 0.21367521367521367
+        }
+      },
+      "objective": 0.09956916311942343
+    },
+    {
+      "path": "runs/strict-field/train/conditioning-keycode/final-ema.pt",
+      "sha256": "ccd994620ca9c801aaa33ed87d0bccc0ae923dbcb96c6237bd9d3384e607c9e2",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 248,
+          "characters": 4537,
+          "symbol_edits": 141,
+          "symbols": 3616,
+          "exact": 278,
+          "clips": 362,
+          "cer": 0.05466167070751598,
+          "ser": 0.038993362831858405
+        },
+        "stress": {
+          "edits": 373,
+          "characters": 1689,
+          "symbol_edits": 305,
+          "symbols": 1404,
+          "exact": 68,
+          "clips": 192,
+          "cer": 0.22084073416222616,
+          "ser": 0.21723646723646722
+        }
+      },
+      "objective": 0.10451538974392904
+    },
+    {
+      "path": "runs/strict-field/train/conditioning-interctc/best.pt",
+      "sha256": "c53c51471e76ef3c437205e51e8b97f512e3b1a17e009b96f36d5e514cc9bd70",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 205,
+          "characters": 4537,
+          "symbol_edits": 107,
+          "symbols": 3616,
+          "exact": 275,
+          "clips": 362,
+          "cer": 0.04518404231871281,
+          "ser": 0.02959070796460177
+        },
+        "stress": {
+          "edits": 355,
+          "characters": 1689,
+          "symbol_edits": 290,
+          "symbols": 1404,
+          "exact": 63,
+          "clips": 192,
+          "cer": 0.21018354055654234,
+          "ser": 0.20655270655270655
+        }
+      },
+      "objective": 0.09468389179006167
+    },
+    {
+      "path": "runs/strict-field/train/conditioning-interctc/final-ema.pt",
+      "sha256": "798aac48ef1cacc5769ee29332dd7fba5f977519a255c4a596952408cfb83102",
+      "mode": "greedy",
+      "value": 1,
+      "development": {
+        "natural": {
+          "edits": 219,
+          "characters": 4537,
+          "symbol_edits": 122,
+          "symbols": 3616,
+          "exact": 279,
+          "clips": 362,
+          "cer": 0.048269781794137094,
+          "ser": 0.03373893805309734
+        },
+        "stress": {
+          "edits": 364,
+          "characters": 1689,
+          "symbol_edits": 292,
+          "symbols": 1404,
+          "exact": 68,
+          "clips": 192,
+          "cer": 0.21551213735938426,
+          "ser": 0.20797720797720798
+        }
+      },
+      "objective": 0.09844248846371123
+    }
+  ],
+  "neural": {
+    "path": "runs/strict-field/train/conditioning-interctc/best.pt",
+    "sha256": "c53c51471e76ef3c437205e51e8b97f512e3b1a17e009b96f36d5e514cc9bd70",
+    "mode": "greedy",
+    "value": 1,
+    "development": {
+      "natural": {
+        "edits": 205,
+        "characters": 4537,
+        "symbol_edits": 107,
+        "symbols": 3616,
+        "exact": 275,
+        "clips": 362,
+        "cer": 0.04518404231871281,
+        "ser": 0.02959070796460177
+      },
+      "stress": {
+        "edits": 355,
+        "characters": 1689,
+        "symbol_edits": 290,
+        "symbols": 1404,
+        "exact": 63,
+        "clips": 192,
+        "cer": 0.21018354055654234,
+        "ser": 0.20655270655270655
+      }
+    },
+    "objective": 0.09468389179006167,
+    "startup_silence_ms": 160
+  },
+  "startup_development": {
+    "options": [
+      {
+        "startup_silence_ms": 0,
+        "scores": {
+          "natural": {
+            "edits": 260,
+            "characters": 4537,
+            "symbol_edits": 145,
+            "symbols": 3616,
+            "exact": 243,
+            "clips": 362,
+            "cer": 0.05730659025787966,
+            "ser": 0.040099557522123894
+          },
+          "stress": {
+            "edits": 431,
+            "characters": 1689,
+            "symbol_edits": 347,
+            "symbols": 1404,
+            "exact": 54,
+            "clips": 192,
+            "cer": 0.2551805802249852,
+            "ser": 0.24715099715099714
+          }
+        },
+        "objective": 0.11666878724801132
+      },
+      {
+        "startup_silence_ms": 160,
+        "scores": {
+          "natural": {
+            "edits": 205,
+            "characters": 4537,
+            "symbol_edits": 107,
+            "symbols": 3616,
+            "exact": 275,
+            "clips": 362,
+            "cer": 0.04518404231871281,
+            "ser": 0.02959070796460177
+          },
+          "stress": {
+            "edits": 355,
+            "characters": 1689,
+            "symbol_edits": 290,
+            "symbols": 1404,
+            "exact": 63,
+            "clips": 192,
+            "cer": 0.21018354055654234,
+            "ser": 0.20655270655270655
+          }
+        },
+        "objective": 0.09468389179006167
+      }
+    ],
+    "selected": 160,
+    "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+    "challenge": "836e8cfc94e94ec61834064a03db631a9fc0b25592454c9c13798d9269f34a2d"
+  }
+}
