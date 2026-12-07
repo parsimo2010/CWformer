@@ -1,6 +1,7 @@
 """Publish reproducible training, corpus identities, per-symbol outcomes and model selection."""
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -256,15 +257,23 @@ def main():
             "replication-unpaced.jsonl",
         )
     )
-    checksums = {p.as_posix(): sha256(p) for p in [model, *paths]}
+    checkout = HERE.parents[1]
+    members = {
+        (p.relative_to(checkout) if p.is_absolute() else p).as_posix(): p
+        for p in paths
+    }
+    traces = json.dumps(synthetic, indent=2).encode()
+    checksums = {name: sha256(path) for name, path in sorted(members.items())}
+    checksums[model.as_posix()] = sha256(model)
+    checksums["training-traces.json"] = hashlib.sha256(traces).hexdigest()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.out.with_suffix(".partial")
     with zipfile.ZipFile(
         temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=7
     ) as f:
-        for path in paths:
-            f.write(path, path.as_posix())
-        f.writestr("training-traces.json", json.dumps(synthetic, indent=2))
+        for name, path in sorted(members.items()):
+            f.write(path, name)
+        f.writestr("training-traces.json", traces)
         f.writestr("sha256.json", json.dumps(checksums, indent=2))
     with zipfile.ZipFile(temporary) as f:
         if error := f.testzip():
