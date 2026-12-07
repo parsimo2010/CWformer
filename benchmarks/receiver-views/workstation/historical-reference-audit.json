@@ -1,0 +1,19 @@
+{
+  "manifest": "4f1ab4568b6402e3cc353db5d90e1fa61877e95e74a3d3246c8734f21c92a13c",
+  "reads": "2c843eaf4a9170613efc9a18ea9e3cd35ea0d900b3b7a5813b1cae2536ab6598",
+  "all": {
+    "files": 1174,
+    "legacy_keyed": 7004,
+    "two_reader_keyed": 6403,
+    "matched_ends": 6387,
+    "same_keyed_symbol": 6372,
+    "comparable_boundaries": 4310,
+    "same_space_decision": 4205,
+    "space_only_in_legacy": 96,
+    "space_only_in_reread": 9
+  },
+  "absolute_edge_difference_ms_p50_p95": [
+    1.125,
+    6.125
+  ]
+}
