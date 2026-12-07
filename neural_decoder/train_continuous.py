@@ -14,6 +14,8 @@ from filelock import FileLock
 
 from neural_decoder.checkpoint_io import load_checkpoint
 from neural_decoder.continuous_training import (
+    BENCH,
+    CONVERSATIONS,
     ReviewedIntervals,
     acoustic_example,
     partial_ctc,
@@ -54,9 +56,29 @@ def train(args):
     average = MovingAverage(model, 0.991, prior["ema"] if args.resume else None)
     start, usage = 0, Counter()
     args.parent_sha256 = sha256(args.init)
+    refs = [
+        BENCH / (f + ".json")
+        for f in (
+            "new-20m-train",
+            "new-20m-remaining",
+            "new-40m-train",
+            "contest-reference",
+            "contest-sources",
+        )
+    ]
+    refs.extend(
+        [
+            CONVERSATIONS / "train.json",
+            CONVERSATIONS / "sources.json",
+            CONVERSATIONS / "protocol.md",
+            args.catalog,
+            args.marks,
+        ]
+    )
+    args.reference_sha256 = {p.as_posix(): sha256(p) for p in refs}
     if args.resume:
         old = prior["args"]
-        for name in ("arm", "seed", "steps", "parent_sha256", "lr"):
+        for name in ("arm", "seed", "steps", "parent_sha256", "reference_sha256", "lr"):
             if old[name] != getattr(args, name):
                 raise ValueError(f"Resume changed {name}")
         opt.load_state_dict(prior["optimizer"])
