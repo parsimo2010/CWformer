@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from received_pool import read, reference, sha
+from received_pool import read, reference, sha, whole_windows
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "greedy-field"))
 from results import PI_SLOWDOWN, simulated_pi_lags
@@ -126,6 +126,7 @@ def main():
         paired_cases=cases,
         sessions=sessions,
         exact_session_bootstrap=original_intervals(sessions),
+        uninterrupted=whole_windows(args.root, pool),
         pi5_cpu_estimate=dict(
             workstation_to_pi_slowdown=PI_SLOWDOWN,
             estimated_rtf=fast["rtf"] * PI_SLOWDOWN,

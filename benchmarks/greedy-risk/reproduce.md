@@ -58,3 +58,7 @@ python benchmarks/continuous-field/evidence.py --risk-study --root runs/greedy-r
 python benchmarks/greedy-risk/received_comparison.py --root runs/greedy-risk/final --out runs/greedy-risk/final/received-comparison.json
 python benchmarks/receiver-views/portable.py --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --lock runs/greedy-risk/final/frozen/confirmation-lock.json --out runs/greedy-risk/final/cwformer-field-greedy-standalone.zip
 ```
+
+For the isolated release check, give the portable packager `--verify-python PATH_TO_CLEAN_PYTHON` and run `python benchmarks/greedy-risk/verify_bundle.py --python PATH_TO_CLEAN_PYTHON --out runs/greedy-risk/final/isolated-real-replay.json`. It checks every bundled Python module against the source revision in the freeze and compares the delivered text on two complete native sender-handoff windows with the original unpaced ledgers.
+
+The supplemental input-level control uses two deterministically selected clips per original natural development capture. It scales each entire waveform by 0, −18, −36 and −54 dB in floating point. Carrier, receiver noise, interference and transmission timing retain their original relationships. Use `python benchmarks/greedy-risk/level_control.py --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --out runs/greedy-risk/final/development-level-control.json`. This diagnostic is performed after receiver selection.

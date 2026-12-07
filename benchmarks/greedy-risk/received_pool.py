@@ -133,6 +133,54 @@ def measure(root, ref):
     )
 
 
+def whole_windows(root, pool):
+    """Count the registered received keys and incoming prefixes in uninterrupted copy."""
+    sys.path.insert(0, str(HERE.parent / "continuous-field"))
+    from native_coverage import continuous_coverage
+
+    keyed = timely = switches = correct_prefixes = windows = 0
+    seconds = elapsed = 0.0
+    for stem, folder, output in (
+        ("confirmation", "continuous-field", "conversation-continuous"),
+        ("replication", "receiver-views", "continuous"),
+    ):
+        selected = {r["id"] for r in pool["cases"] if r["corpus"] == stem}
+        manifest = HERE.parent / folder / (stem + ".json")
+        lock = root / "frozen" / (stem + "-lock.json")
+        record = read(root / (output + "-turns.json"))
+        if record["summary"]["lock"] != sha(lock) or read(lock)["manifest"] != sha(
+            manifest
+        ):
+            raise ValueError("Continuous copy or reference changed")
+        labels = read(manifest)
+        names = {r["window"] for r in labels["cases"] if r["id"] in selected}
+        for name in names:
+            fast = record["windows"]["unpaced"][name]
+            seconds += fast["seconds"]
+            elapsed += fast["elapsed"]
+        windows += len(names)
+        verified = continuous_coverage(labels, record)
+        for row in verified["keys"]:
+            if row["case"] in selected:
+                keyed += 1
+                timely += row["lag_ms"] is not None
+        for turn in record["turns"]:
+            if turn["case"] in selected:
+                switches += 1
+                correct_prefixes += turn["complete_window_lag_ms"] is not None
+    if keyed != sum(r["keyed"] for r in pool["cases"]):
+        raise ValueError("Continuous copy must include every registered received key")
+    return dict(
+        windows=windows,
+        seconds=seconds,
+        rtf=elapsed / seconds,
+        reference_keyed=keyed,
+        matched_within_800ms=timely,
+        complete_prefixes=switches,
+        correct_prefixes_within_800ms=correct_prefixes,
+    )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(

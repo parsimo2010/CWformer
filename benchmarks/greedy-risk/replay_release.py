@@ -13,7 +13,7 @@ sys.path.insert(0, str(CONVERSATIONS))
 from acquire import acquire, render
 from native_coverage import continuous_coverage
 from replay import measured, summarize
-from received_pool import measure, read, reference, sha
+from received_pool import measure, read, reference, sha, whole_windows
 
 
 def run(*args):
@@ -116,8 +116,12 @@ def main():
             raise ValueError("Uninterrupted replay used another configuration")
         reports[name]["continuous_windows"] = handoffs
         coverage = continuous_coverage(labels, continuous)
-        reports[name]["continuous_coverage"] = {k: v for k, v in coverage.items() if k != "keys"}
-    reports["received_only"] = measure(root, reference())
+        reports[name]["continuous_coverage"] = {
+            k: v for k, v in coverage.items() if k != "keys"
+        }
+    pool = reference()
+    reports["received_only"] = measure(root, pool)
+    reports["received_only"]["continuous_windows"] = whole_windows(root, pool)
     if args.historical_audio:
         manifest = HERE / "published-20m.json"
         lock = bind(root, "published_20m", weight_hash, manifest)
