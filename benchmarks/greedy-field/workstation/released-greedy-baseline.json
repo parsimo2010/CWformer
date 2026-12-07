@@ -1,0 +1,173 @@
+{
+  "corpus_sha256": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "source_weights": "22573152ef644ec95bc0633c6accc4a6f0a9a48fb1b4855aeafc56365bbccef5",
+  "greedy_weights": "600c7a153c0fc7c9614e396115b1bc867c501aa8995a74fe7da075c6cd4a1f22",
+  "threads": 2,
+  "chunk_ms": 120,
+  "beam": 1,
+  "development_startup": {
+    "options": [
+      {
+        "startup_silence_ms": 0,
+        "scores": {
+          "natural": {
+            "edits": 275,
+            "characters": 4537,
+            "symbol_edits": 164,
+            "symbols": 3616,
+            "exact": 245,
+            "clips": 362,
+            "cer": 0.06061273969583425,
+            "ser": 0.04535398230088496
+          },
+          "stress": {
+            "edits": 441,
+            "characters": 1689,
+            "symbol_edits": 359,
+            "symbols": 1404,
+            "exact": 49,
+            "clips": 192,
+            "cer": 0.261101243339254,
+            "ser": 0.2556980056980057
+          }
+        },
+        "objective": 0.12075929078886016
+      },
+      {
+        "startup_silence_ms": 160,
+        "scores": {
+          "natural": {
+            "edits": 224,
+            "characters": 4537,
+            "symbol_edits": 122,
+            "symbols": 3616,
+            "exact": 280,
+            "clips": 362,
+            "cer": 0.049371831606788624,
+            "ser": 0.03373893805309734
+          },
+          "stress": {
+            "edits": 366,
+            "characters": 1689,
+            "symbol_edits": 300,
+            "symbols": 1404,
+            "exact": 71,
+            "clips": 192,
+            "cer": 0.216696269982238,
+            "ser": 0.21367521367521367
+          }
+        },
+        "objective": 0.09956916311942343
+      }
+    ],
+    "selected": 160,
+    "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+    "challenge": "836e8cfc94e94ec61834064a03db631a9fc0b25592454c9c13798d9269f34a2d"
+  },
+  "published_20m": {
+    "zero_prehistory": {
+      "edits": 1520,
+      "characters": 8998,
+      "cases": 1174,
+      "cer": 0.16892642809513225,
+      "edit_types": {
+        "insertions": 158,
+        "deletions": 790,
+        "substitutions": 572
+      }
+    },
+    "published_160ms": {
+      "all": {
+        "edits": 943,
+        "characters": 8998,
+        "symbol_edits": 487,
+        "symbols": 7004,
+        "exact": 730,
+        "clips": 1174,
+        "cer": 0.10480106690375639,
+        "ser": 0.06953169617361507
+      },
+      "wpm <=20": {
+        "edits": 724,
+        "characters": 5429,
+        "symbol_edits": 365,
+        "symbols": 4154,
+        "exact": 394,
+        "clips": 726,
+        "cer": 0.133357892797937,
+        "ser": 0.08786711603273953
+      },
+      "snr >10": {
+        "edits": 304,
+        "characters": 5365,
+        "symbol_edits": 96,
+        "symbols": 4216,
+        "exact": 477,
+        "clips": 649,
+        "cer": 0.05666356011183597,
+        "ser": 0.022770398481973434
+      },
+      "wpm 20-35": {
+        "edits": 211,
+        "characters": 3542,
+        "symbol_edits": 119,
+        "symbols": 2834,
+        "exact": 336,
+        "clips": 445,
+        "cer": 0.05957086391869001,
+        "ser": 0.04199011997177135
+      },
+      "snr <=5": {
+        "edits": 417,
+        "characters": 1444,
+        "symbol_edits": 296,
+        "symbols": 1119,
+        "exact": 80,
+        "clips": 234,
+        "cer": 0.28878116343490307,
+        "ser": 0.2645218945487042
+      },
+      "snr 5-10": {
+        "edits": 222,
+        "characters": 2189,
+        "symbol_edits": 95,
+        "symbols": 1669,
+        "exact": 173,
+        "clips": 291,
+        "cer": 0.10141617176793057,
+        "ser": 0.056920311563810666
+      },
+      "element jitter >10%": {
+        "edits": 160,
+        "characters": 437,
+        "symbol_edits": 100,
+        "symbols": 330,
+        "exact": 22,
+        "clips": 81,
+        "cer": 0.36613272311212813,
+        "ser": 0.30303030303030304
+      },
+      "QRM tagged": {
+        "edits": 17,
+        "characters": 92,
+        "symbol_edits": 11,
+        "symbols": 73,
+        "exact": 5,
+        "clips": 14,
+        "cer": 0.18478260869565216,
+        "ser": 0.1506849315068493
+      },
+      "wpm 35-45": {
+        "edits": 8,
+        "characters": 27,
+        "symbol_edits": 3,
+        "symbols": 16,
+        "exact": 0,
+        "clips": 3,
+        "cer": 0.2962962962962963,
+        "ser": 0.1875
+      }
+    }
+  },
+  "timing_note": "Matched baseline accuracy comparison only. Concurrent measurements are excluded from deployment timing."
+}
