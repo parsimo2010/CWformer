@@ -36,6 +36,8 @@ The 20 m training readers independently inspected all 213 receiver windows. Adju
 
 The long 40 m original has 5,970.240 seconds of native I/Q. Its held-back final quarter contains 34 consecutive source windows and 102 receiver settings. Use the Windows recording path or its WSL mount for `CAPTURE_40`. Both acoustic readers receive every anonymous channel in each partition.
 
+The two reads covered all 297 training settings. Their agreement yields 1,837 training crops with 5,973 displayed characters in 4,266.614 channel-seconds. Another 22 disjoint two-view pseudo-labels supply 194 characters. The readers verified 816 negative intervals totaling 804.007 seconds. The reserved quarter supplies 2,565 displayed characters and 2,061 keyed symbols in 873 cases, including 184 negative intervals. The two readers agreed on one training handoff and no complete incoming validation prefixes on this original. The five-session final retains 55 jointly verified handoffs.
+
 ```bash
 CAPTURE_40=/mnt/c/Users/c10ha/Documents/HDSDR/HDSDR_20261207_002831Z_7040kHz_RF.wav
 SHA_40=5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9
