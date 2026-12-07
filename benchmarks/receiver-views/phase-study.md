@@ -1,0 +1,10 @@
+# Paired phase-evidence comparison
+
+The released magnitudes use windows of 14, 25 and 64 ms. After the wider receiver's first training run reduced natural development errors from 224 to 206 and new 20 m development errors from 262 to 226, weak keyed carriers remained an explicit design question. Compare two more standalone networks before scoring the five-session replication. Retain the original development weights, reference lock and all previously eligible networks.
+
+Use the retained receiver-wide network as the common parent. Train matched magnitude and phase arms on the earlier field, synthetic and hybrid data and the full independently reviewed first partition of the new 20 m recording. The 40 m original is still recording at the time of this specification. These two arms form a 20 m-only local-adaptation comparison alongside the four two-capture adaptation arms. Both use seed 668731, 2,400 updates, 150-step evaluation, 75-step warmup, an initial learning rate of 0.000014 and EMA 0.989.
+
+Analyze two 20 ms Hann apertures within each existing 64 ms window, with their centers 24 ms apart. Compare each complex Fourier coefficient across those apertures after compensating the nominal bin's carrier rotation. The real and imaginary components of the normalized cross-product represent frequency stability and signed detuning relative to that bin. A shared, initially zero-output correction to the long and short log spectra lets the acoustic encoder learn how much to trust a carrier. Every inference feature uses the original 32 ms of right context. The magnitude control retains the same three receiver bands and acoustic encoder without this phase evidence.
+
+For each arm include its retained and final within-run EMA among candidates. Select once on the same four-way development objective. Report the original comparison winner separately. Freeze the final checkpoint and replay on the same prospective five-session manifest. One framewise greedy CTC network supplies every output. [Original selection rule](protocol.md)
+

@@ -1,0 +1,162 @@
+"""Publish reproducible training, corpus identities, per-symbol outcomes and model selection."""
+
+import argparse
+import json
+import sys
+import zipfile
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+import torch
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from neural_decoder.rf_pairs import sha256
+from neural_decoder.select_receiver import LOCAL_ARMS, RF_ARMS
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def audit_stations(manifest, ledger):
+    by_id = {r["id"]: r for r in read(manifest)["cases"]}
+    slices = defaultdict(Counter)
+    delay = defaultdict(list)
+    with ledger.open(encoding="utf8") as stream:
+        for row in map(json.loads, stream):
+            case = by_id[row["id"]]
+            for item in row["ledger"]:
+                if "index" not in item:
+                    continue
+                ref = case["characters"][item["index"]]
+                mode = ref["station_mode"]
+                slices[mode][item["status"]] += 1
+                if item["status"] == "timed":
+                    delay[mode].append(item["latency_ms"])
+    return {
+        k: {
+            "reference_keyed": sum(v.values()),
+            "outcomes": dict(v),
+            "paced_p95_ms": float(np.percentile(delay[k], 95)) if delay[k] else None,
+        }
+        for k, v in slices.items()
+    }
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, default=Path("runs/receiver-views"))
+    p.add_argument("--out", type=Path, required=True)
+    args = p.parse_args()
+    root = args.root
+    final = root / "final"
+    selection = read(root / "selection.json")
+    model = final / "cwformer-field-greedy.pt"
+    candidates = {row["path"]: row for row in selection["candidates"]}
+    paths = [root / "selection.json", final / "results.json", final / "handoffs.json"]
+    synthetic = []
+    for arm in (*RF_ARMS, *LOCAL_ARMS):
+        directory = root / "trials" / arm
+        log = directory / "log.txt"
+        rows = [
+            json.loads(line)
+            for line in log.read_text(encoding="utf8").splitlines()
+            if line.startswith("{")
+        ]
+        curve = [r for r in rows if "step" in r and isinstance(r.get("valid"), dict)]
+        best = torch.load(directory / "best.pt", map_location="meta", weights_only=True)
+        retained = candidates[(directory / "best.pt").as_posix()]
+        for name in ("best.pt", "final-ema.pt"):
+            path = directory / name
+            if sha256(path) != candidates[path.as_posix()]["sha256"]:
+                raise ValueError("Selection checkpoint changed")
+        if curve[-1]["step"] != best["args"]["steps"]:
+            raise ValueError("Training trace incomplete")
+        synthetic.append(
+            {
+                "arm": arm,
+                "hardware": rows[0],
+                "steps": curve[-1]["step"],
+                "selected_step": best["step"],
+                "args": best["args"],
+                "curve": curve,
+                "retained_sha256": retained["sha256"],
+            }
+        )
+        paths.append(log)
+        if arm.endswith("-with-local"):
+            usage = directory / "session-usage.json"
+            if read(usage)["step"] != curve[-1]["step"]:
+                raise ValueError("Training-capture usage log incomplete")
+            paths.append(usage)
+    for row in selection["candidates"]:
+        paths.extend(
+            root / "development-scores" / v["cache"]
+            for v in row["development"].values()
+        )
+    for stem, name in (
+        ("replication", "replication"),
+        ("archive", "archive"),
+        ("20m", "published_20m"),
+    ):
+        lock = final / "frozen" / (name + "-lock.json")
+        if read(lock)["selection"] != sha256(root / "selection.json") or read(lock)[
+            "checkpoint"
+        ] != sha256(model):
+            raise ValueError("Selection, release and freeze diverged")
+        paths.append(lock)
+        for mode in ("paced", "unpaced"):
+            report = final / (stem + "-" + mode + ".json")
+            if read(report)["lock"] != sha256(lock):
+                raise ValueError("Field replay differs from freeze")
+            paths.extend(
+                [report, report.with_suffix(".jsonl"), report.with_suffix(".txt")]
+            )
+        paths.extend(
+            final / (stem + "-" + suffix + ".csv") for suffix in ("misses", "eof-only")
+        )
+    for group in ("new-20m", "new-40m"):
+        folder = Path("runs") / group
+        paths.extend(
+            folder / path
+            for path in (
+                "train/survey.json",
+                "valid/survey.json",
+                "train/training.json",
+                "train/reviewed-training.json",
+            )
+        )
+    paths.extend(
+        [
+            root / "train/index.json",
+            root / "valid/index.json",
+            root / "diagnostic/cases.json",
+        ]
+    )
+    paths = list(dict.fromkeys(paths))
+    modes = audit_stations(HERE / "replication.json", final / "replication-paced.jsonl")
+    (final / "replication-station-modes.json").write_bytes(
+        (json.dumps(modes, indent=2) + "\n").encode()
+    )
+    paths.append(final / "replication-station-modes.json")
+    checksums = {p.as_posix(): sha256(p) for p in [model, *paths]}
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    temporary = args.out.with_suffix(".partial")
+    with zipfile.ZipFile(
+        temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=7
+    ) as f:
+        for path in paths:
+            f.write(path, path.as_posix())
+        f.writestr("training-traces.json", json.dumps(synthetic, indent=2))
+        f.writestr("sha256.json", json.dumps(checksums, indent=2))
+    with zipfile.ZipFile(temporary) as f:
+        if error := f.testzip():
+            raise ValueError(f"Invalid archive member {error}")
+    temporary.replace(args.out)
+    print(args.out, sha256(args.out), len(synthetic), len(checksums))
+
+
+if __name__ == "__main__":
+    main()
