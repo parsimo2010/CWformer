@@ -243,12 +243,21 @@ def main():
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     tmp = args.out.with_suffix(".partial")
-    checks = {p.as_posix(): sha256(p) for p in sorted(set(files) | {model})}
+    # Reference manifests are located relative to this script, while run outputs
+    # are located relative to the checkout. Use repository-relative ZIP names
+    # for both so the digest ledger also works on a different host.
+    checkout = HERE.parents[1]
+    members = {
+        (p.relative_to(checkout) if p.is_absolute() else p).as_posix(): p
+        for p in files
+    }
+    checks = {name: sha256(members[name]) for name in sorted(members)}
+    checks[model.as_posix()] = sha256(model)
     with zipfile.ZipFile(
         tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=7
     ) as z:
-        for p in sorted(set(files)):
-            z.write(p, p.as_posix())
+        for name, path in sorted(members.items()):
+            z.write(path, name)
         z.writestr("sha256.json", json.dumps(checks, indent=2))
     with zipfile.ZipFile(tmp) as z:
         if error := z.testzip():
