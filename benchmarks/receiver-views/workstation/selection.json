@@ -1,0 +1,2058 @@
+{
+  "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "inputs": {
+    "natural": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+    "stress": "836e8cfc94e94ec61834064a03db631a9fc0b25592454c9c13798d9269f34a2d",
+    "rf": "d49adfd6a1e5dfcf322057e2ceade1e5ccaa0fe7823c6dd9fd584d93b31d74ce",
+    "dec5": "d36e819e5abb1a9f7900021643c218576e9b5aae182d797861d5ebeebfbe5648",
+    "new-20m": "795cbf28c71c7602c3bb358d776b68c6c92d75afa456cbf006e1c5935e379627",
+    "new-40m": "a222b76c9041874283173ce55193fa024f8e6ff231d291a47bd0572338a0c399",
+    "club": "df74e57db774bd9f0dfcf6899f1f298a80f09287f6b2ebd61218a319e84ac7d5"
+  },
+  "selection_code": "de15562fccefe471feb089573d6fc9576f44339df8a7c6d85e4fe318e0c45f25",
+  "phase_protocol": "37bff9651fa23d9c018536262a25643f12d8f5728c19eead0ee9553e0d50c40c",
+  "catalogs_locked": true,
+  "partial": false,
+  "torch": "2.11.0+cpu",
+  "device": "cpu",
+  "precision": "float32",
+  "candidates": [
+    {
+      "path": "runs/v3-publication/cwformer-field-v3-single.pt",
+      "sha256": "22573152ef644ec95bc0633c6accc4a6f0a9a48fb1b4855aeafc56365bbccef5",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738325,
+      "development": {
+        "natural": {
+          "edits": 224,
+          "characters": 4537,
+          "symbol_edits": 122,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.049371831606788624,
+          "ser": 0.03373893805309734,
+          "cache": "2bf83c7b22de4e479e925d28226d1279740eb3a0da7db85b1c5ced039e28a196.json"
+        },
+        "stress": {
+          "edits": 366,
+          "characters": 1689,
+          "symbol_edits": 300,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.216696269982238,
+          "ser": 0.21367521367521367,
+          "cache": "ac3cbd56200bfa316c6295585c125745d48d1ebef72c489cd046451fc4823363.json"
+        },
+        "rf": {
+          "edits": 2140,
+          "characters": 4368,
+          "symbol_edits": 1753,
+          "symbols": 3600,
+          "exact": 294,
+          "clips": 768,
+          "cer": 0.4899267399267399,
+          "ser": 0.48694444444444446,
+          "cache": "fcbf25f8d6a82f17fd9d957364671f2088132d2d104b7511598ee1eaa86f2a90.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 28,
+          "characters": 361,
+          "cer": 0.07756232686980609,
+          "cache": "7d262371902434378cbbb800ace35085cabf8a9d701e5ef0d8d7ca8c37fbce1d.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 262,
+          "characters": 1645,
+          "cer": 0.15927051671732523,
+          "cache": "10870fbbe9367bbce7a8a4ddfeb975efe927c4e22895e6b57c7509423186460b.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 122,
+          "characters": 2565,
+          "cer": 0.047563352826510724,
+          "cache": "95fc89bb56208559ce4673e5cece26d67e843e79c7368598c4be4b761b220d00.json"
+        }
+      },
+      "objective": 0.155733990609535
+    },
+    {
+      "path": "runs/receiver-views/receiver-transfer.pt",
+      "sha256": "8e4a7bbb96319ab3551c06a14395590a8d4d40e355aeeace5ea3ebef58875e8d",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 224,
+          "characters": 4537,
+          "symbol_edits": 123,
+          "symbols": 3616,
+          "exact": 281,
+          "clips": 362,
+          "cer": 0.049371831606788624,
+          "ser": 0.034015486725663714,
+          "cache": "020c8438966c98cb56cab31077640c8ab812f1859588e22fda81116061e0cba1.json"
+        },
+        "stress": {
+          "edits": 367,
+          "characters": 1689,
+          "symbol_edits": 301,
+          "symbols": 1404,
+          "exact": 70,
+          "clips": 192,
+          "cer": 0.2172883362936649,
+          "ser": 0.2143874643874644,
+          "cache": "323252e9f8fe3853ea9a4225ff3e7c78c1e2aa60c392feb8a3d6ecf76750b34c.json"
+        },
+        "rf": {
+          "edits": 847,
+          "characters": 4368,
+          "symbol_edits": 695,
+          "symbols": 3600,
+          "exact": 495,
+          "clips": 768,
+          "cer": 0.19391025641025642,
+          "ser": 0.19305555555555556,
+          "cache": "103731b6d7a9b824c8524ebc9fc64394e7cb44c59598ad0b748059e14873dea7.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 28,
+          "characters": 361,
+          "cer": 0.07756232686980609,
+          "cache": "423996f559567da1a0c960bc085580804e74da42f171698403515cf99f3597b8.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 263,
+          "characters": 1645,
+          "cer": 0.15987841945288753,
+          "cache": "c70194090e80f7118fdc54204955ef83157af316ee174507ddc1e7f2ee292b0b.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 123,
+          "characters": 2565,
+          "cer": 0.047953216374269005,
+          "cache": "b8ca99202bed7ef5c33ce14ac29607e37adddb629e67c8e367ff1974d3670ccd.json"
+        }
+      },
+      "objective": 0.11149981965851388
+    },
+    {
+      "path": "runs/strict-field/train/conditioning-interctc/best.pt",
+      "sha256": "c53c51471e76ef3c437205e51e8b97f512e3b1a17e009b96f36d5e514cc9bd70",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19771670,
+      "development": {
+        "natural": {
+          "edits": 205,
+          "characters": 4537,
+          "symbol_edits": 107,
+          "symbols": 3616,
+          "exact": 275,
+          "clips": 362,
+          "cer": 0.04518404231871281,
+          "ser": 0.02959070796460177,
+          "cache": "f8a1d52d62a1107ffa70a9be1b1a7c07436b229ef3372e7b094ad414d5f74524.json"
+        },
+        "stress": {
+          "edits": 355,
+          "characters": 1689,
+          "symbol_edits": 290,
+          "symbols": 1404,
+          "exact": 63,
+          "clips": 192,
+          "cer": 0.21018354055654234,
+          "ser": 0.20655270655270655,
+          "cache": "03217685d4ad11e3f60a5fceb8b8de482e3dccdbceb672fc699d3e6351829494.json"
+        },
+        "rf": {
+          "edits": 2001,
+          "characters": 4368,
+          "symbol_edits": 1626,
+          "symbols": 3600,
+          "exact": 296,
+          "clips": 768,
+          "cer": 0.4581043956043956,
+          "ser": 0.45166666666666666,
+          "cache": "4e9d2852a33c1248ef35e6335f947ab4370cfdfe386a0df09ed6ad2d8e520b5b.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "543dc2274e742b44bc39f8b127f97e06eee512103b8a741a77f7eafee013d091.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 282,
+          "characters": 1645,
+          "cer": 0.17142857142857143,
+          "cache": "7e7e48b92807c4f56f4c441ffed3bc5f018ac27b190c5c000299aef643c44d31.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 146,
+          "characters": 2565,
+          "cer": 0.05692007797270955,
+          "cache": "026d2d3790e435bf4bd49094e9512d55b34d9bdf94e248b182a57452d6d75a9c.json"
+        }
+      },
+      "objective": 0.1479474166492553
+    },
+    {
+      "path": "runs/receiver-views/trials/receiver-wide/best.pt",
+      "sha256": "d8f2042d8eaeb9d97371f720b26e44ef27f21bf915b1e70099c8ff65c6e14d28",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 206,
+          "characters": 4537,
+          "symbol_edits": 112,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.04540445228124311,
+          "ser": 0.030973451327433628,
+          "cache": "968fd4991e1ffcb136fc4785e4e4e2e74293464578ac11df1fd2dfc351f8b897.json"
+        },
+        "stress": {
+          "edits": 351,
+          "characters": 1689,
+          "symbol_edits": 286,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.20781527531083482,
+          "ser": 0.2037037037037037,
+          "cache": "7c01f1591b28e16f408885e5dd8d711d291138bbdf718fc0f2a095836486d29d.json"
+        },
+        "rf": {
+          "edits": 589,
+          "characters": 4368,
+          "symbol_edits": 444,
+          "symbols": 3600,
+          "exact": 536,
+          "clips": 768,
+          "cer": 0.13484432234432234,
+          "ser": 0.12333333333333334,
+          "cache": "842a8c5fede76fec67e734e49ee3e58335219927792d0cbf33cb0a28c12cef80.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "5b95fbdf1abc697e3cf55ffbdcb5f870baf3ea1fccfeb4338c7b94b1f09feec3.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 226,
+          "characters": 1645,
+          "cer": 0.13738601823708207,
+          "cache": "85a372adbd8ffcb6261ebddc4d408bf347ea1514a994f6e88677eaea86c5fdd5.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 119,
+          "characters": 2565,
+          "cer": 0.04639376218323587,
+          "cache": "2f170c63c5b75789b310446c3aad43d0af0243962948d3d1d9c8cb5cd7683d49.json"
+        }
+      },
+      "objective": 0.0968665141433198
+    },
+    {
+      "path": "runs/receiver-views/trials/receiver-wide/final-ema.pt",
+      "sha256": "4325ccacde734067099fa83bd42c56f5bb86694804282528bf72cbf36f9b4d71",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 225,
+          "characters": 4537,
+          "symbol_edits": 124,
+          "symbols": 3616,
+          "exact": 281,
+          "clips": 362,
+          "cer": 0.049592241569318934,
+          "ser": 0.034292035398230086,
+          "cache": "eec9e3cb152b8799d146e734105c5685b388f1f4520857f73fffeb303e70a712.json"
+        },
+        "stress": {
+          "edits": 374,
+          "characters": 1689,
+          "symbol_edits": 299,
+          "symbols": 1404,
+          "exact": 65,
+          "clips": 192,
+          "cer": 0.22143280047365305,
+          "ser": 0.21296296296296297,
+          "cache": "790bf13a44776714e6d4ab46a9dad5099d623e3c74e81b36c0eb7a3fc0f26213.json"
+        },
+        "rf": {
+          "edits": 531,
+          "characters": 4368,
+          "symbol_edits": 409,
+          "symbols": 3600,
+          "exact": 543,
+          "clips": 768,
+          "cer": 0.12156593406593406,
+          "ser": 0.11361111111111111,
+          "cache": "2189793efefc404e9ad5bcda9a24a05839cb06664ce7f9c36cddd42de97ca3d7.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 21,
+          "characters": 361,
+          "cer": 0.05817174515235457,
+          "cache": "ae7bc35dcf6eb80329371143ef2c7ece37a429e3da820c998774de2190f58651.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 267,
+          "characters": 1645,
+          "cer": 0.16231003039513678,
+          "cache": "03db7e888a68fdd3511462f73af214bcc4aa91563055a88875519f02e3b4830a.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 134,
+          "characters": 2565,
+          "cer": 0.05224171539961014,
+          "cache": "5a3399682537f0d1424c57101ca6082dcc99e33d287ebeba4dbfcb3c71c7ad5e.json"
+        }
+      },
+      "objective": 0.10095374553663525
+    },
+    {
+      "path": "runs/receiver-views/trials/rf/best.pt",
+      "sha256": "37e254d0219a1784316e0ea91febcc53824ef5088ba515547a0604d11e7419cf",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738325,
+      "development": {
+        "natural": {
+          "edits": 209,
+          "characters": 4537,
+          "symbol_edits": 111,
+          "symbols": 3616,
+          "exact": 284,
+          "clips": 362,
+          "cer": 0.046065682168834034,
+          "ser": 0.030696902654867256,
+          "cache": "f9de09658bf87dcc1fa164597dbd71d85c6ebdb733a53176309314efcba0a804.json"
+        },
+        "stress": {
+          "edits": 359,
+          "characters": 1689,
+          "symbol_edits": 294,
+          "symbols": 1404,
+          "exact": 67,
+          "clips": 192,
+          "cer": 0.21255180580224986,
+          "ser": 0.2094017094017094,
+          "cache": "8ae0b1f17d5c4ec5bb918b0c0c304af490da6951bd85770f9b2ec9dd891ddec2.json"
+        },
+        "rf": {
+          "edits": 1741,
+          "characters": 4368,
+          "symbol_edits": 1414,
+          "symbols": 3600,
+          "exact": 337,
+          "clips": 768,
+          "cer": 0.3985805860805861,
+          "ser": 0.3927777777777778,
+          "cache": "dbb811cc356933ee9accef84f290916566a8d461611ebe745996a67aa784f144.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 22,
+          "characters": 361,
+          "cer": 0.060941828254847646,
+          "cache": "41785c8240bc4b00462f68bf3557ce9c2709677307b9a8209dd69bed4761983c.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 276,
+          "characters": 1645,
+          "cer": 0.16778115501519758,
+          "cache": "a43777d4dc779059a4e5f01849854401343154c9706eea86154fd74620ba8b5a.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 121,
+          "characters": 2565,
+          "cer": 0.04717348927875244,
+          "cache": "c8ac6b6c8de9e60be9b089ea54d026ba69e0df9d5abeaefae44c3bd9ffabb30f.json"
+        }
+      },
+      "objective": 0.1391251137843948
+    },
+    {
+      "path": "runs/receiver-views/trials/rf/final-ema.pt",
+      "sha256": "0034dab2b5e960d067a7ae726df27ac7ef2f62244d1e7f1e491b926d4645bc42",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738325,
+      "development": {
+        "natural": {
+          "edits": 216,
+          "characters": 4537,
+          "symbol_edits": 121,
+          "symbols": 3616,
+          "exact": 280,
+          "clips": 362,
+          "cer": 0.04760855190654618,
+          "ser": 0.03346238938053098,
+          "cache": "cbe456f51936fdf97087d5bdc5b8b6f47b4dfb5991dd39c4ca1830578802fb07.json"
+        },
+        "stress": {
+          "edits": 379,
+          "characters": 1689,
+          "symbol_edits": 310,
+          "symbols": 1404,
+          "exact": 62,
+          "clips": 192,
+          "cer": 0.22439313203078745,
+          "ser": 0.2207977207977208,
+          "cache": "ab8bcd8e45513e7a11e509d67e4b7c30b82755591844c73dde76b73ada8f713d.json"
+        },
+        "rf": {
+          "edits": 1672,
+          "characters": 4368,
+          "symbol_edits": 1357,
+          "symbols": 3600,
+          "exact": 349,
+          "clips": 768,
+          "cer": 0.38278388278388276,
+          "ser": 0.37694444444444447,
+          "cache": "c2275b1217210268708c5e532722f4f0a8a80a9ff85b5764f98c675e4f4fa0dd.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "8b2672cceac4718c8831479e9a53426791a590fdf9ec1a62789ee1267b879b5c.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 297,
+          "characters": 1645,
+          "cer": 0.18054711246200608,
+          "cache": "aae016ceb8f599da69d3853971587b3868008ba1f49d4c46ef4dc7f6e2201575.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 119,
+          "characters": 2565,
+          "cer": 0.04639376218323587,
+          "cache": "6504b49591f041e277098e6f79602302e2468daa3893d401611f00ecc6d7fa5c.json"
+        }
+      },
+      "objective": 0.14063312407714212
+    },
+    {
+      "path": "runs/receiver-views/trials/narrow-wide/best.pt",
+      "sha256": "b6ddda0f0b43a770b4970ff09fb76ed4cc8bc0d08773a81577ceec4e035c6a52",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738325,
+      "development": {
+        "natural": {
+          "edits": 207,
+          "characters": 4537,
+          "symbol_edits": 111,
+          "symbols": 3616,
+          "exact": 284,
+          "clips": 362,
+          "cer": 0.04562486224377342,
+          "ser": 0.030696902654867256,
+          "cache": "84692a232449e7dd7f50b0517a71b302d37bbe45cde7a3dedb8a39517b7c180a.json"
+        },
+        "stress": {
+          "edits": 341,
+          "characters": 1689,
+          "symbol_edits": 283,
+          "symbols": 1404,
+          "exact": 70,
+          "clips": 192,
+          "cer": 0.20189461219656601,
+          "ser": 0.20156695156695156,
+          "cache": "7d69ff1cf807dd3ca3768a9f0c7b6097fc689a6e1c209408092c001b4d71830c.json"
+        },
+        "rf": {
+          "edits": 1671,
+          "characters": 4368,
+          "symbol_edits": 1335,
+          "symbols": 3600,
+          "exact": 331,
+          "clips": 768,
+          "cer": 0.38255494505494503,
+          "ser": 0.37083333333333335,
+          "cache": "fe4873296c5db3b7172632f1aef3fd0dcaba5956d7de31f53cc254f65a126f1f.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 20,
+          "characters": 361,
+          "cer": 0.055401662049861494,
+          "cache": "936b1716213cbc147dde6ebc89926974230efbc584cdfdbf15abe9784114663e.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 235,
+          "characters": 1645,
+          "cer": 0.14285714285714285,
+          "cache": "8b1416ef8f624d1ea0ef77648bc750df5c2edb06ef1e30b14c1bb6c71078161a.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 140,
+          "characters": 2565,
+          "cer": 0.05458089668615984,
+          "cache": "c395a97732a7dcb8af1ca94cde4c43df2db27c29b9496907e64a578f85e70364.json"
+        }
+      },
+      "objective": 0.1332165803990999
+    },
+    {
+      "path": "runs/receiver-views/trials/narrow-wide/final-ema.pt",
+      "sha256": "2556d425c58e254bd03190ba7b0b586f7bb52d7dd1beee8f4cd9ab0fe8ff51fe",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738325,
+      "development": {
+        "natural": {
+          "edits": 229,
+          "characters": 4537,
+          "symbol_edits": 126,
+          "symbols": 3616,
+          "exact": 279,
+          "clips": 362,
+          "cer": 0.05047388141944016,
+          "ser": 0.03484513274336283,
+          "cache": "94ff66f949a45417424c2b848cb4e7c25dc230901df2c571391d7faf47ee84a6.json"
+        },
+        "stress": {
+          "edits": 364,
+          "characters": 1689,
+          "symbol_edits": 299,
+          "symbols": 1404,
+          "exact": 65,
+          "clips": 192,
+          "cer": 0.21551213735938426,
+          "ser": 0.21296296296296297,
+          "cache": "83583bd26b2cc524758727403f51777cd03f7b1c03337e0fed2daf5dc42a52e5.json"
+        },
+        "rf": {
+          "edits": 1376,
+          "characters": 4368,
+          "symbol_edits": 1093,
+          "symbols": 3600,
+          "exact": 375,
+          "clips": 768,
+          "cer": 0.315018315018315,
+          "ser": 0.3036111111111111,
+          "cache": "a7a1f52f0cd20d8bf18e5ac0612dc3cfa826bdd425ba2db45290d4a2cae5f734.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 20,
+          "characters": 361,
+          "cer": 0.055401662049861494,
+          "cache": "b38106e729e89a5ba46e08a0a3658ea49f6fb521322e0dd4e1df65f6965047a9.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 260,
+          "characters": 1645,
+          "cer": 0.1580547112462006,
+          "cache": "3ffd6191cd285a9cda613f1a5d5828cf4f74886a516067e4f2800f419af4468c.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 132,
+          "characters": 2565,
+          "cer": 0.05146198830409357,
+          "cache": "ccfc204774d6279f1b3aeec13a81edc9bb7eb964f816135c69ee40ddc3177e55.json"
+        }
+      },
+      "objective": 0.12883803351435197
+    },
+    {
+      "path": "runs/receiver-views/trials/control/best.pt",
+      "sha256": "732fa01694e069543934e55eff68d19828b43b4a04deaddc4cd7646e1471ff8e",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738325,
+      "development": {
+        "natural": {
+          "edits": 221,
+          "characters": 4537,
+          "symbol_edits": 120,
+          "symbols": 3616,
+          "exact": 281,
+          "clips": 362,
+          "cer": 0.04871060171919771,
+          "ser": 0.033185840707964605,
+          "cache": "d7161733e331429d35f71bbae43065031f94309b3fba18231b8d439ebe8601bb.json"
+        },
+        "stress": {
+          "edits": 357,
+          "characters": 1689,
+          "symbol_edits": 289,
+          "symbols": 1404,
+          "exact": 63,
+          "clips": 192,
+          "cer": 0.2113676731793961,
+          "ser": 0.20584045584045585,
+          "cache": "f99cee8db5d44a0e2efb22c1ea0d670ad79ecc95243bbd59fd9c6e5493333098.json"
+        },
+        "rf": {
+          "edits": 2191,
+          "characters": 4368,
+          "symbol_edits": 1780,
+          "symbols": 3600,
+          "exact": 289,
+          "clips": 768,
+          "cer": 0.5016025641025641,
+          "ser": 0.49444444444444446,
+          "cache": "470d74682ee7982eb1a40400bee991ed277ef038d4b5b42af77641afcc10d23d.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 27,
+          "characters": 361,
+          "cer": 0.07479224376731301,
+          "cache": "d2105bd83e467a9acd951952203add22a8ab18e283518c5a23ccf4233740a076.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 214,
+          "characters": 1645,
+          "cer": 0.13009118541033435,
+          "cache": "79a1a1105a4185b9c9791494513105b08aa9cab194d48f7216cef96139f48571.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 125,
+          "characters": 2565,
+          "cer": 0.04873294346978557,
+          "cache": "e7fce5784ea669e84348f508c89e689b8c5aa31eba6ac0da3f2c04c812d73428.json"
+        }
+      },
+      "objective": 0.1545500387432343
+    },
+    {
+      "path": "runs/receiver-views/trials/control/final-ema.pt",
+      "sha256": "be7b5c49c563683d526175703b8adf481110226d3732cb787e9b5abe25165292",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738325,
+      "development": {
+        "natural": {
+          "edits": 230,
+          "characters": 4537,
+          "symbol_edits": 132,
+          "symbols": 3616,
+          "exact": 279,
+          "clips": 362,
+          "cer": 0.050694291381970465,
+          "ser": 0.03650442477876106,
+          "cache": "ddc500aff9569455945a1976aca1838437415f07253c915ad6879e2ba164ad3b.json"
+        },
+        "stress": {
+          "edits": 364,
+          "characters": 1689,
+          "symbol_edits": 298,
+          "symbols": 1404,
+          "exact": 64,
+          "clips": 192,
+          "cer": 0.21551213735938426,
+          "ser": 0.21225071225071226,
+          "cache": "36352fd76e293356e84fc9d82e713c90e3a832baf94912af064e82e25675b56f.json"
+        },
+        "rf": {
+          "edits": 2174,
+          "characters": 4368,
+          "symbol_edits": 1777,
+          "symbols": 3600,
+          "exact": 288,
+          "clips": 768,
+          "cer": 0.4977106227106227,
+          "ser": 0.4936111111111111,
+          "cache": "f17413405a504b3ad2f5cefb3137bd2289a910b619955aae62144da5c6b96080.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 29,
+          "characters": 361,
+          "cer": 0.08033240997229917,
+          "cache": "ed57d23bef3f42d78b91d4bd802e6cb328841efb559d501fba3e021c31fef14b.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 221,
+          "characters": 1645,
+          "cer": 0.13434650455927052,
+          "cache": "310883711a6b615703ebc287fd54772a402dd0df38ef44e2e514bd1707113469.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 117,
+          "characters": 2565,
+          "cer": 0.0456140350877193,
+          "cache": "b46be707c79359345029c5a394bce7c38ce084ef90c15d9bc0f1932f6ce23223.json"
+        }
+      },
+      "objective": 0.15612081405041994
+    },
+    {
+      "path": "runs/receiver-views/trials/wide-with-local/best.pt",
+      "sha256": "4e3ea7d7517a1854bcb342459814a7aa90b2999bc50d423e58b6b6b3f4438635",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 207,
+          "characters": 4537,
+          "symbol_edits": 108,
+          "symbols": 3616,
+          "exact": 284,
+          "clips": 362,
+          "cer": 0.04562486224377342,
+          "ser": 0.029867256637168143,
+          "cache": "d01f666cc829a9af2d5012b16c295bd9fdae4698705ebcdd0d5edd076c9c6b28.json"
+        },
+        "stress": {
+          "edits": 338,
+          "characters": 1689,
+          "symbol_edits": 278,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.20011841326228538,
+          "ser": 0.198005698005698,
+          "cache": "fdd5e869aabdda5078be1af3cef1d7cf16fb022152ae48055114975858b9de60.json"
+        },
+        "rf": {
+          "edits": 552,
+          "characters": 4368,
+          "symbol_edits": 426,
+          "symbols": 3600,
+          "exact": 540,
+          "clips": 768,
+          "cer": 0.12637362637362637,
+          "ser": 0.11833333333333333,
+          "cache": "2003ae9887c4ec4c291042e6ca4aece25268d19a356092bfc5d90983c2892cfc.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 22,
+          "characters": 361,
+          "cer": 0.060941828254847646,
+          "cache": "99d1074062bb71b59aaee147d6775b3bc9651b69663563fc3552da305ca735f6.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 199,
+          "characters": 1645,
+          "cer": 0.1209726443768997,
+          "cache": "3caa25cee597332bef7b0065b09b1b984a79d5cb45c9da77474f255bde586fd7.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 118,
+          "characters": 2565,
+          "cer": 0.04600389863547758,
+          "cache": "eb9d697d20aa9b82f4c966dc9156e1048b42484d290545d4ac0be8dd464edc4d.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 78,
+          "characters": 522,
+          "cer": 0.14942528735632185,
+          "cache": "65c34d20d3e7ee6147695790b203d2bd3439c1d73f0930c249cc259028d23aad.json"
+        }
+      },
+      "objective": 0.09318807629374899,
+      "cross_station_objective": 0.10443551850626356
+    },
+    {
+      "path": "runs/receiver-views/trials/wide-with-local/final-ema.pt",
+      "sha256": "209aa7ef81a95dcc19f3b4625fa58eec299f16c72454831cc23917b4bbac96ff",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 207,
+          "characters": 4537,
+          "symbol_edits": 107,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.04562486224377342,
+          "ser": 0.02959070796460177,
+          "cache": "80f9ac3782cf71c271c50d9d5ffa4ca711b6723dce5e9f6e324299c0acb28e6c.json"
+        },
+        "stress": {
+          "edits": 342,
+          "characters": 1689,
+          "symbol_edits": 281,
+          "symbols": 1404,
+          "exact": 70,
+          "clips": 192,
+          "cer": 0.2024866785079929,
+          "ser": 0.20014245014245013,
+          "cache": "118044dfe626b8cbdaed848ff5cee49e813efe64d2bb4a0e4096510353b12ff3.json"
+        },
+        "rf": {
+          "edits": 557,
+          "characters": 4368,
+          "symbol_edits": 428,
+          "symbols": 3600,
+          "exact": 539,
+          "clips": 768,
+          "cer": 0.127518315018315,
+          "ser": 0.11888888888888889,
+          "cache": "9cf4c233f8acc689bc4f09401643513468934beeb53ab833ff3a63aa9bc12a48.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 22,
+          "characters": 361,
+          "cer": 0.060941828254847646,
+          "cache": "3eedc075774f98e81f57683db8c2863e1787d454f57240add361097a1598928c.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 194,
+          "characters": 1645,
+          "cer": 0.11793313069908815,
+          "cache": "5b646d7e28e20fee98257ceb826f908b2aa1d17d6d63f8ac703f50d41bc75977.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 113,
+          "characters": 2565,
+          "cer": 0.04405458089668616,
+          "cache": "e8418c72ccba65243d472e45dc174c1c90d0e2032e79f606c4bcf4298fb07810.json"
+        }
+      },
+      "objective": 0.09358399106876365
+    },
+    {
+      "path": "runs/receiver-views/trials/wide-control/best.pt",
+      "sha256": "bf878922f5f99fa740a4862b0ef7d4fcc976d2780b06481d2fa7a2ee41037153",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 206,
+          "characters": 4537,
+          "symbol_edits": 112,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.04540445228124311,
+          "ser": 0.030973451327433628,
+          "cache": "1f5d01a20d9f3dc18e8d736bc563b7b1cd4cf988e42d4f9fd1bdb70b49ca4b7d.json"
+        },
+        "stress": {
+          "edits": 351,
+          "characters": 1689,
+          "symbol_edits": 286,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.20781527531083482,
+          "ser": 0.2037037037037037,
+          "cache": "c586a53c526ba24c8bbad082c0ee29bf227068a3aa406616b2909b82209f39c6.json"
+        },
+        "rf": {
+          "edits": 589,
+          "characters": 4368,
+          "symbol_edits": 444,
+          "symbols": 3600,
+          "exact": 536,
+          "clips": 768,
+          "cer": 0.13484432234432234,
+          "ser": 0.12333333333333334,
+          "cache": "8acc7805cf5da0f63e5f64613e9e80e4c8442e736152402b6b67cae6906e07ea.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "3646d05b6ac93f7bd659f38ef7aff0b3fec1a094421842a97c55f0fe64d99a9b.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 226,
+          "characters": 1645,
+          "cer": 0.13738601823708207,
+          "cache": "8264d9c1dbcc8e065316d0b3160dda9871d13710a60ec8197f755d42eec8119b.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 119,
+          "characters": 2565,
+          "cer": 0.04639376218323587,
+          "cache": "1512d0fd2d7c983bbd811f0f4df6489db083ab9e963d2a54fd157b6c48889503.json"
+        }
+      },
+      "objective": 0.0968665141433198
+    },
+    {
+      "path": "runs/receiver-views/trials/wide-control/final-ema.pt",
+      "sha256": "83682c7e99c965f4ce373f7011d82435ec663392dcc880c253a7f7dd89712ecd",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 201,
+          "characters": 4537,
+          "symbol_edits": 108,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.04430240246859158,
+          "ser": 0.029867256637168143,
+          "cache": "ccf36f2c4385c2662fc9c07d8241f8bcccac9380dc9d02e3c95a6921ac85a632.json"
+        },
+        "stress": {
+          "edits": 373,
+          "characters": 1689,
+          "symbol_edits": 297,
+          "symbols": 1404,
+          "exact": 60,
+          "clips": 192,
+          "cer": 0.22084073416222616,
+          "ser": 0.21153846153846154,
+          "cache": "51bf3ae8752cc68a204599bb5dd6694aa0d40ea64b8b79cc641809cada89ad09.json"
+        },
+        "rf": {
+          "edits": 488,
+          "characters": 4368,
+          "symbol_edits": 370,
+          "symbols": 3600,
+          "exact": 550,
+          "clips": 768,
+          "cer": 0.11172161172161173,
+          "ser": 0.10277777777777777,
+          "cache": "70899496465e2f602e60040826f3508271eefabd9b46fb17451f0205ca6932cc.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 21,
+          "characters": 361,
+          "cer": 0.05817174515235457,
+          "cache": "e49fda60382b6d4562065bf0b17d3ffce817f15d2457bf9b70c432a129641fcb.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 213,
+          "characters": 1645,
+          "cer": 0.12948328267477205,
+          "cache": "4aa4e7111387ba6390afceda14f7ffb2b72ce2c04ebbe75b0168b2442460d34a.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 128,
+          "characters": 2565,
+          "cer": 0.04990253411306043,
+          "cache": "770654140e5c20a66920236972a90eccc11d17e373316e2543d577bd3d294b67.json"
+        }
+      },
+      "objective": 0.09495546792199214
+    },
+    {
+      "path": "runs/receiver-views/trials/previous-with-local/best.pt",
+      "sha256": "7f70a3cc30baaa4959f5ec07145cbeb4f24440b4ef2fac431e341ff3b1cff18c",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19771670,
+      "development": {
+        "natural": {
+          "edits": 209,
+          "characters": 4537,
+          "symbol_edits": 109,
+          "symbols": 3616,
+          "exact": 278,
+          "clips": 362,
+          "cer": 0.046065682168834034,
+          "ser": 0.03014380530973451,
+          "cache": "2ee3c1a8af26a314737db4373c3d3ef3fd33daf850b1a0740e7b5c490432fd46.json"
+        },
+        "stress": {
+          "edits": 340,
+          "characters": 1689,
+          "symbol_edits": 270,
+          "symbols": 1404,
+          "exact": 67,
+          "clips": 192,
+          "cer": 0.20130254588513913,
+          "ser": 0.19230769230769232,
+          "cache": "e59bc7c6affb391896a5831e5e370938e304e02a04ec5115985fcf0292e58d89.json"
+        },
+        "rf": {
+          "edits": 2013,
+          "characters": 4368,
+          "symbol_edits": 1630,
+          "symbols": 3600,
+          "exact": 290,
+          "clips": 768,
+          "cer": 0.4608516483516483,
+          "ser": 0.4527777777777778,
+          "cache": "e76ddbf5b518cfe9ba4a388c8774882597debedde0f2c88362ee27f4efece61e.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 25,
+          "characters": 361,
+          "cer": 0.06925207756232687,
+          "cache": "70123bf4d1789906c0eeab242de8eb1c2fb6ee265392f58aeca5feb340d563d6.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 226,
+          "characters": 1645,
+          "cer": 0.13738601823708207,
+          "cache": "23194c4d74b1c28080820bc6df957e4dfcb2b56267b6d8349f97979e2a6d2003.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 120,
+          "characters": 2565,
+          "cer": 0.04678362573099415,
+          "cache": "26ee33d1af0c93eeca9df9510d33fcf1a8169e80c358910e291c03f618d458c8.json"
+        }
+      },
+      "objective": 0.14509218359071224
+    },
+    {
+      "path": "runs/receiver-views/trials/previous-with-local/final-ema.pt",
+      "sha256": "2323ef1941407d6ac1db838bfba2c400aab8803f821ff45a236c61a112f65fd4",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19771670,
+      "development": {
+        "natural": {
+          "edits": 212,
+          "characters": 4537,
+          "symbol_edits": 112,
+          "symbols": 3616,
+          "exact": 281,
+          "clips": 362,
+          "cer": 0.04672691205642495,
+          "ser": 0.030973451327433628,
+          "cache": "4960358f9ac007b157a60219a6bc68577b484a7b7d9293583397f5f6dce74c7e.json"
+        },
+        "stress": {
+          "edits": 355,
+          "characters": 1689,
+          "symbol_edits": 278,
+          "symbols": 1404,
+          "exact": 62,
+          "clips": 192,
+          "cer": 0.21018354055654234,
+          "ser": 0.198005698005698,
+          "cache": "77c438e13104c19cdc6bb32cfc694a0edc7bfc783e7141bdf9ff39070d6d90fb.json"
+        },
+        "rf": {
+          "edits": 1775,
+          "characters": 4368,
+          "symbol_edits": 1436,
+          "symbols": 3600,
+          "exact": 323,
+          "clips": 768,
+          "cer": 0.40636446886446886,
+          "ser": 0.3988888888888889,
+          "cache": "161afd30dc7e144789587435c8d30bee32fc4006b21709f005cb51fcfc8fb913.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 21,
+          "characters": 361,
+          "cer": 0.05817174515235457,
+          "cache": "b023c12e62392e0346b5c732873bac05d637eac8d96546cb3df3a6142029d6f3.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 203,
+          "characters": 1645,
+          "cer": 0.12340425531914893,
+          "cache": "786d27cbc7a9bfa9587778b8bd501e907a05739901fd3465e6e537dba79be375.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 120,
+          "characters": 2565,
+          "cer": 0.04678362573099415,
+          "cache": "d6e57a3808808d4529a2d2baee432feea810f744b370ea4de9f3ab57f5b5ffcc.json"
+        }
+      },
+      "objective": 0.13777281577931616
+    },
+    {
+      "path": "runs/receiver-views/trials/previous-control/best.pt",
+      "sha256": "5c6881989d8ac2880055c4b8a8380b03733ad1d2aa46fc067ebcb06cfe2e549f",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19771670,
+      "development": {
+        "natural": {
+          "edits": 205,
+          "characters": 4537,
+          "symbol_edits": 107,
+          "symbols": 3616,
+          "exact": 275,
+          "clips": 362,
+          "cer": 0.04518404231871281,
+          "ser": 0.02959070796460177,
+          "cache": "002c3fe4ffba1d39a3d93051935e4320d4300448e2eae92dfe7e0f94853c3462.json"
+        },
+        "stress": {
+          "edits": 355,
+          "characters": 1689,
+          "symbol_edits": 290,
+          "symbols": 1404,
+          "exact": 63,
+          "clips": 192,
+          "cer": 0.21018354055654234,
+          "ser": 0.20655270655270655,
+          "cache": "08bce3b72abb17e4967307571d087392577e17374c75403ed92fdbf2617d8c24.json"
+        },
+        "rf": {
+          "edits": 2001,
+          "characters": 4368,
+          "symbol_edits": 1626,
+          "symbols": 3600,
+          "exact": 296,
+          "clips": 768,
+          "cer": 0.4581043956043956,
+          "ser": 0.45166666666666666,
+          "cache": "0f58dc48cbdb96b61b8b97283b3b30ea87409071bd0c661776f0fd719e60d5cd.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "6c792d1582db8819d5de683ce83bb0da2cc0adedc0f552b4c04b299403b17c47.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 282,
+          "characters": 1645,
+          "cer": 0.17142857142857143,
+          "cache": "abe128d9346e613a95e97aa4343498954f96a2f10c04d741b8cea2f352947f9f.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 146,
+          "characters": 2565,
+          "cer": 0.05692007797270955,
+          "cache": "73bd1d86d992154b87373795636e1ee9a2648c7de3c6c5ac020e15b44f26103a.json"
+        }
+      },
+      "objective": 0.1479474166492553
+    },
+    {
+      "path": "runs/receiver-views/trials/previous-control/final-ema.pt",
+      "sha256": "dd5114213858955947f6414476a5fae5bdee0ffb2e6a864dcc0711aa8ca9c3fc",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19771670,
+      "development": {
+        "natural": {
+          "edits": 213,
+          "characters": 4537,
+          "symbol_edits": 106,
+          "symbols": 3616,
+          "exact": 276,
+          "clips": 362,
+          "cer": 0.046947322018955254,
+          "ser": 0.0293141592920354,
+          "cache": "60df7cfd4c453a99d19ab992290e8187ac16c3949651a32c81ae9a1c97776e73.json"
+        },
+        "stress": {
+          "edits": 364,
+          "characters": 1689,
+          "symbol_edits": 283,
+          "symbols": 1404,
+          "exact": 57,
+          "clips": 192,
+          "cer": 0.21551213735938426,
+          "ser": 0.20156695156695156,
+          "cache": "4ad9dd8eb9c1706da7190093646ef091c51987cb840d07fd2445a2eb1c3205d4.json"
+        },
+        "rf": {
+          "edits": 1640,
+          "characters": 4368,
+          "symbol_edits": 1308,
+          "symbols": 3600,
+          "exact": 348,
+          "clips": 768,
+          "cer": 0.37545787545787546,
+          "ser": 0.36333333333333334,
+          "cache": "fb1307d7470749bc910e73c1ad458d859270409e70b52d6eaa8e814090460784.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 21,
+          "characters": 361,
+          "cer": 0.05817174515235457,
+          "cache": "df92031a983cbb0e2ec88253c37572cffd5098786aa44ae89467a271b9d897bc.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 225,
+          "characters": 1645,
+          "cer": 0.13677811550151975,
+          "cache": "600dd0ed7b63889ba4a41bab563634f7d30d8ef49fd667f161009748db798707.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 134,
+          "characters": 2565,
+          "cer": 0.05224171539961014,
+          "cache": "0d7afdad086829afeb9ca3089d42f5c2322d0b578d2e0b112143de2d6587fb62.json"
+        }
+      },
+      "objective": 0.13525434860271002
+    },
+    {
+      "path": "runs/receiver-views/trials/twenty-phase/best.pt",
+      "sha256": "c22cb3ca8702e1deadbf60b051d5708bbdf94dd6c32248e41e71c9307af7b3eb",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738539,
+      "development": {
+        "natural": {
+          "edits": 199,
+          "characters": 4537,
+          "symbol_edits": 108,
+          "symbols": 3616,
+          "exact": 282,
+          "clips": 362,
+          "cer": 0.043861582543530966,
+          "ser": 0.029867256637168143,
+          "cache": "7be044720cd6f2f0b6fbad6b555892980e41cbe267ed176c8e858af736cec4b4.json"
+        },
+        "stress": {
+          "edits": 353,
+          "characters": 1689,
+          "symbol_edits": 281,
+          "symbols": 1404,
+          "exact": 67,
+          "clips": 192,
+          "cer": 0.20899940793368857,
+          "ser": 0.20014245014245013,
+          "cache": "696f4c48a60d137097cff97bd223acec802094a36daa64e7dc1638a388b2bb3b.json"
+        },
+        "rf": {
+          "edits": 602,
+          "characters": 4368,
+          "symbol_edits": 459,
+          "symbols": 3600,
+          "exact": 536,
+          "clips": 768,
+          "cer": 0.13782051282051283,
+          "ser": 0.1275,
+          "cache": "3d34f7e26eeb002569c83facc80f084bb4a942d7128d276cda3dbe305c29a58d.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "9e01461df61a7888e335664a42fec455b0e96f31cf23db72246e30f065eb78fc.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 208,
+          "characters": 1645,
+          "cer": 0.1264437689969605,
+          "cache": "06c987d847ed421e1ff98cf8ff2bb564d0ef400a057167b8ea7cd8064732d5e9.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 112,
+          "characters": 2565,
+          "cer": 0.04366471734892788,
+          "cache": "f3e9275aac9a7fa0615268c0706ddc1e9bdf43f5860344c752d949d952cd738b.json"
+        }
+      },
+      "objective": 0.09609476966674158
+    },
+    {
+      "path": "runs/receiver-views/trials/twenty-phase/final-ema.pt",
+      "sha256": "e9122d3ded63651c94334103e22cf96eb13335a8bc6c6266fd42a4d28b8bc55e",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738539,
+      "development": {
+        "natural": {
+          "edits": 229,
+          "characters": 4537,
+          "symbol_edits": 121,
+          "symbols": 3616,
+          "exact": 275,
+          "clips": 362,
+          "cer": 0.05047388141944016,
+          "ser": 0.03346238938053098,
+          "cache": "36ecd845ec6f05122281d173850c3555fdb131d8d106be5633606ddc8dbea8b5.json"
+        },
+        "stress": {
+          "edits": 386,
+          "characters": 1689,
+          "symbol_edits": 308,
+          "symbols": 1404,
+          "exact": 65,
+          "clips": 192,
+          "cer": 0.2285375962107756,
+          "ser": 0.21937321937321938,
+          "cache": "f7043494aa15a3f35eb75d1d11e20be060bdeb8926d39699936dbdf8c00cc264.json"
+        },
+        "rf": {
+          "edits": 578,
+          "characters": 4368,
+          "symbol_edits": 433,
+          "symbols": 3600,
+          "exact": 538,
+          "clips": 768,
+          "cer": 0.13232600732600733,
+          "ser": 0.12027777777777778,
+          "cache": "09f2dbf48c280376adca6f0cc145687155273106bdda827d551866e30676c916.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 24,
+          "characters": 361,
+          "cer": 0.0664819944598338,
+          "cache": "e3cd21ee0accf01a913ab49d52a9d1c7cc38681cb7720316439e643360486c49.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 193,
+          "characters": 1645,
+          "cer": 0.11732522796352583,
+          "cache": "b9ec35995a11d1afeffafbc67e8094a02159403eab7da32830095e89c3ebce63.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 113,
+          "characters": 2565,
+          "cer": 0.04405458089668616,
+          "cache": "34f831b83b324d97efc762b6d83e3e0d9c1cf06545b3b05ff6efb7fd503966bf.json"
+        }
+      },
+      "objective": 0.10218645121677859
+    },
+    {
+      "path": "runs/receiver-views/trials/twenty-magnitude/best.pt",
+      "sha256": "928f5a20cc5ef4b5650300bfbd4dc28cad82e0eb9c16e85aa41ee7d752d7e298",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 206,
+          "characters": 4537,
+          "symbol_edits": 112,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.04540445228124311,
+          "ser": 0.030973451327433628,
+          "cache": "b707314a3faec3cbdeeec65e4145439e86500385e686cf5f9a1df6dfd7d9e921.json"
+        },
+        "stress": {
+          "edits": 351,
+          "characters": 1689,
+          "symbol_edits": 286,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.20781527531083482,
+          "ser": 0.2037037037037037,
+          "cache": "0e224380fc3bfb0fcaefccb41b9d26d709d44fc24c758b56476184189e6a2a91.json"
+        },
+        "rf": {
+          "edits": 589,
+          "characters": 4368,
+          "symbol_edits": 444,
+          "symbols": 3600,
+          "exact": 536,
+          "clips": 768,
+          "cer": 0.13484432234432234,
+          "ser": 0.12333333333333334,
+          "cache": "b5c26e0f4a40f25075a9228a05056410f4380074aca383a0fa85387bb5842158.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "f775abcf1102d30218edb680a9b66735b5812302b8d7ccb1032dcf057ca87c9c.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 226,
+          "characters": 1645,
+          "cer": 0.13738601823708207,
+          "cache": "1f80cf60f66e8bf46cb5af4fdbb6556f7bbb1268c0cc7f419a2e878b9a68b08e.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 119,
+          "characters": 2565,
+          "cer": 0.04639376218323587,
+          "cache": "0e3325ad55d8cf1c1439f437a3decbefed9452a37f7372b48f7d11dffa7dd2c6.json"
+        }
+      },
+      "objective": 0.0968665141433198
+    },
+    {
+      "path": "runs/receiver-views/trials/twenty-magnitude/final-ema.pt",
+      "sha256": "cd6a06a98b208b5f9f39008f593748261a5b917f1e4e561596c2dda6489b87b6",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 231,
+          "characters": 4537,
+          "symbol_edits": 123,
+          "symbols": 3616,
+          "exact": 276,
+          "clips": 362,
+          "cer": 0.050914701344500775,
+          "ser": 0.034015486725663714,
+          "cache": "0c912d98dcc38e0eb9b5ed964bf2586167764e5d97cba0e9b445baa107159507.json"
+        },
+        "stress": {
+          "edits": 374,
+          "characters": 1689,
+          "symbol_edits": 302,
+          "symbols": 1404,
+          "exact": 66,
+          "clips": 192,
+          "cer": 0.22143280047365305,
+          "ser": 0.2150997150997151,
+          "cache": "5a4ad140935fa84d1f3a05d15b643c384ba07b82e85f72ecbfaa47981d7e90ca.json"
+        },
+        "rf": {
+          "edits": 584,
+          "characters": 4368,
+          "symbol_edits": 445,
+          "symbols": 3600,
+          "exact": 534,
+          "clips": 768,
+          "cer": 0.1336996336996337,
+          "ser": 0.12361111111111112,
+          "cache": "9ff5893aba861e5b4ae0706e2ad4083fa52b554ef8e5609b0ffd8571382346de.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 21,
+          "characters": 361,
+          "cer": 0.05817174515235457,
+          "cache": "89bee0d1f84696d4234c3e84c386595d5239a548293e566f6990f0dcee5808ae.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 202,
+          "characters": 1645,
+          "cer": 0.12279635258358662,
+          "cache": "0adafb4f691a3b93cc72464280707dd53260f24db536bb6ead1f80f79ad75604.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 115,
+          "characters": 2565,
+          "cer": 0.04483430799220273,
+          "cache": "2bddd25c684cfc39257993f7cba17dca9f8c7acd16e89d46894c579f09a5d297.json"
+        }
+      },
+      "objective": 0.10108897610833324
+    },
+    {
+      "path": "runs/receiver-views/trials/contest-control/best.pt",
+      "sha256": "062a5dde29c49638067679be03114f69dc9b319e087283736f29e37fa1dc40c3",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 206,
+          "characters": 4537,
+          "symbol_edits": 112,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.04540445228124311,
+          "ser": 0.030973451327433628,
+          "cache": "38b552fb579a85adf81dfb93d8e7d1498862fbd9ca88416cfda2b0eaee789793.json"
+        },
+        "stress": {
+          "edits": 351,
+          "characters": 1689,
+          "symbol_edits": 286,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.20781527531083482,
+          "ser": 0.2037037037037037,
+          "cache": "5f7e3477ef1ba5b4319d5d53edf83190465c5b50867454f056c058aa33db5816.json"
+        },
+        "rf": {
+          "edits": 589,
+          "characters": 4368,
+          "symbol_edits": 444,
+          "symbols": 3600,
+          "exact": 536,
+          "clips": 768,
+          "cer": 0.13484432234432234,
+          "ser": 0.12333333333333334,
+          "cache": "d5c5ce16dd0242d8535f3605799d25df4c59b4767200968bd05707b49f1b6a9a.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "169f33d7ac81df66f870c1d4d36fb51a557db1af4b510124bf01a58587451f2f.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 226,
+          "characters": 1645,
+          "cer": 0.13738601823708207,
+          "cache": "6969516936e0fb974e610d98cc4591f53b328b1df3985d95c9e82109751a8cb1.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 119,
+          "characters": 2565,
+          "cer": 0.04639376218323587,
+          "cache": "cffbe11368a3727ba816e62490b6371988bc52b0f808dd908aa8f417cff2feb5.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 113,
+          "characters": 522,
+          "cer": 0.2164750957854406,
+          "cache": "6fea96d57b0c749d93f2d8a51816b8e1562a6f27f327ffa446e348f199624e1f.json"
+        }
+      },
+      "objective": 0.0968665141433198,
+      "cross_station_objective": 0.12078823047174397
+    },
+    {
+      "path": "runs/receiver-views/trials/contest-control/final-ema.pt",
+      "sha256": "b46bf8d4642b4aed938f56a678aed06c49e2a4a2a9c4d71789f746182fb4d5a0",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 210,
+          "characters": 4537,
+          "symbol_edits": 112,
+          "symbols": 3616,
+          "exact": 284,
+          "clips": 362,
+          "cer": 0.04628609213136434,
+          "ser": 0.030973451327433628,
+          "cache": "7a877888cd23fbe230b7461e38048df40eacaeaa7ee58205b9dc718568ab6128.json"
+        },
+        "stress": {
+          "edits": 359,
+          "characters": 1689,
+          "symbol_edits": 292,
+          "symbols": 1404,
+          "exact": 69,
+          "clips": 192,
+          "cer": 0.21255180580224986,
+          "ser": 0.20797720797720798,
+          "cache": "77658e2f558ec04df9212428023547ab8983c8f7b74976e2f28ab95e5924ef96.json"
+        },
+        "rf": {
+          "edits": 557,
+          "characters": 4368,
+          "symbol_edits": 433,
+          "symbols": 3600,
+          "exact": 532,
+          "clips": 768,
+          "cer": 0.127518315018315,
+          "ser": 0.12027777777777778,
+          "cache": "ec6df05def793e0688dbc0fa0356859e9d036bb8ad718cfd1483e60f5240d6eb.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 24,
+          "characters": 361,
+          "cer": 0.0664819944598338,
+          "cache": "608209c0ab7d9fe62d62d9a20f4d30c2866eec691d06cdd8f6f6081f56bdf4a5.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 230,
+          "characters": 1645,
+          "cer": 0.1398176291793313,
+          "cache": "bc38832f472a21973762421977de62fb0160a3d302eb66355d358e2f630b4bef.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 109,
+          "characters": 2565,
+          "cer": 0.04249512670565302,
+          "cache": "a749cc463ef14feb6abbde22ee6e0d77aa7a804c9b3f601008b4fe18c1e31bb4.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 81,
+          "characters": 522,
+          "cer": 0.15517241379310345,
+          "cache": "1b4021f795d542fbbbd581da33df45ed3429d4f8716623832061f3bb2403b5ac.json"
+        }
+      },
+      "objective": 0.0972208919961203,
+      "cross_station_objective": 0.10881119635551695
+    },
+    {
+      "path": "runs/receiver-views/trials/contest-reception/best.pt",
+      "sha256": "1b4f4d4a906e915167d5f779c5b8c46570dee5c2ee6eaa0caf915cc1b8ca68fa",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 206,
+          "characters": 4537,
+          "symbol_edits": 112,
+          "symbols": 3616,
+          "exact": 283,
+          "clips": 362,
+          "cer": 0.04540445228124311,
+          "ser": 0.030973451327433628,
+          "cache": "339890ff6ef5be4e7aa166555edeedfe2d21976539f44fee819c7ca7e9a7ac27.json"
+        },
+        "stress": {
+          "edits": 351,
+          "characters": 1689,
+          "symbol_edits": 286,
+          "symbols": 1404,
+          "exact": 71,
+          "clips": 192,
+          "cer": 0.20781527531083482,
+          "ser": 0.2037037037037037,
+          "cache": "ccf69b86e90f7976b2f256d108e220c1f446cdd5086412430ecad33fb2c78c13.json"
+        },
+        "rf": {
+          "edits": 589,
+          "characters": 4368,
+          "symbol_edits": 444,
+          "symbols": 3600,
+          "exact": 536,
+          "clips": 768,
+          "cer": 0.13484432234432234,
+          "ser": 0.12333333333333334,
+          "cache": "07233111fe182fa70661de5e1d8b524c51c8b1dd0dbd0082c0e6e321459a7b7f.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 23,
+          "characters": 361,
+          "cer": 0.06371191135734072,
+          "cache": "3c0c2877a428ad7375dbcdf93f40c25a2cc8c0db771c4e733c3741ee4cf321ff.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 226,
+          "characters": 1645,
+          "cer": 0.13738601823708207,
+          "cache": "93a655356a1e2fce400c98e4cd6b1f424069c3ac8fd213802666596e5d658312.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 119,
+          "characters": 2565,
+          "cer": 0.04639376218323587,
+          "cache": "20317f3f62014807c876fe3eda7508f6c0d8d46b1e3da52bbf9543cf0409c0ee.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 113,
+          "characters": 522,
+          "cer": 0.2164750957854406,
+          "cache": "6203aa513050b27f6da2196b8d089b7bd03390898f60a5a62958fd1c2f8fda71.json"
+        }
+      },
+      "objective": 0.0968665141433198,
+      "cross_station_objective": 0.12078823047174397
+    },
+    {
+      "path": "runs/receiver-views/trials/contest-reception/final-ema.pt",
+      "sha256": "f1fb02cd94a6c3d57aaa19c3f9b258e905afdb82b996a9a24914eb5b9a9a88b6",
+      "mode": "greedy",
+      "value": 1,
+      "params": 19738441,
+      "development": {
+        "natural": {
+          "edits": 194,
+          "characters": 4537,
+          "symbol_edits": 106,
+          "symbols": 3616,
+          "exact": 284,
+          "clips": 362,
+          "cer": 0.042759532730879436,
+          "ser": 0.0293141592920354,
+          "cache": "83bec172e1e39e43d824009ea352ac37c2fec916db4439fb9c0b1a764075a8a9.json"
+        },
+        "stress": {
+          "edits": 376,
+          "characters": 1689,
+          "symbol_edits": 297,
+          "symbols": 1404,
+          "exact": 62,
+          "clips": 192,
+          "cer": 0.22261693309650682,
+          "ser": 0.21153846153846154,
+          "cache": "746dd6782f2ad414301d2c00c7f5f23356cb27728dd1fe354a7f93fd9df22ca0.json"
+        },
+        "rf": {
+          "edits": 542,
+          "characters": 4368,
+          "symbol_edits": 419,
+          "symbols": 3600,
+          "exact": 544,
+          "clips": 768,
+          "cer": 0.12408424908424909,
+          "ser": 0.11638888888888889,
+          "cache": "887d8d80a29f264146a03467b76884d76806b35966a93d73fc53af92a798ea39.json"
+        },
+        "dec5": {
+          "clips": 37,
+          "edits": 22,
+          "characters": 361,
+          "cer": 0.060941828254847646,
+          "cache": "b161252d8390d4dc626e2d1ec798331c1e6d5927d47861df598783bf183af477.json"
+        },
+        "new-20m": {
+          "clips": 369,
+          "edits": 221,
+          "characters": 1645,
+          "cer": 0.13434650455927052,
+          "cache": "900fe3c83ef3598c4948ad730e65eb20454c914d531c1dc6466aee5031bdf573.json"
+        },
+        "new-40m": {
+          "clips": 873,
+          "edits": 108,
+          "characters": 2565,
+          "cer": 0.042105263157894736,
+          "cache": "8efe1a252687ecb69212413da119724b10ba19846002bfb580235da10eb15804.json"
+        },
+        "club": {
+          "clips": 80,
+          "edits": 34,
+          "characters": 522,
+          "cer": 0.06513409961685823,
+          "cache": "8b498e66ee489c9257e4a998a535e87efb40f7a01c5e5cb69b0a3c3c1b6329a1.json"
+        }
+      },
+      "objective": 0.09638547014597909,
+      "cross_station_objective": 0.09013519604015494
+    }
+  ],
+  "neural": {
+    "path": "runs/receiver-views/trials/contest-reception/final-ema.pt",
+    "sha256": "f1fb02cd94a6c3d57aaa19c3f9b258e905afdb82b996a9a24914eb5b9a9a88b6",
+    "mode": "greedy",
+    "value": 1,
+    "params": 19738441,
+    "development": {
+      "natural": {
+        "edits": 194,
+        "characters": 4537,
+        "symbol_edits": 106,
+        "symbols": 3616,
+        "exact": 284,
+        "clips": 362,
+        "cer": 0.042759532730879436,
+        "ser": 0.0293141592920354,
+        "cache": "83bec172e1e39e43d824009ea352ac37c2fec916db4439fb9c0b1a764075a8a9.json"
+      },
+      "stress": {
+        "edits": 376,
+        "characters": 1689,
+        "symbol_edits": 297,
+        "symbols": 1404,
+        "exact": 62,
+        "clips": 192,
+        "cer": 0.22261693309650682,
+        "ser": 0.21153846153846154,
+        "cache": "746dd6782f2ad414301d2c00c7f5f23356cb27728dd1fe354a7f93fd9df22ca0.json"
+      },
+      "rf": {
+        "edits": 542,
+        "characters": 4368,
+        "symbol_edits": 419,
+        "symbols": 3600,
+        "exact": 544,
+        "clips": 768,
+        "cer": 0.12408424908424909,
+        "ser": 0.11638888888888889,
+        "cache": "887d8d80a29f264146a03467b76884d76806b35966a93d73fc53af92a798ea39.json"
+      },
+      "dec5": {
+        "clips": 37,
+        "edits": 22,
+        "characters": 361,
+        "cer": 0.060941828254847646,
+        "cache": "b161252d8390d4dc626e2d1ec798331c1e6d5927d47861df598783bf183af477.json"
+      },
+      "new-20m": {
+        "clips": 369,
+        "edits": 221,
+        "characters": 1645,
+        "cer": 0.13434650455927052,
+        "cache": "900fe3c83ef3598c4948ad730e65eb20454c914d531c1dc6466aee5031bdf573.json"
+      },
+      "new-40m": {
+        "clips": 873,
+        "edits": 108,
+        "characters": 2565,
+        "cer": 0.042105263157894736,
+        "cache": "8efe1a252687ecb69212413da119724b10ba19846002bfb580235da10eb15804.json"
+      },
+      "club": {
+        "clips": 80,
+        "edits": 34,
+        "characters": 522,
+        "cer": 0.06513409961685823,
+        "cache": "8b498e66ee489c9257e4a998a535e87efb40f7a01c5e5cb69b0a3c3c1b6329a1.json"
+      }
+    },
+    "objective": 0.09638547014597909,
+    "cross_station_objective": 0.09013519604015494,
+    "startup_silence_ms": 160
+  },
+  "winner_before_phase_study": {
+    "path": "runs/receiver-views/trials/wide-with-local/best.pt",
+    "sha256": "4e3ea7d7517a1854bcb342459814a7aa90b2999bc50d423e58b6b6b3f4438635",
+    "mode": "greedy",
+    "value": 1,
+    "params": 19738441,
+    "development": {
+      "natural": {
+        "edits": 207,
+        "characters": 4537,
+        "symbol_edits": 108,
+        "symbols": 3616,
+        "exact": 284,
+        "clips": 362,
+        "cer": 0.04562486224377342,
+        "ser": 0.029867256637168143,
+        "cache": "d01f666cc829a9af2d5012b16c295bd9fdae4698705ebcdd0d5edd076c9c6b28.json"
+      },
+      "stress": {
+        "edits": 338,
+        "characters": 1689,
+        "symbol_edits": 278,
+        "symbols": 1404,
+        "exact": 71,
+        "clips": 192,
+        "cer": 0.20011841326228538,
+        "ser": 0.198005698005698,
+        "cache": "fdd5e869aabdda5078be1af3cef1d7cf16fb022152ae48055114975858b9de60.json"
+      },
+      "rf": {
+        "edits": 552,
+        "characters": 4368,
+        "symbol_edits": 426,
+        "symbols": 3600,
+        "exact": 540,
+        "clips": 768,
+        "cer": 0.12637362637362637,
+        "ser": 0.11833333333333333,
+        "cache": "2003ae9887c4ec4c291042e6ca4aece25268d19a356092bfc5d90983c2892cfc.json"
+      },
+      "dec5": {
+        "clips": 37,
+        "edits": 22,
+        "characters": 361,
+        "cer": 0.060941828254847646,
+        "cache": "99d1074062bb71b59aaee147d6775b3bc9651b69663563fc3552da305ca735f6.json"
+      },
+      "new-20m": {
+        "clips": 369,
+        "edits": 199,
+        "characters": 1645,
+        "cer": 0.1209726443768997,
+        "cache": "3caa25cee597332bef7b0065b09b1b984a79d5cb45c9da77474f255bde586fd7.json"
+      },
+      "new-40m": {
+        "clips": 873,
+        "edits": 118,
+        "characters": 2565,
+        "cer": 0.04600389863547758,
+        "cache": "eb9d697d20aa9b82f4c966dc9156e1048b42484d290545d4ac0be8dd464edc4d.json"
+      }
+    },
+    "objective": 0.09318807629374899
+  },
+  "original_selection": "0db5cc333d9a8a809a1b28cb2941151fb23e80333d85be34de55505511b66d51",
+  "winner_before_contests": {
+    "path": "runs/receiver-views/trials/wide-with-local/best.pt",
+    "sha256": "4e3ea7d7517a1854bcb342459814a7aa90b2999bc50d423e58b6b6b3f4438635",
+    "mode": "greedy",
+    "value": 1,
+    "params": 19738441,
+    "development": {
+      "natural": {
+        "edits": 207,
+        "characters": 4537,
+        "symbol_edits": 108,
+        "symbols": 3616,
+        "exact": 284,
+        "clips": 362,
+        "cer": 0.04562486224377342,
+        "ser": 0.029867256637168143,
+        "cache": "d01f666cc829a9af2d5012b16c295bd9fdae4698705ebcdd0d5edd076c9c6b28.json"
+      },
+      "stress": {
+        "edits": 338,
+        "characters": 1689,
+        "symbol_edits": 278,
+        "symbols": 1404,
+        "exact": 71,
+        "clips": 192,
+        "cer": 0.20011841326228538,
+        "ser": 0.198005698005698,
+        "cache": "fdd5e869aabdda5078be1af3cef1d7cf16fb022152ae48055114975858b9de60.json"
+      },
+      "rf": {
+        "edits": 552,
+        "characters": 4368,
+        "symbol_edits": 426,
+        "symbols": 3600,
+        "exact": 540,
+        "clips": 768,
+        "cer": 0.12637362637362637,
+        "ser": 0.11833333333333333,
+        "cache": "2003ae9887c4ec4c291042e6ca4aece25268d19a356092bfc5d90983c2892cfc.json"
+      },
+      "dec5": {
+        "clips": 37,
+        "edits": 22,
+        "characters": 361,
+        "cer": 0.060941828254847646,
+        "cache": "99d1074062bb71b59aaee147d6775b3bc9651b69663563fc3552da305ca735f6.json"
+      },
+      "new-20m": {
+        "clips": 369,
+        "edits": 199,
+        "characters": 1645,
+        "cer": 0.1209726443768997,
+        "cache": "3caa25cee597332bef7b0065b09b1b984a79d5cb45c9da77474f255bde586fd7.json"
+      },
+      "new-40m": {
+        "clips": 873,
+        "edits": 118,
+        "characters": 2565,
+        "cer": 0.04600389863547758,
+        "cache": "eb9d697d20aa9b82f4c966dc9156e1048b42484d290545d4ac0be8dd464edc4d.json"
+      }
+    },
+    "objective": 0.09318807629374899
+  },
+  "contest_finalists": [
+    "runs/receiver-views/trials/wide-with-local/best.pt",
+    "runs/receiver-views/trials/contest-control/best.pt",
+    "runs/receiver-views/trials/contest-control/final-ema.pt",
+    "runs/receiver-views/trials/contest-reception/best.pt",
+    "runs/receiver-views/trials/contest-reception/final-ema.pt"
+  ],
+  "contest_protocol": "8dde7b35ad74f51a859b7b588dcaf8cdd2a504c8c2eb7673740e55ab5d47552c",
+  "startup_development": {
+    "options": [
+      {
+        "startup_silence_ms": 0,
+        "scores": {
+          "natural": {
+            "edits": 277,
+            "characters": 4537,
+            "symbol_edits": 162,
+            "symbols": 3616,
+            "exact": 234,
+            "clips": 362,
+            "cer": 0.061053559620894864,
+            "ser": 0.04480088495575221
+          },
+          "stress": {
+            "edits": 462,
+            "characters": 1689,
+            "symbol_edits": 374,
+            "symbols": 1404,
+            "exact": 46,
+            "clips": 192,
+            "cer": 0.27353463587921845,
+            "ser": 0.26638176638176636
+          }
+        },
+        "objective": 0.12479788249839194
+      },
+      {
+        "startup_silence_ms": 160,
+        "scores": {
+          "natural": {
+            "edits": 194,
+            "characters": 4537,
+            "symbol_edits": 106,
+            "symbols": 3616,
+            "exact": 284,
+            "clips": 362,
+            "cer": 0.042759532730879436,
+            "ser": 0.0293141592920354
+          },
+          "stress": {
+            "edits": 376,
+            "characters": 1689,
+            "symbol_edits": 297,
+            "symbols": 1404,
+            "exact": 62,
+            "clips": 192,
+            "cer": 0.22261693309650682,
+            "ser": 0.21153846153846154
+          }
+        },
+        "objective": 0.09671675284056763
+      }
+    ],
+    "selected": 160,
+    "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+    "challenge": "836e8cfc94e94ec61834064a03db631a9fc0b25592454c9c13798d9269f34a2d"
+  }
+}
