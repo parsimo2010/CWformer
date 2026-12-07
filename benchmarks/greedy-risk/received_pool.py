@@ -1,6 +1,7 @@
 """Freeze and score the complete received-only passages across both registered field corpora."""
 
 import argparse
+import csv
 import hashlib
 import json
 import sys
@@ -94,6 +95,31 @@ def measure(root, ref):
     fast, live = aggregate(copies["unpaced"], False), aggregate(copies["paced"], True)
     if (fast["edits"], fast["characters"]) != (live["edits"], live["characters"]):
         raise ValueError("Received-only copy changed between runs")
+    columns = [
+        "source",
+        "case",
+        "index",
+        "expected",
+        "end",
+        "status",
+        "observed",
+        "wall_s",
+    ]
+    for name, statuses in (
+        ("eof-only", {"eof_only"}),
+        ("misses", {"deletion", "substitution", "before_reference", "unverified_end"}),
+    ):
+        with (root / ("received-" + name + ".csv")).open(
+            "w", newline="", encoding="utf8"
+        ) as out:
+            writer = csv.DictWriter(out, fieldnames=columns, extrasaction="ignore")
+            writer.writeheader()
+            for row in copies["paced"]:
+                for item in row["ledger"]:
+                    if item["status"] in statuses:
+                        writer.writerow(
+                            dict(source=row["source"], case=row["id"], **item)
+                        )
     return dict(
         unpaced=fast,
         paced=live,

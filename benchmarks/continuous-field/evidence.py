@@ -62,7 +62,14 @@ def main():
         pooled.write_bytes(
             (json.dumps(measure(final, reference()), indent=2) + "\n").encode()
         )
-        files.extend((pooled, HERE.parent / "greedy-risk/received-pool.json"))
+        files.extend(
+            (
+                pooled,
+                HERE.parent / "greedy-risk/received-pool.json",
+                final / "received-misses.csv",
+                final / "received-eof-only.csv",
+            )
+        )
         archive = final / "archival-regression"
         if read(archive / "archive-paced.json")["lock"] != sha256(
             final / "frozen/archive-lock.json"
