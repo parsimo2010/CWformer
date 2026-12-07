@@ -1,0 +1,190 @@
+{
+  "lock": "d7f0af3ccf90c614db286d5f835f7eec0ae26fa73c1f2c5aac7388c1105728d4",
+  "scorer_sha256": "7845854f0dc1a15ee1ef1f3639b8155f4ddff439624425778683baadc7cbd39b",
+  "review_eof_padding_frames": {
+    "forty-138181": 2
+  },
+  "paced": false,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cpu",
+    "libsndfile": "1.2.2",
+    "cpu": "AMD64 Family 26 Model 112 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 2,
+    "interop_threads": 1,
+    "chunk_ms": 120,
+    "startup_silence_ms": 160
+  },
+  "cold_model_seconds": 0.2400266000040574,
+  "all": {
+    "cases": 63,
+    "seconds": 424.3618820861678,
+    "elapsed": 118.48187189997407,
+    "edits": 286,
+    "characters": 619,
+    "cer": 0.4620355411954766,
+    "edit_types": {
+      "insertions": 36,
+      "deletions": 207,
+      "substitutions": 43
+    },
+    "rtf": 0.27920008111359074
+  },
+  "slices": {
+    "fading": {
+      "cases": 3,
+      "seconds": 40.38448979591837,
+      "elapsed": 11.080924899986712,
+      "edits": 0,
+      "characters": 108,
+      "cer": 0.0,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 0,
+        "substitutions": 0
+      },
+      "rtf": 0.2743856603360296
+    },
+    "florida": {
+      "cases": 6,
+      "seconds": 73.5409977324263,
+      "elapsed": 20.085776400010218,
+      "edits": 5,
+      "characters": 206,
+      "cer": 0.024271844660194174,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 3,
+        "substitutions": 1
+      },
+      "rtf": 0.27312352319574024
+    },
+    "forty": {
+      "cases": 23,
+      "seconds": 58.22582766439909,
+      "elapsed": 17.949371999988216,
+      "edits": 67,
+      "characters": 112,
+      "cer": 0.5982142857142857,
+      "edit_types": {
+        "insertions": 11,
+        "deletions": 33,
+        "substitutions": 23
+      },
+      "rtf": 0.3082716505713661
+    },
+    "hand-keyed": {
+      "cases": 6,
+      "seconds": 73.5409977324263,
+      "elapsed": 20.085776400010218,
+      "edits": 5,
+      "characters": 206,
+      "cer": 0.024271844660194174,
+      "edit_types": {
+        "insertions": 1,
+        "deletions": 3,
+        "substitutions": 1
+      },
+      "rtf": 0.27312352319574024
+    },
+    "irregular timing": {
+      "cases": 28,
+      "seconds": 242.58705215419502,
+      "elapsed": 66.93866200000048,
+      "edits": 167,
+      "characters": 415,
+      "cer": 0.40240963855421685,
+      "edit_types": {
+        "insertions": 10,
+        "deletions": 141,
+        "substitutions": 16
+      },
+      "rtf": 0.2759366644080098
+    },
+    "miami": {
+      "cases": 34,
+      "seconds": 292.5950566893424,
+      "elapsed": 80.44672349997563,
+      "edits": 214,
+      "characters": 301,
+      "cer": 0.7109634551495017,
+      "edit_types": {
+        "insertions": 24,
+        "deletions": 171,
+        "substitutions": 19
+      },
+      "rtf": 0.27494218258577247
+    },
+    "moderate QRM": {
+      "cases": 3,
+      "seconds": 6.021496598639455,
+      "elapsed": 1.9144910000031814,
+      "edits": 11,
+      "characters": 12,
+      "cer": 0.9166666666666666,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 10,
+        "substitutions": 1
+      },
+      "rtf": 0.31794271883102226
+    },
+    "multiple-stations": {
+      "cases": 23,
+      "seconds": 58.22582766439909,
+      "elapsed": 17.949371999988216,
+      "edits": 67,
+      "characters": 112,
+      "cer": 0.5982142857142857,
+      "edit_types": {
+        "insertions": 11,
+        "deletions": 33,
+        "substitutions": 23
+      },
+      "rtf": 0.3082716505713661
+    },
+    "overlapping keyed stations": {
+      "cases": 19,
+      "seconds": 47.724331065759635,
+      "elapsed": 14.702100899987272,
+      "edits": 61,
+      "characters": 92,
+      "cer": 0.6630434782608695,
+      "edit_types": {
+        "insertions": 11,
+        "deletions": 30,
+        "substitutions": 20
+      },
+      "rtf": 0.3080630062625532
+    },
+    "unkeyed": {
+      "cases": 1,
+      "seconds": 57.4090022675737,
+      "elapsed": 15.025355899997521,
+      "edits": 13,
+      "characters": 0,
+      "cer": null,
+      "edit_types": {
+        "insertions": 13,
+        "deletions": 0,
+        "substitutions": 0
+      },
+      "rtf": 0.2617247349112055
+    },
+    "weak reception": {
+      "cases": 6,
+      "seconds": 13.417482993197279,
+      "elapsed": 4.083759899978759,
+      "edits": 7,
+      "characters": 21,
+      "cer": 0.3333333333333333,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 3,
+        "substitutions": 4
+      },
+      "rtf": 0.30436110126237853
+    }
+  }
+}
