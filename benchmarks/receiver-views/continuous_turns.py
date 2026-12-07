@@ -39,13 +39,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--checkpoint", type=Path, required=True)
+    p.add_argument("--conversations", action="store_true", help="Measure the six independent conversation dates")
     args = p.parse_args()
     root = args.root
-    parent = Path("runs/receiver-views/replication")
-    ref_file = HERE / "replication.json"
-    lock_file = root / "frozen/replication-lock.json"
+    stem = "confirmation" if args.conversations else "replication"
+    parent = Path("runs/continuous-field/confirmation" if args.conversations else "runs/receiver-views/replication")
+    originals = (parent.parent if args.conversations else parent) / "originals"
+    ref_file = HERE.parent / "continuous-field/confirmation.json" if args.conversations else HERE / "replication.json"
+    lock_file = root / "frozen" / (stem + "-lock.json")
     lock = read(lock_file)
-    scored = read(root / "replication-paced.json")
+    scored = read(root / (stem + "-paced.json"))
     if (
         lock["checkpoint"] != sha256(args.checkpoint)
         or lock["manifest"] != sha256(ref_file)
@@ -64,20 +67,21 @@ def main():
     ):
         raise ValueError("Original sampling windows differ from the acoustic reference")
     for name, digest in expected.items():
-        if sha256(parent / "originals" / name) != digest:
+        if sha256(originals / name) != digest:
             raise ValueError("Original audio changed")
     model = acoustic_model(args.checkpoint)
     copies = {}
     for paced in (False, True):
         mode = "paced" if paced else "unpaced"
         rows = {}
-        with (root / ("continuous-" + mode + ".txt")).open(
+        prefix = "conversation-continuous" if args.conversations else "continuous"
+        with (root / (prefix + "-" + mode + ".txt")).open(
             "w", encoding="utf8"
         ) as output:
             for name, window in sorted(mapping.items()):
                 r = receive_file(
                     model,
-                    parent / "originals" / window["path"],
+                    originals / window["path"],
                     output,
                     start=window["start"],
                     end=window["end"],
@@ -98,7 +102,7 @@ def main():
         for k, r in copies["unpaced"].items()
     ):
         raise ValueError("Pacing changed a complete window's delivered text")
-    with (root / "replication-paced.jsonl").open(encoding="utf8") as f:
+    with (root / (stem + "-paced.jsonl")).open(encoding="utf8") as f:
         passages = {r["id"]: r for r in map(json.loads, f)}
     turns = []
     for case in manifest["cases"]:
@@ -141,7 +145,7 @@ def main():
         ),
         passage_prefix_hits=sum(t["scored_passage_lag_ms"] is not None for t in turns),
     )
-    (root / "continuous-turns.json").write_bytes(
+    (root / (prefix + "-turns.json")).write_bytes(
         (
             json.dumps(dict(summary=summary, turns=turns, windows=copies), indent=2)
             + "\n"
