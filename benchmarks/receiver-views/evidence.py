@@ -238,6 +238,11 @@ def main():
     detailed = historical_comparison(old, final / "20m-unpaced.jsonl")
     historical.write_bytes((json.dumps(detailed, indent=2) + "\n").encode())
     paths.append(historical)
+    audit = Path("runs/strict-field/historical-edge-audit")
+    fixed_audit = HERE / "workstation/historical-reference-audit.json"
+    if read(audit / "results.json") != read(fixed_audit) or read(fixed_audit)["reads"] != sha256(HERE / "historical-reads.json.gz"):
+        raise ValueError("The published comparison must include the frozen independent mark audit")
+    paths.extend((fixed_audit, audit / "audit.json.gz"))
     comparison = final / "released-comparison"
     paths.extend(
         comparison / name
