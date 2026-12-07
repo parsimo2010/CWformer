@@ -8,6 +8,8 @@ Use all 1,174 clips of the published 20 m capture as the main historical compari
 
 The wider receiver experiment recovers synchronized real RF views, compares a three-band frontend with the released narrow frontend, and adapts to the new 20 m and 40 m recordings. Keep the last quarter of each new original for development, with a one-minute separation from training. Independent readers establish keyed text and mark ends. Five separate public reception dates supply the additional final benchmark. Preserve the complete historical 20 m regression. [Selection and recording protocol](benchmarks/receiver-views/protocol.md)
 
+For the greedy goal, compare against **943 edits / 8,998 characters (10.48% CER)** using the released v3 single acoustic weights and the published cropped-WAV startup. The same weights made 1,520 edits (16.89%) with zero prehistory. The difference from 943 to the 809-edit ceiling is 134 edits. Development replay favored 160 ms of quiet initial history on the released weights. Apply the declared development comparison again to the selected weights and initialize only once per physical stream. [Matched greedy measurements](benchmarks/greedy-field/workstation/released-greedy-baseline.json) · [Startup protocol](benchmarks/greedy-field/startup-study.md)
+
 | Measure | Field v3 baseline |
 | --- | --- |
 | Natural 20 m field test | 922 edits / 8,998 characters (10.25% CER), 741 of 1,174 clips exact. Under 9% requires at most 809 edits, a net reduction of 113. |

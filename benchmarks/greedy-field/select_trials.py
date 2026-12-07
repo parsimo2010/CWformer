@@ -35,9 +35,11 @@ def main():
         log = trial / "log.txt"
         records = (
             [
-                json.loads(line)
+                record
                 for line in log.read_text(encoding="utf8").splitlines()
-                if line.startswith("{") and '"valid":' in line
+                if line.startswith("{") and line.endswith("}") and '"valid":' in line
+                for record in [json.loads(line)]
+                if "step" in record and isinstance(record.get("valid"), dict)
             ]
             if log.exists()
             else []
