@@ -46,6 +46,11 @@ def main():
     p.add_argument("--checkpoint", type=Path, required=True)
     p.add_argument("--lock", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--verify-python",
+        type=Path,
+        help="Interpreter from a fresh installation of the pinned CPU dependencies",
+    )
     args = p.parse_args()
     lock = json.loads(args.lock.read_bytes())
     weights = torch.load(args.checkpoint, map_location="meta", weights_only=True)
@@ -115,15 +120,58 @@ python -m neural_decoder.greedy_receiver cwformer-field-greedy.pt --device
         # Isolated mode removes PYTHONPATH and the training checkout from module discovery.
         program = (
             "import os,runpy,sys; sys.path.insert(0,os.getcwd()); "
-            "sys.argv=['receiver','cwformer-field-greedy.pt','--wav','smoke.wav']; "
             "runpy.run_module('neural_decoder.greedy_receiver',run_name='__main__')"
         )
+        interpreter = (
+            str(args.verify_python.resolve()) if args.verify_python else sys.executable
+        )
+        installed = json.loads(
+            subprocess.check_output(
+                [
+                    interpreter,
+                    "-I",
+                    "-c",
+                    "import json,platform,numpy,scipy,soundfile,torch;print(json.dumps(dict("
+                    "python=platform.python_version(),torch=torch.__version__,numpy=numpy.__version__,"
+                    "scipy=scipy.__version__,soundfile=soundfile.__version__,libsndfile=soundfile.__libsndfile_version__)))",
+                ],
+                cwd=folder,
+                text=True,
+            )
+        )
+        # The initial field freeze recorded libsndfile but omitted the two Python
+        # wrapper versions. The package pins those from the environment that built it.
+        expected_versions = {
+            "python": platform.python_version(),
+            "torch": str(torch.__version__),
+            "numpy": np.__version__,
+            "scipy": scipy.__version__,
+            "soundfile": sf.__version__,
+            "libsndfile": sf.__libsndfile_version__,
+        }
+        if installed != expected_versions or any(
+            lock.get(k, v) != v for k, v in installed.items()
+        ):
+            raise ValueError(
+                f"Standalone environment differs from frozen runtime: {installed}"
+            )
+        cli = [interpreter, "-I", "-c", program, "cwformer-field-greedy.pt"]
         shipped = subprocess.check_output(
-            [sys.executable, "-I", "-c", program], cwd=folder, text=True
+            [*cli, "--wav", "smoke.wav"], cwd=folder, text=True
         )
         if shipped.strip() != expected or expected != "TU":
             raise ValueError(
                 f"Isolated receiver smoke copy {shipped!r}, expected TU, reference {expected!r}"
+            )
+        raw, rate = sf.read(wav, dtype="int16")
+        piped = subprocess.check_output(
+            [*cli, "--stdin-rate", str(rate)],
+            cwd=folder,
+            input=raw.astype("<i2").tobytes(),
+        ).decode()
+        if piped.strip() != expected:
+            raise ValueError(
+                f"Standalone PCM pipe returned {piped!r}, expected {expected!r}"
             )
     temp.replace(args.out)
     print(args.out, sha(args.out), len(modules), expected, flush=True)
