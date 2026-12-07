@@ -241,6 +241,7 @@ def main():
     )
     p.add_argument("--reader-a", type=Path)
     p.add_argument("--reader-b", type=Path)
+    p.add_argument("--contests", action="store_true", help="Adjudicate the independent club training/development events")
     p.add_argument(
         "--reads",
         type=Path,
@@ -263,7 +264,7 @@ def main():
     replication = (args.root / "map.json").exists()
     if replication:
         mapping = json.loads((args.root / "map.json").read_bytes())
-        sources = json.loads((HERE / "replication-sources.json").read_bytes())
+        sources = json.loads((HERE / ("contest-sources.json" if args.contests else "replication-sources.json")).read_bytes())
         files = [{"path": x["id"] + ".mp3", "sha256": x["sha256"]} for x in sources]
         for row in files:
             if sha(args.root / "originals" / row["path"]) != row["sha256"]:
@@ -273,7 +274,7 @@ def main():
         )
         if any(row["sha256"] in json.dumps(dependencies) for row in files):
             raise ValueError("Replication original appears in prior source inventory")
-        corpus = "prospective-five-session-replication"
+        corpus = "club-training-and-development" if args.contests else "prospective-five-session-replication"
     else:
         survey = json.loads((args.root / "survey.json").read_bytes())
         if (survey["split"] == "train") != bool(args.train_ids or args.all_training):
@@ -308,7 +309,7 @@ def main():
             raise ValueError("Blind audio changed")
         samples, rate = sf.read(wav, dtype="float32")
         rows, ledger = reconcile(name, first[name], second[name], samples, rate)
-        if replication:
+        if replication and not args.contests:
             # The archived blind reads identify both keyed carriers. Use the same narrow
             # envelope level statistic as the original archive and preserve signed margins.
             pairs = json.loads(

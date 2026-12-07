@@ -164,6 +164,7 @@ def prepare(folder, checkpoint, out):
 class SessionPool:
     def __init__(self, manifests):
         self.groups = []
+        self.contest_groups = []
         self.beds = []
         self.negatives = []
         self.unlabeled_groups = []
@@ -173,8 +174,29 @@ class SessionPool:
         self.usage_lock = Lock()
         for path in manifests:
             folder = path.parent
-            survey = training_survey(folder)
             data = json.loads(path.read_bytes())
+            if data.get("format") == "reviewed-contest-audio-v1":
+                locked = Path(__file__).resolve().parents[1] / "benchmarks/receiver-views/contest-sources.json"
+                eligible = {r["id"]: r["sha256"] for r in json.loads(locked.read_bytes()) if r["split"] == "train"}
+                if data["sources"] != eligible:
+                    raise ValueError("Contest training requires the five registered training events")
+                mapping = json.loads((folder / "map.json").read_bytes())
+                groups = defaultdict(list)
+                for name, checksum in data["windows"].items():
+                    if sha256(folder / "blind" / (name + ".wav")) != checksum:
+                        raise ValueError("Contest receiver audio changed")
+                for example in data["examples"]:
+                    name, source = example["channel"], example["source"]
+                    parent = mapping[name]
+                    if (source not in eligible or parent["source"] != source or name not in data["windows"]
+                            or not 0 <= example["start"] < example["stop"] <= round((parent["end"] - parent["start"]) * 8000)):
+                        raise ValueError("Contest training example outside its source event")
+                    groups[source].append((folder, example))
+                if set(groups) != set(eligible):
+                    raise ValueError("Expected acoustic labels for every training event")
+                self.contest_groups.extend(groups.values())
+                continue
+            survey = training_survey(folder)
             if (
                 data["survey_sha256"] != sha256(folder / "survey.json")
                 or data["source"] != survey["source"]
@@ -267,8 +289,8 @@ class SessionPool:
         self.record(folder, "independent negative", span["channel"], start, start + n)
         return self.audio(folder, span["channel"], "blind")[start : start + n]
 
-    def record(self, folder, kind, channel, start, stop):
-        key = (folder.parent.name, kind)
+    def record(self, folder, kind, channel, start, stop, source=None):
+        key = (source or folder.parent.name, kind)
         with self.usage_lock:
             self.usage[key] += 1
             self.frames_used[key] += stop - start
@@ -299,9 +321,12 @@ class SessionPool:
         limit = int((duration - 0.49) * 8000)
 
         def choose(budget):
+            groups = self.groups
+            if self.contest_groups and rng.random() < 0.5:
+                groups = self.contest_groups
             by_source = [
                 [(root, r) for root, r in group if r["stop"] - r["start"] <= budget]
-                for group in self.groups
+                for group in groups
             ]
             by_source = [g for g in by_source if g]
             if not by_source:
@@ -321,6 +346,7 @@ class SessionPool:
                 r["channel"],
                 r["start"],
                 r["stop"],
+                source=r.get("source"),
             )
             pair = ("blind", "narrow" if r.get("clean_ok", True) else "blind")
             views = [

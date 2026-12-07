@@ -1,0 +1,74 @@
+[
+  {
+    "id": "eu-hf-cw-2012-sn7q",
+    "event": "EU HF Championship 2012",
+    "split": "train",
+    "url": "https://sp3key.dmkproject.pl/audio_zawody/EU_HF_CW_2012_SN7Q.rar",
+    "archive_sha256": "014f6b66cc560b9b28e76c61bdb0885ddf07f84974f1399bda18e7133de4fc86",
+    "member": "EU-HF-CW_2012_STN2@SN7Q-005.MP3",
+    "sha256": "a69f1488a7d2d84c9cce3848d3fb8bd0be6da2af7af06ab1b6947851142b17ac",
+    "rate": 8000,
+    "channels": 2,
+    "frames": 55931258
+  },
+  {
+    "id": "wae-cw-2013-sn0hq",
+    "event": "Worked All Europe CW 2013",
+    "split": "train",
+    "url": "https://sp3key.dmkproject.pl/audio_zawody/WAE_CW_2013_SN0HQ.rar",
+    "archive_sha256": "1b84980db67161e6707fd8282abc563f80e258d94a96e979d6dc653b5454e1fd",
+    "member": "DARC-WAEDC-CW_2013_STN1@SN0HQ-014.MP3",
+    "sha256": "b55b4caa5c58cfa58b04cfcfa3734bde37c86dc7a23ecab7e1b1f1fece8f171c",
+    "rate": 8000,
+    "channels": 2,
+    "frames": 27969352
+  },
+  {
+    "id": "cqww-2013-cw-sn7q",
+    "event": "CQ World Wide CW 2013",
+    "split": "train",
+    "url": "https://sp3key.dmkproject.pl/audio_zawody/CQWW_2013_CW_SN7Q.rar",
+    "archive_sha256": "1c6903f340f3b19842a9b9facb2fe8dafd13994974ac2c7de6b0a34dd1242fa2",
+    "member": "CQ-WW-CW_2013_STN1@SN7Q-015.MP3",
+    "sha256": "e8fa173e753894e026794ebf6fc0cfb41f6edbd62f1914074cfe072d3803a03f",
+    "rate": 8000,
+    "channels": 2,
+    "frames": 27969381
+  },
+  {
+    "id": "arrl-2014-cw-sn7q",
+    "event": "ARRL DX CW 2014",
+    "split": "train",
+    "url": "https://sp3key.dmkproject.pl/audio_zawody/ARRL_2014_CW_SN7Q.rar",
+    "archive_sha256": "9436d65b91b4b4df014738d7549430a05f30da475afd4c5051b19456020cc440",
+    "member": "ARRL-DX-CW_2014_STN1@SN7Q-015.MP3",
+    "sha256": "30046a2f0bd3673e54df89b075c98db89cf44e903c6ab84a18ec5ed784d3cf89",
+    "rate": 8000,
+    "channels": 2,
+    "frames": 27969392
+  },
+  {
+    "id": "cqww-2014-cw-sn7q",
+    "event": "CQ World Wide CW 2014",
+    "split": "train",
+    "url": "https://sp3key.dmkproject.pl/audio_zawody/CQWW_2014_CW_SN7Q.mp3",
+    "archive_sha256": "7800b886098f3fa2ed56052b0083edf755f2cbc1f8c6b0946516c3bf77e855cc",
+    "member": null,
+    "sha256": "7800b886098f3fa2ed56052b0083edf755f2cbc1f8c6b0946516c3bf77e855cc",
+    "rate": 44100,
+    "channels": 2,
+    "frames": 10584000
+  },
+  {
+    "id": "iaru-2015-cw-sn7q",
+    "event": "IARU HF Championship 2015",
+    "split": "valid",
+    "url": "https://sp3key.dmkproject.pl/audio_zawody/IARU_2015_CW_SN7Q.mp3",
+    "archive_sha256": "77ec9049937e1466cc278cbb3c84df65b1ccfdddb1c10873d60e6debf2ae2834",
+    "member": null,
+    "sha256": "77ec9049937e1466cc278cbb3c84df65b1ccfdddb1c10873d60e6debf2ae2834",
+    "rate": 8000,
+    "channels": 2,
+    "frames": 27969346
+  }
+]
