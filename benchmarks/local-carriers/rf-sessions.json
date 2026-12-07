@@ -1,0 +1,35 @@
+[
+  {
+    "id": "dk3qn-20090913",
+    "date": "2009-09-13",
+    "band": "40 m",
+    "center_hz": 7020000,
+    "survey_shift_hz": 0,
+    "description": "European CW contest received on a crystal-controlled SDR and inverted-V antenna.",
+    "page": "https://www.dk3qn.com/wfSDRwav.htm",
+    "url": "https://www.dk3qn.com/public_files/Winrad_20090913_202519Z_7020kHz.wav",
+    "bytes": 18350296
+  },
+  {
+    "id": "pe0fko-20080524",
+    "date": "2008-05-24",
+    "band": "40 m",
+    "survey_shift_hz": 0,
+    "description": "The author's early 40 m SDR recording, dated the first day of the CQ WPX CW event. RF offsets are relative to the recorded center.",
+    "page": "https://pe0fko.nl/IQRec/",
+    "url": "https://iqdata.pe0fko.nl/IQData/IQ-20080524-050000.wav",
+    "bytes": 691232812
+  },
+  {
+    "id": "kc2lrc-20170821",
+    "date": "2017-08-21",
+    "band": "20 m",
+    "center_hz": 14091000,
+    "survey_shift_hz": -56000,
+    "description": "HamSCI Solar Eclipse QSO Party reception at KC2LRC, New York. The 17:00 UTC chunk was chosen before downloading the waveform. Survey the lower 20 m CW subband around 14.035 MHz.",
+    "page": "https://zenodo.org/records/858422",
+    "url": "https://zenodo.org/records/858422/files/KC2LRC_20170821_170000_14091kHz.wav?download=1",
+    "bytes": 690667738,
+    "md5": "6796c8bcf5136d2c08c60a595a483f4e"
+  }
+]
