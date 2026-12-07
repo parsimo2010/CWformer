@@ -37,7 +37,12 @@ Every fourth adaptation update also trains on four paired audio windows using co
 ```bash
 bash scripts/train_local_adaptation.sh
 bash scripts/train_local_adaptation.sh twenty-phase twenty-magnitude
-python -m neural_decoder.select_receiver --out runs/receiver-views/selection.json
+python benchmarks/receiver-views/prepare_replication.py --contests --out runs/receiver-views/contests
+python benchmarks/receiver-views/reference.py --contests --root runs/receiver-views/contests --reads benchmarks/receiver-views/contest-reads.json.gz --out benchmarks/receiver-views/contest-reference.json
+python benchmarks/receiver-views/contest_examples.py --reference benchmarks/receiver-views/contest-reference.json
+bash scripts/train_contest_adaptation.sh
+python -m neural_decoder.select_receiver --out runs/receiver-views/selection-base.json
+python -m neural_decoder.select_contests
 python -m neural_decoder.calibrate_startup --selection runs/receiver-views/selection.json --out runs/receiver-views/selection.json
 python -m neural_decoder.package_field runs/receiver-views/selection.json runs/receiver-views/final/cwformer-field-greedy.pt
 python benchmarks/receiver-views/freeze.py --selection runs/receiver-views/selection.json --checkpoint runs/receiver-views/final/cwformer-field-greedy.pt --out runs/receiver-views/final/frozen

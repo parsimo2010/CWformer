@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from neural_decoder.rf_pairs import sha256
 from neural_decoder.select_receiver import LOCAL_ARMS, PHASE_ARMS, RF_ARMS
+from neural_decoder.select_contests import ARMS as CONTEST_ARMS
 from neural_decoder.train_field import distance, normalize
 
 
@@ -104,9 +105,11 @@ def main():
     selection = read(root / "selection.json")
     model = final / "cwformer-field-greedy.pt"
     candidates = {row["path"]: row for row in selection["candidates"]}
-    paths = [root / "selection.json", final / "results.json", final / "handoffs.json"]
+    paths = [root / "selection.json", root / "selection-base.json", final / "results.json", final / "handoffs.json"]
+    if sha256(paths[1]) != selection["original_selection"]:
+        raise ValueError("The original 23-candidate development selection changed")
     synthetic = []
-    for arm in (*RF_ARMS, *LOCAL_ARMS, *PHASE_ARMS):
+    for arm in (*RF_ARMS, *LOCAL_ARMS, *PHASE_ARMS, *CONTEST_ARMS):
         directory = root / "trials" / arm
         log = directory / "log.txt"
         rows = [
@@ -135,7 +138,7 @@ def main():
             }
         )
         paths.append(log)
-        if arm.endswith("-with-local") or arm in PHASE_ARMS:
+        if arm.endswith("-with-local") or arm in (*PHASE_ARMS, *CONTEST_ARMS):
             usage = directory / "session-usage.json"
             if read(usage)["step"] != curve[-1]["step"]:
                 raise ValueError("Training-capture usage log incomplete")
@@ -186,6 +189,10 @@ def main():
             root / "train/index.json",
             root / "valid/index.json",
             root / "diagnostic/cases.json",
+            root / "contests/map.json",
+            root / "contests/training.json",
+            root / "contests/train.json",
+            root / "contests/valid.json",
         ]
     )
     paths = list(dict.fromkeys(paths))

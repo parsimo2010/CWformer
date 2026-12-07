@@ -25,6 +25,7 @@ def main():
         "dec5",
         "new-20m",
         "new-40m",
+        "club",
     }:
         raise ValueError(
             "Final selection requires the complete, prospectively specified development comparison"
@@ -32,10 +33,13 @@ def main():
     reference = HERE / "reference-lock.json"
     if (
         report.get("phase_protocol") != sha256(HERE / "phase-study.md")
-        or len(report["candidates"]) != 23
+        or len(report["candidates"]) != 27
+        or report.get("contest_protocol") != sha256(HERE / "contest-study.md")
+        or len(set(report.get("contest_finalists", []))) != 5
+        or report["neural"]["path"] not in report["contest_finalists"]
     ):
         raise ValueError(
-            "The full magnitude/phase comparison and its registered controls must precede scoring"
+            "Complete the registered receiver and cross-station comparisons before scoring"
         )
     frozen = json.loads(reference.read_bytes())
     for name, expected in frozen["files"].items():
