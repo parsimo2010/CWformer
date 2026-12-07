@@ -1,0 +1,3 @@
+# Verified receiving conditions
+
+The two readers identified 552 received characters and 473 sidetone characters. They left 213 keyed characters unassigned. Entirely received passages contain 600 display characters including spaces. Eleven keyed characters have independently supported weak reception, thirteen have irregular timing, and three have an independently keyed rival 4–14 dB below the target. The interference measurement fits separate in-phase and quadrature components of each tone to the same samples. This distinguishes neighboring keyed carriers, including a pair near 637.5 and 656.6 Hz. [Condition lock](conditions-lock.json) · [Per-character evidence](confirmation-conditions.json) · [Independent observations](condition-reads.json.gz)

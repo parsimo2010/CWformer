@@ -20,15 +20,41 @@ def write(path, value):
     path.write_bytes((json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode())
 
 
-def witnesses(notes, lo, hi, pitch):
-    return [
+def witnesses(notes, lo, hi, pitch, *, entire=True):
+    covered = [
         r
         for r in notes
-        if r["start"] - 0.035 <= lo
-        and hi <= r["end"] + 0.035
+        if (
+            (r["start"] - 0.035 <= lo and hi <= r["end"] + 0.035)
+            if entire
+            else min(hi, r["end"]) - max(lo, r["start"]) >= 0.005
+        )
         and r["pitch_hz"] is not None
         and abs(r["pitch_hz"] - pitch) <= 45
     ]
+    if not covered:
+        return []
+    closest = min(abs(r["pitch_hz"] - pitch) for r in covered)
+    return [
+        r
+        for r in covered
+        if abs(r["pitch_hz"] - pitch) <= closest + 6
+        and (
+            r.get("rival_hz") is None
+            or abs(r["pitch_hz"] - pitch) <= 0.4 * abs(r["pitch_hz"] - r["rival_hz"])
+        )
+    ]
+
+
+def keyed_rival(row):
+    if row.get("independent_rival_edges", 0) and row.get("coincident_key_down_s"):
+        return True
+    tags = [v.lower().replace("_", " ") for v in row.get("conditions", [])]
+    return any(
+        "keyed" in v
+        and ("station" in v or "rival" in v or "qrm" in v or "interfer" in v)
+        for v in tags
+    )
 
 
 def role(rows):
@@ -114,12 +140,35 @@ def build(root, raw, ref):
                     for s in ("a", "b")
                 )
                 mode = role(a) if role(a) == role(b) else "unassigned"
-                tags = flags(a) & flags(b)
+                localized_a, localized_b = (
+                    witnesses(raw[s]["windows"][name], lo, hi, pitch, entire=False)
+                    for s in ("a", "b")
+                )
+                tags = set()
                 rivals = []
-                for left in a:
-                    for right in b:
+                for left in localized_a:
+                    for right in localized_b:
+                        if (
+                            min(hi, left["end"], right["end"])
+                            - max(lo, left["start"], right["start"])
+                            < 0.005
+                        ):
+                            continue
+                        tags.update(flags([left]) & flags([right]))
                         f, g = left.get("rival_hz"), right.get("rival_hz")
-                        if f is None or g is None:
+                        if (
+                            f is None
+                            or g is None
+                            or not (keyed_rival(left) and keyed_rival(right))
+                        ):
+                            continue
+                        simultaneous = left.get(
+                            "coincident_key_down_s",
+                            right.get("coincident_key_down_s", []),
+                        )
+                        if simultaneous and not any(
+                            min(hi, y) > max(lo, x) for x, y in simultaneous
+                        ):
                             continue
                         tolerance = min(35, 0.40 * min(abs(f - pitch), abs(g - pitch)))
                         if (

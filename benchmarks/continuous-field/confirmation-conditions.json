@@ -1,0 +1,9355 @@
+{
+  "source": "8b13eae4d1204d79a884524938cb1aa0bb914518273c216e3a31e166491a57d0",
+  "reads": "694fb75c13e78bcc07e2f80bfe2ad1d36e73f7e5c7fab511b6660b63703e412e",
+  "counts": {
+    "unassigned": 213,
+    "received": 552,
+    "sidetone": 473
+  },
+  "cases": {
+    "62f8b49480ca-000393": [
+      {
+        "symbol": "A",
+        "end": 25.44312,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-003258": [
+      {
+        "symbol": "R",
+        "end": 28.49413,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-005912": [
+      {
+        "symbol": "F",
+        "end": 31.35112,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-010844": [
+      {
+        "symbol": "7",
+        "end": 36.38513,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-013664": [
+      {
+        "symbol": "N",
+        "end": 38.69212,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 39.15512,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 39.88213,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 40.54512,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-021240": [
+      {
+        "symbol": "6",
+        "end": 46.80612,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-023056": [
+      {
+        "symbol": "F",
+        "end": 48.46813,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 49.18712,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "6",
+        "end": 50.32062,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-030636": [
+      {
+        "symbol": "C",
+        "end": 55.98712,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 56.60513,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 57.12812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 57.68312,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "6",
+        "end": 58.48112,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-035268": [
+      {
+        "symbol": "D",
+        "end": 60.42813,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 60.65013,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 61.08413,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 61.43113,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-038284": [
+      {
+        "symbol": "D",
+        "end": 63.43212,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 63.93413,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 64.57712,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 64.94813,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Y",
+        "end": 65.78113,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-041256": [
+      {
+        "symbol": "T",
+        "end": 66.18412,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 66.55312,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-041976": [
+      {
+        "symbol": "X",
+        "end": 67.38813,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-042811": [
+      {
+        "symbol": "D",
+        "end": 67.95913,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 68.42712,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-043877": [
+      {
+        "symbol": "O",
+        "end": 69.21013,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 69.68812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-045133": [
+      {
+        "symbol": "F",
+        "end": 70.39513,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 70.55812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 71.08113,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-047762": [
+      {
+        "symbol": "O",
+        "end": 73.15113,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-049347": [
+      {
+        "symbol": "X",
+        "end": 74.72413,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 75.39612,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 75.58212,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 76.07012,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-051573": [
+      {
+        "symbol": "C",
+        "end": 76.95413,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-055189": [
+      {
+        "symbol": "R",
+        "end": 80.34013,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 80.77813,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-056230": [
+      {
+        "symbol": "T",
+        "end": 81.18713,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 81.95212,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 82.37613,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 82.77513,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-058211": [
+      {
+        "symbol": "5",
+        "end": 83.48512,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 83.87862,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 84.31412,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-059807": [
+      {
+        "symbol": "H",
+        "end": 84.95112,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 85.44012,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-062498": [
+      {
+        "symbol": "L",
+        "end": 87.77813,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-064002": [
+      {
+        "symbol": "G",
+        "end": 89.22913,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 89.51712,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 90.35712,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-066549": [
+      {
+        "symbol": "G",
+        "end": 91.79112,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 92.08812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-067567": [
+      {
+        "symbol": "E",
+        "end": 92.38112,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 92.82812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Q",
+        "end": 93.79513,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "6",
+        "end": 94.57913,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-070119": [
+      {
+        "symbol": "Q",
+        "end": 95.60512,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-071229": [
+      {
+        "symbol": "S",
+        "end": 96.29313,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-071817": [
+      {
+        "symbol": "I",
+        "end": 96.75113,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 97.22213,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-072736": [
+      {
+        "symbol": "R",
+        "end": 97.86912,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 98.58812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Q",
+        "end": 99.38913,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-074877": [
+      {
+        "symbol": "R",
+        "end": 100.02613,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-077079": [
+      {
+        "symbol": "H",
+        "end": 102.25813,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-079257": [
+      {
+        "symbol": "N",
+        "end": 104.39812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "6",
+        "end": 105.16213,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-081952": [
+      {
+        "symbol": "D",
+        "end": 107.10512,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 107.29212,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-082761": [
+      {
+        "symbol": "I",
+        "end": 107.68613,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-083118": [
+      {
+        "symbol": "I",
+        "end": 108.06612,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-084872": [
+      {
+        "symbol": "D",
+        "end": 110.01112,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 110.51812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "62f8b49480ca-085945": [
+      {
+        "symbol": "B",
+        "end": 111.20913,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 111.87713,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-002254": [
+      {
+        "symbol": "B",
+        "end": 167.08237,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-007449": [
+      {
+        "symbol": "R",
+        "end": 172.12937,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "6",
+        "end": 172.97237,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-010265": [
+      {
+        "symbol": "D",
+        "end": 174.99437,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 175.19137,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-011208": [
+      {
+        "symbol": "I",
+        "end": 175.68637,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 176.01237,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-013350": [
+      {
+        "symbol": "D",
+        "end": 178.03938,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 178.55638,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-014501": [
+      {
+        "symbol": "M",
+        "end": 179.14737,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 179.54337,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Y",
+        "end": 180.45737,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 180.87138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 181.25838,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "X",
+        "end": 182.03437,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-017952": [
+      {
+        "symbol": "F",
+        "end": 182.74138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 182.92538,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 183.44137,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-020652": [
+      {
+        "symbol": "O",
+        "end": 185.53238,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-021470": [
+      {
+        "symbol": "H",
+        "end": 186.14337,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 186.91137,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 187.09238,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 188.00937,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-025352": [
+      {
+        "symbol": "N",
+        "end": 189.89038,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-025875": [
+      {
+        "symbol": "B",
+        "end": 190.66338,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 190.86037,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 191.29637,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 191.62037,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "7",
+        "end": 192.55237,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-029332": [
+      {
+        "symbol": "R",
+        "end": 193.98337,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "6",
+        "end": 194.78137,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-032643": [
+      {
+        "symbol": "E",
+        "end": 196.99138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-032937": [
+      {
+        "symbol": "I",
+        "end": 197.38637,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 197.71437,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-035034": [
+      {
+        "symbol": "D",
+        "end": 199.70237,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 200.19837,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-044628": [
+      {
+        "symbol": "C",
+        "end": 209.51037,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-046389": [
+      {
+        "symbol": "C",
+        "end": 211.26837,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Q",
+        "end": 212.08537,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 212.91637,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Q",
+        "end": 213.75537,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 214.32538,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-050546": [
+      {
+        "symbol": "I",
+        "end": 214.98937,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 215.29137,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-052627": [
+      {
+        "symbol": "D",
+        "end": 217.30937,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 217.78838,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 218.33937,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 218.64437,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-055942": [
+      {
+        "symbol": "D",
+        "end": 220.63338,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 221.15138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 221.62237,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 221.92737,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-059236": [
+      {
+        "symbol": "D",
+        "end": 223.91938,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 224.44338,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 225.10337,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 225.76937,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-066430": [
+      {
+        "symbol": "<BT>",
+        "end": 231.58337,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-069728": [
+      {
+        "symbol": "I",
+        "end": 234.18437,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 234.80737,
+        "mode": "unassigned",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 235.37637,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 236.11337,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-072830": [
+      {
+        "symbol": "6",
+        "end": 237.81737,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-081504": [
+      {
+        "symbol": "<SK>",
+        "end": 246.79037,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-086274": [
+      {
+        "symbol": "H",
+        "end": 250.93138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4a938b467090-087225": [
+      {
+        "symbol": "A",
+        "end": 251.78537,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 252.37338,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 252.80237,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-002179": [
+      {
+        "symbol": "F",
+        "end": 158.48725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 159.15525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-003677": [
+      {
+        "symbol": "S",
+        "end": 159.76825,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-005572": [
+      {
+        "symbol": "S",
+        "end": 161.66225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 162.02725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 162.70525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 163.16425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 164.40125,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 165.35925,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 165.98225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 166.74225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 167.20425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 167.78825,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 167.97025,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 168.64525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 169.14325,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 170.26025,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 170.62025,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 171.44125,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 172.03625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 172.56725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 173.11425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 173.66425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 175.28525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 175.62725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 176.46125,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 177.05625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 177.61125,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 178.18625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 178.75525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 179.66725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 180.13025,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Q",
+        "end": 181.44825,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 181.84325,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 182.44725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 183.23625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 183.73225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 185.28725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 185.94025,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 186.36725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 186.73225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 187.37525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-031892": [
+      {
+        "symbol": "R",
+        "end": 188.08625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 188.48725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 189.34425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 189.96525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 190.85525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 191.97425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-036537": [
+      {
+        "symbol": "A",
+        "end": 192.62725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 193.37625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-040136": [
+      {
+        "symbol": "F",
+        "end": 196.44325,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-040876": [
+      {
+        "symbol": "R",
+        "end": 197.05925,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 197.48525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 197.81325,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 198.44525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 199.30525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 199.68725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 200.55225,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 201.16425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 202.11925,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 203.17825,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-047735": [
+      {
+        "symbol": "A",
+        "end": 203.82325,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 204.49225,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 204.80625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 205.26625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-051341": [
+      {
+        "symbol": "F",
+        "end": 207.65525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 208.23825,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 208.61625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 208.89225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 209.48725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 210.16925,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 210.53025,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 211.36225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 211.96625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 212.67725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 213.52525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 214.07925,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 214.79625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 215.10125,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 215.59725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 216.92625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 217.39125,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 218.16625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-062720": [
+      {
+        "symbol": "L",
+        "end": 219.02925,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 219.60725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 219.94725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 220.93425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 221.29325,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 222.18225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 222.99925,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 223.26025,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 224.40525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-070488": [
+      {
+        "symbol": "D",
+        "end": 226.68425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 226.91225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-071394": [
+      {
+        "symbol": "D",
+        "end": 227.59025,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 228.24225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "9",
+        "end": 229.39525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 230.20625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 230.98125,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-075857": [
+      {
+        "symbol": "P",
+        "end": 232.29525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 232.77625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 233.04525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 234.22125,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-082499": [
+      {
+        "symbol": "E",
+        "end": 238.36625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 238.84525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 239.38125,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 240.01025,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "9",
+        "end": 241.13325,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "e4cb1935b798-087188": [
+      {
+        "symbol": "D",
+        "end": 243.38225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 243.59525,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 244.06425,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 244.84625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-000811": [
+      {
+        "symbol": "O",
+        "end": 558.85163,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-001644": [
+      {
+        "symbol": "Z",
+        "end": 559.67462,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-002963": [
+      {
+        "symbol": "P",
+        "end": 561.02362,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-003787": [
+      {
+        "symbol": "S",
+        "end": 561.49462,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-004905": [
+      {
+        "symbol": "K",
+        "end": 562.84562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-009599": [
+      {
+        "symbol": "E",
+        "end": 567.08462,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 567.54662,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 568.07162,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 568.67562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "9",
+        "end": 569.74962,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 570.51262,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 571.22663,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 571.95362,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 572.16962,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 572.62262,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 573.36662,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 574.62662,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 575.29762,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 575.92662,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 576.59962,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-019380": [
+      {
+        "symbol": "F",
+        "end": 577.32562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 577.96562,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 578.76762,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 579.42863,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 580.15162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 580.64762,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-023448": [
+      {
+        "symbol": "R",
+        "end": 581.26362,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 581.54363,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-025160": [
+      {
+        "symbol": "S",
+        "end": 582.87462,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<AR>",
+        "end": 583.74762,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 584.29363,
+        "mode": "received",
+        "conditions": [
+          "weak signal"
+        ],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-027752": [
+      {
+        "symbol": "R",
+        "end": 585.55863,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 586.48163,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 587.02162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-029824": [
+      {
+        "symbol": "F",
+        "end": 587.76562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 588.26962,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 588.56162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 588.76262,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 589.21062,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 589.73812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 590.55162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 590.95562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-035401": [
+      {
+        "symbol": "I",
+        "end": 592.99662,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 593.23163,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 593.87162,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 594.07062,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 594.82462,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 595.25862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 595.66062,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 596.07263,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-041208": [
+      {
+        "symbol": "S",
+        "end": 598.90562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 599.68162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 600.24162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 601.03862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 601.45562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 601.64963,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-045767": [
+      {
+        "symbol": "O",
+        "end": 603.82263,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-047204": [
+      {
+        "symbol": "P",
+        "end": 605.25162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 605.44763,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 606.37862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-049972": [
+      {
+        "symbol": "G",
+        "end": 607.88162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 608.29062,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-051128": [
+      {
+        "symbol": "S",
+        "end": 608.85862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 609.62962,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 610.39963,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-054572": [
+      {
+        "symbol": "D",
+        "end": 612.37262,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 613.17262,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 613.35762,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 613.67462,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-056990": [
+      {
+        "symbol": "Y",
+        "end": 615.15062,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-059301": [
+      {
+        "symbol": "A",
+        "end": 617.04562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 617.40162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 617.98962,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 618.20962,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "X",
+        "end": 619.04062,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 619.40062,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-063070": [
+      {
+        "symbol": "A",
+        "end": 620.80462,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-064196": [
+      {
+        "symbol": "F",
+        "end": 622.14462,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 622.85862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 623.37762,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 624.23663,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 624.67562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 625.21562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-068041": [
+      {
+        "symbol": "F",
+        "end": 625.97062,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-069787": [
+      {
+        "symbol": "H",
+        "end": 627.61762,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 627.81762,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-070883": [
+      {
+        "symbol": "H",
+        "end": 628.70862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 628.93363,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 629.14862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 629.79562,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-073782": [
+      {
+        "symbol": "E",
+        "end": 631.26463,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 631.80863,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 632.35663,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 633.16863,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-077315": [
+      {
+        "symbol": "H",
+        "end": 635.13762,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 635.36462,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 635.90862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-078764": [
+      {
+        "symbol": "H",
+        "end": 636.59163,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 636.81363,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 637.01862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 637.67262,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 638.45862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-082165": [
+      {
+        "symbol": "N",
+        "end": 639.84662,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-084178": [
+      {
+        "symbol": "Z",
+        "end": 642.20562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-084989": [
+      {
+        "symbol": ".",
+        "end": 643.41662,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "45c0bf9b4a42-086272": [
+      {
+        "symbol": "C",
+        "end": 644.28862,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 645.07062,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 645.63162,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "06d40de71bf8-000606": [
+      {
+        "symbol": "K",
+        "end": 141.281,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 141.677,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 142.5165,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 143.027,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 143.773,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "06d40de71bf8-005061": [
+      {
+        "symbol": "R",
+        "end": 145.555,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "06d40de71bf8-007440": [
+      {
+        "symbol": "R",
+        "end": 147.934,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "06d40de71bf8-008326": [
+      {
+        "symbol": "H",
+        "end": 148.767,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 149.317,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 150.644,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "06d40de71bf8-011008": [
+      {
+        "symbol": "5",
+        "end": 151.578,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 152.188,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 153.555,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 154.637,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 155.252,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 156.22,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 159.435,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 160.657,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 162.127,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 162.797,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 163.569,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 164.744,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "06d40de71bf8-025150": [
+      {
+        "symbol": "P",
+        "end": 166.081,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 166.422,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 167.579,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 168.729,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 169.063,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 170.633,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 171.907,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 172.785,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 174.017,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 174.751,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 175.765,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 176.259,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 177.5065,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 178.295,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 178.952,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 180.113,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 181.517,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 182.319,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 183.135,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 184.311,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 185.417,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 186.115,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 186.637,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 187.895,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 188.957,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "9",
+        "end": 190.687,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 192.051,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 193.123,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "9",
+        "end": 194.839,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 196.495,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 198.653,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 199.828,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 201.417,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 202.558,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 203.873,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 204.729,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 205.245,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 206.294,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 206.781,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 208.151,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 208.963,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 209.445,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 210.521,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 211.004,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "06d40de71bf8-074688": [
+      {
+        "symbol": "Q",
+        "end": 215.789,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 216.848,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Q",
+        "end": 218.729,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 219.727,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Q",
+        "end": 221.561,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "6",
+        "end": 222.701,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 223.413,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 224.354,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 225.18,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 226.206,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 227.023,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 228.583,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 229.232,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 229.687,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-000680": [
+      {
+        "symbol": "3",
+        "end": 511.584,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-002005": [
+      {
+        "symbol": "C",
+        "end": 512.783,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 513.095,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-003440": [
+      {
+        "symbol": "I",
+        "end": 513.599,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 514.563,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 515.669,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-006069": [
+      {
+        "symbol": "D",
+        "end": 516.535,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 516.761,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 517.221,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 517.698,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "9",
+        "end": 519.21,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 519.917,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 520.3905,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 520.911,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 521.771,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 524.947,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-015183": [
+      {
+        "symbol": "E",
+        "end": 525.1855,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-015440": [
+      {
+        "symbol": "E",
+        "end": 525.447,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-015882": [
+      {
+        "symbol": "H",
+        "end": 526.411,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 526.741,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 527.056,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 527.871,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 528.195,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 528.511,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 529.473,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 529.959,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 531.397,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 532.011,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 532.783,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 533.239,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 534.357,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 535.455,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 536.151,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-028520": [
+      {
+        "symbol": "O",
+        "end": 539.365,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 540.217,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 540.955,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 541.465,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 542.553,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 543.388,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 544.001,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 544.499,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 544.984,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 546.094,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 546.699,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 547.463,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 547.761,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 548.367,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 548.844,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 549.177,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 550.227,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 551.049,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 552.4,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 553.327,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 554.127,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-044490": [
+      {
+        "symbol": "B",
+        "end": 555.179,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 556.145,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 557.294,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-047658": [
+      {
+        "symbol": "G",
+        "end": 558.343,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "0a46f67a8c19-048768": [
+      {
+        "symbol": "<BT>",
+        "end": 559.779,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 561.208,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 561.671,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 562.285,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 563.373,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 563.959,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 564.455,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 565.467,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 566.931,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 567.723,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 568.043,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 568.687,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 569.159,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 570.32,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "7",
+        "end": 571.993,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "3",
+        "end": 573.287,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 574.061,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 574.821,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 575.551,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 575.91,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-000957": [
+      {
+        "symbol": "V",
+        "end": 105.08538,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 105.70038,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 106.37938,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 106.89338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 107.64538,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 108.57138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "V",
+        "end": 109.22638,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 109.86938,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 110.54638,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-008030": [
+      {
+        "symbol": "S",
+        "end": 111.91838,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 112.17538,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-010246": [
+      {
+        "symbol": "D",
+        "end": 114.23738,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 114.44538,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Y",
+        "end": 115.24138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 115.95938,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 116.84137,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 117.32937,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 118.00138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 118.45138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Y",
+        "end": 119.50438,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 120.20138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 121.07138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 121.55738,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 122.22538,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 122.67738,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 123.46138,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Y",
+        "end": 124.57038,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 125.38538,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": ":",
+        "end": 126.43438,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 126.95238,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-023910": [
+      {
+        "symbol": "E",
+        "end": 127.59737,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 127.79337,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "Y",
+        "end": 128.71738,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 129.50538,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 130.47837,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 131.03737,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 131.77338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 132.32438,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 133.09438,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 133.32738,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-029974": [
+      {
+        "symbol": "I",
+        "end": 133.76388,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 134.47188,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 135.38738,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "V",
+        "end": 136.04588,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 136.67937,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 137.32638,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-035212": [
+      {
+        "symbol": "G",
+        "end": 139.34338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 139.60438,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 140.32937,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 140.91138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 141.86937,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 142.78137,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 143.21438,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 143.64138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 144.18538,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 144.82137,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 145.20238,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-042639": [
+      {
+        "symbol": "E",
+        "end": 146.32937,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 146.84737,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 147.79138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 148.23138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 148.85138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 149.46338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-047461": [
+      {
+        "symbol": "U",
+        "end": 151.52338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 152.04937,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-049436": [
+      {
+        "symbol": "S",
+        "end": 153.32937,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-050498": [
+      {
+        "symbol": "I",
+        "end": 154.28938,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-050870": [
+      {
+        "symbol": "S",
+        "end": 154.76038,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 155.69538,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-052321": [
+      {
+        "symbol": "5",
+        "end": 156.41538,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 156.90037,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 157.80537,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 158.48338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-055082": [
+      {
+        "symbol": "9",
+        "end": 159.61738,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 160.45138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 161.05338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 161.59537,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 162.07337,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 162.91938,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Y",
+        "end": 163.81137,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-060534": [
+      {
+        "symbol": "Q",
+        "end": 164.93738,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 165.29538,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 165.76837,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 166.45538,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 167.01587,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 167.64337,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 168.22138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-064904": [
+      {
+        "symbol": "C",
+        "end": 169.15537,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-066176": [
+      {
+        "symbol": "S",
+        "end": 170.06588,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 170.29138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 170.87038,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 171.27638,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 171.75238,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 172.74638,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 173.26738,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 173.64138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-070418": [
+      {
+        "symbol": "R",
+        "end": 174.47737,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 174.88938,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-073532": [
+      {
+        "symbol": "N",
+        "end": 177.43138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-074474": [
+      {
+        "symbol": "G",
+        "end": 178.65338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 179.48338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 179.99937,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 180.59338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 180.80638,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 181.41037,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 181.87738,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 182.79388,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-079984": [
+      {
+        "symbol": "I",
+        "end": 183.77337,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 184.78438,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 185.16138,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-082946": [
+      {
+        "symbol": "L",
+        "end": 187.04388,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 187.68938,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 188.01337,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 188.68988,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 189.04737,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 190.01837,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4aadad1b03b3-087156": [
+      {
+        "symbol": "I",
+        "end": 190.94738,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 191.62338,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 191.98737,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-000568": [
+      {
+        "symbol": "H",
+        "end": 401.86413,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 402.70013,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 402.98613,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 403.51013,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 404.25813,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 405.22313,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-005176": [
+      {
+        "symbol": "K",
+        "end": 406.65013,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 407.31213,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-006860": [
+      {
+        "symbol": "<AR>",
+        "end": 408.62463,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-008114": [
+      {
+        "symbol": "K",
+        "end": 409.65963,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 410.97913,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 411.45812,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-011248": [
+      {
+        "symbol": "I",
+        "end": 412.35462,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-011558": [
+      {
+        "symbol": "Z",
+        "end": 413.04013,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 413.97713,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "V",
+        "end": 414.77713,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 415.35313,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 415.94112,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 416.75612,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 416.95513,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Y",
+        "end": 418.10413,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 418.80113,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 419.68513,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 420.20113,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 420.86212,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 421.32913,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 422.17212,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 422.72713,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 423.30113,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 424.24313,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 424.93513,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-024121": [
+      {
+        "symbol": "Y",
+        "end": 425.69913,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-025329": [
+      {
+        "symbol": "L",
+        "end": 426.72113,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-025906": [
+      {
+        "symbol": "U",
+        "end": 427.19913,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-026362": [
+      {
+        "symbol": "I",
+        "end": 427.46013,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-026648": [
+      {
+        "symbol": "G",
+        "end": 428.03313,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-027274": [
+      {
+        "symbol": "I",
+        "end": 428.37713,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-028002": [
+      {
+        "symbol": "T",
+        "end": 429.10213,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-028259": [
+      {
+        "symbol": "N",
+        "end": 429.45613,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-031260": [
+      {
+        "symbol": "I",
+        "end": 432.35913,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-031539": [
+      {
+        "symbol": "N",
+        "end": 432.73913,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-031921": [
+      {
+        "symbol": "F",
+        "end": 433.30912,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-032500": [
+      {
+        "symbol": "O",
+        "end": 433.98163,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-033212": [
+      {
+        "symbol": "E",
+        "end": 434.21312,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-033408": [
+      {
+        "symbol": "S",
+        "end": 434.60013,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-033830": [
+      {
+        "symbol": "D",
+        "end": 435.11413,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-034273": [
+      {
+        "symbol": "I",
+        "end": 435.36912,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-034623": [
+      {
+        "symbol": "C",
+        "end": 436.10913,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 436.32112,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-037066": [
+      {
+        "symbol": "G",
+        "end": 438.48013,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-039064": [
+      {
+        "symbol": "H",
+        "end": 440.36013,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 440.83913,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 441.67313,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 441.98212,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 442.56913,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-043269": [
+      {
+        "symbol": "R",
+        "end": 444.56612,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 445.01812,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 445.58312,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 446.23212,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "X",
+        "end": 446.88813,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-047028": [
+      {
+        "symbol": "W",
+        "end": 448.41413,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 448.88913,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "5",
+        "end": 449.92413,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 451.00513,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 451.59512,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-051205": [
+      {
+        "symbol": "E",
+        "end": 452.21413,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-051400": [
+      {
+        "symbol": "S",
+        "end": 452.59113,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 452.97313,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-052146": [
+      {
+        "symbol": "N",
+        "end": 453.34113,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-052534": [
+      {
+        "symbol": "T",
+        "end": 453.63513,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-061233": [
+      {
+        "symbol": "T",
+        "end": 462.33062,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-061478": [
+      {
+        "symbol": "E",
+        "end": 462.48113,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-061660": [
+      {
+        "symbol": "M",
+        "end": 462.95213,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-062110": [
+      {
+        "symbol": "P",
+        "end": 463.59363,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-062804": [
+      {
+        "symbol": "A",
+        "end": 463.99813,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-063156": [
+      {
+        "symbol": "B",
+        "end": 464.54413,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-063732": [
+      {
+        "symbol": "T",
+        "end": 464.83312,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-072396": [
+      {
+        "symbol": "O",
+        "end": 473.87113,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-073977": [
+      {
+        "symbol": "2",
+        "end": 475.64513,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-074827": [
+      {
+        "symbol": "5",
+        "end": 476.21263,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-075461": [
+      {
+        "symbol": "C",
+        "end": 476.93912,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-076152": [
+      {
+        "symbol": "M",
+        "end": 477.43713,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "6922f7e5314f-077960": [
+      {
+        "symbol": "D",
+        "end": 479.24413,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": [
+          {
+            "hz": 637.25,
+            "target_over_rival_db": 0.74,
+            "start": 78.0,
+            "end": 79.56
+          }
+        ]
+      }
+    ],
+    "6922f7e5314f-079972": [
+      {
+        "symbol": "I",
+        "end": 481.06113,
+        "mode": "received",
+        "conditions": [
+          "moderate QRM"
+        ],
+        "rivals": [
+          {
+            "hz": 637.25,
+            "target_over_rival_db": 4.67,
+            "start": 79.56,
+            "end": 81.0
+          }
+        ]
+      }
+    ],
+    "6922f7e5314f-080232": [
+      {
+        "symbol": "G",
+        "end": 481.61463,
+        "mode": "received",
+        "conditions": [
+          "moderate QRM"
+        ],
+        "rivals": [
+          {
+            "hz": 637.25,
+            "target_over_rival_db": 4.67,
+            "start": 79.56,
+            "end": 81.0
+          }
+        ]
+      }
+    ],
+    "6922f7e5314f-080826": [
+      {
+        "symbol": "I",
+        "end": 481.92012,
+        "mode": "received",
+        "conditions": [
+          "moderate QRM"
+        ],
+        "rivals": [
+          {
+            "hz": 637.25,
+            "target_over_rival_db": 4.67,
+            "start": 79.56,
+            "end": 81.0
+          }
+        ]
+      }
+    ],
+    "711415552653-001520": [
+      {
+        "symbol": "P",
+        "end": 397.991,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 398.469,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-003076": [
+      {
+        "symbol": "N",
+        "end": 399.275,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 399.983,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 400.786,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 401.461,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 401.947,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-008254": [
+      {
+        "symbol": "I",
+        "end": 404.317,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 404.959,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-010544": [
+      {
+        "symbol": "E",
+        "end": 406.533,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 406.7495,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-011074": [
+      {
+        "symbol": "S",
+        "end": 407.213,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 407.743,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 408.465,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 408.701,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 409.422,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 410.401,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-015024": [
+      {
+        "symbol": "S",
+        "end": 411.165,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 411.399,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 411.927,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-017072": [
+      {
+        "symbol": "C",
+        "end": 413.57,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-017876": [
+      {
+        "symbol": "I",
+        "end": 413.937,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-020164": [
+      {
+        "symbol": "A",
+        "end": 416.325,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 416.615,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 416.795,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 417.297,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 418.303,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 419.115,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 419.66,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 420.309,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 420.907,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 421.161,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-025840": [
+      {
+        "symbol": "N",
+        "end": 422.043,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 422.474,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 423.269,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-029136": [
+      {
+        "symbol": "C",
+        "end": 425.66,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 426.037,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 426.39,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 426.558,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 426.758,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 427.495,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 427.943,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-032218": [
+      {
+        "symbol": "E",
+        "end": 428.199,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 429.141,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-034438": [
+      {
+        "symbol": "L",
+        "end": 430.783,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 431.027,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 431.955,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-039174": [
+      {
+        "symbol": "C",
+        "end": 435.656,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 436.423,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-041635": [
+      {
+        "symbol": "O",
+        "end": 438.485,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-042812": [
+      {
+        "symbol": "H",
+        "end": 439.029,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 439.243,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-043541": [
+      {
+        "symbol": "E",
+        "end": 439.53,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 440.002,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-044267": [
+      {
+        "symbol": "E",
+        "end": 440.257,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-044545": [
+      {
+        "symbol": "E",
+        "end": 440.531,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-044776": [
+      {
+        "symbol": "6",
+        "end": 441.201,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-046135": [
+      {
+        "symbol": "P",
+        "end": 442.609,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-050555": [
+      {
+        "symbol": "X",
+        "end": 447.137,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 447.827,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-053254": [
+      {
+        "symbol": "O",
+        "end": 449.884,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 450.411,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-055418": [
+      {
+        "symbol": "S",
+        "end": 451.559,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 452.383,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-058336": [
+      {
+        "symbol": "R",
+        "end": 454.609,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 455.054,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 455.905,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 456.699,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 457.407,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-062760": [
+      {
+        "symbol": "I",
+        "end": 458.823,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 459.208,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 459.489,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 460.159,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 460.449,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-065638": [
+      {
+        "symbol": "T",
+        "end": 461.717,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 462.702,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-067471": [
+      {
+        "symbol": "P",
+        "end": 463.945,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 464.2175,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-069444": [
+      {
+        "symbol": "G",
+        "end": 465.869,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 466.497,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 466.792,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 467.253,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 468.223,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 468.523,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 469.331,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 469.951,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 470.649,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 470.883,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-075709": [
+      {
+        "symbol": "E",
+        "end": 471.697,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 471.893,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 472.061,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 472.212,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 472.36,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 472.511,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 473.461,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 473.753,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 474.551,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 475.183,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 475.81,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 476.107,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "711415552653-086802": [
+      {
+        "symbol": "C",
+        "end": 483.285,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 483.5615,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 484.061,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 484.771,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 485.249,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-000342": [
+      {
+        "symbol": "D",
+        "end": 1278.478,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1278.675,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1279.117,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 1279.783,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-003007": [
+      {
+        "symbol": "V",
+        "end": 1281.295,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 1281.908,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-005874": [
+      {
+        "symbol": "B",
+        "end": 1284.11,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1284.321,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 1284.715,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1284.907,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1285.785,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-008908": [
+      {
+        "symbol": "O",
+        "end": 1287.331,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 1287.779,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-011058": [
+      {
+        "symbol": "V",
+        "end": 1289.323,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 1290.047,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": ",",
+        "end": 1291.161,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-014447": [
+      {
+        "symbol": "I",
+        "end": 1292.4025,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-017163": [
+      {
+        "symbol": "P",
+        "end": 1295.495,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 1295.969,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-024778": [
+      {
+        "symbol": "S",
+        "end": 1302.813,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-025478": [
+      {
+        "symbol": "E",
+        "end": 1303.357,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 1303.747,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 1304.132,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1304.375,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1305.223,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 1305.989,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 1306.339,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 1306.802,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-031250": [
+      {
+        "symbol": "R",
+        "end": 1309.397,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1309.691,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 1310.327,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-033708": [
+      {
+        "symbol": "A",
+        "end": 1311.82,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1311.994,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-034358": [
+      {
+        "symbol": "S",
+        "end": 1312.389,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 1312.951,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 1313.693,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-036484": [
+      {
+        "symbol": "D",
+        "end": 1314.637,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "X",
+        "end": 1315.419,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-037820": [
+      {
+        "symbol": "3",
+        "end": 1316.332,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 1317.57,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 1318.783,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 1319.984,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1320.829,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 1321.575,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 1321.933,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1322.825,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1323.095,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-047090": [
+      {
+        "symbol": "8",
+        "end": 1325.651,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 1326.865,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-049240": [
+      {
+        "symbol": "W",
+        "end": 1327.541,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-049932": [
+      {
+        "symbol": "I",
+        "end": 1327.885,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 1328.291,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-052094": [
+      {
+        "symbol": "N",
+        "end": 1330.179,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 1330.577,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 1330.987,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-053960": [
+      {
+        "symbol": "E",
+        "end": 1331.8385,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 1332.311,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-054932": [
+      {
+        "symbol": "I",
+        "end": 1332.885,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1333.547,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-056224": [
+      {
+        "symbol": "L",
+        "end": 1334.445,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1334.674,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1335.579,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 1336.319,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 1336.661,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-059846": [
+      {
+        "symbol": "0",
+        "end": 1338.713,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 1339.309,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-062452": [
+      {
+        "symbol": "I",
+        "end": 1340.405,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 1340.864,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 1341.325,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1341.579,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1342.029,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 1342.409,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-064992": [
+      {
+        "symbol": "E",
+        "end": 1342.873,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 1343.331,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 1343.791,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-066806": [
+      {
+        "symbol": "I",
+        "end": 1344.759,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "-",
+        "end": 1345.652,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 1346.306,
+        "mode": "unassigned",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 1346.689,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 1346.995,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-069630": [
+      {
+        "symbol": "O",
+        "end": 1348.063,
+        "mode": "sidetone",
+        "conditions": [
+          "irregular timing"
+        ],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-072406": [
+      {
+        "symbol": "I",
+        "end": 1350.361,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "G",
+        "end": 1350.969,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1351.245,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 1351.623,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-074318": [
+      {
+        "symbol": "L",
+        "end": 1352.553,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 1353.099,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-075776": [
+      {
+        "symbol": "D",
+        "end": 1353.919,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-079138": [
+      {
+        "symbol": "P",
+        "end": 1357.472,
+        "mode": "unassigned",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1357.647,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 1358.131,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1358.571,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 1359.153,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 1359.763,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1360.033,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 1360.417,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1361.107,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-084564": [
+      {
+        "symbol": "S",
+        "end": 1362.593,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 1363.347,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 1363.987,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1364.249,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1365.071,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "708c82d2c98b-088334": [
+      {
+        "symbol": "E",
+        "end": 1366.213,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1366.383,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1366.555,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1367.18,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-000310": [
+      {
+        "symbol": "R",
+        "end": 280.41,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 281.012,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 281.349,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 281.593,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 282.175,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 282.781,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 283.43,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 283.624,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 284.15,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 284.682,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 285.053,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 285.691,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 285.85,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 286.223,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 286.827,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 287.252,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 287.838,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 288.53,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 289.148,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "2",
+        "end": 289.929,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 290.881,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 291.846,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 292.461,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 292.787,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "B",
+        "end": 293.473,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 293.647,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 294.175,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 294.58,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 294.929,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 295.271,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 295.534,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 296.122,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 296.636,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 296.966,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 297.553,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 297.972,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 298.145,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 298.654,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 298.825,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 299.381,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 299.704,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 300.451,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 301.031,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 301.614,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 301.993,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 302.17,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-022573": [
+      {
+        "symbol": "V",
+        "end": 302.761,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 302.912,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 303.451,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 303.995,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 304.263,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 304.849,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 305.432,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 305.5865,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 305.752,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-026187": [
+      {
+        "symbol": "-",
+        "end": 306.628,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 307.754,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 308.655,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 308.977,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 309.2,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 309.355,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 309.721,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 310.043,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 310.389,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 311.139,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 311.74,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 312.338,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 312.973,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 313.885,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 314.333,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "X",
+        "end": 314.933,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 315.546,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 316.134,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "7",
+        "end": 316.81,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 317.573,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "1",
+        "end": 318.413,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 319.381,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-041418": [
+      {
+        "symbol": "T",
+        "end": 321.347,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 321.911,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-043056": [
+      {
+        "symbol": "T",
+        "end": 322.987,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 323.381,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 323.614,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-044924": [
+      {
+        "symbol": "D",
+        "end": 325.027,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 325.381,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 326.108,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 326.432,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 326.847,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 327.103,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 327.273,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 327.893,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 328.151,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 328.522,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 329.347,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 329.977,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 330.468,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "?",
+        "end": 331.219,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 331.609,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 332.204,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 332.978,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-053372": [
+      {
+        "symbol": "V",
+        "end": 333.559,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 334.105,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 334.621,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 335.276,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 335.457,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 335.925,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "1",
+        "end": 336.777,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 337.382,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "X",
+        "end": 337.974,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 338.581,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 339.362,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 340.767,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 341.299,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 341.978,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 342.169,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 342.577,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 343.237,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-064594": [
+      {
+        "symbol": "V",
+        "end": 344.819,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 345.443,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-067528": [
+      {
+        "symbol": "B",
+        "end": 347.693,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 347.875,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 348.224,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 348.416,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 349.196,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<AR>",
+        "end": 349.966,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 350.647,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-072030": [
+      {
+        "symbol": "B",
+        "end": 352.203,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 352.387,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 352.835,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 353.171,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 353.839,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-076956": [
+      {
+        "symbol": "W",
+        "end": 357.223,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-078344": [
+      {
+        "symbol": "W",
+        "end": 358.593,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-079918": [
+      {
+        "symbol": "C",
+        "end": 360.191,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 360.874,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 361.465,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 361.64,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 362.1185,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-083604": [
+      {
+        "symbol": "C",
+        "end": 363.911,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-085600": [
+      {
+        "symbol": "N",
+        "end": 365.6205,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "4cd21aa6e73e-089178": [
+      {
+        "symbol": "N",
+        "end": 369.179,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 369.439,
+        "mode": "sidetone",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-001129": [
+      {
+        "symbol": "E",
+        "end": 930.562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-003449": [
+      {
+        "symbol": "I",
+        "end": 932.966,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 933.465,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-004325": [
+      {
+        "symbol": "M",
+        "end": 934.013,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 934.625,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 935.077,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 935.261,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 935.807,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 936.32,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 936.92,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 937.589,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 938.213,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "2",
+        "end": 939.192,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-010002": [
+      {
+        "symbol": "0",
+        "end": 940.196,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 941.181,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 941.61,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 941.883,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 942.656,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 943.293,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "2",
+        "end": 944.195,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-014990": [
+      {
+        "symbol": "0",
+        "end": 945.182,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-015990": [
+      {
+        "symbol": "0",
+        "end": 946.184,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 947.066,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 947.807,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 948.157,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 948.865,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 949.014,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 949.367,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 949.967,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 950.394,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 950.993,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 951.656,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 952.027,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 952.812,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 953.225,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 953.819,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 954.243,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 954.859,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 955.139,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 955.423,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 956.003,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 956.717,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 957.169,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 957.343,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 957.995,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 958.589,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "D",
+        "end": 959.031,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 959.216,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 959.749,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 960.294,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 960.553,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 961.247,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 961.587,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 962.161,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "F",
+        "end": 962.803,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 963.255,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 963.437,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-035106": [
+      {
+        "symbol": "I",
+        "end": 964.622,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 965.143,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 965.801,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 966.414,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "2",
+        "end": 967.219,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 968.18,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 969.154,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 969.989,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 970.438,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-041239": [
+      {
+        "symbol": "E",
+        "end": 970.673,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 971.284,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 971.644,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 972.74,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 972.915,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 973.351,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 973.946,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 974.355,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 974.633,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 974.839,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 975.645,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 975.993,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 976.264,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-047116": [
+      {
+        "symbol": "A",
+        "end": 976.714,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 977.241,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 977.508,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 977.933,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 978.524,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 979.055,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 979.232,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 979.559,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 980.153,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 980.499,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 981.079,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 981.247,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "M",
+        "end": 981.693,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 982.315,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 982.745,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 983.053,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-053854": [
+      {
+        "symbol": "E",
+        "end": 983.285,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 984.051,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 984.506,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 984.715,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-056361": [
+      {
+        "symbol": "I",
+        "end": 985.876,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 986.404,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-057314": [
+      {
+        "symbol": "K",
+        "end": 987.084,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 987.725,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "1",
+        "end": 988.801,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-059595": [
+      {
+        "symbol": "0",
+        "end": 989.789,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-060586": [
+      {
+        "symbol": "0",
+        "end": 990.781,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 991.216,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 991.476,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "K",
+        "end": 992.174,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "P",
+        "end": 992.799,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "1",
+        "end": 993.803,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-064599": [
+      {
+        "symbol": "0",
+        "end": 994.791,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "0",
+        "end": 995.775,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "U",
+        "end": 996.419,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 996.793,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 997.156,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 997.478,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 998.047,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 998.717,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 999.092,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 999.6,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 999.85,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1000.018,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 1000.386,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "S",
+        "end": 1000.739,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 1001.107,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1001.434,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "L",
+        "end": 1001.96,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1002.151,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 1002.417,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "T",
+        "end": 1002.691,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "R",
+        "end": 1003.099,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 1003.682,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "N",
+        "end": 1004.026,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1004.266,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "C",
+        "end": 1004.849,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "A",
+        "end": 1005.191,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "<BT>",
+        "end": 1005.991,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "H",
+        "end": 1006.562,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 1007.083,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-079565": [
+      {
+        "symbol": "?",
+        "end": 1009.601,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-080438": [
+      {
+        "symbol": "I",
+        "end": 1009.952,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "Z",
+        "end": 1010.539,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "8",
+        "end": 1011.304,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-082575": [
+      {
+        "symbol": "K",
+        "end": 1012.342,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "W",
+        "end": 1012.855,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-083696": [
+      {
+        "symbol": "D",
+        "end": 1013.382,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "E",
+        "end": 1013.575,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "I",
+        "end": 1013.967,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "1",
+        "end": 1014.808,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 1015.412,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "X",
+        "end": 1015.988,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      },
+      {
+        "symbol": "O",
+        "end": 1016.574,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ],
+    "becbbcf9dd77-087385": [
+      {
+        "symbol": "K",
+        "end": 1017.156,
+        "mode": "received",
+        "conditions": [],
+        "rivals": []
+      }
+    ]
+  }
+}
