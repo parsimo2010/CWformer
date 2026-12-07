@@ -110,16 +110,38 @@ def choose(ranked):
     return selected
 
 
+def additional_carriers(survey):
+    """Visit strong remaining carriers on the training timeline without repeating a tuned band."""
+    occupied = [row["hz"] for row in survey["selected"]]
+    selected = []
+    for candidate in survey["candidates"]:
+        if all(abs(candidate["hz"] - hz) >= 550 for hz in occupied):
+            selected.append({**candidate, "selection": "additional_strong"})
+            occupied.append(candidate["hz"])
+            if len(selected) == 2:
+                break
+    return selected
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", type=Path, default=Path.home() / "Documents/HDSDR" / CAPTURE)
     parser.add_argument("--source-sha256", default=SHA, help="Digest of a finalized native RF file")
     parser.add_argument("--split", required=True, choices=("train", "valid"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--additional-training-from", type=Path,
+                        help="Original training survey whose occupied frequencies should be skipped")
     args = parser.parse_args()
     source_sha = args.source_sha256.lower()
     if sha(args.capture) != source_sha:
         raise ValueError("The selected capture differs from the reserved original")
+    previous = None
+    if args.additional_training_from:
+        previous = json.loads(args.additional_training_from.read_bytes())
+        if args.split != "train" or previous["split"] != "train" or previous["source"] != source_sha:
+            raise ValueError("Additional carriers must come from the same training original")
+        if args.out.resolve() == args.additional_training_from.resolve().parent:
+            raise ValueError("Write additional carriers in their own directory")
     native, blind = args.out / "audio", args.out / "blind"
     clean = args.out / "narrow"
     for folder in (native, blind):
@@ -137,6 +159,10 @@ def main():
             raise ValueError("The scheduled source partition is too short")
         tiles = int(np.ceil((stop - begin) / (DURATION * RATE)))
         ends = np.linspace(begin, stop, tiles + 1).astype(int)
+        if previous and (previous["source_bounds"] != [begin, stop]
+                         or previous["original_frames"] != original_frames
+                         or len(previous["surveys"]) != tiles):
+            raise ValueError("Previous survey does not cover the registered training partition")
         for index, (left, right) in enumerate(zip(ends[:-1], ends[1:])):
             start = int(left)
             frames = int(right - left)
@@ -144,8 +170,15 @@ def main():
             source.seek(start - guard)
             z = source.read(frames + guard, dtype="float32", always_2d=True)
             iq = z[:, 0] + 1j * z[:, 1]
-            ranked = candidates(iq[guard:])
-            chosen = choose(ranked)
+            if previous:
+                prior = previous["surveys"][index]
+                if prior["stratum"] != index or prior["start_frame"] != start:
+                    raise ValueError("Training survey changed source time")
+                ranked = prior["candidates"]
+                chosen = additional_carriers(prior)
+            else:
+                ranked = candidates(iq[guard:])
+                chosen = choose(ranked)
             surveys.append(
                 {"stratum": index, "start_frame": start, "candidates": ranked, "selected": chosen}
             )
@@ -188,6 +221,10 @@ def main():
         "surveys": surveys,
         "channels": mapping,
     }
+    if previous:
+        data["source_survey_sha256"] = sha(args.additional_training_from)
+        if mapping.keys() & previous["channels"].keys():
+            raise ValueError("Additional carrier duplicated an original receiver setting")
     if sha(args.capture) != source_sha:
         raise ValueError("The native recording changed while its receiver windows were being rendered")
     temporary = args.out / "survey.partial"

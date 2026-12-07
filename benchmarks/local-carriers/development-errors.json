@@ -1,0 +1,146 @@
+{
+  "checkpoint": "9beb158cb4575a5ccccca76ffbbccdb90e07c3058877ad1129666941d4eb870d",
+  "cohorts": {
+    "new-20m": {
+      "counts": {
+        "cases": 369,
+        "characters": 1645,
+        "edits": 177,
+        "different_marks_edits": 170,
+        "different_marks_count": 248,
+        "edits_on_three_or_fewer_keyed_characters": 109,
+        "keyed_insertions_outside_paired_span": 101,
+        "word_spacing_only_edits": 3,
+        "keyed_substitutions": 11,
+        "keyed_deletions_outside_paired_span": 14,
+        "empty_output_edits": 3,
+        "keyed_insertions_inside_paired_span": 14,
+        "quiet_insertions": 1
+      },
+      "substitutions": {
+        "J to 2": 1,
+        "C to G": 1,
+        "A to T": 1,
+        "7 to G": 1,
+        "5 to S": 1,
+        "M to W": 1,
+        "7 to Z": 1,
+        "S to I": 1,
+        "F to C": 1,
+        "4 to H": 1,
+        "<SK> to $": 1
+      }
+    },
+    "new-40m": {
+      "counts": {
+        "cases": 873,
+        "characters": 2565,
+        "edits": 112,
+        "different_marks_edits": 68,
+        "different_marks_count": 72,
+        "edits_on_three_or_fewer_keyed_characters": 71,
+        "keyed_substitutions": 24,
+        "quiet_insertions": 5,
+        "keyed_insertions_outside_paired_span": 25,
+        "word_spacing_only_edits": 34,
+        "empty_output_edits": 5,
+        "keyed_deletions_outside_paired_span": 10,
+        "keyed_insertions_inside_paired_span": 1,
+        "keyed_deletions_inside_paired_span": 3
+      },
+      "substitutions": {
+        "T to E": 6,
+        "R to N": 2,
+        "Q to Z": 1,
+        "F to 5": 1,
+        "H to S": 1,
+        "O to W": 1,
+        "B to X": 1,
+        "L to D": 1,
+        "V to T": 1,
+        "U to E": 1,
+        "/ to R": 1,
+        "G to R": 1,
+        "N to D": 1,
+        "<BT> to T": 1,
+        "<SK> to $": 1,
+        "Z to G": 1,
+        "S to 6": 1,
+        "T to I": 1
+      }
+    },
+    "club": {
+      "counts": {
+        "cases": 80,
+        "characters": 522,
+        "edits": 47,
+        "different_marks_edits": 47,
+        "different_marks_count": 64,
+        "edits_on_three_or_fewer_keyed_characters": 25,
+        "keyed_insertions_outside_paired_span": 27,
+        "keyed_substitutions": 11,
+        "keyed_deletions_inside_paired_span": 1
+      },
+      "substitutions": {
+        "5 to F": 1,
+        "F to B": 1,
+        "T to I": 1,
+        "U to E": 1,
+        "W to E": 1,
+        "O to S": 1,
+        "A to R": 1,
+        "E to G": 1,
+        "A to -": 1,
+        "6 to C": 1,
+        "R to C": 1
+      }
+    },
+    "conversation-20240114": {
+      "counts": {
+        "cases": 162,
+        "characters": 490,
+        "edits": 97,
+        "different_marks_edits": 69,
+        "different_marks_count": 71,
+        "keyed_substitutions": 13,
+        "edits_on_three_or_fewer_keyed_characters": 56,
+        "keyed_insertions_outside_paired_span": 30,
+        "word_spacing_only_edits": 26,
+        "keyed_insertions_inside_paired_span": 1,
+        "keyed_deletions_inside_paired_span": 2,
+        "empty_output_edits": 2,
+        "keyed_deletions_outside_paired_span": 2
+      },
+      "substitutions": {
+        "T to E": 4,
+        "R to N": 2,
+        "P to G": 1,
+        "' to 9": 1,
+        "G to L": 1,
+        "L to I": 1,
+        "I to E": 1,
+        "A to N": 1,
+        "L to D": 1
+      }
+    },
+    "conversation-20250202": {
+      "counts": {
+        "cases": 55,
+        "characters": 352,
+        "edits": 39,
+        "different_marks_edits": 37,
+        "different_marks_count": 49,
+        "edits_on_three_or_fewer_keyed_characters": 19,
+        "keyed_insertions_outside_paired_span": 26,
+        "word_spacing_only_edits": 2,
+        "keyed_substitutions": 3,
+        "keyed_insertions_inside_paired_span": 1
+      },
+      "substitutions": {
+        "<AR> to R": 1,
+        "I to D": 1,
+        "T to E": 1
+      }
+    }
+  }
+}
