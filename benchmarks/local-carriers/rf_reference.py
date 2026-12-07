@@ -30,7 +30,7 @@ def adjacent_words(channel_a, channel_b):
                 and y.get("confirmed")
                 and x.get("word_end_confirmed")
             ):
-                first[round(x["end"], 4), round(y["end"], 4)] = bool(x["word_end"])
+                first[x["end"], y["end"]] = bool(x["word_end"])
     for span in channel_b["spans"]:
         if span.get("role", "primary") != "primary":
             continue
@@ -45,7 +45,7 @@ def adjacent_words(channel_a, channel_b):
                 and char.get("confirmed")
                 and all(s["confirmed"] for s in spaces)
             ):
-                second[round(prev["end"], 4), round(char["end"], 4)] = bool(spaces)
+                second[prev["end"], char["end"]] = bool(spaces)
             prev, spaces = char, []
     return first, second
 
