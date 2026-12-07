@@ -1,5 +1,6 @@
 import io
 from itertools import product
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -7,17 +8,26 @@ import torch
 
 from neural_decoder.carrier_encoder import CarrierEncoder
 from neural_decoder.conformer import ConformerConfig, ConformerEncoder
-from neural_decoder.field_replay import aggregate, score_case
+from neural_decoder.field_replay import aggregate, native_end, score_case
 from neural_decoder.greedy_alignment import forced_path, greedy_margin
 from neural_decoder.greedy_receiver import Replay, receive
 from neural_decoder.mark_targets import word_gap_loss
 from neural_decoder.sender_timing import empirical_elements
 
 
+def test_resampled_review_can_round_up_only_unkeyed_eof_padding():
+    info = SimpleNamespace(samplerate=44100, frames=6191104)
+    case = {"id": "eof", "start": 138.1, "end": 140.38788, "characters": [{"end": 140.331}]}
+    assert native_end(case, info) == (info.frames / info.samplerate, 2)
+    assert native_end({**case, "end": None}, info) == (None, 0)
+    with pytest.raises(ValueError):
+        native_end({**case, "end": case["end"] + 0.002}, info)
+    with pytest.raises(ValueError):
+        native_end({**case, "characters": [{"end": case["end"]}]}, info)
+
+
 @pytest.mark.parametrize("startup_ms", [0, 160])
 def test_receiver_waits_for_last_sample_and_times_after_delivery(monkeypatch, startup_ms):
-    from types import SimpleNamespace
-
     from neural_decoder import greedy_receiver as rx
 
     clock = [0.0]
