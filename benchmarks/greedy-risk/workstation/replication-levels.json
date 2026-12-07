@@ -1,0 +1,121 @@
+{
+  "lock": "735e40cbdd20e2f68175bd7da7e7203f0cc1340a81bf40398a2059b22e761a65",
+  "rows": [
+    {
+      "source": "arrl-dx-cw-2022",
+      "station_mode": "received carrier",
+      "keyed": 101,
+      "median_hz": 525.0,
+      "median_first_mark_coherent_dbfs": -56.0118252395744,
+      "median_dit_equivalent_ms": 50.666666666666664,
+      "outcomes": {
+        "deletion": 36,
+        "correct": 55,
+        "eof_only": 7,
+        "substitution": 3
+      }
+    },
+    {
+      "source": "arrl-dx-cw-2022",
+      "station_mode": "sidetone",
+      "keyed": 153,
+      "median_hz": 500.0,
+      "median_first_mark_coherent_dbfs": -68.63596018573456,
+      "median_dit_equivalent_ms": 38.0,
+      "outcomes": {
+        "deletion": 146,
+        "substitution": 7
+      }
+    },
+    {
+      "source": "arrl-sweepstakes-cw-2023",
+      "station_mode": "received carrier",
+      "keyed": 233,
+      "median_hz": 468.0,
+      "median_first_mark_coherent_dbfs": -18.2808894099456,
+      "median_dit_equivalent_ms": 38.0,
+      "outcomes": {
+        "correct": 202,
+        "eof_only": 11,
+        "deletion": 19,
+        "substitution": 1
+      }
+    },
+    {
+      "source": "cq-ww-cw-2022",
+      "station_mode": "received carrier",
+      "keyed": 84,
+      "median_hz": 403.0,
+      "median_first_mark_coherent_dbfs": -19.723346844974877,
+      "median_dit_equivalent_ms": 44.0,
+      "outcomes": {
+        "correct": 68,
+        "eof_only": 9,
+        "deletion": 4,
+        "substitution": 2,
+        "before_reference": 1
+      }
+    },
+    {
+      "source": "cq-ww-cw-2022",
+      "station_mode": "sidetone",
+      "keyed": 184,
+      "median_hz": 398.0,
+      "median_first_mark_coherent_dbfs": -34.88072285392697,
+      "median_dit_equivalent_ms": 44.0,
+      "outcomes": {
+        "correct": 169,
+        "deletion": 9,
+        "eof_only": 2,
+        "substitution": 4
+      }
+    },
+    {
+      "source": "g6nhu-1",
+      "station_mode": "received carrier",
+      "keyed": 16,
+      "median_hz": 703.0,
+      "median_first_mark_coherent_dbfs": -5.305576044498258,
+      "median_dit_equivalent_ms": 48.0,
+      "outcomes": {
+        "correct": 16
+      }
+    },
+    {
+      "source": "g6nhu-1",
+      "station_mode": "sidetone",
+      "keyed": 10,
+      "median_hz": 699.0,
+      "median_first_mark_coherent_dbfs": -4.4692103550575215,
+      "median_dit_equivalent_ms": 50.0,
+      "outcomes": {
+        "correct": 10
+      }
+    },
+    {
+      "source": "g6nhu-2",
+      "station_mode": "received carrier",
+      "keyed": 16,
+      "median_hz": 1003.0,
+      "median_first_mark_coherent_dbfs": -6.418189626972078,
+      "median_dit_equivalent_ms": 40.666666666666664,
+      "outcomes": {
+        "substitution": 4,
+        "correct": 10,
+        "deletion": 2
+      }
+    },
+    {
+      "source": "g6nhu-2",
+      "station_mode": "sidetone",
+      "keyed": 10,
+      "median_hz": 1024.0,
+      "median_first_mark_coherent_dbfs": -4.302028176538482,
+      "median_dit_equivalent_ms": 44.0,
+      "outcomes": {
+        "correct": 8,
+        "deletion": 2
+      }
+    }
+  ]
+}
