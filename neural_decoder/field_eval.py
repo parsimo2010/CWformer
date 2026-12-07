@@ -77,9 +77,10 @@ def batched_scores(catalog_path, clips, model, *, max_batch=20, max_frames=6000,
                         audio = focused_audio(resample(audio, c.rate, sr), sr)
                         return front(audio, sr)
                     return front(audio, c.rate)
-                feats = pool.map(features, examples)
-                x, lengths, _, _ = pack([(f, [], c.id) for f, c in zip(feats, examples)], align=16)
-                outputs = model.forward_features(x.to(device))[0].transpose(0, 1).cpu().numpy()
+                rows = [(f, [], c.id) for f, c in zip(pool.map(features, examples), examples)]
+                x, lengths, _, _ = pack(rows, align=16)
+                feature_lengths = torch.tensor([len(r[0]) for r in rows], device=device)
+                outputs = model.forward_features(x.to(device), feature_lengths)[0].transpose(0, 1).cpu().numpy()
                 return outputs, lengths
             outputs, lengths = infer(False)
             if focus_mix:

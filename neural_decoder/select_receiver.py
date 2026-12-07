@@ -118,7 +118,8 @@ def local_score(manifest, folder, model):
                 ]
                 samples.append((frontend(audio, f.samplerate), [], row["id"]))
         x, lengths, _, _ = pack(samples, align=16)
-        outputs = model.forward_features(x)[0].argmax(-1).T.cpu().numpy()
+        feature_lengths = torch.tensor([len(s[0]) for s in samples])
+        outputs = model.forward_features(x, feature_lengths)[0].argmax(-1).T.cpu().numpy()
         for row, tokens, n in zip(block, outputs, lengths, strict=True):
             copies[row["id"]] = normalize(greedy(tokens[:n]))
         cursor = batch_end

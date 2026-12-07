@@ -61,6 +61,7 @@ class CWFormerConfig:
     channel_normalization: bool = False
     timing_context: bool = False
     self_conditioning: bool = False
+    future_context_frames: int = 0
 
 
 # ---------------------------------------------------------------------------
@@ -248,6 +249,10 @@ class CWFormer(nn.Module):
 
         # Conformer encoder
         self.encoder = ConformerEncoder(config.conformer, config.num_classes if config.self_conditioning else 0)
+        self.future_context = None
+        if config.future_context_frames:
+            from neural_decoder.future_context import FutureContext
+            self.future_context = FutureContext(config.conformer.d_model, config.future_context_frames)
 
         # CTC output head
         if config.spelling_head:
@@ -313,6 +318,8 @@ class CWFormer(nn.Module):
 
         # Conformer encoder (causal — is_causal=True internally, no state)
         x, _, _ = self.encoder(x)
+        if self.future_context is not None:
+            x = self.future_context(x, out_lengths)
 
         # CTC head
         logits = self.ctc_head(x)                        # (B, T, C)
@@ -449,6 +456,10 @@ class CWFormer(nn.Module):
                 v_cache = v_cache[:, :, -max_cache:, :]
             trimmed_kv_caches.append((k_cache, v_cache))
 
+        pending = None
+        if self.future_context is not None:
+            x, pending = self.future_context.stream(x, state.get("pending_encoder"))
+
         # CTC head
         logits = self.ctc_head(x)                        # (B, T_out, C)
         log_probs = F.log_softmax(logits, dim=-1)
@@ -464,8 +475,17 @@ class CWFormer(nn.Module):
             'carrier_state': carrier_state,
             'band_state': band_state,
         }
+        if self.future_context is not None:
+            new_state["pending_encoder"] = pending
 
         return log_probs, new_state
+
+    def finish_future_context(self, state):
+        pending = state.pop("pending_encoder", None)
+        if pending is None:
+            return None
+        last = self.future_context(pending)
+        return self.ctc_head(last).log_softmax(-1, dtype=torch.float32).transpose(0, 1)
 
     @property
     def num_params(self) -> int:

@@ -12,6 +12,14 @@ Demodulate each fixed setting to mono 48 kHz receiver audio with the same 450 Hz
 
 These are RF-only captures made by observing receivers. Measure audio-to-text deployment starting at the 48 kHz demodulated stream. Any separately timed I/Q tuning work must identify its own input, compute and rate.
 
+The three blind wave reads are bundled with the independent reception-condition measurements. Use the two literal readers' mark and spelling agreement. Use the third reader's carrier-resolved activity and the first reader's outer-mark evidence to bound uncertain margins. Mark weak reception at a measured SNR of 5 dB or less in 350 Hz. Mark moderate QRM only during a witnessed simultaneous plateau with the interfering station 4–14 dB below the intended sender. Match the annotation within 25 Hz of the accepted mark and require at least 12 ms of overlap. The irregular-keying annotations compare measured within-class mark durations over the local passage. These conditions can overlap. Report the actual number of accepted characters in each condition.
+
+The first reconciliation split 1,122 of 1,187 passages down to single characters. Inspection of the independent transcripts showed that the general archive procedure treated uncertain gaps on neighboring carriers as boundaries for the intended station. For this RF survey, join adjacent groups when both primary readers identify them as consecutive within a sender's span and agree on the intervening space. Require compatible carrier measurements and a gap clear of additional same-carrier activity. Preserve both outer edges, all accepted characters and the list of restored gaps. No candidate predictions were made on these three stations during reference development.
+
+For additional whole-window handoffs, require the second reader and the independent third reader to agree on both carrier changes, the outgoing mark end, the incoming onset, all three incoming symbols and their constituent marks. Also require the outgoing mark and the three incoming symbols to be in the principal verified foreground transcript. Retain every original window and publish the count that meets these criteria, including zero.
+
 ```powershell
 python benchmarks/local-carriers/rf_holdout.py
+python benchmarks/local-carriers/rf_reference.py
+python benchmarks/local-carriers/rf_lock.py
 ```

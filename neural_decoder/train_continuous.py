@@ -47,7 +47,9 @@ def train(args):
     torch.manual_seed(args.seed)
     torch.backends.cudnn.benchmark = False
     prior = load_checkpoint(args.resume or args.init)
-    if prior["profile"] != args.profile:
+    local_study = args.arm in ("expanded", "spliced", "future")
+    expected_source = "receiver" if local_study and not args.resume else args.profile
+    if prior["profile"] != expected_source:
         raise ValueError(
             "Continuous training requires the registered wide acoustic receiver"
         )
@@ -56,8 +58,20 @@ def train(args):
         model.to(memory_format=torch.channels_last)
         for layer in model.encoder.layers:
             layer.conv.depthwise_nhwc = True
+    parameters = model.parameters()
+    if args.arm == "future":
+        parameters = [
+            {
+                "params": [
+                    p
+                    for k, p in model.named_parameters()
+                    if not k.startswith("future_context.")
+                ]
+            },
+            {"params": model.future_context.parameters(), "lr_scale": 5},
+        ]
     opt = torch.optim.AdamW(
-        model.parameters(), lr=args.lr, weight_decay=0.01, foreach=device.type == "cuda"
+        parameters, lr=args.lr, weight_decay=0.01, foreach=device.type == "cuda"
     )
     average = MovingAverage(model, 0.991, prior["ema"] if args.resume else None)
     start, usage = 0, Counter()
@@ -101,6 +115,17 @@ def train(args):
                 )
             uncertain = {tuple(g) for g in gaps["uncertain"]}
             refs.append(gap_file)
+    if local_study:
+        experiment = Path("benchmarks/local-carriers")
+        refs.extend(
+            experiment / p
+            for p in (
+                "acoustic-study.md",
+                "new-20m-train.json",
+                "new-40m-train.json",
+                "splice-audit.json",
+            )
+        )
     args.reference_sha256 = {p.as_posix(): sha256(p) for p in refs}
     if args.resume:
         old = prior["args"]
@@ -114,7 +139,7 @@ def train(args):
         start = prior["step"]
         usage.update(prior["validation"]["training_usage"])
     del prior
-    reviewed = ReviewedIntervals()
+    reviewed = ReviewedIntervals(additional=local_study)
     field = Field(args.catalog, args.profile, args.cache, 3, capture_balance=0.48)
     args.catalog_sha256 = field.meta["sha256"]
     front = Features(model.config.mel)
@@ -125,11 +150,18 @@ def train(args):
         field.clips,
         Path("recordings"),
         extended=True,
-        preserve_keying=risk_study,
+        preserve_keying=risk_study or local_study,
     )
     marks = MarkTargets(args.marks, field)
     hybrid.marks = marks.rows
     timing = SenderTimings(field.clips, marks.rows)
+    splices = None
+    if args.arm in ("spliced", "future"):
+        from neural_decoder.keyed_splices import KeyedSplices
+
+        splices = KeyedSplices(
+            args.catalog.parent, field.clips, marks.rows, hybrid.noise
+        )
     print(
         json.dumps(
             dict(
@@ -157,7 +189,9 @@ def train(args):
                 part = reviewed.draw(rng)
                 history = round(rng.uniform(2, 8) * 8000)
                 variant_rng = np.random.default_rng([args.seed, step, i, 1])
-                if risk_study and variant_rng.random() < 0.5:
+                if (risk_study or local_study) and variant_rng.random() < (
+                    0.25 if local_study else 0.5
+                ):
                     sample = cold_example(part, front)
                     usage["reviewed_cold_start"] += 1
                 else:
@@ -170,6 +204,10 @@ def train(args):
                     usage["marginalized_internal_joins"] += len(optional)
                 samples.append(sample)
                 usage["reviewed:" + part.source] += 1
+                if local_study and part.path.is_relative_to(
+                    Path("runs/local-carriers")
+                ):
+                    usage["additional_receiver:" + part.source] += 1
                 usage["verified_keyed"] += len(part.ends)
                 usage["real_history_frames"] += max(0, sample[2][0] - 10)
             rows = [(r[0], [], "") for r in samples]
@@ -180,8 +218,28 @@ def train(args):
             else:
                 rows = []
                 shape = 672
+                splice_batch = (
+                    kind == "hybrid"
+                    and splices is not None
+                    and np.random.default_rng([args.seed, step, 936]).random() < 0.5
+                )
                 for seed in rng.integers(0, 2**62, 3):
-                    if kind == "hybrid":
+                    if splice_batch:
+                        wave, label, info = splices.waveform(int(seed))
+                        rows.append(
+                            (
+                                front(wave, 8000, field=False),
+                                encode_reference(label, extended=True),
+                                label,
+                            )
+                        )
+                        usage["spliced_waves"] += 1
+                        usage["spliced_keyed"] += len(info["keys"])
+                        usage["spliced_two_senders"] += (
+                            len({k["source"] for k in info["keys"]}) > 1
+                        )
+                        usage["spliced_qrm"] += info["qrm"] is not None
+                    elif kind == "hybrid":
                         rows.append(
                             hybrid.example(
                                 int(seed), front, 6.69, stress=True, balance_tempo=True
@@ -207,13 +265,18 @@ def train(args):
             * (0.15 + 0.85 * (1 + math.cos(math.pi * progress)) / 2)
         )
         for g in opt.param_groups:
-            g["lr"] = lr
+            g["lr"] = lr * g.get("lr_scale", 1)
         opt.zero_grad(set_to_none=True)
         model.train()
         with torch.autocast(
             device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"
         ):
-            scores = model.forward_features(x.to(device))[0]
+            feature_lengths = (
+                torch.tensor([len(r[0]) for r in rows], device=device)
+                if local_study
+                else None
+            )
+            scores = model.forward_features(x.to(device), feature_lengths)[0]
         if samples:
             loss = partial_ctc(scores, samples, alternatives or None)
             if args.arm == "context-marks":
@@ -288,7 +351,17 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--arm",
-        choices=("crop", "context", "context-marks", "mixed", "spacing", "risk"),
+        choices=(
+            "crop",
+            "context",
+            "context-marks",
+            "mixed",
+            "spacing",
+            "risk",
+            "expanded",
+            "spliced",
+            "future",
+        ),
         required=True,
     )
     p.add_argument("--out", type=Path, required=True)
@@ -308,7 +381,7 @@ def main():
     p.add_argument("--seed", type=int, default=921703)
     p.add_argument("--lr", type=float, default=0.000018)
     args = p.parse_args()
-    args.profile = "receiver"
+    args.profile = "receiver-future" if args.arm == "future" else "receiver"
     args.out.mkdir(parents=True, exist_ok=True)
     with FileLock(str(args.out / "training.lock"), timeout=0):
         train(args)

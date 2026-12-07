@@ -27,7 +27,9 @@ def download(root, entry):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not dest.is_file():
         tmp = dest.with_suffix(".partial")
-        request = Request(entry["url"], headers={"User-Agent": "CWformer radio research"})
+        request = Request(
+            entry["url"], headers={"User-Agent": "CWformer radio research"}
+        )
         with urlopen(request, timeout=60) as src, tmp.open("wb") as out:
             shutil.copyfileobj(src, out, length=1024 * 1024)
         if tmp.stat().st_size != entry["bytes"]:
@@ -54,8 +56,10 @@ def observe(root, row, src):
         if frames <= rate * 180:
             spans = [(0, frames)]
         else:
-            spans = [(round(frames * f) - rate * 45, round(frames * f) + rate * 45)
-                     for f in (0.25, 0.75)]
+            spans = [
+                (round(frames * f) - rate * 45, round(frames * f) + rate * 45)
+                for f in (0.25, 0.75)
+            ]
         for i, j in spans:
             lead = min(i, rate)
             source.seek(i - lead)
@@ -67,7 +71,7 @@ def observe(root, row, src):
             if rate != RATE:
                 z = signal.resample_poly(z, 1, rate // RATE)
             guard = round(lead * RATE / rate)
-            ranked = candidates(z[guard:guard + 45 * RATE].astype(np.complex64))
+            ranked = candidates(z[guard : guard + 45 * RATE].astype(np.complex64))
             selected = choose(ranked)
             surveys.append(dict(first=i, stop=j, ranked=ranked, selected=selected))
             for r in selected:
@@ -79,15 +83,32 @@ def observe(root, row, src):
                 sf.write(native, segment, RATE, subtype="PCM_16")
                 pcm, _ = sf.read(native, dtype="float32")
                 sf.write(blind, signal.resample_poly(pcm, 1, 6), 8000, subtype="PCM_16")
-                windows[name] = dict(source=row["id"], original_sha256=original,
-                                     original_start_frame=i, original_end_frame=j,
-                                     original_offset_hz=r["hz"] + shift,
-                                     source_rate=rate, path=native.name, channel=0,
-                                     start=0, end=len(pcm) / RATE,
-                                     sha256=sha(blind), native_sha256=sha(native),
-                                     clipped_frames=clipped, selection=r["selection"])
-    return dict(id=row["id"], original_sha256=original, frames=frames, rate=rate,
-                surveys=surveys), windows
+                windows[name] = dict(
+                    source=row["id"],
+                    original_sha256=original,
+                    original_start_frame=i,
+                    original_end_frame=j,
+                    original_offset_hz=r["hz"] + shift,
+                    source_rate=rate,
+                    path=native.name,
+                    channel=0,
+                    start=0,
+                    end=len(pcm) / RATE,
+                    sha256=sha(blind),
+                    native_sha256=sha(native),
+                    clipped_frames=clipped,
+                    selection=r["selection"],
+                )
+    return (
+        dict(
+            id=row["id"],
+            original_sha256=original,
+            frames=frames,
+            rate=rate,
+            surveys=surveys,
+        ),
+        windows,
+    )
 
 
 def main():
@@ -110,6 +131,11 @@ def main():
         raise ValueError("Repeated RF original")
     for name, data in (("survey.json", surveys), ("map.json", windows)):
         dest = root / name
+        registered = HERE / ("rf-" + name)
+        if registered.exists() and json.loads(registered.read_bytes()) != data:
+            raise ValueError(
+                "Native RF or demodulated audio differs from the registered inputs"
+            )
         if dest.exists() and json.loads(dest.read_bytes()) != data:
             raise ValueError("Previously measured radio evidence changed")
         write(dest, data)

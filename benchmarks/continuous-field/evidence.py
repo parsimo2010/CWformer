@@ -28,10 +28,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("runs/continuous-field"))
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument(
         "--risk-study",
         action="store_true",
         help="Verify the final character-risk study",
+    )
+    mode.add_argument(
+        "--local-study",
+        action="store_true",
+        help="Verify the expanded real-carrier, splicing and bounded-attention comparison",
     )
     args = p.parse_args()
     root = args.root
@@ -41,7 +47,8 @@ def main():
     result = read(final / "results.json")
     if (
         selected["partial"]
-        or len(selected["candidates"]) != (7 if args.risk_study else 12)
+        or len(selected["candidates"])
+        != (7 if args.risk_study or args.local_study else 12)
         or set(result) != {"confirmation", "replication", "20m"}
     ):
         raise ValueError("Incomplete continuous study")
@@ -54,7 +61,7 @@ def main():
         HERE / "reference-lock.json",
     ]
     files.extend(sorted((final / "frozen").glob("*-lock.json")))
-    if args.risk_study:
+    if args.risk_study or args.local_study:
         sys.path.insert(0, str(HERE.parent / "greedy-risk"))
         from received_pool import measure, reference
 
@@ -101,6 +108,49 @@ def main():
         else ("crop", "context", "context-marks")
     )
     steps = (1500, 4500) if args.risk_study else (1500, 3000, 4500)
+    if args.local_study:
+        arms, steps = ("expanded", "spliced", "future"), (3000, 6000)
+        local = HERE.parent / "local-carriers"
+        rf_lock = read(final / "frozen/rf-lock.json")
+        if (
+            rf_lock["checkpoint"] != sha256(model)
+            or rf_lock["reference_lock"] != sha256(local / "rf-reference-lock.json")
+            or rf_lock["manifest"] != sha256(local / "rf-reference.json")
+            or read(final / "rf-paced.json")["lock"]
+            != sha256(final / "frozen/rf-lock.json")
+        ):
+            raise ValueError("RF receiver, references or paced replay changed")
+        files.extend(
+            local / name
+            for name in (
+                "acoustic-study.md",
+                "rf-protocol.md",
+                "rf-reference-lock.json",
+                "rf-reference.json",
+                "rf-reads.json.gz",
+                "new-20m-train.json",
+                "new-40m-train.json",
+                "splice-audit.json",
+            )
+        )
+        files.extend(
+            final / name
+            for name in (
+                "rf-results.json",
+                "rf-unpaced.json",
+                "rf-unpaced.jsonl",
+                "rf-unpaced.txt",
+                "rf-paced.json",
+                "rf-paced.jsonl",
+                "rf-paced.txt",
+                "rf-eof-only.csv",
+                "rf-misses.csv",
+                "rf-continuous-turns.json",
+                "rf-continuous-unpaced.txt",
+                "rf-continuous-paced.txt",
+                "rf-uninterrupted-coverage.json",
+            )
+        )
     for arm in arms:
         folder = root / "trials" / arm
         files.append(folder / "log.txt")
@@ -127,6 +177,13 @@ def main():
             )
         training[arm] = curve
     details = {}
+    if args.local_study:
+        rf = HERE.parent / "local-carriers/rf-reference.json"
+        details["rf"] = dict(
+            keyed=receiver.audit_stations(rf, final / "rf-paced.jsonl"),
+            passages=receiver.complete_turns(rf, final, "rf"),
+            per_session=read(final / "rf-paced.json")["slices"],
+        )
     for stem in ("confirmation", "replication"):
         ref = (
             HERE / "confirmation.json"
