@@ -36,10 +36,17 @@ def confirmed_turns(a, b):
             continue
         for y in b.get("observed_carrier_changes", []):
             last = y["outgoing_final_mark"]
+            prefix = y["first_reviewed_characters"]
+            if isinstance(prefix, list):
+                if not y.get("confirmed") or not y.get("incoming_prefix_confirmed") or len(prefix) < 3:
+                    continue
+                prefix = "".join(k["text"] for k in prefix[:3])
+            if "previous_final_mark_end_s" in x and abs(x["previous_final_mark_end_s"] - last) > 0.035:
+                continue
             if (
                 abs(x["first_mark_start_s"] - y["incoming_first_reviewed_mark"])
                 <= 0.035
-                and x["first_three"] == y["first_reviewed_characters"]
+                and x["first_three"] == prefix
                 and any(
                     abs(k["end"] - last) <= 0.035
                     for s in a["spans"]
@@ -192,7 +199,10 @@ def reconcile(name, a, b, audio, rate):
                 ),
                 {},
             )
-            key["station_mode"] = other.get("mode", "unclassified")
+            key["station_mode"] = other.get("mode") or {
+                "local_sidetone": "sidetone identified by reader A",
+                "received_or_unassigned": "received or unassigned by reader A",
+            }.get(evidence.get("role"), "unclassified")
         row["tags"] = sorted(
             set(
                 row["tags"]
