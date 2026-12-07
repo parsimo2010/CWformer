@@ -1,0 +1,823 @@
+{
+  "2017": [
+    {
+      "folder": "20170304 Shared folder",
+      "folder_id": "1BpaMXXjyfuNrWUlr1aFaIbezX4x6Q7xS",
+      "eligible": [
+        [
+          "II0IDR_2017-03-04 7025.0kHz.mp3 Audio",
+          "1dWFYdIJQP1RXitPrV3xpAs06-zX5lw68"
+        ],
+        [
+          "II0IDR_2017-03-04_7025.0kHz.mp3 Audio",
+          "1Q1W-XlELL7kixxk4Ix8RFAeqQ5A9ezPF"
+        ]
+      ]
+    },
+    {
+      "folder": "20170707 Shared folder",
+      "folder_id": "1Xua1gxy3GwEnM701qb2wmhLreDBKJe_L",
+      "eligible": []
+    },
+    {
+      "folder": "20170708 Shared folder",
+      "folder_id": "1AhaBIN5b7cfXZNslwYmuXrbAF74Jv6sR",
+      "eligible": []
+    },
+    {
+      "folder": "20170720 Shared folder",
+      "folder_id": "1Qgdu5q5NDgBv5RJ_tuXBU0AZOIw3zgFO",
+      "eligible": []
+    },
+    {
+      "folder": "20170825 Shared folder",
+      "folder_id": "1diEGkwd9hXXIsLxUrgJI98Jw04E_gg9e",
+      "eligible": []
+    },
+    {
+      "folder": "20170903 Shared folder",
+      "folder_id": "192kV4Uo7kY-kWIrLExBrzizIKpPMBDB1",
+      "eligible": []
+    },
+    {
+      "folder": "20170909 Shared folder",
+      "folder_id": "1VvXoFnuZDAS75_JKEp6NO-59mHdkmJRI",
+      "eligible": []
+    },
+    {
+      "folder": "20170928 Shared folder",
+      "folder_id": "1q_2cg2pSE6R3yJ4Jf3L8MvuAVMNzdPWu",
+      "eligible": []
+    },
+    {
+      "folder": "20171001 Shared folder",
+      "folder_id": "1yF4NiDLOfov05D-Rv4rx5-Sm4296vzy4",
+      "eligible": []
+    },
+    {
+      "folder": "20171003 Shared folder",
+      "folder_id": "13KM0XM6y7akrzziWrMs5Bbn4opF8v2Y8",
+      "eligible": []
+    },
+    {
+      "folder": "20171006 Shared folder",
+      "folder_id": "1gQasC6Ulgn7mxsQzzh3_pQj2P8nccpmk",
+      "eligible": []
+    },
+    {
+      "folder": "20171008 Shared folder",
+      "folder_id": "1sBzGpNLMGL71U0m6EH8n7sW7Kp2oLMv7",
+      "eligible": []
+    },
+    {
+      "folder": "20171009 Shared folder",
+      "folder_id": "1g5IB320qY82pUbErXevoZkns_rb2BbRe",
+      "eligible": []
+    },
+    {
+      "folder": "20171010 Shared folder",
+      "folder_id": "1cCTSGHJiR8RjMBu7iYLusjFaCToUzzT8",
+      "eligible": []
+    },
+    {
+      "folder": "20171017 Shared folder",
+      "folder_id": "1ydPpBvzme3zLNTocU4DxLIeoVDFshmtt",
+      "eligible": []
+    },
+    {
+      "folder": "20171018 Shared folder",
+      "folder_id": "1llCsK_YOPRKCRaIaCgI-86sajFIDN9bq",
+      "eligible": []
+    },
+    {
+      "folder": "20171022 Shared folder",
+      "folder_id": "1ntMf_svKqVhtraojsu52F8nVzeqyV7Ua",
+      "eligible": []
+    },
+    {
+      "folder": "20171024 Shared folder",
+      "folder_id": "1wO-LApHpVzbNBR_iAdVnzIqQds5MaqXx",
+      "eligible": []
+    },
+    {
+      "folder": "20171026 Shared folder",
+      "folder_id": "1TpBc0ErzsEInbOEu5lOLWtx2UDUhUuJX",
+      "eligible": []
+    },
+    {
+      "folder": "20171029 Shared folder",
+      "folder_id": "1MBb5g0YwJ4bBKz0XXRg2KjlJv3D0nypO",
+      "eligible": []
+    },
+    {
+      "folder": "20171030 Shared folder",
+      "folder_id": "1wtKxMnWy7CL2dMsg05POc5awkqfzt3k1",
+      "eligible": []
+    },
+    {
+      "folder": "20171101 Shared folder",
+      "folder_id": "1v0ucDwomy_DJvL_iteJ7LcQpcNqLZfW5",
+      "eligible": []
+    },
+    {
+      "folder": "20171113 Shared folder",
+      "folder_id": "1Z2FYfd9uoTwza0jds_XtiBC7U0UaBqa9",
+      "eligible": []
+    },
+    {
+      "folder": "20171115 Shared folder",
+      "folder_id": "1xFcpunMFcLXIB79aNmfpuZqcFlM7WJdI",
+      "eligible": []
+    },
+    {
+      "folder": "20171119 Shared folder",
+      "folder_id": "1wEfPNvmLd0WPZvCOXStyR_HCAfcwKS5O",
+      "eligible": []
+    },
+    {
+      "folder": "20171122 Shared folder",
+      "folder_id": "1Ny2xmMJzmk1wK9ZAlNKgiQwcUazWXv1q",
+      "eligible": []
+    },
+    {
+      "folder": "20171124 Shared folder",
+      "folder_id": "1cvBbqpxs2mqvEW4AKp95q4B_ndwGpoeH",
+      "eligible": []
+    },
+    {
+      "folder": "20171208 Shared folder",
+      "folder_id": "1sjJQnyqVXyQombtSrY4n0uFAtBNQXSJB",
+      "eligible": []
+    },
+    {
+      "folder": "20171223 Shared folder",
+      "folder_id": "1nbLhmUZ3PanGTdkIA9Zh6ReU2PttnvYU",
+      "eligible": []
+    },
+    {
+      "folder": "20171224 Shared folder",
+      "folder_id": "14qblxh_5_nVHb1Ci5DMCsAUmggsGtv0b",
+      "eligible": [
+        [
+          "DL9OZ IZ0KBW 2017-12-24 7026.0kHz.mp3 Audio",
+          "1J4-iANQFrqGPn7Xc35yvRp0vfFwQN5Fe"
+        ]
+      ]
+    }
+  ],
+  "2018": [
+    {
+      "folder": "20180101 Shared folder",
+      "folder_id": "1wFa421yIXHlYh30hzH91jvIS2P66scNt",
+      "eligible": []
+    },
+    {
+      "folder": "20180117 Shared folder",
+      "folder_id": "16N8s1_MQviQU8QY0NYkNuhap3arJmWwH",
+      "eligible": []
+    },
+    {
+      "folder": "20180130 Shared folder",
+      "folder_id": "1VKYG93t3qT3JPlJZjtvgCqJpy_Xpm6Lf",
+      "eligible": []
+    },
+    {
+      "folder": "20180202 Shared folder",
+      "folder_id": "1vtzqQ94nWQjBAQxBYIzpE16R45EkjLgX",
+      "eligible": []
+    },
+    {
+      "folder": "20180210 Shared folder",
+      "folder_id": "1_jyNGUVBMRwsqfmupXSbk4yMZwih-zXh",
+      "eligible": []
+    },
+    {
+      "folder": "20180211 Shared folder",
+      "folder_id": "1eIhLAvcxswJtNaygFVqjHQhuIqxOmkck",
+      "eligible": []
+    },
+    {
+      "folder": "20180217 Shared folder",
+      "folder_id": "1HS0rbEVxU0cItvOHC98TC7a-60HYrj-b",
+      "eligible": []
+    },
+    {
+      "folder": "20180221 Shared folder",
+      "folder_id": "1HMVL1tfANkVfOysji06XKtpw2Di2AJjF",
+      "eligible": []
+    },
+    {
+      "folder": "20180223 Shared folder",
+      "folder_id": "1rPQtvsqH33hXquoViDSbmPB6BsQiCPDn",
+      "eligible": []
+    },
+    {
+      "folder": "20180224 Shared folder",
+      "folder_id": "17kbuvwN9mHpmz8U5mj_snd-f8N8yHrDt",
+      "eligible": []
+    },
+    {
+      "folder": "20180225 Shared folder",
+      "folder_id": "1C7JdS3tx4v8qhuU6J0VTe8FPb69H0EQL",
+      "eligible": []
+    },
+    {
+      "folder": "20180226 Shared folder",
+      "folder_id": "15lIah_JuUDe-MjwlIgdEzLViXmSL1gtW",
+      "eligible": [
+        [
+          "it9rta iz8vkw_2018 02 26_7024 kHz.mp3 Audio",
+          "10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7"
+        ],
+        [
+          "iu1fov iz8vkw_2018 02 26_7026 kHz_part1.mp3 Audio",
+          "1RJG6eaYGEBdHU4bHBClmAZSHy9rcoT3t"
+        ],
+        [
+          "iu1fov iz8vkw_2018 02 26_7026 kHz_part2.mp3 Audio",
+          "1Y0-FG7Gg3XLkmhAhOGofLlgwRwEPXS8X"
+        ],
+        [
+          "iz2fme-qrp iz8vkw_2018 02 26_7026 kHz.mp3 Audio",
+          "1-vTT5zy0k3mgpoYKwiLhT9NGhSCi64Fx"
+        ],
+        [
+          "lz1hda iz8vkw_2018 02 26_7026 kHz.mp3 Audio",
+          "1eoGKE94zjD_lGr1l1I8-lh5Pmv8Z5O5k"
+        ]
+      ]
+    },
+    {
+      "folder": "20180227 Shared folder",
+      "folder_id": "1MlRx4Oi7f1js1ognkGeFBYI3wWsLT4cS",
+      "eligible": [
+        [
+          "yo9doh iz8vkw_2018 02 27_7026 kHz.mp3 Audio",
+          "1WsgxqDUsamKBtMPx6hi_go0saf44cdwl"
+        ]
+      ]
+    }
+  ],
+  "2019": [
+    {
+      "folder": "20190101 Shared folder",
+      "folder_id": "1eogCBt7QNI4fT8PwFwubiJZumv2GM3kD",
+      "eligible": []
+    },
+    {
+      "folder": "20190104 Shared folder",
+      "folder_id": "1-GGE2R_eixv6ritshy8N6dLzzy1F_H-c",
+      "eligible": []
+    },
+    {
+      "folder": "20190105 Shared folder",
+      "folder_id": "1-M8LzpDJTYAPMV7dn4UFIsWtC4yIHcEi",
+      "eligible": []
+    },
+    {
+      "folder": "20190107 Shared folder",
+      "folder_id": "1zL14WQEHcXGu4qpdeqcFP4ppPW7o1UqC",
+      "eligible": []
+    },
+    {
+      "folder": "20190113 Shared folder",
+      "folder_id": "1v4Uf6rJpoL35NXjwiGDCr0--9918sLId",
+      "eligible": []
+    },
+    {
+      "folder": "20190115 Shared folder",
+      "folder_id": "1JDgcQSpngG5nJvddM4sw613XDIJhJZdU",
+      "eligible": []
+    },
+    {
+      "folder": "20190125 Shared folder",
+      "folder_id": "1mkS-2m54X06uTgYEWoLb9ZwNTbP-Tzpn",
+      "eligible": []
+    },
+    {
+      "folder": "20190127 Shared folder",
+      "folder_id": "1bNXvcsraUAhcuRKZN-ogJkiNEpjPYzCY",
+      "eligible": []
+    },
+    {
+      "folder": "20190129 Shared folder",
+      "folder_id": "1INM9G8iTo-GHRaFIB90pRu1DepHRZQ8O",
+      "eligible": []
+    },
+    {
+      "folder": "20190130 Shared folder",
+      "folder_id": "1KreNTBK0j8piidecIDzb_YZZirBMrWRO",
+      "eligible": []
+    },
+    {
+      "folder": "20190131 Shared folder",
+      "folder_id": "1iizW8diZvpPTFXEd3J_1-XfAW1LtjbZQ",
+      "eligible": []
+    },
+    {
+      "folder": "20190202 Shared folder",
+      "folder_id": "149qhK2Khis6rRKBQJ82BaGdDYwn8Du_B",
+      "eligible": []
+    },
+    {
+      "folder": "20190203 Shared folder",
+      "folder_id": "1PujqiLTH-ffuBNk9UCaWMHjhSAJkAiQW",
+      "eligible": [
+        [
+          "iz4phg iz8vkw_paddle-bug_20190203_7023 khz.mp3 Audio",
+          "1PBBDgIiUIfa_dPMX1qvNtIMsVGHSRbLl"
+        ]
+      ]
+    },
+    {
+      "folder": "20190204 Shared folder",
+      "folder_id": "1fpXvI32HbUF33pw88I4xmq-Dd-ERt3UM",
+      "eligible": []
+    },
+    {
+      "folder": "20190205 Shared folder",
+      "folder_id": "138O-W4ClcsFepFmM92iSFxpp14PyfRDQ",
+      "eligible": []
+    },
+    {
+      "folder": "20190206 Shared folder",
+      "folder_id": "16_mfS-aT2TaHUwYUhXgraEHjLO_GSCoL",
+      "eligible": []
+    },
+    {
+      "folder": "20190207 Shared folder",
+      "folder_id": "1bl3kfMH13MDFSxoRbeyoDDSQRviyRxe1",
+      "eligible": []
+    },
+    {
+      "folder": "20190208 Shared folder",
+      "folder_id": "1-faEcnMqS2rmiZteigrmXgH9EJpN0koB",
+      "eligible": []
+    },
+    {
+      "folder": "20190209 Shared folder",
+      "folder_id": "16FIOP7ZhwHZYAygvxJoGTCwDAR3xjabe",
+      "eligible": []
+    },
+    {
+      "folder": "20190210 Shared folder",
+      "folder_id": "1L3QBNDkmDNtB-yKLkhP7MczGysdP6LhE",
+      "eligible": []
+    },
+    {
+      "folder": "20190211 Shared folder",
+      "folder_id": "1kE5WXof9lm6gpeNX9n9ngGxvOrnrHf7C",
+      "eligible": []
+    },
+    {
+      "folder": "20190212 Shared folder",
+      "folder_id": "1-gEpQkFaJuSE87t89G-3XBiXt_fm68Qb",
+      "eligible": []
+    },
+    {
+      "folder": "20190213 Shared folder",
+      "folder_id": "1hyyELPmSTh21n4KSDtR9SCVmbpdXK-vY",
+      "eligible": []
+    },
+    {
+      "folder": "20190214 Shared folder",
+      "folder_id": "1-iVyh-sWYjhrlLDuXIGm3wE0a-4AiBHr",
+      "eligible": []
+    },
+    {
+      "folder": "20190215 Shared folder",
+      "folder_id": "1jPbHOZSecr3yx2MV1KThmSUuLUuZw5lb",
+      "eligible": []
+    },
+    {
+      "folder": "20190217 Shared folder",
+      "folder_id": "1B-p5-O2TWJjWg2HibJ6myDCYt7ghB5qp",
+      "eligible": []
+    },
+    {
+      "folder": "20190218 Shared folder",
+      "folder_id": "12KbheFJScsF-Akjs_epdefv-LiU9jPhB",
+      "eligible": []
+    },
+    {
+      "folder": "20190219 Shared folder",
+      "folder_id": "1-kYOUfyZul4veMaRPj94NdJB7UFW41Kt",
+      "eligible": []
+    },
+    {
+      "folder": "20190220 Shared folder",
+      "folder_id": "1-mX1TPFyTjsEoYqU2XY571gj-_bFd4Et",
+      "eligible": []
+    },
+    {
+      "folder": "20190221 Shared folder",
+      "folder_id": "1wohOaDCpQKzDJBJQp7bUf8MrsED7y325",
+      "eligible": []
+    },
+    {
+      "folder": "20190222 Shared folder",
+      "folder_id": "1-ugLItek1CAp9Kf_-xqJ9ZYs3jjBovo7",
+      "eligible": []
+    },
+    {
+      "folder": "20190224 Shared folder",
+      "folder_id": "1-xPx71a4u-YGqqYmI3_oq4mLFGObV2Z1",
+      "eligible": []
+    },
+    {
+      "folder": "20190225 Shared folder",
+      "folder_id": "1osEvw3kysvMeZDU3ylAqNHEd5mstOyS3",
+      "eligible": [
+        [
+          "20190225_i1oxo iz8vkw_paddle - original std_7026 khz.mp3 Audio",
+          "1CnCoqxX8UJZCBFJ9LjKZL6a2CgqRratc"
+        ],
+        [
+          "20190225_sv3rih iz8vkw_qrs presentation_7026 khz.mp3 Audio",
+          "1YKLVLe85u5Aoa855z2fvbeaJT10efHmw"
+        ]
+      ]
+    }
+  ],
+  "2020": [
+    {
+      "folder": "20200101 Shared folder",
+      "folder_id": "12hEr7_c-Ty2ErUnuSraNNHyyBjXtXti6",
+      "eligible": []
+    },
+    {
+      "folder": "20200102 Shared folder",
+      "folder_id": "18Q3uQN8WgSc_oj2gFjnkDsjbLFRRy3_m",
+      "eligible": []
+    },
+    {
+      "folder": "20200103 Shared folder",
+      "folder_id": "18VbgREaESJoFe9SLthsvvWLEXz3rHi2e",
+      "eligible": []
+    },
+    {
+      "folder": "20200104 Shared folder",
+      "folder_id": "18VvghHNkC0CKULa2UpmWFlJFpfUl1m1o",
+      "eligible": []
+    },
+    {
+      "folder": "20200105 Shared folder",
+      "folder_id": "14UzrN7kPmNZHR_5foPLVb26nqvgkWP_W",
+      "eligible": [
+        [
+          "20200105_ik1ezc iz8vkw_paddle - paddle_7028 khz.mp3 Audio",
+          "1CJKewOnjIO9wNauAePYuGIgJeWNB-cYZ"
+        ],
+        [
+          "20200105_iz4jmm iz8vkw_7028 khz.mp3 Audio",
+          "1-WdiFrDyPPTyDOPiLHSMmM8taf8ztUgg"
+        ]
+      ]
+    },
+    {
+      "folder": "20200106 Shared folder",
+      "folder_id": "1yAu_5BZBGyV8REliB_hDWORxT2kV6Oba",
+      "eligible": []
+    },
+    {
+      "folder": "20200107 Shared folder",
+      "folder_id": "1HmBgf3FXQ71uIfeOk-Q7MSkeVE4M5d3O",
+      "eligible": []
+    },
+    {
+      "folder": "20200109 Shared folder",
+      "folder_id": "1JAmHqCOugG32vyCCb9wyZUpkBk1sLJSf",
+      "eligible": []
+    },
+    {
+      "folder": "20200111 Shared folder",
+      "folder_id": "1wdbLEYwDG6mah1DCGALeT9buPnEKZuku",
+      "eligible": []
+    },
+    {
+      "folder": "20200114 Shared folder",
+      "folder_id": "1yKe-4xPJgGL-W1QGFo42prDS6dQlAmYU",
+      "eligible": []
+    },
+    {
+      "folder": "20200115 Shared folder",
+      "folder_id": "1eLQuw9H0yvQFCIMbZkDROjN06kFVykiQ",
+      "eligible": []
+    },
+    {
+      "folder": "20200116 Shared folder",
+      "folder_id": "1IWr6inb2D3KeWY1sxY_HZXCctId0x6CW",
+      "eligible": []
+    },
+    {
+      "folder": "20200117 Shared folder",
+      "folder_id": "18ddSGBzbfw_yHgjEz8srZChCKCa_22Yz",
+      "eligible": []
+    },
+    {
+      "folder": "20200119 Shared folder",
+      "folder_id": "18_ZgLSAKTipvea9vCHRXyc2Ob9cZY2-C",
+      "eligible": []
+    },
+    {
+      "folder": "20200121 Shared folder",
+      "folder_id": "1rfVxlmjKtDFMHl-cPYRXuRNAmJH3ofeJ",
+      "eligible": []
+    },
+    {
+      "folder": "20200123 Shared folder",
+      "folder_id": "1zPeNUnaQp3_M7wrg_Kyf4rXosJVilsUl",
+      "eligible": [
+        [
+          "20200123_gm4psl iz8vkw_14024 khz.mp3 Audio",
+          "14UX3S9q5Hf6N4ItPIVyAUK3q2mA7iJx-"
+        ],
+        [
+          "20200123_n2gm_r7kz_iz8vkw_14000 khz.mp3 Audio",
+          "12mMyu5qfIHPE4-gZR7e_cOpubN6PKLsN"
+        ]
+      ]
+    },
+    {
+      "folder": "20200124 Shared folder",
+      "folder_id": "1_nnaR6xuKMqwjQsP9nxDX49cEVjYyHeD",
+      "eligible": [
+        [
+          "20200124_g4ila iz8vkw_14000 khz.mp3 Audio",
+          "1olU-Dp8oxob4S3L7nfUvg-07uzZI38FF"
+        ]
+      ]
+    },
+    {
+      "folder": "20200125 Shared folder",
+      "folder_id": "18kTIQinu5ioZR1SEGVYu95hmoMifUquG",
+      "eligible": [
+        [
+          "20200125_k3y-1 iz8vkw_14050 khz.mp3 Audio",
+          "1TgFL1SMi7AJEXfTD3fYLN-rj_rmfO_rZ"
+        ]
+      ]
+    }
+  ],
+  "2021": [
+    {
+      "folder": "20210102 Shared folder",
+      "folder_id": "1mGci8n8p7wwo2fFwuY3a1lqXjUu667q0",
+      "eligible": [
+        [
+          "20210102_i3juk iz8vkw_qrs_7032 khz.mp3 Audio",
+          "1T8B7SNZ6A2CXU35VCp_QyIQnGpjoTS4V"
+        ]
+      ]
+    },
+    {
+      "folder": "20210103 Shared folder",
+      "folder_id": "1H-hDjNS0_TEo5ubtGn40kCXS3M3-uoOS",
+      "eligible": [
+        [
+          "20210103_ik7ukf_iz4phg_7025MHz_VertKey.mp3 Audio",
+          "1hodCBUd3UCxIQEMGNvPeSQaopTabJQEa"
+        ]
+      ]
+    },
+    {
+      "folder": "20210105 Shared folder",
+      "folder_id": "1oBte4Vo96oFttwzVGKby1NiImntr1IoB",
+      "eligible": []
+    },
+    {
+      "folder": "20210106 Shared folder",
+      "folder_id": "1EDKFxKYp6C8nc2Ue1W0tQhoquhZ8Sauh",
+      "eligible": [
+        [
+          "20210106-IU0HMB-IZ4KBW-BLUERACER-7025.mp3 Audio",
+          "1HHEFJkdJfF41CVOuguzjhOOBHL-MUeq0"
+        ],
+        [
+          "20210106-IZ8VKW-IZ4KBW-PADDLE-BLUERACER-7025.mp3 Audio",
+          "1HJ2u2L3AQPxJ939j4hARVIPmuTdcMrrv"
+        ],
+        [
+          "20210106_iz4kbw iz8vkw_7025 khz.mp3 Audio",
+          "1MdCWWM5OFcO2f7t3b06IZljYZZsxt_f8"
+        ]
+      ]
+    },
+    {
+      "folder": "20210107 Shared folder",
+      "folder_id": "1HJhV-56EXO0Xhq_-5IzTLYq-s2HYgTk7",
+      "eligible": [
+        [
+          "20210107_ik7ukf_ik1rag_7034MHz_qrs.mp3 Audio",
+          "1tcPFutkOtdQdBwq8iaUyStqZ4HVNqJ87"
+        ]
+      ]
+    }
+  ],
+  "2022": [
+    {
+      "folder": "20220101 Shared folder",
+      "folder_id": "172tNxC6oxj-HTThv9R9qQfVjRir_KTfd",
+      "eligible": [
+        [
+          "20220101_i8qfk iz8vkw_qrq_7033 khz.mp3 Audio",
+          "188SuSeLoElXbZ8ighR6lLo-23Jg0y0Z4"
+        ]
+      ]
+    },
+    {
+      "folder": "20220102 Shared folder",
+      "folder_id": "1rrLrlrUP9SC_as8KucaUfAwFBcJU7hea",
+      "eligible": [
+        [
+          "20220102_i8qfk iz8vkw ik1qad_qrq_7031 khz.mp3 Audio",
+          "18Vt4PMK7yIpsU7x4fpkjuk-LKgWn7Plq"
+        ]
+      ]
+    },
+    {
+      "folder": "20220103 Shared folder",
+      "folder_id": "18WUjYeMrEWsEIQ7r2XjuyFUGiN5xszeK",
+      "eligible": [
+        [
+          "20220103_ik4vfd iz8vkw_qrq_7027 khz.mp3 Audio",
+          "18ZKBwgSKvz73n40czSc_Lo1hgHjIow0O"
+        ]
+      ]
+    },
+    {
+      "folder": "20220107 Shared folder",
+      "folder_id": "18erRtvyh9F_pn4aiL6ec0LhCu9t1Y1tl",
+      "eligible": [
+        [
+          "20220107_iu4mru iz8vkw_qrs_7026 khz.mp3 Audio",
+          "18qMvES5a4O48y1dy6mF37tCG7nHfxzom"
+        ]
+      ]
+    }
+  ],
+  "2023": [
+    {
+      "folder": "20230101 Shared folder",
+      "folder_id": "1QJJT-TZwjo2DWEIEiUiSJpBHUjmOvhjX",
+      "eligible": [
+        [
+          "20230101_ik0xcb iz8vkw_paddle_test keyer_7027 khz.mp3 Audio",
+          "1QNyIbXUJclcUpPNepmkhYVjYwZtwvX1O"
+        ],
+        [
+          "20230101_ik6ihm iz8vkw_paddle_test keyer_7027 khz.mp3 Audio",
+          "1QOfA5SsMkUgme1TRNCKJc4nk2Agzpu6U"
+        ]
+      ]
+    },
+    {
+      "folder": "20230104 Shared folder",
+      "folder_id": "1QSX7S8eARMItNN2ou-beYS3Pa9taf8mN",
+      "eligible": [
+        [
+          "20230104_iu0pjj iz8vkw_25-55 wpm_qrq_paddle_7029 khz.mp3 Audio",
+          "1QUwGpS1jkx-_N_7Gd_ETKRjg2Y-RuKPi"
+        ]
+      ]
+    },
+    {
+      "folder": "20230105 Shared folder",
+      "folder_id": "1QdoaFLmsaITsVHY1t3sSPd9kcfZesRr0",
+      "eligible": []
+    },
+    {
+      "folder": "20230106 Shared folder",
+      "folder_id": "1QkD3L3zHKAP4C3PlfUdKPqkZhYKgUPey",
+      "eligible": [
+        [
+          "20230106_i0yqx iz8vkw_7028 khz.mp3 Audio",
+          "1QrHeONCmGSGkV_tn5437uNAQLIkQGc4s"
+        ],
+        [
+          "20230106_it9uln ik8ahh iz8vkw_7034 khz.mp3 Audio",
+          "1QyOboLdMl0wiTFk0T1U9LHVhczCjetOd"
+        ]
+      ]
+    },
+    {
+      "folder": "20230107 Shared folder",
+      "folder_id": "1RLUaZf4LuGOwQnImGZvqQqu0fWt1jtZV",
+      "eligible": []
+    },
+    {
+      "folder": "20230110 Shared folder",
+      "folder_id": "1RU4fA5eRNOiVtgK064BpL8Wa3sGxISNR",
+      "eligible": []
+    },
+    {
+      "folder": "20230111 Shared folder",
+      "folder_id": "1RYqqzA-x9JqteRVco6A0u7vJPXdQG2m8",
+      "eligible": []
+    },
+    {
+      "folder": "20230112 Shared folder",
+      "folder_id": "10a8dQs5RRbR4UNzZvSYk2IKSc-nWNN6z",
+      "eligible": []
+    },
+    {
+      "folder": "20230115 Shared folder",
+      "folder_id": "1RjjTpLk39_PR3qUN4xmDkUfxaRDkFTKQ",
+      "eligible": []
+    },
+    {
+      "folder": "20230117 Shared folder",
+      "folder_id": "1Rtj8pKKCvRgxYzkcvvU7CPylkQudfArc",
+      "eligible": []
+    },
+    {
+      "folder": "20230118 Shared folder",
+      "folder_id": "1Rym3FgN0uTJSMmNkz2StNP1gIj7uIeWI",
+      "eligible": []
+    },
+    {
+      "folder": "20230119 Shared folder",
+      "folder_id": "1STjIPtJlRmZZU9lEWsDR6TEIgl31PAdu",
+      "eligible": []
+    },
+    {
+      "folder": "20230120 Shared folder",
+      "folder_id": "1SkG3A7EdZ_EVfwr4GG4dynKKsvLq7fId",
+      "eligible": [
+        [
+          "20230120_ik6ihm iz8vkw_paddle_qrq_25-55 wpm_7027 khz.mp3 Audio",
+          "1SlxBw-jpIdUgjYcaVkeq60PRWb8p9w2c"
+        ]
+      ]
+    }
+  ],
+  "2024": [
+    {
+      "folder": "20240114 Shared folder",
+      "folder_id": "1dnPBo0fCkVCgJ7nJXhFBYk06rk2lRLQU",
+      "eligible": [
+        [
+          "20240114_IZ0NGH IZ8VKW_QRQ_TEST KEYER CW QRS_7035 KHZ.mp3 Audio",
+          "1dqrboOnAbK3ZVhh0FtGXU6qHOeF-JEjR"
+        ]
+      ]
+    }
+  ],
+  "2025": [
+    {
+      "folder": "20250101 Shared folder",
+      "folder_id": "15c3rmdadkd6m2CxDe4I3wcUpWCO98SSV",
+      "eligible": []
+    },
+    {
+      "folder": "20250106 Shared folder",
+      "folder_id": "15oqtdblBxZHDTAJsU13KE_cECXzkYHId",
+      "eligible": []
+    },
+    {
+      "folder": "20250111 Shared folder",
+      "folder_id": "15sA4t7GV4X_XT6JG8skhW-aUoPKAaokk",
+      "eligible": []
+    },
+    {
+      "folder": "20250112 Shared folder",
+      "folder_id": "15vtiv96yZwMpceAljHEj_XQzs4n1m2Zg",
+      "eligible": []
+    },
+    {
+      "folder": "20250123 Shared folder",
+      "folder_id": "1676JY3XxV7V0E2uOhi_21mAKXSG50kEq",
+      "eligible": []
+    },
+    {
+      "folder": "20250127 Shared folder",
+      "folder_id": "16Y92IvVNMYZb1400NcgcuwCzy3u4im84",
+      "eligible": []
+    },
+    {
+      "folder": "20250129 Shared folder",
+      "folder_id": "16eVHeAcA00xFh1JPM2-SxeKUSSZgu0cd",
+      "eligible": []
+    },
+    {
+      "folder": "20250130 Shared folder",
+      "folder_id": "16nLjcPtfltkTrrv64p3WvHJ2fVf0LOuY",
+      "eligible": []
+    },
+    {
+      "folder": "20250201 Shared folder",
+      "folder_id": "17KyCqVQch57A1lmzaZe8xGDt8-CTnttU",
+      "eligible": []
+    },
+    {
+      "folder": "20250202 Shared folder",
+      "folder_id": "17Q3KYNtEwD1iHdFqLn8JzJQNDxlkRcHF",
+      "eligible": [
+        [
+          "20250202_iz4phg ik2uwa ik7ukf iz8vkw_7025 khz.mp3 Audio",
+          "17_GpOgBFEbiq2zhCUqL-069Cr8nNaymP"
+        ]
+      ]
+    }
+  ]
+}
