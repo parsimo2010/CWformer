@@ -66,6 +66,7 @@ def development(base):
 def score_candidate(path, sets, base, prior=None):
     digest = sha256(path)
     scores = {} if prior is None else dict(prior["development"])
+    params = None if prior is None else prior["params"]
     model = None
     for name, (manifest, material, audio) in sets.items():
         if name in scores:
@@ -105,6 +106,7 @@ def score_candidate(path, sets, base, prior=None):
             k: v for k, v in result.items() if k not in ("predictions", "params")
         }
         scores[name]["cache"] = target.name
+        params = result["params"]
     if digest != sha256(path) or (prior is not None and prior["sha256"] != digest):
         raise ValueError("Candidate changed during selection")
     local = sum(scores[k]["cer"] for k in ("dec5", "new-20m", "new-40m")) / 3
@@ -119,7 +121,7 @@ def score_candidate(path, sets, base, prior=None):
         sha256=digest,
         mode="greedy",
         value=1,
-        params=result["params"],
+        params=params,
         development=scores,
         objective=old,
         cross_station_objective=0.8 * old + 0.2 * scores["club"]["cer"],

@@ -251,7 +251,10 @@ def main():
     )
     p.add_argument("--reader-a", type=Path)
     p.add_argument("--reader-b", type=Path)
-    p.add_argument("--contests", action="store_true", help="Adjudicate the independent club training/development events")
+    archive = p.add_mutually_exclusive_group()
+    archive.add_argument("--contests", action="store_true", help="Adjudicate the independent club training/development events")
+    archive.add_argument("--conversations", choices=("train", "development", "confirmation"),
+                         help="Use the registered conversation dates and native playback hashes")
     p.add_argument(
         "--reads",
         type=Path,
@@ -274,17 +277,33 @@ def main():
     replication = (args.root / "map.json").exists()
     if replication:
         mapping = json.loads((args.root / "map.json").read_bytes())
-        sources = json.loads((HERE / ("contest-sources.json" if args.contests else "replication-sources.json")).read_bytes())
-        files = [{"path": x["id"] + ".mp3", "sha256": x["sha256"]} for x in sources]
+        original_dir = args.root / "originals"
+        if args.conversations:
+            sources = [r for r in json.loads((HERE.parent / "continuous-field/sources.json").read_bytes())
+                       if r["split"] == args.conversations]
+            parents = {r["id"]: r for r in sources}
+            if set(parents) != {w["source"] for w in mapping.values()} or any(
+                parents[w["source"]]["path"] != w["path"] for w in mapping.values()
+            ):
+                raise ValueError("Conversation windows cross a registered date partition")
+            original_dir = args.root.parent / "originals"
+            for r in sources:
+                if sha(original_dir / r["downloaded_path"]) != r["sha256"]:
+                    raise ValueError("Original conversation bytes changed")
+            files = [{"path": r["path"], "sha256": r["playback_sha256"]} for r in sources]
+            corpus = "dated-conversations-" + args.conversations
+        else:
+            sources = json.loads((HERE / ("contest-sources.json" if args.contests else "replication-sources.json")).read_bytes())
+            files = [{"path": x["id"] + ".mp3", "sha256": x["sha256"]} for x in sources]
+            corpus = "club-training-and-development" if args.contests else "prospective-five-session-replication"
         for row in files:
-            if sha(args.root / "originals" / row["path"]) != row["sha256"]:
+            if sha(original_dir / row["path"]) != row["sha256"]:
                 raise ValueError("Public source hash changed")
         dependencies = json.loads(
             (HERE.parent / "greedy-field" / "captures.json").read_bytes()
         )
         if any(row["sha256"] in json.dumps(dependencies) for row in files):
             raise ValueError("Replication original appears in prior source inventory")
-        corpus = "club-training-and-development" if args.contests else "prospective-five-session-replication"
     else:
         survey = json.loads((args.root / "survey.json").read_bytes())
         if (survey["split"] == "train") != bool(args.train_ids or args.all_training):
@@ -319,7 +338,7 @@ def main():
             raise ValueError("Blind audio changed")
         samples, rate = sf.read(wav, dtype="float32")
         rows, ledger = reconcile(name, first[name], second[name], samples, rate)
-        if replication and not args.contests:
+        if replication and not (args.contests or args.conversations):
             # The archived blind reads identify both keyed carriers. Use the same narrow
             # envelope level statistic as the original archive and preserve signed margins.
             pairs = json.loads(
