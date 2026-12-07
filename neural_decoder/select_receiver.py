@@ -20,6 +20,7 @@ from neural_decoder.train_field import distance, greedy, normalize, pack
 ROOT = Path("runs/receiver-views")
 BENCH = Path("benchmarks/receiver-views")
 RF_ARMS = ("receiver-wide", "rf", "narrow-wide", "control")
+PHASE_ARMS = ("twenty-phase", "twenty-magnitude")
 LOCAL_ARMS = (
     "wide-with-local",
     "wide-control",
@@ -41,9 +42,9 @@ def checkpoint_paths(partial):
         paths.append(Path(winner["path"]))
     elif not partial:
         raise ValueError("Waiting for completed original comparison")
-    for arm in (*RF_ARMS, *LOCAL_ARMS):
+    for arm in (*RF_ARMS, *LOCAL_ARMS, *PHASE_ARMS):
         folder = ROOT / "trials" / arm
-        end = 1800 if arm in RF_ARMS else 2700
+        end = 1800 if arm in RF_ARMS else 2400 if arm in PHASE_ARMS else 2700
         log, last = folder / "log.txt", folder / "last.pt"
         if (
             not log.exists()
@@ -180,6 +181,7 @@ def main():
         "field_data",
         "field_eval",
         "dual_frontend",
+        "phase_evidence",
         "cwformer",
         "conformer",
         "morse_head",
@@ -272,6 +274,7 @@ def main():
         "catalog": meta["sha256"],
         "inputs": inputs,
         "selection_code": source_id,
+        "phase_protocol": sha256(BENCH / "phase-study.md"),
         "catalogs_locked": True,
         "partial": args.partial,
         "torch": str(torch.__version__),
@@ -279,6 +282,14 @@ def main():
         "precision": "float32",
         "candidates": all_rows,
         "neural": winner,
+        "winner_before_phase_study": min(
+            (r for r in all_rows if Path(r["path"]).parent.name not in PHASE_ARMS),
+            key=lambda r: (
+                r["objective"],
+                r["development"]["natural"]["cer"],
+                r["params"],
+            ),
+        ),
     }
     args.out.write_bytes((json.dumps(report, indent=2) + "\n").encode())
 

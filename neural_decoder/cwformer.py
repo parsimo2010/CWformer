@@ -229,7 +229,9 @@ class CWFormer(nn.Module):
         # Mel spectrogram frontend
         self.mel_frontend = DualFrontend(config.mel) if config.mel.dual_aperture else MelFrontend(config.mel)
         from neural_decoder.dual_frontend import ReceiverBandAttention
-        self.receiver_band = ReceiverBandAttention() if config.mel.n_mels == 792 else None
+        from neural_decoder.phase_evidence import PHASE_FEATURES, WIDE_FEATURES, PhaseCorrection
+        self.phase_correction = PhaseCorrection() if config.mel.n_mels == PHASE_FEATURES else None
+        self.receiver_band = ReceiverBandAttention() if config.mel.n_mels in (WIDE_FEATURES, PHASE_FEATURES) else None
         from neural_decoder.carrier_encoder import CarrierEncoder
         self.carrier = (CarrierEncoder(config.conformer.d_model, config.channel_normalization, config.timing_context)
                         if config.mel.dual_aperture and config.mel.n_mels >= 264 else None)
@@ -289,6 +291,8 @@ class CWFormer(nn.Module):
         self, mel: Tensor, mel_lengths: Optional[Tensor] = None,
     ) -> Tuple[Tensor, Optional[Tensor]]:
         """Run the encoder on precomputed frontend frames, without SpecAugment."""
+        if self.phase_correction is not None:
+            mel = self.phase_correction(mel)
         if self.receiver_band is not None:
             mel, _ = self.receiver_band(mel)
         # Conv subsampling (causal)
@@ -385,6 +389,8 @@ class CWFormer(nn.Module):
             )
 
         band_state = None
+        if self.phase_correction is not None:
+            mel_chunk = self.phase_correction(mel_chunk)
         if self.receiver_band is not None:
             mel_chunk, band_state = self.receiver_band(mel_chunk, state.get("band_state"))
         # Conv subsampling (causal, streaming)

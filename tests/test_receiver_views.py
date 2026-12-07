@@ -9,6 +9,29 @@ from neural_decoder.session_training import copy, training_survey
 from neural_decoder.source_marks import unique_source_marks
 
 
+def test_phase_evidence_preserves_original_spectra_and_measures_signed_detuning():
+    from neural_decoder.phase_evidence import PhaseCorrection
+
+    rate = 8000
+    front = DualFrontend(mel_config("phase"))
+    old = DualFrontend(mel_config("receiver"))
+    t = torch.arange(24000, dtype=torch.float64) / rate
+    for offset in (-7.0, 0.0, 7.0):
+        wav = torch.cos(2 * torch.pi * (1625.0 + offset) * t).float()[None]
+        extended = front(wav)[0]
+        expected = old(wav)[0]
+        torch.testing.assert_close(PhaseCorrection()(extended), expected)
+        # 1625 Hz in the second receiver corresponds to bin 104 minus the band's start of 74.
+        powers = extended[0, 40:-40, 792:].reshape(-1, 3, 112, 4)[:, 1, 30]
+        imag = torch.tanh((powers[:, 2] - powers[:, 3]) * 0.5).mean()
+        assert abs(float(imag) - np.sin(2 * np.pi * offset * 0.024)) < 0.01
+        state, pieces = None, []
+        for chunk in torch.nn.functional.pad(wav, (0, 256)).split(941, dim=-1):
+            part, state = front.compute_streaming(chunk, state)
+            pieces.append(part)
+        torch.testing.assert_close(torch.cat(pieces, 1), extended)
+
+
 def test_simultaneous_receiver_copies_keep_the_centered_original_and_other_characters():
     windows = {
         k: {"source": "rf", "start_frame": 48000, "native_offset_hz": f}

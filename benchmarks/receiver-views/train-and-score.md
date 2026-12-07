@@ -30,10 +30,13 @@ The first 3,193.056 seconds of the new 20 m original yielded 213 receiver window
 
 Run the four 2,700-update adaptation arms on ROCm. Both architecture parents compare continuation on the existing data with continuation that adds the new captures. Every arm uses the same seed, cosine learning-rate schedule, 75-step warmup, EMA, evaluation frequency and number of optimizer updates. Each evaluates its retained and final EMA on all development cohorts. In local arms, 56% of hybrid batches can draw time-reserved local examples. Sample sources uniformly and prefer independently reviewed text when it fits. Paired receiver views teach the noisy input from a time-aligned narrow view. An off-center reviewed symbol uses the wide view on both sides to preserve the sender.
 
+The 20 m training readers independently inspected all 213 receiver windows. Adjudication yielded 925 labeled training crops with 3,508 literal characters in 2,684.3 channel-seconds. Eleven disjoint pseudo-labeled crops with 58 characters remained. The 45 independently confirmed negative intervals span 211.2 seconds.
+
 Every fourth adaptation update also trains on four paired audio windows using confident soft acoustic targets from the released single network. Smooth out short 40–100 ms intervals in the student features. Weight confident nonblank decisions more heavily than the background. Local arms sweep shuffled, disjoint windows over the complete train portion of every surveyed channel, including material without a trusted transcript. Controls use the same objective on original training RF. A fifth audio window targets the CTC blank on independently confirmed non-CW reception in the local arms. Controls use recorded receiver noise with continuous modulated tones. On the fresh 20 m development recording the released network emitted spurious text on five of six continuous modulated-carrier channels. The deployed model contains one copy of the selected acoustic encoder and one greedy CTC output. [Noisy student acoustic training](https://www.isca-archive.org/interspeech_2020/park20d_interspeech.pdf)
 
 ```bash
 bash scripts/train_local_adaptation.sh
+bash scripts/train_local_adaptation.sh twenty-phase twenty-magnitude
 python -m neural_decoder.select_receiver --out runs/receiver-views/selection.json
 python -m neural_decoder.calibrate_startup --selection runs/receiver-views/selection.json --out runs/receiver-views/selection.json
 python -m neural_decoder.package_field runs/receiver-views/selection.json runs/receiver-views/final/cwformer-field-greedy.pt

@@ -5,6 +5,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from neural_decoder.mel_frontend import _create_mel_filterbank
+from neural_decoder.phase_evidence import PHASE_FEATURES, WIDE_FEATURES, PhasePowers
 
 
 class DualFrontend(nn.Module):
@@ -18,6 +19,7 @@ class DualFrontend(nn.Module):
         self.register_buffer("fast_window", torch.hann_window(112), persistent=False)
         basis = _create_mel_filterbank(200, 8000, 40, 200, 1400)
         self.register_buffer("basis", basis, persistent=False)
+        self.phase_powers = PhasePowers() if cfg.n_mels == PHASE_FEATURES else None
 
     def _features(self, frames):
         # Double the short-window amplitude to match the 16 kHz DFT scale.
@@ -31,7 +33,7 @@ class DualFrontend(nn.Module):
         if self.config.n_mels >= 264:
             fast = torch.fft.rfft(frames[..., center - 56 : center + 56] * self.fast_window, n=512)
             bands.append(fast[..., 10:122].abs().square())
-            if self.config.n_mels == 792:
+            if self.config.n_mels in (WIDE_FEATURES, PHASE_FEATURES):
                 # One FFT at each aperture. Integer 1 kHz shifts on both FFT grids
                 # represent the original receiver bands at 0, +1 and +2 kHz.
                 short_power = short.abs().square()
@@ -40,6 +42,8 @@ class DualFrontend(nn.Module):
                     bands.append(short_power[..., start:] @ self.basis[:, :-start].T)
                     bins = slice(10 + 64 * shift, 122 + 64 * shift)
                     bands.extend((long[..., bins].abs().square(), fast[..., bins].abs().square()))
+                if self.phase_powers is not None:
+                    bands.append(self.phase_powers(frames, center))
         if self.config.n_mels == 344:
             for offset in (320, 640):
                 aperture = frames[..., center + offset - 100 : center + offset + 100]

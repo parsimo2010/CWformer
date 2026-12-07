@@ -30,6 +30,13 @@ def main():
             "Final selection requires the complete, prospectively specified development comparison"
         )
     reference = HERE / "reference-lock.json"
+    if (
+        report.get("phase_protocol") != sha256(HERE / "phase-study.md")
+        or len(report["candidates"]) != 23
+    ):
+        raise ValueError(
+            "The full magnitude/phase comparison and its registered controls must precede scoring"
+        )
     frozen = json.loads(reference.read_bytes())
     for name, expected in frozen["files"].items():
         if sha256(HERE / name) != expected:

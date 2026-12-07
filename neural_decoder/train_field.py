@@ -54,7 +54,7 @@ def make_model(profile, weights=None):
                 weights.setdefault("encoder.mid_logits." + name, weights["ctc_head." + name])
             weights.setdefault("encoder.mid_feedback.weight", model.encoder.mid_feedback.weight.detach())
         for key, tensor in model.state_dict().items():
-            if key.startswith(("spectral_residual.", "receiver_band.", "carrier.", "ctc_head.spelling.", "ctc_head.mix.", "lookahead.")) or key == "encoder.refine_gate":
+            if key.startswith(("spectral_residual.", "receiver_band.", "phase_correction.", "carrier.", "ctc_head.spelling.", "ctc_head.mix.", "lookahead.")) or key == "encoder.refine_gate":
                 weights.setdefault(key, tensor)
         model.load_state_dict(weights, strict=True)
     return model
@@ -346,6 +346,8 @@ def train(args):
     fast_params.extend(model.spectral_residual.parameters())
     if model.receiver_band is not None:
         fast_params.extend(model.receiver_band.parameters())
+    if model.phase_correction is not None:
+        fast_params.extend(model.phase_correction.parameters())
     mid_outputs = []
     if model.encoder.mid_logits is not None:
         def retain_mid(module, inputs, output):
@@ -609,7 +611,7 @@ def main():
     p.add_argument("--catalog", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--cache", type=Path, required=True)
-    p.add_argument("--profile", choices=("warm", "compact", "dual", "loop", "fine", "literal", "keytrack", "keycode", "context", "pcen", "rhythm", "interctc", "receiver"), default="warm")
+    p.add_argument("--profile", choices=("warm", "compact", "dual", "loop", "fine", "literal", "keytrack", "keycode", "context", "pcen", "rhythm", "interctc", "receiver", "phase"), default="warm")
     state = p.add_mutually_exclusive_group()
     state.add_argument("--init", type=Path)
     state.add_argument("--resume", type=Path)

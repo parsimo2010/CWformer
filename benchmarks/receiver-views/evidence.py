@@ -13,7 +13,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from neural_decoder.rf_pairs import sha256
-from neural_decoder.select_receiver import LOCAL_ARMS, RF_ARMS
+from neural_decoder.select_receiver import LOCAL_ARMS, PHASE_ARMS, RF_ARMS
 
 
 def read(path):
@@ -57,7 +57,7 @@ def main():
     candidates = {row["path"]: row for row in selection["candidates"]}
     paths = [root / "selection.json", final / "results.json", final / "handoffs.json"]
     synthetic = []
-    for arm in (*RF_ARMS, *LOCAL_ARMS):
+    for arm in (*RF_ARMS, *LOCAL_ARMS, *PHASE_ARMS):
         directory = root / "trials" / arm
         log = directory / "log.txt"
         rows = [
@@ -86,7 +86,7 @@ def main():
             }
         )
         paths.append(log)
-        if arm.endswith("-with-local"):
+        if arm.endswith("-with-local") or arm in PHASE_ARMS:
             usage = directory / "session-usage.json"
             if read(usage)["step"] != curve[-1]["step"]:
                 raise ValueError("Training-capture usage log incomplete")
