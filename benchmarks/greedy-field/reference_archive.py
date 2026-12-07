@@ -189,7 +189,8 @@ def adjudicate(src, reports, audio, rate, study):
             clear_bridge = any(
                 abs(a - left) < 0.04 and abs(b - right) < 0.04 for left, right in study["bridges"]
             )
-            if (b - a <= 1.8 and not intervening) or clear_bridge:
+            uncertain_gap = any(min(stop, b) - max(start, a) > 0.05 for start, stop in study.get("barriers", []))
+            if (not uncertain_gap and b - a <= 1.8 and not intervening) or clear_bridge:
                 groups[-1].append(key)
                 continue
         groups.append([key])
@@ -207,7 +208,11 @@ def adjudicate(src, reports, audio, rate, study):
             if i:
                 prev = group[i - 1]
                 gap = key["start"] - prev["end"]
-                switched = abs(key["pitch"] - prev["pitch"]) > 180
+                confirmed_turn = any(
+                    abs(prev["end"] - left) < 0.04 and abs(key["start"] - right) < 0.04
+                    for left, right in study.get("turn_pairs", [])
+                )
+                switched = abs(key["pitch"] - prev["pitch"]) > 180 or confirmed_turn
                 if switched and any(abs(key["start"] - t) < 0.05 for t in study["handoffs"]):
                     handoffs.append(i)
                 if switched or gap > 1.8:
