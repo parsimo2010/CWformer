@@ -1,0 +1,4004 @@
+{
+  "runs": 30,
+  "updates": 86500,
+  "updates_by_study": {
+    "greedy-field": 29500,
+    "receiver-views": 30000,
+    "continuous-field": 13500,
+    "greedy-risk": 13500
+  },
+  "studies": {
+    "greedy-field": [
+      {
+        "arm": "argmax-control",
+        "logged_final_step": 2100,
+        "median_logged_updates_per_second": 4.174704554102672,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09668962244908745
+          },
+          {
+            "step": 175,
+            "edits": 216,
+            "characters": 4537,
+            "cer": 0.04760855190654618,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.09691390818182921
+          },
+          {
+            "step": 350,
+            "edits": 229,
+            "characters": 4537,
+            "cer": 0.05047388141944016,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.20722320899940794,
+            "objective": 0.09749867969343048
+          },
+          {
+            "step": 525,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.20899940793368857,
+            "objective": 0.09618009568846012
+          },
+          {
+            "step": 700,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.20426287744227353,
+            "objective": 0.0949134235148068
+          },
+          {
+            "step": 875,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.09737676910314286
+          },
+          {
+            "step": 1050,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.10014868863902132
+          },
+          {
+            "step": 1225,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.09848011083919822
+          },
+          {
+            "step": 1400,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.09768534305068528
+          },
+          {
+            "step": 1575,
+            "edits": 228,
+            "characters": 4537,
+            "cer": 0.05025347145690985,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09858773197365571
+          },
+          {
+            "step": 1750,
+            "edits": 230,
+            "characters": 4537,
+            "cer": 0.050694291381970465,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.20899940793368857,
+            "objective": 0.0981858263474859
+          },
+          {
+            "step": 1925,
+            "edits": 229,
+            "characters": 4537,
+            "cer": 0.05047388141944016,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.20426287744227353,
+            "objective": 0.09661058022629017
+          },
+          {
+            "step": 2100,
+            "edits": 228,
+            "characters": 4537,
+            "cer": 0.05025347145690985,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09752201261308734
+          }
+        ],
+        "log": "runs/strict-field/train/argmax-control/log.txt",
+        "sha256": "ca88ee28d8b72d36ebab47f138823f27e9346f88d9e48d08f2f81effcd0eedbc"
+      },
+      {
+        "arm": "argmax-edges",
+        "logged_final_step": 2100,
+        "median_logged_updates_per_second": 3.83215196027384,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09668962244908745
+          },
+          {
+            "step": 175,
+            "edits": 397,
+            "characters": 4537,
+            "cer": 0.08750275512453162,
+            "exact": 218,
+            "clips": 362,
+            "challenge_cer": 0.2670219064535228,
+            "objective": 0.14135850052322899
+          },
+          {
+            "step": 350,
+            "edits": 608,
+            "characters": 4537,
+            "cer": 0.13400925721842627,
+            "exact": 198,
+            "clips": 362,
+            "challenge_cer": 0.2912966252220249,
+            "objective": 0.18119546761950583
+          },
+          {
+            "step": 525,
+            "edits": 614,
+            "characters": 4537,
+            "cer": 0.1353317169936081,
+            "exact": 192,
+            "clips": 362,
+            "challenge_cer": 0.28656009473060984,
+            "objective": 0.1807002303147086
+          },
+          {
+            "step": 700,
+            "edits": 598,
+            "characters": 4537,
+            "cer": 0.1318051575931232,
+            "exact": 217,
+            "clips": 362,
+            "challenge_cer": 0.28063943161634103,
+            "objective": 0.17645543980008854
+          },
+          {
+            "step": 875,
+            "edits": 622,
+            "characters": 4537,
+            "cer": 0.13709499669385056,
+            "exact": 218,
+            "clips": 362,
+            "challenge_cer": 0.27708703374777977,
+            "objective": 0.1790926078100293
+          },
+          {
+            "step": 1050,
+            "edits": 618,
+            "characters": 4537,
+            "cer": 0.13621335684372934,
+            "exact": 222,
+            "clips": 362,
+            "challenge_cer": 0.2676139727649497,
+            "objective": 0.17563354162009542
+          },
+          {
+            "step": 1225,
+            "edits": 619,
+            "characters": 4537,
+            "cer": 0.13643376680625965,
+            "exact": 227,
+            "clips": 362,
+            "challenge_cer": 0.26583777383066903,
+            "objective": 0.17525496891358244
+          },
+          {
+            "step": 1400,
+            "edits": 586,
+            "characters": 4537,
+            "cer": 0.12916023804275953,
+            "exact": 232,
+            "clips": 362,
+            "challenge_cer": 0.26287744227353466,
+            "objective": 0.16927539931199206
+          },
+          {
+            "step": 1575,
+            "edits": 592,
+            "characters": 4537,
+            "cer": 0.13048269781794136,
+            "exact": 227,
+            "clips": 362,
+            "challenge_cer": 0.26583777383066903,
+            "objective": 0.17108922062175963
+          },
+          {
+            "step": 1750,
+            "edits": 614,
+            "characters": 4537,
+            "cer": 0.1353317169936081,
+            "exact": 225,
+            "clips": 362,
+            "challenge_cer": 0.26465364120781526,
+            "objective": 0.17412829425787024
+          },
+          {
+            "step": 1925,
+            "edits": 609,
+            "characters": 4537,
+            "cer": 0.13422966718095658,
+            "exact": 229,
+            "clips": 362,
+            "challenge_cer": 0.2676139727649497,
+            "objective": 0.17424495885615449
+          },
+          {
+            "step": 2100,
+            "edits": 607,
+            "characters": 4537,
+            "cer": 0.13378884725589596,
+            "exact": 228,
+            "clips": 362,
+            "challenge_cer": 0.26346950858496154,
+            "objective": 0.17269304565461563
+          }
+        ],
+        "log": "runs/strict-field/train/argmax-edges/log.txt",
+        "sha256": "513a2ad24d363d92d29a86df8ead2b02fb6673547ae316cebd288c7fb64ad4c8"
+      },
+      {
+        "arm": "argmax-margin",
+        "logged_final_step": 2100,
+        "median_logged_updates_per_second": 3.8338497747504325,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09668962244908745
+          },
+          {
+            "step": 175,
+            "edits": 397,
+            "characters": 4537,
+            "cer": 0.08750275512453162,
+            "exact": 218,
+            "clips": 362,
+            "challenge_cer": 0.26465364120781526,
+            "objective": 0.1406480209495167
+          },
+          {
+            "step": 350,
+            "edits": 595,
+            "characters": 4537,
+            "cer": 0.1311439277055323,
+            "exact": 196,
+            "clips": 362,
+            "challenge_cer": 0.2812314979277679,
+            "objective": 0.17617019877220297
+          },
+          {
+            "step": 525,
+            "edits": 605,
+            "characters": 4537,
+            "cer": 0.13334802733083537,
+            "exact": 202,
+            "clips": 362,
+            "challenge_cer": 0.2824156305506217,
+            "objective": 0.17806830829677125
+          },
+          {
+            "step": 700,
+            "edits": 593,
+            "characters": 4537,
+            "cer": 0.13070310778047167,
+            "exact": 222,
+            "clips": 362,
+            "challenge_cer": 0.27886323268206037,
+            "objective": 0.17515114525094827
+          },
+          {
+            "step": 875,
+            "edits": 615,
+            "characters": 4537,
+            "cer": 0.1355521269561384,
+            "exact": 222,
+            "clips": 362,
+            "challenge_cer": 0.27767910005920665,
+            "objective": 0.17819021888705888
+          },
+          {
+            "step": 1050,
+            "edits": 594,
+            "characters": 4537,
+            "cer": 0.13092351774300198,
+            "exact": 226,
+            "clips": 362,
+            "challenge_cer": 0.27886323268206037,
+            "objective": 0.1753054322247195
+          },
+          {
+            "step": 1225,
+            "edits": 586,
+            "characters": 4537,
+            "cer": 0.12916023804275953,
+            "exact": 229,
+            "clips": 362,
+            "challenge_cer": 0.27057430432208407,
+            "objective": 0.17158445792655688
+          },
+          {
+            "step": 1400,
+            "edits": 505,
+            "characters": 4537,
+            "cer": 0.11130703107780472,
+            "exact": 235,
+            "clips": 362,
+            "challenge_cer": 0.2522202486678508,
+            "objective": 0.15358099635481853
+          },
+          {
+            "step": 1575,
+            "edits": 523,
+            "characters": 4537,
+            "cer": 0.11527441040335024,
+            "exact": 232,
+            "clips": 362,
+            "challenge_cer": 0.26287744227353466,
+            "objective": 0.15955531996440556
+          },
+          {
+            "step": 1750,
+            "edits": 563,
+            "characters": 4537,
+            "cer": 0.12409080890456249,
+            "exact": 230,
+            "clips": 362,
+            "challenge_cer": 0.2640615748963884,
+            "objective": 0.16608203870211025
+          },
+          {
+            "step": 1925,
+            "edits": 549,
+            "characters": 4537,
+            "cer": 0.1210050694291382,
+            "exact": 230,
+            "clips": 362,
+            "challenge_cer": 0.2605091770278271,
+            "objective": 0.16285630170874488
+          },
+          {
+            "step": 2100,
+            "edits": 544,
+            "characters": 4537,
+            "cer": 0.11990301961648667,
+            "exact": 233,
+            "clips": 362,
+            "challenge_cer": 0.2605091770278271,
+            "objective": 0.1620848668398888
+          }
+        ],
+        "log": "runs/strict-field/train/argmax-margin/log.txt",
+        "sha256": "5f8d9f60346da270f86bcee45ecb0213f5992fcc8dfa9a506e1201154f11b386"
+      },
+      {
+        "arm": "conditioning-interctc",
+        "logged_final_step": 3500,
+        "median_logged_updates_per_second": 4.055327063964671,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 250,
+            "edits": 252,
+            "characters": 4537,
+            "cer": 0.055543310557637206,
+            "exact": 272,
+            "clips": 362,
+            "challenge_cer": 0.22498519834221434,
+            "objective": 0.10637587689301034
+          },
+          {
+            "step": 500,
+            "edits": 254,
+            "characters": 4537,
+            "cer": 0.05598413048269782,
+            "exact": 269,
+            "clips": 362,
+            "challenge_cer": 0.2433392539964476,
+            "objective": 0.11219066753682275
+          },
+          {
+            "step": 750,
+            "edits": 226,
+            "characters": 4537,
+            "cer": 0.04981265153184924,
+            "exact": 269,
+            "clips": 362,
+            "challenge_cer": 0.23386619301361752,
+            "objective": 0.10502871397637972
+          },
+          {
+            "step": 1000,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 270,
+            "clips": 362,
+            "challenge_cer": 0.2320899940793369,
+            "objective": 0.10434156732232433
+          },
+          {
+            "step": 1250,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2202486678507993,
+            "objective": 0.09986344761113575
+          },
+          {
+            "step": 1500,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.2291296625222025,
+            "objective": 0.10160202416992942
+          },
+          {
+            "step": 1750,
+            "edits": 208,
+            "characters": 4537,
+            "cer": 0.045845272206303724,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09621247207194368
+          },
+          {
+            "step": 2000,
+            "edits": 208,
+            "characters": 4537,
+            "cer": 0.045845272206303724,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2107756068679692,
+            "objective": 0.09532437260480336
+          },
+          {
+            "step": 2250,
+            "edits": 206,
+            "characters": 4537,
+            "cer": 0.04540445228124311,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.09643675780468546
+          },
+          {
+            "step": 2500,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22084073416222616,
+            "objective": 0.09911534566193653
+          },
+          {
+            "step": 2750,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09658200131462992
+          },
+          {
+            "step": 3000,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2107756068679692,
+            "objective": 0.09640438142120186
+          },
+          {
+            "step": 3250,
+            "edits": 216,
+            "characters": 4537,
+            "cer": 0.04760855190654618,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21492007104795738,
+            "objective": 0.09780200764896953
+          },
+          {
+            "step": 3500,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.09817153689165578
+          }
+        ],
+        "log": "runs/strict-field/train/conditioning-interctc/log.txt",
+        "sha256": "eba5be45dc816c0c923e4ce1f2810a6bdc1dd9351d4f80d4491c32a42cdbab1d"
+      },
+      {
+        "arm": "conditioning-keycode",
+        "logged_final_step": 3500,
+        "median_logged_updates_per_second": 3.83906115556647,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 250,
+            "edits": 228,
+            "characters": 4537,
+            "cer": 0.05025347145690985,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.1016072701619328
+          },
+          {
+            "step": 500,
+            "edits": 258,
+            "characters": 4537,
+            "cer": 0.056865770332819046,
+            "exact": 273,
+            "clips": 362,
+            "challenge_cer": 0.2285375962107756,
+            "objective": 0.108367318096206
+          },
+          {
+            "step": 750,
+            "edits": 255,
+            "characters": 4537,
+            "cer": 0.05620454044522812,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.1052401587734714
+          },
+          {
+            "step": 1000,
+            "edits": 254,
+            "characters": 4537,
+            "cer": 0.05598413048269782,
+            "exact": 274,
+            "clips": 362,
+            "challenge_cer": 0.22616933096506808,
+            "objective": 0.1070396906274089
+          },
+          {
+            "step": 1250,
+            "edits": 251,
+            "characters": 4537,
+            "cer": 0.055322900595106896,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.23031379514505623,
+            "objective": 0.1078201689600917
+          },
+          {
+            "step": 1500,
+            "edits": 243,
+            "characters": 4537,
+            "cer": 0.05355962089486445,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.23978685612788633,
+            "objective": 0.10942779146477102
+          },
+          {
+            "step": 1750,
+            "edits": 237,
+            "characters": 4537,
+            "cer": 0.05223716111968261,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.10299585292587374
+          },
+          {
+            "step": 2000,
+            "edits": 234,
+            "characters": 4537,
+            "cer": 0.05157593123209169,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.09969107370971107
+          },
+          {
+            "step": 2250,
+            "edits": 245,
+            "characters": 4537,
+            "cer": 0.05400044081992506,
+            "exact": 274,
+            "clips": 362,
+            "challenge_cer": 0.22084073416222616,
+            "objective": 0.1040525288226154
+          },
+          {
+            "step": 2500,
+            "edits": 244,
+            "characters": 4537,
+            "cer": 0.05378003085739475,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2172883362936649,
+            "objective": 0.10283252248827579
+          },
+          {
+            "step": 2750,
+            "edits": 238,
+            "characters": 4537,
+            "cer": 0.05245757108221292,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.21610420367081112,
+            "objective": 0.10155156085879238
+          },
+          {
+            "step": 3000,
+            "edits": 242,
+            "characters": 4537,
+            "cer": 0.05333921093233414,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.10110298939330886
+          },
+          {
+            "step": 3250,
+            "edits": 243,
+            "characters": 4537,
+            "cer": 0.05355962089486445,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.10285585540793266
+          },
+          {
+            "step": 3500,
+            "edits": 247,
+            "characters": 4537,
+            "cer": 0.054441260744985676,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22380106571936056,
+            "objective": 0.10524920223729814
+          }
+        ],
+        "log": "runs/strict-field/train/conditioning-keycode/log.txt",
+        "sha256": "e5231bf34e054cc1cfff4b832db2d05f17f7bfc98624a557fa6ea7d3eae2fcc8"
+      },
+      {
+        "arm": "keycode-empirical",
+        "logged_final_step": 3000,
+        "median_logged_updates_per_second": 4.718144419514208,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 250,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.0971524833704011
+          },
+          {
+            "step": 500,
+            "edits": 233,
+            "characters": 4537,
+            "cer": 0.05135552126956138,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.10006964641622404
+          },
+          {
+            "step": 750,
+            "edits": 235,
+            "characters": 4537,
+            "cer": 0.051796341194621995,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.23327412670219064,
+            "objective": 0.10623967684689259
+          },
+          {
+            "step": 1000,
+            "edits": 239,
+            "characters": 4537,
+            "cer": 0.05267798104474322,
+            "exact": 274,
+            "clips": 362,
+            "challenge_cer": 0.23682652457075193,
+            "objective": 0.10792254410254583
+          },
+          {
+            "step": 1250,
+            "edits": 243,
+            "characters": 4537,
+            "cer": 0.05355962089486445,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.10338871508821684
+          },
+          {
+            "step": 1500,
+            "edits": 236,
+            "characters": 4537,
+            "cer": 0.052016751157152305,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.10284156595210252
+          },
+          {
+            "step": 1750,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09668962244908745
+          },
+          {
+            "step": 2000,
+            "edits": 248,
+            "characters": 4537,
+            "cer": 0.05466167070751598,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.10362729027678871
+          },
+          {
+            "step": 2250,
+            "edits": 241,
+            "characters": 4537,
+            "cer": 0.053118800969803835,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.10130394220639376
+          },
+          {
+            "step": 2500,
+            "edits": 242,
+            "characters": 4537,
+            "cer": 0.05333921093233414,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.10145822918016498
+          },
+          {
+            "step": 2750,
+            "edits": 243,
+            "characters": 4537,
+            "cer": 0.05355962089486445,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2172883362936649,
+            "objective": 0.10267823551450458
+          },
+          {
+            "step": 3000,
+            "edits": 237,
+            "characters": 4537,
+            "cer": 0.05223716111968261,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.10050917441788085
+          }
+        ],
+        "log": "runs/strict-field/train/keycode-empirical/log.txt",
+        "sha256": "9389d8e923e719650285703b7430b9b4d02403b72172b45a9d88f4df6ca4737d"
+      },
+      {
+        "arm": "rhythm-control",
+        "logged_final_step": 3000,
+        "median_logged_updates_per_second": 2.9985320809139884,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 250,
+            "edits": 233,
+            "characters": 4537,
+            "cer": 0.05135552126956138,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.22261693309650682,
+            "objective": 0.102733944817645
+          },
+          {
+            "step": 500,
+            "edits": 235,
+            "characters": 4537,
+            "cer": 0.051796341194621995,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2255772646536412,
+            "objective": 0.10393061823232774
+          },
+          {
+            "step": 750,
+            "edits": 240,
+            "characters": 4537,
+            "cer": 0.05289839100727353,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.23149792776791,
+            "objective": 0.10647825203546446
+          },
+          {
+            "step": 1000,
+            "edits": 236,
+            "characters": 4537,
+            "cer": 0.052016751157152305,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.22498519834221434,
+            "objective": 0.1039072853126709
+          },
+          {
+            "step": 1250,
+            "edits": 229,
+            "characters": 4537,
+            "cer": 0.05047388141944016,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09945249852113919
+          },
+          {
+            "step": 1500,
+            "edits": 235,
+            "characters": 4537,
+            "cer": 0.051796341194621995,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21847246891651864,
+            "objective": 0.101799179511191
+          },
+          {
+            "step": 1750,
+            "edits": 255,
+            "characters": 4537,
+            "cer": 0.05620454044522812,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.22735346358792186,
+            "objective": 0.10754921738803624
+          },
+          {
+            "step": 2000,
+            "edits": 257,
+            "characters": 4537,
+            "cer": 0.056645360370288736,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22676139727649497,
+            "objective": 0.10768017144215059
+          },
+          {
+            "step": 2250,
+            "edits": 252,
+            "characters": 4537,
+            "cer": 0.055543310557637206,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.23090586145648312,
+            "objective": 0.10815207582729097
+          },
+          {
+            "step": 2500,
+            "edits": 254,
+            "characters": 4537,
+            "cer": 0.05598413048269782,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22380106571936056,
+            "objective": 0.10632921105369664
+          },
+          {
+            "step": 2750,
+            "edits": 243,
+            "characters": 4537,
+            "cer": 0.05355962089486445,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22616933096506808,
+            "objective": 0.10534253391592555
+          },
+          {
+            "step": 3000,
+            "edits": 242,
+            "characters": 4537,
+            "cer": 0.05333921093233414,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.22735346358792186,
+            "objective": 0.10554348672901046
+          }
+        ],
+        "log": "runs/strict-field/train/rhythm-control/log.txt",
+        "sha256": "f6173903d3edc4c8ef1a8cb7b00eb5d4caa29c4249a9ee85c57eed7626ddc788"
+      },
+      {
+        "arm": "rhythm-empirical",
+        "logged_final_step": 3000,
+        "median_logged_updates_per_second": 5.017473693325122,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 250,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22084073416222616,
+            "objective": 0.10034964145210624
+          },
+          {
+            "step": 500,
+            "edits": 235,
+            "characters": 4537,
+            "cer": 0.051796341194621995,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2172883362936649,
+            "objective": 0.10144393972433485
+          },
+          {
+            "step": 750,
+            "edits": 252,
+            "characters": 4537,
+            "cer": 0.055543310557637206,
+            "exact": 274,
+            "clips": 362,
+            "challenge_cer": 0.2320899940793369,
+            "objective": 0.10850731561414712
+          },
+          {
+            "step": 1000,
+            "edits": 241,
+            "characters": 4537,
+            "cer": 0.053118800969803835,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22676139727649497,
+            "objective": 0.10521157986181116
+          },
+          {
+            "step": 1250,
+            "edits": 240,
+            "characters": 4537,
+            "cer": 0.05289839100727353,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21847246891651864,
+            "objective": 0.10257061438004705
+          },
+          {
+            "step": 1500,
+            "edits": 235,
+            "characters": 4537,
+            "cer": 0.051796341194621995,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.09984536068348229
+          },
+          {
+            "step": 1750,
+            "edits": 247,
+            "characters": 4537,
+            "cer": 0.054441260744985676,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.10169680436873686
+          },
+          {
+            "step": 2000,
+            "edits": 239,
+            "characters": 4537,
+            "cer": 0.05267798104474322,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.22261693309650682,
+            "objective": 0.10365966666027229
+          },
+          {
+            "step": 2250,
+            "edits": 241,
+            "characters": 4537,
+            "cer": 0.053118800969803835,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.10094870241953764
+          },
+          {
+            "step": 2500,
+            "edits": 246,
+            "characters": 4537,
+            "cer": 0.054220850782455365,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.10260823675553403
+          },
+          {
+            "step": 2750,
+            "edits": 252,
+            "characters": 4537,
+            "cer": 0.055543310557637206,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.21610420367081112,
+            "objective": 0.10371157849158938
+          },
+          {
+            "step": 3000,
+            "edits": 249,
+            "characters": 4537,
+            "cer": 0.05488208067004629,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.10413681703741605
+          }
+        ],
+        "log": "runs/strict-field/train/rhythm-empirical/log.txt",
+        "sha256": "1d92d3b6b5b8494388effcaa50a36c784fe3a71d11e95ea1e961f2fd691a6257"
+      },
+      {
+        "arm": "seed-284113-gap-0",
+        "logged_final_step": 1800,
+        "median_logged_updates_per_second": 6.37958257162527,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 150,
+            "edits": 216,
+            "characters": 4537,
+            "cer": 0.04760855190654618,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09762438775554147
+          },
+          {
+            "step": 300,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.20899940793368857,
+            "objective": 0.09618009568846012
+          },
+          {
+            "step": 450,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09777867472931268
+          },
+          {
+            "step": 600,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.20899940793368857,
+            "objective": 0.09695153055731617
+          },
+          {
+            "step": 750,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.21610420367081112,
+            "objective": 0.0995458301997666
+          },
+          {
+            "step": 900,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.09890534938502488
+          },
+          {
+            "step": 1050,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21847246891651864,
+            "objective": 0.09963916187839399
+          },
+          {
+            "step": 1200,
+            "edits": 227,
+            "characters": 4537,
+            "cer": 0.05003306149437955,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21610420367081112,
+            "objective": 0.099854404147309
+          },
+          {
+            "step": 1350,
+            "edits": 231,
+            "characters": 4537,
+            "cer": 0.050914701344500775,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.0994058326818255
+          },
+          {
+            "step": 1500,
+            "edits": 234,
+            "characters": 4537,
+            "cer": 0.05157593123209169,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21492007104795738,
+            "objective": 0.10057917317685139
+          },
+          {
+            "step": 1650,
+            "edits": 234,
+            "characters": 4537,
+            "cer": 0.05157593123209169,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.10111203285713559
+          },
+          {
+            "step": 1800,
+            "edits": 232,
+            "characters": 4537,
+            "cer": 0.05113511130703108,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.10044821912273702
+          }
+        ],
+        "log": "runs/strict-field/train/seed-284113-gap-0/log.txt",
+        "sha256": "3196be2bfe06e65966d0d7b577ceb65a85b7ccf7dc1e00fe66e68687fc87649d"
+      },
+      {
+        "arm": "seed-284113-gap-0.14",
+        "logged_final_step": 1800,
+        "median_logged_updates_per_second": 7.023383647898595,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 150,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2202486678507993,
+            "objective": 0.1003263085324494
+          },
+          {
+            "step": 300,
+            "edits": 224,
+            "characters": 4537,
+            "cer": 0.049371831606788624,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.09992440290627957
+          },
+          {
+            "step": 450,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09781629710479964
+          },
+          {
+            "step": 600,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.20899940793368857,
+            "objective": 0.0971058175310874
+          },
+          {
+            "step": 750,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.20722320899940794,
+            "objective": 0.09611009692948956
+          },
+          {
+            "step": 900,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.0978862958637702
+          },
+          {
+            "step": 1050,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.09999440166525012
+          },
+          {
+            "step": 1200,
+            "edits": 226,
+            "characters": 4537,
+            "cer": 0.04981265153184924,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22261693309650682,
+            "objective": 0.1016539360012465
+          },
+          {
+            "step": 1350,
+            "edits": 228,
+            "characters": 4537,
+            "cer": 0.05025347145690985,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.22320899940793368,
+            "objective": 0.10214012984221699
+          },
+          {
+            "step": 1500,
+            "edits": 232,
+            "characters": 4537,
+            "cer": 0.05113511130703108,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22616933096506808,
+            "objective": 0.10364537720444217
+          },
+          {
+            "step": 1650,
+            "edits": 233,
+            "characters": 4537,
+            "cer": 0.05135552126956138,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.22320899940793368,
+            "objective": 0.10291156471107306
+          },
+          {
+            "step": 1800,
+            "edits": 229,
+            "characters": 4537,
+            "cer": 0.05047388141944016,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.2172883362936649,
+            "objective": 0.10051821788170757
+          }
+        ],
+        "log": "runs/strict-field/train/seed-284113-gap-0.14/log.txt",
+        "sha256": "f5fe6fc766c93f9922d827c0bd32f352c5b63b478b338e72152d295e048426af"
+      },
+      {
+        "arm": "seed-837349-gap-0",
+        "logged_final_step": 1800,
+        "median_logged_updates_per_second": 6.559533488286907,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 150,
+            "edits": 235,
+            "characters": 4537,
+            "cer": 0.051796341194621995,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.1026872789783313
+          },
+          {
+            "step": 300,
+            "edits": 237,
+            "characters": 4537,
+            "cer": 0.05223716111968261,
+            "exact": 274,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.10050917441788085
+          },
+          {
+            "step": 450,
+            "edits": 234,
+            "characters": 4537,
+            "cer": 0.05157593123209169,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.10022393338999526
+          },
+          {
+            "step": 600,
+            "edits": 226,
+            "characters": 4537,
+            "cer": 0.04981265153184924,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09792391823925717
+          },
+          {
+            "step": 750,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.10007868988005078
+          },
+          {
+            "step": 900,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09883535062605434
+          },
+          {
+            "step": 1050,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09997106874559325
+          },
+          {
+            "step": 1200,
+            "edits": 228,
+            "characters": 4537,
+            "cer": 0.05025347145690985,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.09894297176051185
+          },
+          {
+            "step": 1350,
+            "edits": 226,
+            "characters": 4537,
+            "cer": 0.04981265153184924,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2107756068679692,
+            "objective": 0.09810153813268523
+          },
+          {
+            "step": 1500,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.09848011083919822
+          },
+          {
+            "step": 1650,
+            "edits": 229,
+            "characters": 4537,
+            "cer": 0.05047388141944016,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2107756068679692,
+            "objective": 0.09856439905399887
+          },
+          {
+            "step": 1800,
+            "edits": 231,
+            "characters": 4537,
+            "cer": 0.050914701344500775,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09976107246868161
+          }
+        ],
+        "log": "runs/strict-field/train/seed-837349-gap-0/log.txt",
+        "sha256": "b8b071c3c9421e1e0c1edc84aa432fd69f747d5ad8dd4223e5f0bfd99b26047d"
+      },
+      {
+        "arm": "seed-837349-gap-0.14",
+        "logged_final_step": 1800,
+        "median_logged_updates_per_second": 6.650600549329419,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 150,
+            "edits": 237,
+            "characters": 4537,
+            "cer": 0.05223716111968261,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.10246299324558955
+          },
+          {
+            "step": 300,
+            "edits": 232,
+            "characters": 4537,
+            "cer": 0.05113511130703108,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.09956011965559672
+          },
+          {
+            "step": 450,
+            "edits": 235,
+            "characters": 4537,
+            "cer": 0.051796341194621995,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.10091108004405067
+          },
+          {
+            "step": 600,
+            "edits": 228,
+            "characters": 4537,
+            "cer": 0.05025347145690985,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.10107441048164861
+          },
+          {
+            "step": 750,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.22794552989934871,
+            "objective": 0.10309822806832786
+          },
+          {
+            "step": 900,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.09968582771770768
+          },
+          {
+            "step": 1050,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22261693309650682,
+            "objective": 0.10119107507993286
+          },
+          {
+            "step": 1200,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.09991011345044945
+          },
+          {
+            "step": 1350,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09689057526217235
+          },
+          {
+            "step": 1500,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09747010078177025
+          },
+          {
+            "step": 1650,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09806391575719825
+          },
+          {
+            "step": 1800,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.09936821030633852
+          }
+        ],
+        "log": "runs/strict-field/train/seed-837349-gap-0.14/log.txt",
+        "sha256": "c831187dc060510ede26aa52949888154e4678d802baf03ae858d575c650fd7e"
+      }
+    ],
+    "receiver-views": [
+      {
+        "arm": "contest-control",
+        "logged_final_step": 3600,
+        "median_logged_updates_per_second": 1.7301735624558325,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09397341221634942
+          },
+          {
+            "step": 150,
+            "edits": 216,
+            "characters": 4537,
+            "cer": 0.04760855190654618,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.0974467678621134
+          },
+          {
+            "step": 300,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.21610420367081112,
+            "objective": 0.09800296046205444
+          },
+          {
+            "step": 450,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2202486678507993,
+            "objective": 0.09893772576850847
+          },
+          {
+            "step": 600,
+            "edits": 211,
+            "characters": 4537,
+            "cer": 0.04650650209389465,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22380106571936056,
+            "objective": 0.09969487118153442
+          },
+          {
+            "step": 750,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.09740914548662644
+          },
+          {
+            "step": 900,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.09860581890130918
+          },
+          {
+            "step": 1050,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.09813391451616882
+          },
+          {
+            "step": 1200,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22202486678507993,
+            "objective": 0.09947058544879266
+          },
+          {
+            "step": 1350,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.0984281990078811
+          },
+          {
+            "step": 1500,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09700723986045662
+          },
+          {
+            "step": 1650,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.21847246891651864,
+            "objective": 0.09840486608822427
+          },
+          {
+            "step": 1800,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.22439313203078745,
+            "objective": 0.10110678686513219
+          },
+          {
+            "step": 1950,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21492007104795738,
+            "objective": 0.09764772067519831
+          },
+          {
+            "step": 2100,
+            "edits": 211,
+            "characters": 4537,
+            "cer": 0.04650650209389465,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20899940793368857,
+            "objective": 0.09525437384583282
+          },
+          {
+            "step": 2250,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.09618913915228684
+          },
+          {
+            "step": 2400,
+            "edits": 207,
+            "characters": 4537,
+            "cer": 0.04562486224377342,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.09570294531131635
+          },
+          {
+            "step": 2550,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.20899940793368857,
+            "objective": 0.09510008687206162
+          },
+          {
+            "step": 2700,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.20722320899940794,
+            "objective": 0.0944129402180062
+          },
+          {
+            "step": 2850,
+            "edits": 208,
+            "characters": 4537,
+            "cer": 0.045845272206303724,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09639009196537175
+          },
+          {
+            "step": 3000,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.09539437136377393
+          },
+          {
+            "step": 3150,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.20603907637655416,
+            "objective": 0.09405770043115007
+          },
+          {
+            "step": 3300,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09530103968514653
+          },
+          {
+            "step": 3450,
+            "edits": 214,
+            "characters": 4537,
+            "cer": 0.047167731981485564,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.2054470100651273,
+            "objective": 0.09465151540657807
+          },
+          {
+            "step": 3600,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09545532665891773
+          }
+        ],
+        "log": "runs/receiver-views/trials/contest-control/log.txt",
+        "sha256": "a55c6cb0d398aaeeef1a167e5605c662c7afa3e57f184fc8de3a1272c7462d11"
+      },
+      {
+        "arm": "contest-reception",
+        "logged_final_step": 3600,
+        "median_logged_updates_per_second": 1.752673173663183,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09397341221634942
+          },
+          {
+            "step": 150,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.09557199125720198
+          },
+          {
+            "step": 300,
+            "edits": 203,
+            "characters": 4537,
+            "cer": 0.04474322239365219,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.09668437645708407
+          },
+          {
+            "step": 450,
+            "edits": 214,
+            "characters": 4537,
+            "cer": 0.047167731981485564,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.09891439284885162
+          },
+          {
+            "step": 600,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.23090586145648312,
+            "objective": 0.10352346661415454
+          },
+          {
+            "step": 750,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.09818058035548251
+          },
+          {
+            "step": 900,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.22616933096506808,
+            "objective": 0.10055963772901788
+          },
+          {
+            "step": 1050,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22498519834221434,
+            "objective": 0.09974153702084812
+          },
+          {
+            "step": 1200,
+            "edits": 199,
+            "characters": 4537,
+            "cer": 0.043861582543530966,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.22202486678507993,
+            "objective": 0.09731056781599565
+          },
+          {
+            "step": 1350,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.2202486678507993,
+            "objective": 0.09770342997833875
+          },
+          {
+            "step": 1500,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.23327412670219064,
+            "objective": 0.10269107645015466
+          },
+          {
+            "step": 1650,
+            "edits": 196,
+            "characters": 4537,
+            "cer": 0.04320035265594005,
+            "exact": 286,
+            "clips": 362,
+            "challenge_cer": 0.22616933096506808,
+            "objective": 0.09809104614867846
+          },
+          {
+            "step": 1800,
+            "edits": 188,
+            "characters": 4537,
+            "cer": 0.041437072955697596,
+            "exact": 287,
+            "clips": 362,
+            "challenge_cer": 0.22794552989934871,
+            "objective": 0.09738961003879293
+          },
+          {
+            "step": 1950,
+            "edits": 198,
+            "characters": 4537,
+            "cer": 0.04364117258100066,
+            "exact": 287,
+            "clips": 362,
+            "challenge_cer": 0.22261693309650682,
+            "objective": 0.0973339007356525
+          },
+          {
+            "step": 2100,
+            "edits": 188,
+            "characters": 4537,
+            "cer": 0.041437072955697596,
+            "exact": 287,
+            "clips": 362,
+            "challenge_cer": 0.22084073416222616,
+            "objective": 0.09525817131765617
+          },
+          {
+            "step": 2250,
+            "edits": 192,
+            "characters": 4537,
+            "cer": 0.04231871280581882,
+            "exact": 286,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.09605293910616908
+          },
+          {
+            "step": 2400,
+            "edits": 193,
+            "characters": 4537,
+            "cer": 0.042539122768349126,
+            "exact": 286,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09549674650622804
+          },
+          {
+            "step": 2550,
+            "edits": 192,
+            "characters": 4537,
+            "cer": 0.04231871280581882,
+            "exact": 286,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.09463197995874457
+          },
+          {
+            "step": 2700,
+            "edits": 198,
+            "characters": 4537,
+            "cer": 0.04364117258100066,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.22616933096506808,
+            "objective": 0.09839962009622089
+          },
+          {
+            "step": 2850,
+            "edits": 192,
+            "characters": 4537,
+            "cer": 0.04231871280581882,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.0949872197456007
+          },
+          {
+            "step": 3000,
+            "edits": 193,
+            "characters": 4537,
+            "cer": 0.042539122768349126,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.09514150671937192
+          },
+          {
+            "step": 3150,
+            "edits": 199,
+            "characters": 4537,
+            "cer": 0.043861582543530966,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.22261693309650682,
+            "objective": 0.09748818770942372
+          },
+          {
+            "step": 3300,
+            "edits": 196,
+            "characters": 4537,
+            "cer": 0.04320035265594005,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.22084073416222616,
+            "objective": 0.09649246710782589
+          },
+          {
+            "step": 3450,
+            "edits": 194,
+            "characters": 4537,
+            "cer": 0.042759532730879436,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09565103347999926
+          },
+          {
+            "step": 3600,
+            "edits": 195,
+            "characters": 4537,
+            "cer": 0.04297994269340974,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.22320899940793368,
+            "objective": 0.09704865970776691
+          }
+        ],
+        "log": "runs/receiver-views/trials/contest-reception/log.txt",
+        "sha256": "3cc583e550ca42d332d1220a69604048f4c1793f9ef8bd3dfc6050df47dd0b87"
+      },
+      {
+        "arm": "control",
+        "logged_final_step": 1800,
+        "median_logged_updates_per_second": 3.1443556886952178,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 150,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.0985267766785119
+          },
+          {
+            "step": 300,
+            "edits": 248,
+            "characters": 4537,
+            "cer": 0.05466167070751598,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22735346358792186,
+            "objective": 0.10646920857163775
+          },
+          {
+            "step": 450,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.2202486678507993,
+            "objective": 0.09970916063736454
+          },
+          {
+            "step": 600,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09901297051948241
+          },
+          {
+            "step": 750,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2107756068679692,
+            "objective": 0.09733010326382915
+          },
+          {
+            "step": 900,
+            "edits": 229,
+            "characters": 4537,
+            "cer": 0.05047388141944016,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.20959147424511546,
+            "objective": 0.09820915926714274
+          },
+          {
+            "step": 1050,
+            "edits": 231,
+            "characters": 4537,
+            "cer": 0.050914701344500775,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09869535310811324
+          },
+          {
+            "step": 1200,
+            "edits": 234,
+            "characters": 4537,
+            "cer": 0.05157593123209169,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.1000463134965672
+          },
+          {
+            "step": 1350,
+            "edits": 244,
+            "characters": 4537,
+            "cer": 0.05378003085739475,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.10123394344742322
+          },
+          {
+            "step": 1500,
+            "edits": 234,
+            "characters": 4537,
+            "cer": 0.05157593123209169,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.10146727264399172
+          },
+          {
+            "step": 1650,
+            "edits": 237,
+            "characters": 4537,
+            "cer": 0.05223716111968261,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21492007104795738,
+            "objective": 0.10104203409816503
+          },
+          {
+            "step": 1800,
+            "edits": 231,
+            "characters": 4537,
+            "cer": 0.050914701344500775,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09993869236210969
+          }
+        ],
+        "log": "runs/receiver-views/trials/control/log.txt",
+        "sha256": "67aca29b88d5d4a83a155d534447ff8be05185b998b38fd5b1c8ed442cd45b96"
+      },
+      {
+        "arm": "narrow-wide",
+        "logged_final_step": 1800,
+        "median_logged_updates_per_second": 4.033556482611883,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 150,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.20899940793368857,
+            "objective": 0.09741439147862982
+          },
+          {
+            "step": 300,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09613342984914641
+          },
+          {
+            "step": 450,
+            "edits": 206,
+            "characters": 4537,
+            "cer": 0.04540445228124311,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.20426287744227353,
+            "objective": 0.09306197982955224
+          },
+          {
+            "step": 600,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2024866785079929,
+            "objective": 0.09345484199189533
+          },
+          {
+            "step": 750,
+            "edits": 226,
+            "characters": 4537,
+            "cer": 0.04981265153184924,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.20959147424511546,
+            "objective": 0.0977462983458291
+          },
+          {
+            "step": 900,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09520770800651912
+          },
+          {
+            "step": 1050,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2107756068679692,
+            "objective": 0.09748439023760036
+          },
+          {
+            "step": 1200,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09699819639662988
+          },
+          {
+            "step": 1350,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 286,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09704486223594357
+          },
+          {
+            "step": 1500,
+            "edits": 226,
+            "characters": 4537,
+            "cer": 0.04981265153184924,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.09881201770639748
+          },
+          {
+            "step": 1650,
+            "edits": 227,
+            "characters": 4537,
+            "cer": 0.05003306149437955,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.10003202404073708
+          },
+          {
+            "step": 1800,
+            "edits": 227,
+            "characters": 4537,
+            "cer": 0.05003306149437955,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.10003202404073708
+          }
+        ],
+        "log": "runs/receiver-views/trials/narrow-wide/log.txt",
+        "sha256": "5cd6e98a831cccdd3f70319ba801706302bd82ad3b2a5e4323a58d5ca483a386"
+      },
+      {
+        "arm": "previous-control",
+        "logged_final_step": 2700,
+        "median_logged_updates_per_second": 2.612269155512293,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 208,
+            "characters": 4537,
+            "cer": 0.045845272206303724,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2107756068679692,
+            "objective": 0.09532437260480336
+          },
+          {
+            "step": 150,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09591818758023138
+          },
+          {
+            "step": 300,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 273,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09790962878342704
+          },
+          {
+            "step": 450,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.09813391451616882
+          },
+          {
+            "step": 600,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09781629710479964
+          },
+          {
+            "step": 750,
+            "edits": 214,
+            "characters": 4537,
+            "cer": 0.047167731981485564,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09536199498029033
+          },
+          {
+            "step": 900,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 274,
+            "clips": 362,
+            "challenge_cer": 0.2172883362936649,
+            "objective": 0.09743247840628329
+          },
+          {
+            "step": 1050,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09889105992919475
+          },
+          {
+            "step": 1200,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.21847246891651864,
+            "objective": 0.09933058793085156
+          },
+          {
+            "step": 1350,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 274,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.09864344127679615
+          },
+          {
+            "step": 1500,
+            "edits": 206,
+            "characters": 4537,
+            "cer": 0.04540445228124311,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22380106571936056,
+            "objective": 0.09892343631267835
+          },
+          {
+            "step": 1650,
+            "edits": 203,
+            "characters": 4537,
+            "cer": 0.04474322239365219,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.09668437645708407
+          },
+          {
+            "step": 1800,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.21847246891651864,
+            "objective": 0.09778771819313942
+          },
+          {
+            "step": 1950,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22261693309650682,
+            "objective": 0.10088250113239043
+          },
+          {
+            "step": 2100,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.0993539208505084
+          },
+          {
+            "step": 2250,
+            "edits": 216,
+            "characters": 4537,
+            "cer": 0.04760855190654618,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.09726914796868534
+          },
+          {
+            "step": 2400,
+            "edits": 216,
+            "characters": 4537,
+            "cer": 0.04760855190654618,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.20959147424511546,
+            "objective": 0.09620342860811695
+          },
+          {
+            "step": 2550,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09704486223594357
+          },
+          {
+            "step": 2700,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.0968062870473717
+          }
+        ],
+        "log": "runs/receiver-views/trials/previous-control/log.txt",
+        "sha256": "531eb1ebb91305e05d5f3608252d91e8dbdc668dc965023b402fd8625e574eff"
+      },
+      {
+        "arm": "previous-with-local",
+        "logged_final_step": 2700,
+        "median_logged_updates_per_second": 1.7502319309776548,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 208,
+            "characters": 4537,
+            "cer": 0.045845272206303724,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2107756068679692,
+            "objective": 0.09532437260480336
+          },
+          {
+            "step": 150,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.20663114268798105,
+            "objective": 0.09361817242949327
+          },
+          {
+            "step": 300,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.2024866785079929,
+            "objective": 0.09314626804435291
+          },
+          {
+            "step": 450,
+            "edits": 196,
+            "characters": 4537,
+            "cer": 0.04320035265594005,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09365054881297685
+          },
+          {
+            "step": 600,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.20959147424511546,
+            "objective": 0.09512341979171846
+          },
+          {
+            "step": 750,
+            "edits": 201,
+            "characters": 4537,
+            "cer": 0.04430240246859158,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.094599603575261
+          },
+          {
+            "step": 900,
+            "edits": 204,
+            "characters": 4537,
+            "cer": 0.0449636323561825,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.09790438279142366
+          },
+          {
+            "step": 1050,
+            "edits": 208,
+            "characters": 4537,
+            "cer": 0.045845272206303724,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22380106571936056,
+            "objective": 0.09923201026022077
+          },
+          {
+            "step": 1200,
+            "edits": 208,
+            "characters": 4537,
+            "cer": 0.045845272206303724,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.09674533175222788
+          },
+          {
+            "step": 1350,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09858248598165233
+          },
+          {
+            "step": 1500,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.20959147424511546,
+            "objective": 0.09527770676548966
+          },
+          {
+            "step": 1650,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.09736247964731273
+          },
+          {
+            "step": 1800,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09698390694079975
+          },
+          {
+            "step": 1950,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.20722320899940794,
+            "objective": 0.09456722719177742
+          },
+          {
+            "step": 2100,
+            "edits": 214,
+            "characters": 4537,
+            "cer": 0.047167731981485564,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.09660533423428677
+          },
+          {
+            "step": 2250,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09806391575719825
+          },
+          {
+            "step": 2400,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.0971524833704011
+          },
+          {
+            "step": 2550,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09806391575719825
+          },
+          {
+            "step": 2700,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.20840734162226168,
+            "objective": 0.0956939018474896
+          }
+        ],
+        "log": "runs/receiver-views/trials/previous-with-local/log.txt",
+        "sha256": "c68e916cf7215bf89e873632506e42395c08f1ca8434c8535639ea45c0db7de1"
+      },
+      {
+        "arm": "receiver-wide",
+        "logged_final_step": 1800,
+        "median_logged_updates_per_second": 3.766127497120375,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.09936821030633852
+          },
+          {
+            "step": 150,
+            "edits": 228,
+            "characters": 4537,
+            "cer": 0.05025347145690985,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2172883362936649,
+            "objective": 0.10036393090793636
+          },
+          {
+            "step": 300,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21492007104795738,
+            "objective": 0.09826486857028316
+          },
+          {
+            "step": 450,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21847246891651864,
+            "objective": 0.09794200516691062
+          },
+          {
+            "step": 600,
+            "edits": 214,
+            "characters": 4537,
+            "cer": 0.047167731981485564,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22676139727649497,
+            "objective": 0.10104583156998836
+          },
+          {
+            "step": 750,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09397341221634942
+          },
+          {
+            "step": 900,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.20485494375370042,
+            "objective": 0.09462818248692123
+          },
+          {
+            "step": 1050,
+            "edits": 227,
+            "characters": 4537,
+            "cer": 0.05003306149437955,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09932154446702482
+          },
+          {
+            "step": 1200,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.09782534056862638
+          },
+          {
+            "step": 1350,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21847246891651864,
+            "objective": 0.0997934488521652
+          },
+          {
+            "step": 1500,
+            "edits": 227,
+            "characters": 4537,
+            "cer": 0.05003306149437955,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2172883362936649,
+            "objective": 0.10020964393416515
+          },
+          {
+            "step": 1650,
+            "edits": 229,
+            "characters": 4537,
+            "cer": 0.05047388141944016,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22084073416222616,
+            "objective": 0.10158393724227596
+          },
+          {
+            "step": 1800,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.10114440924061915
+          }
+        ],
+        "log": "runs/receiver-views/trials/receiver-wide/log.txt",
+        "sha256": "fa30e7765c1bb35108b043e01701264510e8fbc365566508b5eb60c9609046ee"
+      },
+      {
+        "arm": "rf",
+        "logged_final_step": 1800,
+        "median_logged_updates_per_second": 3.6617765386432373,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21551213735938426,
+            "objective": 0.0990596363587961
+          },
+          {
+            "step": 150,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.20663114268798105,
+            "objective": 0.09624105098360392
+          },
+          {
+            "step": 300,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.09941487614565223
+          },
+          {
+            "step": 450,
+            "edits": 218,
+            "characters": 4537,
+            "cer": 0.04804937183160679,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09775534180965582
+          },
+          {
+            "step": 600,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.10114440924061915
+          },
+          {
+            "step": 750,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09750772315725721
+          },
+          {
+            "step": 900,
+            "edits": 206,
+            "characters": 4537,
+            "cer": 0.04540445228124311,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09608151801782933
+          },
+          {
+            "step": 1050,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2202486678507993,
+            "objective": 0.0992462997160509
+          },
+          {
+            "step": 1200,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09858248598165233
+          },
+          {
+            "step": 1350,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09700723986045662
+          },
+          {
+            "step": 1500,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09919963387673719
+          },
+          {
+            "step": 1650,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22261693309650682,
+            "objective": 0.100573927184848
+          },
+          {
+            "step": 1800,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.22439313203078745,
+            "objective": 0.10079821291758978
+          }
+        ],
+        "log": "runs/receiver-views/trials/rf/log.txt",
+        "sha256": "1e8e85e4416f30f55a5a90560983b0bd0c21da5e9f6178bf59c91c6892ca60c4"
+      },
+      {
+        "arm": "twenty-magnitude",
+        "logged_final_step": 2400,
+        "median_logged_updates_per_second": 1.786607073368215,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09397341221634942
+          },
+          {
+            "step": 150,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20840734162226168,
+            "objective": 0.09492246697863355
+          },
+          {
+            "step": 300,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20840734162226168,
+            "objective": 0.09476818000486233
+          },
+          {
+            "step": 450,
+            "edits": 201,
+            "characters": 4537,
+            "cer": 0.04430240246859158,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.09513246325554518
+          },
+          {
+            "step": 600,
+            "edits": 214,
+            "characters": 4537,
+            "cer": 0.047167731981485564,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.09891439284885162
+          },
+          {
+            "step": 750,
+            "edits": 235,
+            "characters": 4537,
+            "cer": 0.051796341194621995,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.22084073416222616,
+            "objective": 0.10250965908490325
+          },
+          {
+            "step": 900,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.2285375962107756,
+            "objective": 0.10127011730273014
+          },
+          {
+            "step": 1050,
+            "edits": 215,
+            "characters": 4537,
+            "cer": 0.04738814194401587,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.22676139727649497,
+            "objective": 0.10120011854375958
+          },
+          {
+            "step": 1200,
+            "edits": 219,
+            "characters": 4537,
+            "cer": 0.048269781794137094,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.22735346358792186,
+            "objective": 0.10199488633227252
+          },
+          {
+            "step": 1350,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 273,
+            "clips": 362,
+            "challenge_cer": 0.22498519834221434,
+            "objective": 0.10221012860118756
+          },
+          {
+            "step": 1500,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.09753105607691406
+          },
+          {
+            "step": 1650,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.0968062870473717
+          },
+          {
+            "step": 1800,
+            "edits": 234,
+            "characters": 4537,
+            "cer": 0.05157593123209169,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.10040155328342333
+          },
+          {
+            "step": 1950,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09966249479805084
+          },
+          {
+            "step": 2100,
+            "edits": 238,
+            "characters": 4537,
+            "cer": 0.05245757108221292,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.2137359384251036,
+            "objective": 0.10084108128508013
+          },
+          {
+            "step": 2250,
+            "edits": 234,
+            "characters": 4537,
+            "cer": 0.05157593123209169,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2172883362936649,
+            "objective": 0.10128965275056365
+          },
+          {
+            "step": 2400,
+            "edits": 235,
+            "characters": 4537,
+            "cer": 0.051796341194621995,
+            "exact": 276,
+            "clips": 362,
+            "challenge_cer": 0.21965660153937241,
+            "objective": 0.10215441929804711
+          }
+        ],
+        "log": "runs/receiver-views/trials/twenty-magnitude/log.txt",
+        "sha256": "10f4e977bb5db441735ab138987837d87aa9fe0e92e6895139b28d16596f86b0"
+      },
+      {
+        "arm": "twenty-phase",
+        "logged_final_step": 2400,
+        "median_logged_updates_per_second": 1.853634572201167,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09397341221634942
+          },
+          {
+            "step": 150,
+            "edits": 200,
+            "characters": 4537,
+            "cer": 0.04408199250606128,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.20959147424511546,
+            "objective": 0.09373483702777752
+          },
+          {
+            "step": 300,
+            "edits": 208,
+            "characters": 4537,
+            "cer": 0.045845272206303724,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09639009196537175
+          },
+          {
+            "step": 450,
+            "edits": 200,
+            "characters": 4537,
+            "cer": 0.04408199250606128,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09657675532262654
+          },
+          {
+            "step": 600,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.22498519834221434,
+            "objective": 0.09989582399461933
+          },
+          {
+            "step": 750,
+            "edits": 216,
+            "characters": 4537,
+            "cer": 0.04760855190654618,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09904534690296597
+          },
+          {
+            "step": 900,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.22084073416222616,
+            "objective": 0.09849819776685168
+          },
+          {
+            "step": 1050,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.22735346358792186,
+            "objective": 0.10045201659456038
+          },
+          {
+            "step": 1200,
+            "edits": 223,
+            "characters": 4537,
+            "cer": 0.04915142164425832,
+            "exact": 277,
+            "clips": 362,
+            "challenge_cer": 0.22320899940793368,
+            "objective": 0.10136869497336091
+          },
+          {
+            "step": 1350,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.22439313203078745,
+            "objective": 0.10126107383890343
+          },
+          {
+            "step": 1500,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22202486678507993,
+            "objective": 0.10070488123896237
+          },
+          {
+            "step": 1650,
+            "edits": 222,
+            "characters": 4537,
+            "cer": 0.04893101168172801,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.09926058917188102
+          },
+          {
+            "step": 1800,
+            "edits": 225,
+            "characters": 4537,
+            "cer": 0.049592241569318934,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.2202486678507993,
+            "objective": 0.10078916945376304
+          },
+          {
+            "step": 1950,
+            "edits": 220,
+            "characters": 4537,
+            "cer": 0.048490191756667404,
+            "exact": 279,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09966249479805084
+          },
+          {
+            "step": 2100,
+            "edits": 221,
+            "characters": 4537,
+            "cer": 0.04871060171919771,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22498519834221434,
+            "objective": 0.10159298070610269
+          },
+          {
+            "step": 2250,
+            "edits": 234,
+            "characters": 4537,
+            "cer": 0.05157593123209169,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2255772646536412,
+            "objective": 0.10377633125855654
+          },
+          {
+            "step": 2400,
+            "edits": 231,
+            "characters": 4537,
+            "cer": 0.050914701344500775,
+            "exact": 275,
+            "clips": 362,
+            "challenge_cer": 0.2285375962107756,
+            "objective": 0.10420156980438322
+          }
+        ],
+        "log": "runs/receiver-views/trials/twenty-phase/log.txt",
+        "sha256": "8ad0c898be399a9ae4bb8e10a7e96dbdbdc5c8fccf8a75cd2401c9ddc0f95b00"
+      },
+      {
+        "arm": "wide-control",
+        "logged_final_step": 2700,
+        "median_logged_updates_per_second": 2.798821613703923,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09397341221634942
+          },
+          {
+            "step": 150,
+            "edits": 207,
+            "characters": 4537,
+            "cer": 0.04562486224377342,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.0953477055244602
+          },
+          {
+            "step": 300,
+            "edits": 201,
+            "characters": 4537,
+            "cer": 0.04430240246859158,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21314387211367672,
+            "objective": 0.09495484336211713
+          },
+          {
+            "step": 450,
+            "edits": 206,
+            "characters": 4537,
+            "cer": 0.04540445228124311,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.21018354055654234,
+            "objective": 0.09483817876383288
+          },
+          {
+            "step": 600,
+            "edits": 211,
+            "characters": 4537,
+            "cer": 0.04650650209389465,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09596485341954507
+          },
+          {
+            "step": 750,
+            "edits": 198,
+            "characters": 4537,
+            "cer": 0.04364117258100066,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.09413674265394735
+          },
+          {
+            "step": 900,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09700723986045662
+          },
+          {
+            "step": 1050,
+            "edits": 203,
+            "characters": 4537,
+            "cer": 0.04474322239365219,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.22202486678507993,
+            "objective": 0.09792771571108051
+          },
+          {
+            "step": 1200,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.09663771061777038
+          },
+          {
+            "step": 1350,
+            "edits": 199,
+            "characters": 4537,
+            "cer": 0.043861582543530966,
+            "exact": 278,
+            "clips": 362,
+            "challenge_cer": 0.22439313203078745,
+            "objective": 0.0980210473897079
+          },
+          {
+            "step": 1500,
+            "edits": 207,
+            "characters": 4537,
+            "cer": 0.04562486224377342,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.22084073416222616,
+            "objective": 0.09818962381930924
+          },
+          {
+            "step": 1650,
+            "edits": 213,
+            "characters": 4537,
+            "cer": 0.046947322018955254,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.21906453522794553,
+            "objective": 0.09858248598165233
+          },
+          {
+            "step": 1800,
+            "edits": 211,
+            "characters": 4537,
+            "cer": 0.04650650209389465,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22380106571936056,
+            "objective": 0.09969487118153442
+          },
+          {
+            "step": 1950,
+            "edits": 211,
+            "characters": 4537,
+            "cer": 0.04650650209389465,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2255772646536412,
+            "objective": 0.1002277308618186
+          },
+          {
+            "step": 2100,
+            "edits": 207,
+            "characters": 4537,
+            "cer": 0.04562486224377342,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.22202486678507993,
+            "objective": 0.09854486360616538
+          },
+          {
+            "step": 2250,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.22143280047365305,
+            "objective": 0.09883010463405095
+          },
+          {
+            "step": 2400,
+            "edits": 202,
+            "characters": 4537,
+            "cer": 0.04452281243112189,
+            "exact": 282,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.09653008948331285
+          },
+          {
+            "step": 2550,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.22202486678507993,
+            "objective": 0.09823628965862294
+          },
+          {
+            "step": 2700,
+            "edits": 202,
+            "characters": 4537,
+            "cer": 0.04452281243112189,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.2202486678507993,
+            "objective": 0.0972405690570251
+          }
+        ],
+        "log": "runs/receiver-views/trials/wide-control/log.txt",
+        "sha256": "28a793265a7093767ae2164c9c3dc34f6a86993e757d84e04eaacabbde27dd33"
+      },
+      {
+        "arm": "wide-with-local",
+        "logged_final_step": 2700,
+        "median_logged_updates_per_second": 1.8984706183064206,
+        "validation": [
+          {
+            "step": 0,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20781527531083482,
+            "objective": 0.09397341221634942
+          },
+          {
+            "step": 150,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09565627947200264
+          },
+          {
+            "step": 300,
+            "edits": 214,
+            "characters": 4537,
+            "cer": 0.047167731981485564,
+            "exact": 280,
+            "clips": 362,
+            "challenge_cer": 0.21255180580224986,
+            "objective": 0.09678295412771484
+          },
+          {
+            "step": 450,
+            "edits": 200,
+            "characters": 4537,
+            "cer": 0.04408199250606128,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.2143280047365305,
+            "objective": 0.09515579617520203
+          },
+          {
+            "step": 600,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.21195973949082297,
+            "objective": 0.09583389936543071
+          },
+          {
+            "step": 750,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 281,
+            "clips": 362,
+            "challenge_cer": 0.216696269982238,
+            "objective": 0.09725485851285523
+          },
+          {
+            "step": 900,
+            "edits": 212,
+            "characters": 4537,
+            "cer": 0.04672691205642495,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.23031379514505623,
+            "objective": 0.10180297698301433
+          },
+          {
+            "step": 1050,
+            "edits": 217,
+            "characters": 4537,
+            "cer": 0.04782896186907648,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.23149792776791,
+            "objective": 0.10292965163872653
+          },
+          {
+            "step": 1200,
+            "edits": 209,
+            "characters": 4537,
+            "cer": 0.046065682168834034,
+            "exact": 286,
+            "clips": 362,
+            "challenge_cer": 0.22261693309650682,
+            "objective": 0.09903105744713586
+          },
+          {
+            "step": 1350,
+            "edits": 206,
+            "characters": 4537,
+            "cer": 0.04540445228124311,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.21788040260509178,
+            "objective": 0.09714723737839771
+          },
+          {
+            "step": 1500,
+            "edits": 206,
+            "characters": 4537,
+            "cer": 0.04540445228124311,
+            "exact": 283,
+            "clips": 362,
+            "challenge_cer": 0.20603907637655416,
+            "objective": 0.09359483950983642
+          },
+          {
+            "step": 1650,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.2113676731793961,
+            "objective": 0.09503913157691779
+          },
+          {
+            "step": 1800,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 285,
+            "clips": 362,
+            "challenge_cer": 0.20485494375370042,
+            "objective": 0.09308531274920909
+          },
+          {
+            "step": 1950,
+            "edits": 210,
+            "characters": 4537,
+            "cer": 0.04628609213136434,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.20663114268798105,
+            "objective": 0.09438960729834936
+          },
+          {
+            "step": 2100,
+            "edits": 204,
+            "characters": 4537,
+            "cer": 0.0449636323561825,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.20603907637655416,
+            "objective": 0.093286265562294
+          },
+          {
+            "step": 2250,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.2030787448194198,
+            "objective": 0.0925524530689249
+          },
+          {
+            "step": 2400,
+            "edits": 202,
+            "characters": 4537,
+            "cer": 0.04452281243112189,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.1989342806394316,
+            "objective": 0.09084625289361481
+          },
+          {
+            "step": 2550,
+            "edits": 204,
+            "characters": 4537,
+            "cer": 0.0449636323561825,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.20130254588513913,
+            "objective": 0.09186530641486948
+          },
+          {
+            "step": 2700,
+            "edits": 205,
+            "characters": 4537,
+            "cer": 0.04518404231871281,
+            "exact": 284,
+            "clips": 362,
+            "challenge_cer": 0.2030787448194198,
+            "objective": 0.0925524530689249
+          }
+        ],
+        "log": "runs/receiver-views/trials/wide-with-local/log.txt",
+        "sha256": "d625af19fd01b0aa628ce47d812d0bc9b1d56023ab79816556163e7077176d0c"
+      }
+    ],
+    "continuous-field": [
+      {
+        "arm": "context",
+        "logged_final_step": 4500,
+        "median_logged_updates_per_second": null,
+        "validation": [],
+        "log": "runs/continuous-field/trials/context/log.txt",
+        "sha256": "19f19529bb7b275c69ed8c8842ecc88906a17610a92340795dfce181f3da0a2b"
+      },
+      {
+        "arm": "context-marks",
+        "logged_final_step": 4500,
+        "median_logged_updates_per_second": null,
+        "validation": [],
+        "log": "runs/continuous-field/trials/context-marks/log.txt",
+        "sha256": "2f87a5f4e92f778b58a51dcb14b3c166ea4a25129cc6bbc662257d5ba784f8dc"
+      },
+      {
+        "arm": "crop",
+        "logged_final_step": 4500,
+        "median_logged_updates_per_second": null,
+        "validation": [],
+        "log": "runs/continuous-field/trials/crop/log.txt",
+        "sha256": "46ac5ec9a99ace9c43193bf38bd9e34122f7c974ae40ebfd367394d9af4ce9c5"
+      }
+    ],
+    "greedy-risk": [
+      {
+        "arm": "mixed",
+        "logged_final_step": 4500,
+        "median_logged_updates_per_second": null,
+        "validation": [],
+        "log": "runs/greedy-risk/trials/mixed/log.txt",
+        "sha256": "3579ac69935ead25c172e2f3c73799de175eb91991073c12e512fc293f75d466"
+      },
+      {
+        "arm": "risk",
+        "logged_final_step": 4500,
+        "median_logged_updates_per_second": null,
+        "validation": [],
+        "log": "runs/greedy-risk/trials/risk/log.txt",
+        "sha256": "d5e3fc1a83e266652f15c9f26af83022bdc5389788c0578b0c60abaa969bf1ab"
+      },
+      {
+        "arm": "spacing",
+        "logged_final_step": 4500,
+        "median_logged_updates_per_second": null,
+        "validation": [],
+        "log": "runs/greedy-risk/trials/spacing/log.txt",
+        "sha256": "43374703b496ee2a4e672af42ce036ab313aaea81844671dd0e6917bd1b1bbed"
+      }
+    ]
+  }
+}
