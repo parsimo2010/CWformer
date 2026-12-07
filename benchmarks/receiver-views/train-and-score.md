@@ -32,6 +32,20 @@ Run the four 2,700-update adaptation arms on ROCm. Both architecture parents com
 
 The 20 m training readers independently inspected all 213 receiver windows. Adjudication yielded 925 labeled training crops with 3,508 literal characters in 2,684.3 channel-seconds. Eleven disjoint pseudo-labeled crops with 58 characters remained. The 45 independently confirmed negative intervals span 211.2 seconds.
 
+The long 40 m original has 5,970.240 seconds of native I/Q. Its held-back final quarter contains 34 consecutive source windows and 102 receiver settings. Use the Windows recording path or its WSL mount for `CAPTURE_40`. Both acoustic readers receive every anonymous channel in each partition.
+
+```bash
+CAPTURE_40=/mnt/c/Users/c10ha/Documents/HDSDR/HDSDR_20261207_002831Z_7040kHz_RF.wav
+SHA_40=5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9
+for part in train valid; do
+    python benchmarks/receiver-views/survey_new_captures.py --split "$part" --capture "$CAPTURE_40" --source-sha256 "$SHA_40" --out "runs/new-40m/$part"
+done
+python -m neural_decoder.session_training --train runs/new-40m/train --checkpoint runs/v3-publication/cwformer-field-v3-single.pt --out runs/new-40m/train/training.json
+python benchmarks/receiver-views/reference.py --root runs/new-40m/train --all-training --reads benchmarks/receiver-views/new-40m-train-reads.json.gz --out benchmarks/receiver-views/new-40m-train.json
+python benchmarks/receiver-views/reference.py --root runs/new-40m/valid --reads benchmarks/receiver-views/new-40m-valid-reads.json.gz --out benchmarks/receiver-views/new-40m-valid.json
+python -m neural_decoder.reviewed_training --train runs/new-40m/train --reference benchmarks/receiver-views/new-40m-train.json --out runs/new-40m/train/reviewed-training.json
+```
+
 Every fourth adaptation update also trains on four paired audio windows using confident soft acoustic targets from the released single network. Smooth out short 40–100 ms intervals in the student features. Weight confident nonblank decisions more heavily than the background. Local arms sweep shuffled, disjoint windows over the complete train portion of every surveyed channel, including material without a trusted transcript. Controls use the same objective on original training RF. A fifth audio window targets the CTC blank on independently confirmed non-CW reception in the local arms. Controls use recorded receiver noise with continuous modulated tones. On the fresh 20 m development recording the released network emitted spurious text on five of six continuous modulated-carrier channels. The deployed model contains one copy of the selected acoustic encoder and one greedy CTC output. [Noisy student acoustic training](https://www.isca-archive.org/interspeech_2020/park20d_interspeech.pdf)
 
 ```bash
