@@ -1,4 +1,4 @@
-"""Compare the original acoustic weights on the five sessions after the final winner is frozen."""
+"""Compare the original acoustic weights on matched session windows after the final freeze."""
 
 import argparse
 import itertools
@@ -22,13 +22,29 @@ def read(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("runs/receiver-views/final"))
+    p.add_argument("--conversations", action="store_true")
     args = p.parse_args()
     root = args.root
-    dest = root / "released-comparison"
+    stem = "confirmation" if args.conversations else "replication"
+    manifest = (
+        HERE.parent / "continuous-field/confirmation.json"
+        if args.conversations
+        else HERE / "replication.json"
+    )
+    originals = (
+        "runs/continuous-field/originals"
+        if args.conversations
+        else "runs/receiver-views/replication/originals"
+    )
+    dest = root / (
+        "conversation-released-comparison"
+        if args.conversations
+        else "released-comparison"
+    )
     dest.mkdir(exist_ok=True)
-    selected_file = root / "frozen/replication-lock.json"
+    selected_file = root / "frozen" / (stem + "-lock.json")
     selected = read(selected_file)
-    measured = read(root / "replication-paced.json")
+    measured = read(root / (stem + "-paced.json"))
     if (
         measured["lock"] != sha256(selected_file)
         or not measured["same_copy_as_unpaced"]
@@ -39,7 +55,7 @@ def main():
     prior = read(HERE.parent / "greedy-field/workstation/released-greedy-baseline.json")
     source = Path("runs/v3-publication/cwformer-field-v3-single.pt")
     if sha256(source) != prior["source_weights"] or selected["manifest"] != sha256(
-        HERE / "replication.json"
+        manifest
     ):
         raise ValueError(
             "Expected the pinned v3 single and independent replication manifest"
@@ -79,9 +95,9 @@ def main():
         "startup_silence_ms": row["startup_silence_ms"],
         "purpose": "Matched released-model comparison after final freeze",
     }
-    file = dest / "replication-lock.json"
+    file = dest / (stem + "-lock.json")
     file.write_bytes((json.dumps(lock, indent=2) + "\n").encode())
-    out = dest / "replication-unpaced.json"
+    out = dest / (stem + "-unpaced.json")
     subprocess.run(
         [
             sys.executable,
@@ -90,22 +106,22 @@ def main():
             "--checkpoint",
             str(package),
             "--manifest",
-            str(HERE / "replication.json"),
+            str(manifest),
             "--lock",
             str(file),
             "--audio-root",
-            "runs/receiver-views/replication/originals",
+            originals,
             "--out",
             str(out),
         ],
         check=True,
     )
-    a, b = read(out), read(root / "replication-unpaced.json")
+    a, b = read(out), read(root / (stem + "-unpaced.json"))
     counts = defaultdict(lambda: [0, 0, 0])
     wins = ties = losses = 0
     with (
         out.with_suffix(".jsonl").open(encoding="utf8") as src,
-        (root / "replication-unpaced.jsonl").open(encoding="utf8") as hyp,
+        (root / (stem + "-unpaced.jsonl")).open(encoding="utf8") as hyp,
     ):
         for line, other in zip(src, hyp, strict=True):
             x, y = json.loads(line), json.loads(other)
@@ -119,6 +135,13 @@ def main():
             ties += x["edits"] == y["edits"]
             losses += x["edits"] < y["edits"]
     sessions = np.array(list(counts.values()))
+    if (
+        len(sessions) != (6 if args.conversations else 5)
+        or not (sessions[:, 0] > 0).all()
+    ):
+        raise ValueError(
+            "Each registered original must contribute reference characters"
+        )
     draws = np.array(
         list(itertools.product(range(len(sessions)), repeat=len(sessions)))
     )
@@ -137,7 +160,11 @@ def main():
             for k, n in counts.items()
         },
         "paired_delta_percentage_points_cluster_bootstrap_95": interval,
-        "bootstrap": "Exact resampling of five original sessions with replacement. The sessions came from two operators.",
+        "bootstrap": (
+            "Exact resampling of six distinct recording dates with replacement from one receiver archive."
+            if args.conversations
+            else "Exact resampling of five original sessions with replacement. The sessions came from two operators."
+        ),
     }
     (dest / "comparison.json").write_bytes(
         (json.dumps(result, indent=2) + "\n").encode()

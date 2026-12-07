@@ -115,6 +115,31 @@ def main():
                     "Complete-window handoffs belong to a different receiver"
                 )
             summary[name]["continuous_windows"] = turns
+            comparison = (
+                root
+                / (
+                    "conversation-released-comparison"
+                    if name == "confirmation"
+                    else "released-comparison"
+                )
+                / "comparison.json"
+            )
+            if not comparison.exists():
+                cmd = [
+                    sys.executable,
+                    str(HERE.parent / "receiver-views/baseline.py"),
+                    "--root",
+                    str(root),
+                ]
+                if name == "confirmation":
+                    cmd.append("--conversations")
+                subprocess.run(cmd, check=True)
+            prior = read(comparison)
+            if prior["selected_lock"] != sha256(lock):
+                raise ValueError(
+                    "Released-model comparison used different frozen weights"
+                )
+            summary[name]["released_model"] = prior
         out = root / "results.json"
         tmp = out.with_suffix(".partial")
         tmp.write_bytes((json.dumps(summary, indent=2) + "\n").encode())
