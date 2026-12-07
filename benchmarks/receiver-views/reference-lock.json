@@ -1,12 +1,14 @@
 {
-  "locked_utc": "2026-12-07T00:48:37.518775+00:00",
+  "locked_utc": "2026-12-07T01:03:17.737607+00:00",
   "files": {
     "protocol.md": "aedff2e2d6bfa59fa8a94b9eecda03a237c20fb18416619b37ce49b2b57c1390",
-    "replication.json": "6fffe90e1f6b9d0f903d9ced4b50e5d45fc4a84014276f86f2363d1c9fe4ee05",
-    "replication-reference.md": "c48fd076fafc9c317c338c8de316e2a30b724cff92102214c275f48f44a8efbf",
+    "replication.json": "a7fd63c2cf927d62ca95186902fd9a06c4d1ce4baa0bb0abc846f0d38772dd5f",
+    "replication-reference.md": "ff0e4fbe329d86970aad7fe2c6ccac35adc1a8d553bb2ea5fdd68db532361fdb",
     "replication-reads.json.gz": "3a30216bffbeb5b273aa44701a8265c8e0df21210e3f44cf02b84f04555d09e7",
     "replication-interference.json": "48f481baba0cfd2a0998259d45edbe8d18687b689f5dc35b9b81a1e34a08a22f",
     "replication-sources.json": "3a9219a1a569006cfc6dbe9ae0ee00fa76d6f8d1ef17d548b47f62fa7c7db0f7"
   },
-  "status": "Before prediction on all five original sessions"
+  "status": "Before prediction on all five original sessions",
+  "earlier_lock": "c66af7b43bfc1f0d9f1b31255e93b86ef580c0b456d212f172899d37d012a6b0",
+  "amendment": "Cap one trailing padding endpoint at native EOF prior to first scoring. Earlier lock and sources in b4edf6a."
 }
