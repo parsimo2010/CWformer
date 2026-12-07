@@ -337,7 +337,16 @@ def main():
         if sha(wav) != (src["sha256"] if replication else src["reader_sha256"]):
             raise ValueError("Blind audio changed")
         samples, rate = sf.read(wav, dtype="float32")
-        rows, ledger = reconcile(name, first[name], second[name], samples, rate)
+        other = second[name]
+        if args.conversations == "confirmation":
+            # This reader records explicit last/first marks for changes at the same pitch too.
+            changes = [dict(outgoing_final_mark=t["outgoing_last_mark_end"],
+                            incoming_first_reviewed_mark=t["incoming_first_mark_start"],
+                            first_reviewed_characters=t["incoming_symbols"], confirmed=t["confirmed"],
+                            incoming_prefix_confirmed=t["prefix_confirmed"])
+                       for t in other.get("handoffs", []) if "incoming_symbols" in t]
+            other = {**other, "observed_carrier_changes": [*other.get("observed_carrier_changes", []), *changes]}
+        rows, ledger = reconcile(name, first[name], other, samples, rate)
         if replication and not (args.contests or args.conversations):
             # The archived blind reads identify both keyed carriers. Use the same narrow
             # envelope level statistic as the original archive and preserve signed margins.

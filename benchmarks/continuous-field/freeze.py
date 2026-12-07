@@ -46,6 +46,14 @@ def references(root):
         ref_file = HERE / (split + ".json")
         reads = HERE / (split + "-reads.json.gz")
         refs.extend((ref_file, reads))
+        turn_file = HERE / (split + "-whole-window-turns.json")
+        if read(turn_file)["manifest"] != sha256(ref_file) or read(turn_file)[
+            "reads"
+        ] != sha256(reads):
+            raise ValueError(
+                "Full-window handoffs differ from the independent readings"
+            )
+        refs.append(turn_file)
         manifest = read(ref_file)
         sources = {r["id"]: r for r in selected}
         if (

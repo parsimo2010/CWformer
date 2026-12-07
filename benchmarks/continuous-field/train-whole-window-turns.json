@@ -1,0 +1,550 @@
+{
+  "manifest": "642ce18b9059a249f2920c52615dcb218ca6c94b003fbc5c36b478144e3b0767",
+  "reads": "e16e98d6e8a0977c9ab31f29ea964c51148b2d16ff4a7995305d8484b6744d4f",
+  "events": [
+    {
+      "window": "0607a3637249",
+      "source": "18Vt4PMK7yIpsU7x4fpkjuk-LKgWn7Plq",
+      "previous_end": 2748.0025,
+      "incoming_start": 2748.53,
+      "outgoing_hz": 521.57,
+      "incoming_hz": 540.01,
+      "characters": [
+        {
+          "symbol": "I",
+          "code": "..",
+          "start": 2748.53,
+          "end": 2748.6125,
+          "a_end": 2748.6115,
+          "b_end": 2748.6135
+        },
+        {
+          "symbol": "O",
+          "code": "---",
+          "start": 2748.7745,
+          "end": 2749.0705,
+          "a_end": 2749.0675,
+          "b_end": 2749.0735
+        },
+        {
+          "symbol": "N",
+          "code": "-.",
+          "start": 2749.267,
+          "end": 2749.401,
+          "a_end": 2749.3995,
+          "b_end": 2749.4025
+        }
+      ]
+    },
+    {
+      "window": "23416a5a5ca5",
+      "source": "1olU-Dp8oxob4S3L7nfUvg-07uzZI38FF",
+      "previous_end": 260.136,
+      "incoming_start": 260.445,
+      "outgoing_hz": 567.33,
+      "incoming_hz": 540.04,
+      "characters": [
+        {
+          "symbol": "F",
+          "code": "..-.",
+          "start": 260.445,
+          "end": 261.073,
+          "a_end": 261.072,
+          "b_end": 261.074
+        },
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 261.349,
+          "end": 261.837,
+          "a_end": 261.836,
+          "b_end": 261.838
+        },
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 262.062,
+          "end": 262.549,
+          "a_end": 262.548,
+          "b_end": 262.55
+        }
+      ]
+    },
+    {
+      "window": "3539e6d38d80",
+      "source": "1TgFL1SMi7AJEXfTD3fYLN-rj_rmfO_rZ",
+      "previous_end": 470.4495,
+      "incoming_start": 471.2275,
+      "outgoing_hz": 537.02,
+      "incoming_hz": 540.29,
+      "characters": [
+        {
+          "symbol": "T",
+          "code": "-",
+          "start": 471.2275,
+          "end": 471.4385,
+          "a_end": 471.4365,
+          "b_end": 471.4405
+        },
+        {
+          "symbol": "U",
+          "code": "..-",
+          "start": 471.6625,
+          "end": 472.1585,
+          "a_end": 472.1565,
+          "b_end": 472.1605
+        },
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 472.3655,
+          "end": 472.4285,
+          "a_end": 472.4285,
+          "b_end": 472.4285
+        }
+      ]
+    },
+    {
+      "window": "6550c825fac8",
+      "source": "14UX3S9q5Hf6N4ItPIVyAUK3q2mA7iJx-",
+      "previous_end": 328.43613,
+      "incoming_start": 330.11863,
+      "outgoing_hz": 508.48,
+      "incoming_hz": 540.29,
+      "characters": [
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 330.11863,
+          "end": 330.41063,
+          "a_end": 330.40913,
+          "b_end": 330.41213
+        },
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 330.60663,
+          "end": 330.89813,
+          "a_end": 330.89713,
+          "b_end": 330.89913
+        },
+        {
+          "symbol": "G",
+          "code": "--.",
+          "start": 331.20363,
+          "end": 331.58013,
+          "a_end": 331.57913,
+          "b_end": 331.58113
+        }
+      ]
+    },
+    {
+      "window": "6faf3b7af07c",
+      "source": "188SuSeLoElXbZ8ighR6lLo-23Jg0y0Z4",
+      "previous_end": 1237.916,
+      "incoming_start": 1238.347,
+      "outgoing_hz": 523.62,
+      "incoming_hz": 540.02,
+      "characters": [
+        {
+          "symbol": "O",
+          "code": "---",
+          "start": 1238.347,
+          "end": 1238.667,
+          "a_end": 1238.667,
+          "b_end": 1238.667
+        },
+        {
+          "symbol": "K",
+          "code": "-.-",
+          "start": 1238.793,
+          "end": 1239.056,
+          "a_end": 1239.055,
+          "b_end": 1239.057
+        },
+        {
+          "symbol": "M",
+          "code": "--",
+          "start": 1239.315,
+          "end": 1239.52,
+          "a_end": 1239.519,
+          "b_end": 1239.521
+        }
+      ]
+    },
+    {
+      "window": "82ec1adecfa1",
+      "source": "1CJKewOnjIO9wNauAePYuGIgJeWNB-cYZ",
+      "previous_end": 1349.603,
+      "incoming_start": 1350.0475,
+      "outgoing_hz": 519.63,
+      "incoming_hz": 540.29,
+      "characters": [
+        {
+          "symbol": "I",
+          "code": "..",
+          "start": 1350.0475,
+          "end": 1350.1415,
+          "a_end": 1350.14,
+          "b_end": 1350.143
+        },
+        {
+          "symbol": "K",
+          "code": "-.-",
+          "start": 1350.314,
+          "end": 1350.5935,
+          "a_end": 1350.592,
+          "b_end": 1350.595
+        },
+        {
+          "symbol": "1",
+          "code": ".----",
+          "start": 1350.7355,
+          "end": 1351.265,
+          "a_end": 1351.264,
+          "b_end": 1351.266
+        }
+      ]
+    },
+    {
+      "window": "9eb24b402666",
+      "source": "18Vt4PMK7yIpsU7x4fpkjuk-LKgWn7Plq",
+      "previous_end": 1165.3325,
+      "incoming_start": 1166.1435,
+      "outgoing_hz": 540.25,
+      "incoming_hz": 523.99,
+      "characters": [
+        {
+          "symbol": "B",
+          "code": "-...",
+          "start": 1166.1435,
+          "end": 1166.4165,
+          "a_end": 1166.4155,
+          "b_end": 1166.4175
+        },
+        {
+          "symbol": "K",
+          "code": "-.-",
+          "start": 1166.5465,
+          "end": 1166.8135,
+          "a_end": 1166.8135,
+          "b_end": 1166.8135
+        },
+        {
+          "symbol": "D",
+          "code": "-..",
+          "start": 1167.069,
+          "end": 1167.279,
+          "a_end": 1167.2775,
+          "b_end": 1167.2805
+        }
+      ]
+    },
+    {
+      "window": "ab7597d0042e",
+      "source": "18Vt4PMK7yIpsU7x4fpkjuk-LKgWn7Plq",
+      "previous_end": 5895.7,
+      "incoming_start": 5897.549,
+      "outgoing_hz": 540.02,
+      "incoming_hz": 507.19,
+      "characters": [
+        {
+          "symbol": "I",
+          "code": "..",
+          "start": 5897.549,
+          "end": 5897.658,
+          "a_end": 5897.6575,
+          "b_end": 5897.6585
+        },
+        {
+          "symbol": "Z",
+          "code": "--..",
+          "start": 5897.842,
+          "end": 5898.2105,
+          "a_end": 5898.2095,
+          "b_end": 5898.2115
+        },
+        {
+          "symbol": "8",
+          "code": "---..",
+          "start": 5898.373,
+          "end": 5898.8725,
+          "a_end": 5898.8715,
+          "b_end": 5898.8735
+        }
+      ]
+    },
+    {
+      "window": "ac79846f44fe",
+      "source": "14UX3S9q5Hf6N4ItPIVyAUK3q2mA7iJx-",
+      "previous_end": 373.79325,
+      "incoming_start": 374.44275,
+      "outgoing_hz": 540.04,
+      "incoming_hz": 508.5,
+      "characters": [
+        {
+          "symbol": "D",
+          "code": "-..",
+          "start": 374.44275,
+          "end": 374.76175,
+          "a_end": 374.76075,
+          "b_end": 374.76275
+        },
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 374.91275,
+          "end": 374.96125,
+          "a_end": 374.96075,
+          "b_end": 374.96175
+        },
+        {
+          "symbol": "G",
+          "code": "--.",
+          "start": 375.13975,
+          "end": 375.54975,
+          "a_end": 375.54875,
+          "b_end": 375.55075
+        }
+      ]
+    },
+    {
+      "window": "b8914162bf0b",
+      "source": "1CJKewOnjIO9wNauAePYuGIgJeWNB-cYZ",
+      "previous_end": 1540.185,
+      "incoming_start": 1540.816,
+      "outgoing_hz": 540.04,
+      "incoming_hz": 547.82,
+      "characters": [
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 1540.816,
+          "end": 1540.858,
+          "a_end": 1540.856,
+          "b_end": 1540.86
+        },
+        {
+          "symbol": "N",
+          "code": "-.",
+          "start": 1540.989,
+          "end": 1541.167,
+          "a_end": 1541.166,
+          "b_end": 1541.168
+        },
+        {
+          "symbol": "O",
+          "code": "---",
+          "start": 1541.408,
+          "end": 1541.785,
+          "a_end": 1541.784,
+          "b_end": 1541.786
+        }
+      ]
+    },
+    {
+      "window": "d7046498ce3b",
+      "source": "1QUwGpS1jkx-_N_7Gd_ETKRjg2Y-RuKPi",
+      "previous_end": 918.2275,
+      "incoming_start": 918.933,
+      "outgoing_hz": 540.01,
+      "incoming_hz": 546.12,
+      "characters": [
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 918.933,
+          "end": 919.1505,
+          "a_end": 919.15,
+          "b_end": 919.151
+        },
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 919.286,
+          "end": 919.503,
+          "a_end": 919.502,
+          "b_end": 919.504
+        },
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 919.6155,
+          "end": 919.8355,
+          "a_end": 919.834,
+          "b_end": 919.837
+        }
+      ]
+    },
+    {
+      "window": "e7e2a3c2edfa",
+      "source": "188SuSeLoElXbZ8ighR6lLo-23Jg0y0Z4",
+      "previous_end": 6145.356,
+      "incoming_start": 6145.673,
+      "outgoing_hz": 514.68,
+      "incoming_hz": 539.95,
+      "characters": [
+        {
+          "symbol": "D",
+          "code": "-..",
+          "start": 6145.673,
+          "end": 6145.903,
+          "a_end": 6145.901,
+          "b_end": 6145.905
+        },
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 6146.068,
+          "end": 6146.101,
+          "a_end": 6146.101,
+          "b_end": 6146.101
+        },
+        {
+          "symbol": "I",
+          "code": "..",
+          "start": 6146.3245,
+          "end": 6146.422,
+          "a_end": 6146.421,
+          "b_end": 6146.423
+        }
+      ]
+    },
+    {
+      "window": "f921c46a2393",
+      "source": "1QrHeONCmGSGkV_tn5437uNAQLIkQGc4s",
+      "previous_end": 297.9695,
+      "incoming_start": 299.0265,
+      "outgoing_hz": 539.7,
+      "incoming_hz": 535.02,
+      "characters": [
+        {
+          "symbol": "B",
+          "code": "-...",
+          "start": 299.0265,
+          "end": 299.3965,
+          "a_end": 299.396,
+          "b_end": 299.397
+        },
+        {
+          "symbol": "K",
+          "code": "-.-",
+          "start": 299.534,
+          "end": 299.904,
+          "a_end": 299.904,
+          "b_end": 299.904
+        },
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 300.251,
+          "end": 300.294,
+          "a_end": 300.294,
+          "b_end": 300.294
+        }
+      ]
+    },
+    {
+      "window": "fb424e5d57d7",
+      "source": "1SlxBw-jpIdUgjYcaVkeq60PRWb8p9w2c",
+      "previous_end": 586.003,
+      "incoming_start": 586.328,
+      "outgoing_hz": 544.52,
+      "incoming_hz": 540.28,
+      "characters": [
+        {
+          "symbol": "G",
+          "code": "--.",
+          "start": 586.328,
+          "end": 586.551,
+          "a_end": 586.55,
+          "b_end": 586.552
+        },
+        {
+          "symbol": "U",
+          "code": "..-",
+          "start": 586.74,
+          "end": 586.9135,
+          "a_end": 586.913,
+          "b_end": 586.914
+        },
+        {
+          "symbol": "A",
+          "code": ".-",
+          "start": 587.068,
+          "end": 587.191,
+          "a_end": 587.19,
+          "b_end": 587.192
+        }
+      ]
+    },
+    {
+      "window": "fb424e5d57d7",
+      "source": "1SlxBw-jpIdUgjYcaVkeq60PRWb8p9w2c",
+      "previous_end": 598.411,
+      "incoming_start": 599.292,
+      "outgoing_hz": 544.44,
+      "incoming_hz": 539.8,
+      "characters": [
+        {
+          "symbol": "H",
+          "code": "....",
+          "start": 599.292,
+          "end": 599.471,
+          "a_end": 599.468,
+          "b_end": 599.474
+        },
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 599.672,
+          "end": 599.7,
+          "a_end": 599.698,
+          "b_end": 599.702
+        },
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 599.903,
+          "end": 599.93,
+          "a_end": 599.928,
+          "b_end": 599.932
+        }
+      ]
+    },
+    {
+      "window": "fb424e5d57d7",
+      "source": "1SlxBw-jpIdUgjYcaVkeq60PRWb8p9w2c",
+      "previous_end": 600.454,
+      "incoming_start": 601.119,
+      "outgoing_hz": 539.8,
+      "incoming_hz": 544.46,
+      "characters": [
+        {
+          "symbol": "O",
+          "code": "---",
+          "start": 601.119,
+          "end": 601.421,
+          "a_end": 601.42,
+          "b_end": 601.422
+        },
+        {
+          "symbol": "K",
+          "code": "-.-",
+          "start": 601.5095,
+          "end": 601.7565,
+          "a_end": 601.756,
+          "b_end": 601.757
+        },
+        {
+          "symbol": "S",
+          "code": "...",
+          "start": 602.0515,
+          "end": 602.1905,
+          "a_end": 602.19,
+          "b_end": 602.191
+        }
+      ]
+    }
+  ]
+}

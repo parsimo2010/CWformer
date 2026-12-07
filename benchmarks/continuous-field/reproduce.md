@@ -9,6 +9,7 @@ python -m pip install imageio-ffmpeg==0.6.0
 python benchmarks/continuous-field/acquire.py --sources benchmarks/continuous-field/sources.json
 foreach ($split in 'train','development','confirmation') {
     python benchmarks/receiver-views/reference.py --root "runs/continuous-field/$split" --conversations $split --reads "benchmarks/continuous-field/$split-reads.json.gz" --out "benchmarks/continuous-field/$split.json"
+    python benchmarks/continuous-field/turn_reference.py --split $split
 }
 python benchmarks/continuous-field/freeze.py
 ```
@@ -26,3 +27,5 @@ python benchmarks/continuous-field/replay.py
 ```
 
 The replay measures both modes on the six confirmation dates, repeats the original five-date replication with the same frozen receiver, and scores the entire published 20 m regression. Both real multi-sender corpora also run through their complete native windows without a reset at a passage boundary. The output includes timed characters, omissions, substitutions, EOF-only emissions, and the first three characters of incoming transmissions. The published mark audit accompanies the historical regression. [Historical reference audit](../receiver-views/historical-reference.md)
+
+Some sender changes have three independently verified incoming characters across a disputed word boundary. A supplementary full-window measure uses each reader's separate handoff annotation, including the observed outgoing final mark, pitch and all constituent marks of the incoming prefix. It checks each of the three permanent emissions against that character's own measured end. These handoffs have their own denominator, with possible overlap with the continuous scored-passage handoffs.

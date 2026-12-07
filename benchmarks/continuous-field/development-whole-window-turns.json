@@ -1,0 +1,108 @@
+{
+  "manifest": "79ea5615082978a4a965c9612ee1ed4b5fb1a2c6e6f4971f623c38aa64650b0d",
+  "reads": "011427ad5031663f6a76df44aa686b453c4a654a94a198a3e8852856a810f876",
+  "events": [
+    {
+      "window": "0313f485229f",
+      "source": "17_GpOgBFEbiq2zhCUqL-069Cr8nNaymP",
+      "previous_end": 1187.2075,
+      "incoming_start": 1188.2005,
+      "outgoing_hz": 787.45,
+      "incoming_hz": 595.25,
+      "characters": [
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 1188.2005,
+          "end": 1188.547,
+          "a_end": 1188.547,
+          "b_end": 1188.547
+        },
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 1189.4785,
+          "end": 1189.82,
+          "a_end": 1189.819,
+          "b_end": 1189.821
+        },
+        {
+          "symbol": "V",
+          "code": "...-",
+          "start": 1191.038,
+          "end": 1191.5175,
+          "a_end": 1191.516,
+          "b_end": 1191.519
+        }
+      ]
+    },
+    {
+      "window": "0313f485229f",
+      "source": "17_GpOgBFEbiq2zhCUqL-069Cr8nNaymP",
+      "previous_end": 1203.6745,
+      "incoming_start": 1204.1675,
+      "outgoing_hz": 594.2,
+      "incoming_hz": 598.75,
+      "characters": [
+        {
+          "symbol": "D",
+          "code": "-..",
+          "start": 1204.1675,
+          "end": 1204.489,
+          "a_end": 1204.488,
+          "b_end": 1204.49
+        },
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 1204.637,
+          "end": 1204.685,
+          "a_end": 1204.684,
+          "b_end": 1204.686
+        },
+        {
+          "symbol": "I",
+          "code": "..",
+          "start": 1204.828,
+          "end": 1204.965,
+          "a_end": 1204.964,
+          "b_end": 1204.966
+        }
+      ]
+    },
+    {
+      "window": "0313f485229f",
+      "source": "17_GpOgBFEbiq2zhCUqL-069Cr8nNaymP",
+      "previous_end": 1249.423,
+      "incoming_start": 1250.376,
+      "outgoing_hz": 596.8,
+      "incoming_hz": 591.55,
+      "characters": [
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 1250.376,
+          "end": 1250.688,
+          "a_end": 1250.686,
+          "b_end": 1250.69
+        },
+        {
+          "symbol": "C",
+          "code": "-.-.",
+          "start": 1251.421,
+          "end": 1252.011,
+          "a_end": 1252.01,
+          "b_end": 1252.012
+        },
+        {
+          "symbol": "I",
+          "code": "..",
+          "start": 1252.144,
+          "end": 1252.285,
+          "a_end": 1252.284,
+          "b_end": 1252.286
+        }
+      ]
+    }
+  ]
+}

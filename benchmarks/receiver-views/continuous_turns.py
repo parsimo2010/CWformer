@@ -145,9 +145,22 @@ def main():
         ),
         passage_prefix_hits=sum(t["scored_passage_lag_ms"] is not None for t in turns),
     )
+    boundary_events = []
+    if args.conversations:
+        registry = HERE.parent / "continuous-field/reference-lock.json"
+        labels = HERE.parent / "continuous-field/confirmation-whole-window-turns.json"
+        tagged = read(labels)
+        if sha256(registry)!=lock["reference_lock"] or read(registry)["files"][labels.name]!=sha256(labels) or tagged["manifest"]!=lock["manifest"]:
+            raise ValueError("Whole-window handoff labels changed after freezing")
+        for t in tagged["events"]:
+            source = mapping[t["window"]]
+            lag = prefix_delivery(t["characters"],copies["paced"][t["window"]]["emissions"],source["start"])
+            boundary_events.append(dict(**t, prefix_lag_ms=lag))
+        summary["all_independently_measured_prefixes"]=len(boundary_events)
+        summary["all_independently_measured_prefix_hits"]=sum(t["prefix_lag_ms"] is not None for t in boundary_events)
     (root / (prefix + "-turns.json")).write_bytes(
         (
-            json.dumps(dict(summary=summary, turns=turns, windows=copies), indent=2)
+            json.dumps(dict(summary=summary, turns=turns, windows=copies, full_window_references=boundary_events), indent=2)
             + "\n"
         ).encode()
     )
