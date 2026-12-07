@@ -72,3 +72,10 @@ python benchmarks/greedy-field/results.py --root "$root"
 ```
 
 The self-conditioned CTC comparison inserts a character-posterior projection after the sixth Conformer layer. The remaining six layers receive that evidence in the same acoustic forward pass. The intermediate head trains against the literal transcript. Its feedback projection starts at zero so both comparison arms start from identical output scores. [Nozaki and Komatsu, Interspeech 2021](https://www.isca-archive.org/interspeech_2021/nozaki21_interspeech.html)
+
+After both replays, run the historical handoff fixtures and collect the training traces, reference manifest, permanent emissions, per-character ledgers and baseline comparisons. The evidence exporter checks the release checkpoint and every development candidate against the recorded digests.
+
+```bash
+python -m neural_decoder.handoff_eval --catalog data/morsedecode-cw/corpus.json --checkpoint "$model" --threads 2 --out "$root/handoffs.json"
+python benchmarks/greedy-field/evidence.py --root "$root" --out "$root/greedy-field-evidence.zip"
+```
