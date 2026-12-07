@@ -1,0 +1,176 @@
+{
+  "manifest": "8b13eae4d1204d79a884524938cb1aa0bb914518273c216e3a31e166491a57d0",
+  "reads": "4d55753cf2ec8ae5921eaa8beec72278518ad42dff9f76539ed4ccf36d442c3d",
+  "events": [
+    {
+      "window": "06d40de71bf8",
+      "source": "10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7",
+      "previous_end": 156.22,
+      "incoming_start": 158.865,
+      "outgoing_hz": 697.56,
+      "incoming_hz": 700.13,
+      "characters": [
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 158.865,
+          "end": 159.435,
+          "a_end": 159.434,
+          "b_end": 159.436
+        },
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 160.06,
+          "end": 160.657,
+          "a_end": 160.656,
+          "b_end": 160.658
+        },
+        {
+          "symbol": "C",
+          "code": "-.-.",
+          "start": 161.181,
+          "end": 162.127,
+          "a_end": 162.126,
+          "b_end": 162.128
+        }
+      ]
+    },
+    {
+      "window": "0a46f67a8c19",
+      "source": "10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7",
+      "previous_end": 521.771,
+      "incoming_start": 524.499,
+      "outgoing_hz": 697.68,
+      "incoming_hz": 700.19,
+      "characters": [
+        {
+          "symbol": "5",
+          "code": ".....",
+          "start": 524.499,
+          "end": 524.947,
+          "a_end": 524.946,
+          "b_end": 524.948
+        },
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 525.141,
+          "end": 525.1855,
+          "a_end": 525.183,
+          "b_end": 525.188
+        },
+        {
+          "symbol": "E",
+          "code": ".",
+          "start": 525.398,
+          "end": 525.447,
+          "a_end": 525.446,
+          "b_end": 525.448
+        }
+      ]
+    },
+    {
+      "window": "4aadad1b03b3",
+      "source": "1WsgxqDUsamKBtMPx6hi_go0saf44cdwl",
+      "previous_end": 123.46138,
+      "incoming_start": 123.87738,
+      "outgoing_hz": 717.92,
+      "incoming_hz": 700.56,
+      "characters": [
+        {
+          "symbol": "Y",
+          "code": "-.--",
+          "start": 123.87738,
+          "end": 124.57038,
+          "a_end": 124.57038,
+          "b_end": 124.57038
+        },
+        {
+          "symbol": "O",
+          "code": "---",
+          "start": 124.74838,
+          "end": 125.38538,
+          "a_end": 125.38438,
+          "b_end": 125.38638
+        },
+        {
+          "symbol": ":",
+          "code": "---...",
+          "start": 125.57937,
+          "end": 126.43438,
+          "a_end": 126.43438,
+          "b_end": 126.43438
+        }
+      ]
+    },
+    {
+      "window": "4cd21aa6e73e",
+      "source": "1CnCoqxX8UJZCBFJ9LjKZL6a2CgqRratc",
+      "previous_end": 339.362,
+      "incoming_start": 340.428,
+      "outgoing_hz": 703.49,
+      "incoming_hz": 699.88,
+      "characters": [
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 340.428,
+          "end": 340.767,
+          "a_end": 340.766,
+          "b_end": 340.768
+        },
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 340.955,
+          "end": 341.299,
+          "a_end": 341.298,
+          "b_end": 341.3
+        },
+        {
+          "symbol": "D",
+          "code": "-..",
+          "start": 341.682,
+          "end": 341.978,
+          "a_end": 341.976,
+          "b_end": 341.98
+        }
+      ]
+    },
+    {
+      "window": "6922f7e5314f",
+      "source": "1WsgxqDUsamKBtMPx6hi_go0saf44cdwl",
+      "previous_end": 409.65963,
+      "incoming_start": 410.64513,
+      "outgoing_hz": 700.55,
+      "incoming_hz": 717.24,
+      "characters": [
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 410.64513,
+          "end": 410.97913,
+          "a_end": 410.97713,
+          "b_end": 410.98113
+        },
+        {
+          "symbol": "R",
+          "code": ".-.",
+          "start": 411.11912,
+          "end": 411.45812,
+          "a_end": 411.45513,
+          "b_end": 411.46113
+        },
+        {
+          "symbol": "I",
+          "code": "..",
+          "start": 412.20513,
+          "end": 412.35462,
+          "a_end": 412.35013,
+          "b_end": 412.35913
+        }
+      ]
+    }
+  ]
+}

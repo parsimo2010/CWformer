@@ -1,0 +1,80 @@
+{
+  "files": {
+    "protocol.md": "b8dbe2e171028b08f3a7a51009860435ffd5280038de203f7f769013144963c1",
+    "sources.json": "b8856a5e82244f9f78e55e5f2644daee12c24efe01c10928b39d25a5af4c335a",
+    "discovery.json": "1e90cea2d9b724831e6f91767fd0c934e835d1fcdbe9b8c60cd3122fb710f860",
+    "train.json": "642ce18b9059a249f2920c52615dcb218ca6c94b003fbc5c36b478144e3b0767",
+    "train-reads.json.gz": "e16e98d6e8a0977c9ab31f29ea964c51148b2d16ff4a7995305d8484b6744d4f",
+    "train-whole-window-turns.json": "c47fcc84a22a070b23142cfa05d22b2d86cfbe7e2ed49655b61b1ed5aed51bb0",
+    "development.json": "79ea5615082978a4a965c9612ee1ed4b5fb1a2c6e6f4971f623c38aa64650b0d",
+    "development-reads.json.gz": "011427ad5031663f6a76df44aa686b453c4a654a94a198a3e8852856a810f876",
+    "development-whole-window-turns.json": "5a1b8d6baf11cbc1aacbb505353b3884e93896de7309d8f4ccb6eedd9f4a8fb4",
+    "confirmation.json": "8b13eae4d1204d79a884524938cb1aa0bb914518273c216e3a31e166491a57d0",
+    "confirmation-reads.json.gz": "4d55753cf2ec8ae5921eaa8beec72278518ad42dff9f76539ed4ccf36d442c3d",
+    "confirmation-whole-window-turns.json": "08ff0cdd76146b0cb102091bc3904a80a3fc1b7c9c136af0f3dcb6cb95277ff0"
+  },
+  "prior_inventories": {
+    "captures.json": "428574d4a9e1e4950904299dd00014f664885c64e100ed279bc0984e4f8ee3b3",
+    "replication-sources.json": "3a9219a1a569006cfc6dbe9ae0ee00fa76d6f8d1ef17d548b47f62fa7c7db0f7",
+    "contest-sources.json": "2b4174eae3f38b52dfe76b4fb1d779792480bd4dbeafc1de42b17ca9a88c1a52"
+  },
+  "corpora": {
+    "train": {
+      "dates": [
+        "20200105",
+        "20200123",
+        "20200124",
+        "20200125",
+        "20210102",
+        "20210103",
+        "20210106",
+        "20210107",
+        "20220101",
+        "20220102",
+        "20220103",
+        "20220107",
+        "20230101",
+        "20230104",
+        "20230106",
+        "20230120"
+      ],
+      "windows": 131,
+      "surveyed_seconds": 5852.952,
+      "cases": 1395,
+      "verified_seconds": 5246.680795000001,
+      "display_characters": 13170,
+      "keyed_characters": 10998,
+      "complete_handoffs": 14
+    },
+    "development": {
+      "dates": [
+        "20240114",
+        "20250202"
+      ],
+      "windows": 4,
+      "surveyed_seconds": 360.0,
+      "cases": 217,
+      "verified_seconds": 284.4094999999994,
+      "display_characters": 842,
+      "keyed_characters": 689,
+      "complete_handoffs": 0
+    },
+    "confirmation": {
+      "dates": [
+        "20170304",
+        "20171224",
+        "20180226",
+        "20180227",
+        "20190203",
+        "20190225"
+      ],
+      "windows": 12,
+      "surveyed_seconds": 1080.0,
+      "cases": 298,
+      "verified_seconds": 779.88122,
+      "display_characters": 1503,
+      "keyed_characters": 1238,
+      "complete_handoffs": 3
+    }
+  }
+}
