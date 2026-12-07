@@ -55,6 +55,14 @@ def main():
     ]
     files.extend(sorted((final / "frozen").glob("*-lock.json")))
     if args.risk_study:
+        sys.path.insert(0, str(HERE.parent / "greedy-risk"))
+        from received_pool import measure, reference
+
+        pooled = final / "received-results.json"
+        pooled.write_bytes(
+            (json.dumps(measure(final, reference()), indent=2) + "\n").encode()
+        )
+        files.extend((pooled, HERE.parent / "greedy-risk/received-pool.json"))
         archive = final / "archival-regression"
         if read(archive / "archive-paced.json")["lock"] != sha256(
             final / "frozen/archive-lock.json"

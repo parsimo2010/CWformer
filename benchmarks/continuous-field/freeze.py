@@ -157,6 +157,15 @@ def main():
         root / "selection.json"
     ):
         raise ValueError("Earlier development selection changed before final freeze")
+    received_lock = {}
+    if args.risk_study:
+        sys.path.insert(0, str(HERE.parent / "greedy-risk"))
+        from received_pool import reference
+
+        pool = HERE.parent / "greedy-risk/received-pool.json"
+        if reference() != read(pool):
+            raise ValueError("Received-only pool differs from all eligible cases")
+        received_lock["received_pool_sha256"] = sha256(pool)
     dest = study_root / "final/frozen"
     subprocess.run(
         [
@@ -186,6 +195,7 @@ def main():
             dest / (name + "-lock.json"),
             dict(
                 base,
+                **received_lock,
                 corpus=name,
                 reference_lock=sha256(lock),
                 manifest=sha256(manifest),
