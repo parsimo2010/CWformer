@@ -20,6 +20,7 @@ receiver = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(receiver)
 read = receiver.read
 from conditions import overlay
+from native_coverage import continuous_coverage
 
 
 def main():
@@ -135,6 +136,13 @@ def main():
             passages=receiver.complete_turns(evaluated, final, stem),
             per_session=read(final / (stem + "-paced.json"))["slices"],
         )
+        coverage = continuous_coverage(read(ref), read(final / (name + "-turns.json")))
+        coverage_file = final / (stem + "-continuous-coverage.json")
+        coverage_file.write_bytes((json.dumps(coverage, indent=2) + "\n").encode())
+        files.append(coverage_file)
+        details[stem]["continuous_time_and_symbol_matches"] = {
+            k: v for k, v in coverage.items() if k != "keys"
+        }
     files.extend(
         final / ("20m-unpaced" + suffix) for suffix in (".json", ".jsonl", ".txt")
     )
