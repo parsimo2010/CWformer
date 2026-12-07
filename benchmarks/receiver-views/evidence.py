@@ -15,11 +15,46 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from neural_decoder.rf_pairs import sha256
 from neural_decoder.select_receiver import LOCAL_ARMS, PHASE_ARMS, RF_ARMS
-from neural_decoder.train_field import distance
+from neural_decoder.train_field import distance, normalize
 
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def historical_comparison(previous, selected):
+    with previous.open(encoding="utf8") as stream:
+        baseline = {r["id"]: normalize(r["text"]) for r in map(json.loads, stream)}
+    groups = defaultdict(Counter)
+    with selected.open(encoding="utf8") as stream:
+        for row in map(json.loads, stream):
+            ref, new = row["expected"], row["observed"]
+            old = baseline.pop(row["id"])
+            old_edits = distance(ref, old)
+            if distance(ref, new) != row["edits"]:
+                raise ValueError("Historical replay score and literal copy disagree")
+            unspaced = ref.replace(" ", "")
+            values = {
+                "cases": 1,
+                "characters": len(ref),
+                "baseline_edits": old_edits,
+                "selected_edits": row["edits"],
+                "fewer_edits": int(row["edits"] < old_edits),
+                "equal_edits": int(row["edits"] == old_edits),
+                "more_edits": int(row["edits"] > old_edits),
+                "characters_without_spaces": len(unspaced),
+            }
+            for name, text, edits in (("baseline", old, old_edits), ("selected", new, row["edits"])):
+                unspaced_edits = distance(unspaced, text.replace(" ", ""))
+                values[name + "_edits_without_spaces"] = unspaced_edits
+                values[name + "_spacing_only_cases"] = int(bool(edits) and not unspaced_edits)
+                values[name + "_spacing_only_edits"] = edits if not unspaced_edits else 0
+            for group in ("all", *row["tags"]):
+                groups[group].update(values)
+    totals = groups["all"]
+    if baseline or (totals["cases"], totals["characters"], totals["baseline_edits"]) != (1174, 8998, 943):
+        raise ValueError("The historical comparison requires the complete matched greedy baseline")
+    return groups
 
 
 def audit_stations(manifest, ledger):
@@ -166,6 +201,11 @@ def main():
     secondary = final / "keyed-and-spaces.json"
     secondary.write_bytes((json.dumps(tokenized, indent=2) + "\n").encode())
     paths.append(secondary)
+    historical = final / "historical-comparison.json"
+    old = Path("runs/strict-field/published-baseline/20m-published-convention.jsonl")
+    detailed = historical_comparison(old, final / "20m-unpaced.jsonl")
+    historical.write_bytes((json.dumps(detailed, indent=2) + "\n").encode())
+    paths.append(historical)
     comparison = final / "released-comparison"
     paths.extend(
         comparison / name
