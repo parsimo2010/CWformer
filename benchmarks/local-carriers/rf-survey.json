@@ -1,0 +1,7261 @@
+[
+  {
+    "id": "dk3qn-20090913",
+    "original_sha256": "816be787178f19254c9053e8ae8651eae4da9a484bf5fa52fa07a3421c052e36",
+    "frames": 4587520,
+    "rate": 48000,
+    "surveys": [
+      {
+        "first": 0,
+        "stop": 4587520,
+        "ranked": [
+          {
+            "hz": -287.1094,
+            "score": 301.3072,
+            "prominence_db": 13.765,
+            "neighbors": []
+          },
+          {
+            "hz": -17923.8281,
+            "score": 296.28809,
+            "prominence_db": 11.969,
+            "neighbors": [
+              [
+                -17876.9531,
+                5.071
+              ]
+            ]
+          },
+          {
+            "hz": -18052.7344,
+            "score": 294.49728,
+            "prominence_db": 11.97,
+            "neighbors": [
+              [
+                -17876.9531,
+                5.571
+              ]
+            ]
+          },
+          {
+            "hz": -369.1406,
+            "score": 292.99211,
+            "prominence_db": 14.224,
+            "neighbors": []
+          },
+          {
+            "hz": -17988.2812,
+            "score": 277.65495,
+            "prominence_db": 35.574,
+            "neighbors": []
+          },
+          {
+            "hz": -328.125,
+            "score": 265.74648,
+            "prominence_db": 34.69,
+            "neighbors": []
+          },
+          {
+            "hz": -17876.9531,
+            "score": 241.23428,
+            "prominence_db": 6.898,
+            "neighbors": []
+          },
+          {
+            "hz": 10458.9844,
+            "score": 240.09413,
+            "prominence_db": 33.346,
+            "neighbors": []
+          },
+          {
+            "hz": -14255.8594,
+            "score": 233.88914,
+            "prominence_db": 31.907,
+            "neighbors": []
+          },
+          {
+            "hz": 7816.4062,
+            "score": 202.6777,
+            "prominence_db": 17.355,
+            "neighbors": [
+              [
+                7658.2031,
+                9.206
+              ],
+              [
+                7863.2812,
+                11.924
+              ]
+            ]
+          },
+          {
+            "hz": -4365.2344,
+            "score": 202.07211,
+            "prominence_db": 32.872,
+            "neighbors": []
+          },
+          {
+            "hz": 7751.9531,
+            "score": 193.53198,
+            "prominence_db": 35.188,
+            "neighbors": []
+          },
+          {
+            "hz": -9128.9062,
+            "score": 192.82793,
+            "prominence_db": 29.906,
+            "neighbors": []
+          },
+          {
+            "hz": -820.3125,
+            "score": 192.28588,
+            "prominence_db": 28.073,
+            "neighbors": []
+          },
+          {
+            "hz": 20138.6719,
+            "score": 190.64513,
+            "prominence_db": 33.239,
+            "neighbors": []
+          },
+          {
+            "hz": 8109.375,
+            "score": 189.13934,
+            "prominence_db": 21.314,
+            "neighbors": []
+          },
+          {
+            "hz": 7376.9531,
+            "score": 180.2144,
+            "prominence_db": 28.17,
+            "neighbors": []
+          },
+          {
+            "hz": 1529.2969,
+            "score": 176.76643,
+            "prominence_db": 27.787,
+            "neighbors": []
+          },
+          {
+            "hz": -1693.3594,
+            "score": 175.86278,
+            "prominence_db": 30.063,
+            "neighbors": []
+          },
+          {
+            "hz": 2437.5,
+            "score": 175.34807,
+            "prominence_db": 30.375,
+            "neighbors": [
+              [
+                2232.4219,
+                11.07
+              ],
+              [
+                2361.3281,
+                11.788
+              ]
+            ]
+          },
+          {
+            "hz": 9093.75,
+            "score": 174.91806,
+            "prominence_db": 35.645,
+            "neighbors": []
+          },
+          {
+            "hz": -7675.7812,
+            "score": 174.28535,
+            "prominence_db": 26.83,
+            "neighbors": []
+          },
+          {
+            "hz": -2859.375,
+            "score": 172.57121,
+            "prominence_db": 30.687,
+            "neighbors": []
+          },
+          {
+            "hz": -8103.5156,
+            "score": 172.30299,
+            "prominence_db": 24.759,
+            "neighbors": [
+              [
+                -8279.2969,
+                5.833
+              ]
+            ]
+          },
+          {
+            "hz": -17953.125,
+            "score": 170.46556,
+            "prominence_db": 17.157,
+            "neighbors": [
+              [
+                -18052.7344,
+                4.689
+              ],
+              [
+                -17876.9531,
+                10.26
+              ]
+            ]
+          },
+          {
+            "hz": 12679.6875,
+            "score": 167.58887,
+            "prominence_db": 33.897,
+            "neighbors": []
+          },
+          {
+            "hz": 5296.875,
+            "score": 166.84032,
+            "prominence_db": 30.942,
+            "neighbors": []
+          },
+          {
+            "hz": -18023.4375,
+            "score": 163.28733,
+            "prominence_db": 17.065,
+            "neighbors": [
+              [
+                -17923.8281,
+                5.095
+              ],
+              [
+                -17876.9531,
+                10.167
+              ]
+            ]
+          },
+          {
+            "hz": -20531.25,
+            "score": 163.23591,
+            "prominence_db": 29.826,
+            "neighbors": []
+          },
+          {
+            "hz": 10001.9531,
+            "score": 162.42302,
+            "prominence_db": 22.716,
+            "neighbors": []
+          },
+          {
+            "hz": 2396.4844,
+            "score": 161.1937,
+            "prominence_db": 13.367,
+            "neighbors": [
+              [
+                2501.9531,
+                4.095
+              ],
+              [
+                2531.25,
+                8.398
+              ]
+            ]
+          },
+          {
+            "hz": 5343.75,
+            "score": 160.21596,
+            "prominence_db": 9.329,
+            "neighbors": [
+              [
+                5185.5469,
+                4.638
+              ],
+              [
+                5226.5625,
+                6.826
+              ]
+            ]
+          },
+          {
+            "hz": 11648.4375,
+            "score": 159.86692,
+            "prominence_db": 29.186,
+            "neighbors": []
+          },
+          {
+            "hz": -6755.8594,
+            "score": 158.70475,
+            "prominence_db": 26.505,
+            "neighbors": []
+          },
+          {
+            "hz": 3275.3906,
+            "score": 153.50901,
+            "prominence_db": 28.561,
+            "neighbors": [
+              [
+                3146.4844,
+                13.037
+              ]
+            ]
+          },
+          {
+            "hz": 7658.2031,
+            "score": 152.05607,
+            "prominence_db": 5.734,
+            "neighbors": []
+          },
+          {
+            "hz": 2361.3281,
+            "score": 148.88396,
+            "prominence_db": 18.588,
+            "neighbors": [
+              [
+                2472.6562,
+                5.061
+              ],
+              [
+                2501.9531,
+                9.316
+              ],
+              [
+                2531.25,
+                13.619
+              ]
+            ]
+          },
+          {
+            "hz": -16863.2812,
+            "score": 145.46047,
+            "prominence_db": 28.477,
+            "neighbors": []
+          },
+          {
+            "hz": 18925.7812,
+            "score": 145.26477,
+            "prominence_db": 33.318,
+            "neighbors": []
+          },
+          {
+            "hz": 15187.5,
+            "score": 144.05575,
+            "prominence_db": 27.425,
+            "neighbors": []
+          },
+          {
+            "hz": 6908.2031,
+            "score": 140.88916,
+            "prominence_db": 26.564,
+            "neighbors": []
+          },
+          {
+            "hz": 20085.9375,
+            "score": 140.43079,
+            "prominence_db": 11.885,
+            "neighbors": []
+          },
+          {
+            "hz": 697.2656,
+            "score": 139.04856,
+            "prominence_db": 32.164,
+            "neighbors": []
+          },
+          {
+            "hz": 12714.8438,
+            "score": 137.38474,
+            "prominence_db": 14.786,
+            "neighbors": []
+          },
+          {
+            "hz": -849.6094,
+            "score": 137.01495,
+            "prominence_db": 9.004,
+            "neighbors": []
+          },
+          {
+            "hz": 12644.5312,
+            "score": 135.77636,
+            "prominence_db": 14.907,
+            "neighbors": []
+          },
+          {
+            "hz": 3861.3281,
+            "score": 134.03261,
+            "prominence_db": 21.171,
+            "neighbors": []
+          },
+          {
+            "hz": 12035.1562,
+            "score": 132.11168,
+            "prominence_db": 24.527,
+            "neighbors": []
+          },
+          {
+            "hz": -10048.8281,
+            "score": 131.75965,
+            "prominence_db": 31.463,
+            "neighbors": [
+              [
+                -10119.1406,
+                11.675
+              ]
+            ]
+          },
+          {
+            "hz": 5718.75,
+            "score": 129.4577,
+            "prominence_db": 17.068,
+            "neighbors": [
+              [
+                5789.0625,
+                12.453
+              ]
+            ]
+          },
+          {
+            "hz": -4330.0781,
+            "score": 126.39067,
+            "prominence_db": 15.142,
+            "neighbors": []
+          },
+          {
+            "hz": 7787.1094,
+            "score": 125.81339,
+            "prominence_db": 16.965,
+            "neighbors": [
+              [
+                7658.2031,
+                8.302
+              ],
+              [
+                7863.2812,
+                11.02
+              ]
+            ]
+          },
+          {
+            "hz": -2783.2031,
+            "score": 123.84564,
+            "prominence_db": 16.108,
+            "neighbors": []
+          },
+          {
+            "hz": 2472.6562,
+            "score": 123.41239,
+            "prominence_db": 13.526,
+            "neighbors": [
+              [
+                2531.25,
+                8.557
+              ]
+            ]
+          },
+          {
+            "hz": 11121.0938,
+            "score": 122.6117,
+            "prominence_db": 24.611,
+            "neighbors": [
+              [
+                11337.8906,
+                13.02
+              ]
+            ]
+          },
+          {
+            "hz": 15117.1875,
+            "score": 122.13481,
+            "prominence_db": 32.235,
+            "neighbors": [
+              [
+                15187.5,
+                4.722
+              ]
+            ]
+          },
+          {
+            "hz": 13605.4688,
+            "score": 121.7562,
+            "prominence_db": 21.568,
+            "neighbors": [
+              [
+                13406.25,
+                12.736
+              ]
+            ]
+          },
+          {
+            "hz": -1119.1406,
+            "score": 121.63688,
+            "prominence_db": 29.632,
+            "neighbors": []
+          },
+          {
+            "hz": 7863.2812,
+            "score": 121.21228,
+            "prominence_db": 5.432,
+            "neighbors": []
+          },
+          {
+            "hz": 19341.7969,
+            "score": 120.40791,
+            "prominence_db": 21.188,
+            "neighbors": []
+          },
+          {
+            "hz": 1962.8906,
+            "score": 116.13115,
+            "prominence_db": 25.788,
+            "neighbors": []
+          },
+          {
+            "hz": -1658.2031,
+            "score": 112.59151,
+            "prominence_db": 15.573,
+            "neighbors": []
+          },
+          {
+            "hz": 15621.0938,
+            "score": 112.37547,
+            "prominence_db": 27.531,
+            "neighbors": []
+          },
+          {
+            "hz": -1160.1562,
+            "score": 110.52074,
+            "prominence_db": 11.419,
+            "neighbors": [
+              [
+                -1212.8906,
+                7.008
+              ]
+            ]
+          },
+          {
+            "hz": 16289.0625,
+            "score": 109.98893,
+            "prominence_db": 28.015,
+            "neighbors": []
+          },
+          {
+            "hz": 5847.6562,
+            "score": 108.33638,
+            "prominence_db": 19.041,
+            "neighbors": [
+              [
+                5789.0625,
+                13.657
+              ]
+            ]
+          },
+          {
+            "hz": -11824.2188,
+            "score": 105.37408,
+            "prominence_db": 25.105,
+            "neighbors": []
+          },
+          {
+            "hz": -13441.4062,
+            "score": 104.51365,
+            "prominence_db": 17.136,
+            "neighbors": []
+          },
+          {
+            "hz": 5660.1562,
+            "score": 104.01461,
+            "prominence_db": 31.447,
+            "neighbors": []
+          },
+          {
+            "hz": -2578.125,
+            "score": 102.83526,
+            "prominence_db": 17.929,
+            "neighbors": []
+          },
+          {
+            "hz": -14753.9062,
+            "score": 101.7111,
+            "prominence_db": 20.811,
+            "neighbors": []
+          },
+          {
+            "hz": -3246.0938,
+            "score": 99.6587,
+            "prominence_db": 23.285,
+            "neighbors": []
+          },
+          {
+            "hz": 2501.9531,
+            "score": 98.90193,
+            "prominence_db": 9.272,
+            "neighbors": []
+          },
+          {
+            "hz": -8794.9219,
+            "score": 97.67181,
+            "prominence_db": 25.827,
+            "neighbors": []
+          },
+          {
+            "hz": 19845.7031,
+            "score": 97.54207,
+            "prominence_db": 17.229,
+            "neighbors": []
+          },
+          {
+            "hz": 5226.5625,
+            "score": 96.32037,
+            "prominence_db": 6.357,
+            "neighbors": []
+          },
+          {
+            "hz": -8279.2969,
+            "score": 96.20852,
+            "prominence_db": 18.926,
+            "neighbors": []
+          },
+          {
+            "hz": 17988.2812,
+            "score": 91.64028,
+            "prominence_db": 18.209,
+            "neighbors": [
+              [
+                17859.375,
+                9.583
+              ]
+            ]
+          },
+          {
+            "hz": -12310.5469,
+            "score": 89.54757,
+            "prominence_db": 21.617,
+            "neighbors": []
+          },
+          {
+            "hz": -3814.4531,
+            "score": 88.79376,
+            "prominence_db": 26.698,
+            "neighbors": []
+          },
+          {
+            "hz": -13406.25,
+            "score": 88.7817,
+            "prominence_db": 35.018,
+            "neighbors": []
+          },
+          {
+            "hz": -21398.4375,
+            "score": 88.09302,
+            "prominence_db": 21.509,
+            "neighbors": []
+          },
+          {
+            "hz": 5789.0625,
+            "score": 87.97929,
+            "prominence_db": 5.118,
+            "neighbors": []
+          },
+          {
+            "hz": 4341.7969,
+            "score": 87.49267,
+            "prominence_db": 24.306,
+            "neighbors": []
+          },
+          {
+            "hz": -5953.125,
+            "score": 85.76085,
+            "prominence_db": 20.886,
+            "neighbors": []
+          },
+          {
+            "hz": 17343.75,
+            "score": 85.37888,
+            "prominence_db": 23.099,
+            "neighbors": [
+              [
+                17484.375,
+                9.816
+              ]
+            ]
+          },
+          {
+            "hz": 13125.0,
+            "score": 84.69641,
+            "prominence_db": 17.317,
+            "neighbors": []
+          },
+          {
+            "hz": -13048.8281,
+            "score": 83.44412,
+            "prominence_db": 19.832,
+            "neighbors": []
+          },
+          {
+            "hz": 13154.2969,
+            "score": 83.32265,
+            "prominence_db": 18.297,
+            "neighbors": []
+          },
+          {
+            "hz": -4406.25,
+            "score": 83.1449,
+            "prominence_db": 13.743,
+            "neighbors": []
+          },
+          {
+            "hz": 17777.3438,
+            "score": 82.82504,
+            "prominence_db": 27.6,
+            "neighbors": [
+              [
+                17988.2812,
+                10.256
+              ]
+            ]
+          },
+          {
+            "hz": 3738.2812,
+            "score": 82.48316,
+            "prominence_db": 19.255,
+            "neighbors": []
+          },
+          {
+            "hz": 10769.5312,
+            "score": 79.56483,
+            "prominence_db": 13.883,
+            "neighbors": []
+          },
+          {
+            "hz": 7710.9375,
+            "score": 79.56155,
+            "prominence_db": 16.487,
+            "neighbors": [
+              [
+                7658.2031,
+                8.483
+              ],
+              [
+                7863.2812,
+                11.201
+              ]
+            ]
+          },
+          {
+            "hz": -15181.6406,
+            "score": 78.84523,
+            "prominence_db": 21.853,
+            "neighbors": []
+          },
+          {
+            "hz": -5660.1562,
+            "score": 77.83736,
+            "prominence_db": 28.918,
+            "neighbors": []
+          },
+          {
+            "hz": -13376.9531,
+            "score": 77.23324,
+            "prominence_db": 17.856,
+            "neighbors": []
+          },
+          {
+            "hz": -5097.6562,
+            "score": 75.08176,
+            "prominence_db": 26.646,
+            "neighbors": []
+          },
+          {
+            "hz": -10119.1406,
+            "score": 74.5821,
+            "prominence_db": 19.71,
+            "neighbors": []
+          },
+          {
+            "hz": -7417.9688,
+            "score": 73.02211,
+            "prominence_db": 24.839,
+            "neighbors": []
+          },
+          {
+            "hz": -19371.0938,
+            "score": 72.0389,
+            "prominence_db": 21.368,
+            "neighbors": []
+          },
+          {
+            "hz": -15439.4531,
+            "score": 71.55475,
+            "prominence_db": 22.927,
+            "neighbors": []
+          },
+          {
+            "hz": -16300.7812,
+            "score": 71.08498,
+            "prominence_db": 31.16,
+            "neighbors": []
+          },
+          {
+            "hz": 9750.0,
+            "score": 68.53002,
+            "prominence_db": 17.283,
+            "neighbors": [
+              [
+                9556.6406,
+                11.065
+              ],
+              [
+                9673.8281,
+                9.855
+              ]
+            ]
+          },
+          {
+            "hz": 1564.4531,
+            "score": 68.49383,
+            "prominence_db": 9.351,
+            "neighbors": []
+          },
+          {
+            "hz": 14449.2188,
+            "score": 66.35809,
+            "prominence_db": 19.634,
+            "neighbors": []
+          },
+          {
+            "hz": -10699.2188,
+            "score": 64.75188,
+            "prominence_db": 19.54,
+            "neighbors": [
+              [
+                -10910.1562,
+                11.579
+              ],
+              [
+                -10857.4219,
+                13.909
+              ]
+            ]
+          },
+          {
+            "hz": -16828.125,
+            "score": 63.92939,
+            "prominence_db": 10.739,
+            "neighbors": []
+          },
+          {
+            "hz": 14103.5156,
+            "score": 63.70938,
+            "prominence_db": 20.676,
+            "neighbors": [
+              [
+                14162.1094,
+                13.661
+              ]
+            ]
+          },
+          {
+            "hz": 16541.0156,
+            "score": 63.69919,
+            "prominence_db": 19.862,
+            "neighbors": []
+          },
+          {
+            "hz": 2531.25,
+            "score": 61.29058,
+            "prominence_db": 5.129,
+            "neighbors": []
+          },
+          {
+            "hz": 8537.1094,
+            "score": 60.7342,
+            "prominence_db": 18.83,
+            "neighbors": []
+          },
+          {
+            "hz": -5132.8125,
+            "score": 58.31513,
+            "prominence_db": 12.8,
+            "neighbors": []
+          },
+          {
+            "hz": 18960.9375,
+            "score": 57.99899,
+            "prominence_db": 16.243,
+            "neighbors": []
+          },
+          {
+            "hz": -3082.0312,
+            "score": 57.68937,
+            "prominence_db": 16.825,
+            "neighbors": []
+          },
+          {
+            "hz": 2232.4219,
+            "score": 56.47244,
+            "prominence_db": 16.509,
+            "neighbors": [
+              [
+                2396.4844,
+                5.938
+              ]
+            ]
+          },
+          {
+            "hz": -1212.8906,
+            "score": 55.36898,
+            "prominence_db": 5.263,
+            "neighbors": []
+          },
+          {
+            "hz": -3855.4688,
+            "score": 54.71154,
+            "prominence_db": 7.378,
+            "neighbors": []
+          },
+          {
+            "hz": 11566.4062,
+            "score": 54.64555,
+            "prominence_db": 6.041,
+            "neighbors": []
+          },
+          {
+            "hz": -8753.9062,
+            "score": 53.82886,
+            "prominence_db": 7.347,
+            "neighbors": []
+          },
+          {
+            "hz": -17408.2031,
+            "score": 50.10905,
+            "prominence_db": 6.7,
+            "neighbors": []
+          },
+          {
+            "hz": -3556.6406,
+            "score": 49.33321,
+            "prominence_db": 13.898,
+            "neighbors": [
+              [
+                -3767.5781,
+                6.103
+              ]
+            ]
+          },
+          {
+            "hz": 6949.2188,
+            "score": 48.39074,
+            "prominence_db": 8.972,
+            "neighbors": []
+          },
+          {
+            "hz": 3146.4844,
+            "score": 46.98705,
+            "prominence_db": 15.525,
+            "neighbors": []
+          },
+          {
+            "hz": -17355.4688,
+            "score": 46.70463,
+            "prominence_db": 19.29,
+            "neighbors": [
+              [
+                -17408.2031,
+                11.66
+              ]
+            ]
+          },
+          {
+            "hz": -5724.6094,
+            "score": 45.82488,
+            "prominence_db": 6.365,
+            "neighbors": []
+          },
+          {
+            "hz": -16898.4375,
+            "score": 45.34036,
+            "prominence_db": 10.512,
+            "neighbors": [
+              [
+                -16798.8281,
+                5.13
+              ]
+            ]
+          },
+          {
+            "hz": -16382.8125,
+            "score": 45.19009,
+            "prominence_db": 8.302,
+            "neighbors": []
+          },
+          {
+            "hz": -2203.125,
+            "score": 45.12866,
+            "prominence_db": 10.911,
+            "neighbors": []
+          },
+          {
+            "hz": 8958.9844,
+            "score": 43.78133,
+            "prominence_db": 14.892,
+            "neighbors": []
+          },
+          {
+            "hz": 20191.4062,
+            "score": 42.07692,
+            "prominence_db": 12.058,
+            "neighbors": []
+          },
+          {
+            "hz": -2156.25,
+            "score": 42.0145,
+            "prominence_db": 23.03,
+            "neighbors": [
+              [
+                -2255.8594,
+                11.372
+              ],
+              [
+                -2203.125,
+                11.989
+              ]
+            ]
+          },
+          {
+            "hz": -10857.4219,
+            "score": 41.86728,
+            "prominence_db": 5.553,
+            "neighbors": []
+          },
+          {
+            "hz": 4312.5,
+            "score": 41.72962,
+            "prominence_db": 18.284,
+            "neighbors": [
+              [
+                4236.3281,
+                12.274
+              ]
+            ]
+          },
+          {
+            "hz": -21638.6719,
+            "score": 41.41703,
+            "prominence_db": 5.463,
+            "neighbors": []
+          },
+          {
+            "hz": -18357.4219,
+            "score": 38.65151,
+            "prominence_db": 13.929,
+            "neighbors": [
+              [
+                -18562.5,
+                6.829
+              ]
+            ]
+          },
+          {
+            "hz": 17484.375,
+            "score": 38.01863,
+            "prominence_db": 12.154,
+            "neighbors": []
+          },
+          {
+            "hz": -20425.7812,
+            "score": 36.89512,
+            "prominence_db": 5.743,
+            "neighbors": []
+          },
+          {
+            "hz": -16798.8281,
+            "score": 36.67874,
+            "prominence_db": 5.533,
+            "neighbors": []
+          },
+          {
+            "hz": -3767.5781,
+            "score": 36.31074,
+            "prominence_db": 7.669,
+            "neighbors": []
+          },
+          {
+            "hz": -15140.625,
+            "score": 36.06854,
+            "prominence_db": 9.475,
+            "neighbors": []
+          },
+          {
+            "hz": 4798.8281,
+            "score": 34.98048,
+            "prominence_db": 13.944,
+            "neighbors": [
+              [
+                4664.0625,
+                8.831
+              ],
+              [
+                4716.7969,
+                8.293
+              ]
+            ]
+          },
+          {
+            "hz": 17859.375,
+            "score": 34.2741,
+            "prominence_db": 8.626,
+            "neighbors": []
+          },
+          {
+            "hz": 5185.5469,
+            "score": 33.25275,
+            "prominence_db": 9.198,
+            "neighbors": []
+          },
+          {
+            "hz": -12269.5312,
+            "score": 33.02689,
+            "prominence_db": 15.078,
+            "neighbors": []
+          },
+          {
+            "hz": -2255.8594,
+            "score": 32.38062,
+            "prominence_db": 11.321,
+            "neighbors": []
+          },
+          {
+            "hz": -6896.4844,
+            "score": 31.88904,
+            "prominence_db": 10.638,
+            "neighbors": []
+          },
+          {
+            "hz": -16347.6562,
+            "score": 30.25465,
+            "prominence_db": 11.837,
+            "neighbors": [
+              [
+                -16224.6094,
+                6.437
+              ]
+            ]
+          },
+          {
+            "hz": -10810.5469,
+            "score": 29.77336,
+            "prominence_db": 5.016,
+            "neighbors": []
+          },
+          {
+            "hz": 9556.6406,
+            "score": 29.5848,
+            "prominence_db": 7.246,
+            "neighbors": []
+          },
+          {
+            "hz": 16886.7188,
+            "score": 29.31074,
+            "prominence_db": 12.083,
+            "neighbors": []
+          },
+          {
+            "hz": 6861.3281,
+            "score": 28.06264,
+            "prominence_db": 8.701,
+            "neighbors": []
+          },
+          {
+            "hz": -16224.6094,
+            "score": 27.83249,
+            "prominence_db": 5.401,
+            "neighbors": []
+          },
+          {
+            "hz": 13406.25,
+            "score": 27.0852,
+            "prominence_db": 7.496,
+            "neighbors": []
+          },
+          {
+            "hz": -10658.2031,
+            "score": 26.47689,
+            "prominence_db": 5.636,
+            "neighbors": []
+          },
+          {
+            "hz": -18562.5,
+            "score": 25.80021,
+            "prominence_db": 14.465,
+            "neighbors": []
+          },
+          {
+            "hz": 18333.9844,
+            "score": 23.06613,
+            "prominence_db": 9.075,
+            "neighbors": []
+          },
+          {
+            "hz": 4236.3281,
+            "score": 22.36738,
+            "prominence_db": 5.971,
+            "neighbors": []
+          },
+          {
+            "hz": 9673.8281,
+            "score": 20.47175,
+            "prominence_db": 8.148,
+            "neighbors": []
+          },
+          {
+            "hz": -4669.9219,
+            "score": 18.97678,
+            "prominence_db": 6.483,
+            "neighbors": []
+          },
+          {
+            "hz": 14162.1094,
+            "score": 18.63988,
+            "prominence_db": 6.922,
+            "neighbors": []
+          },
+          {
+            "hz": -23074.2188,
+            "score": 18.17949,
+            "prominence_db": 5.997,
+            "neighbors": []
+          },
+          {
+            "hz": 4664.0625,
+            "score": 16.98726,
+            "prominence_db": 5.027,
+            "neighbors": []
+          },
+          {
+            "hz": 4716.7969,
+            "score": 16.25331,
+            "prominence_db": 5.683,
+            "neighbors": []
+          },
+          {
+            "hz": 20736.3281,
+            "score": 14.81527,
+            "prominence_db": 5.909,
+            "neighbors": []
+          },
+          {
+            "hz": -6462.8906,
+            "score": 14.08962,
+            "prominence_db": 29.51,
+            "neighbors": []
+          },
+          {
+            "hz": -10910.1562,
+            "score": 14.00787,
+            "prominence_db": 7.883,
+            "neighbors": []
+          },
+          {
+            "hz": -7160.1562,
+            "score": 13.54287,
+            "prominence_db": 8.835,
+            "neighbors": []
+          },
+          {
+            "hz": 328.125,
+            "score": 12.51577,
+            "prominence_db": 5.98,
+            "neighbors": []
+          },
+          {
+            "hz": -19839.8438,
+            "score": 9.80494,
+            "prominence_db": 24.119,
+            "neighbors": []
+          },
+          {
+            "hz": 11337.8906,
+            "score": 7.89161,
+            "prominence_db": 12.277,
+            "neighbors": []
+          },
+          {
+            "hz": -9662.1094,
+            "score": 6.3629,
+            "prominence_db": 13.87,
+            "neighbors": []
+          }
+        ],
+        "selected": [
+          {
+            "hz": -287.1094,
+            "score": 301.3072,
+            "prominence_db": 13.765,
+            "neighbors": [],
+            "selection": "strong"
+          },
+          {
+            "hz": -13048.8281,
+            "score": 83.44412,
+            "prominence_db": 19.832,
+            "neighbors": [],
+            "selection": "median"
+          },
+          {
+            "hz": -17923.8281,
+            "score": 296.28809,
+            "prominence_db": 11.969,
+            "neighbors": [
+              [
+                -17876.9531,
+                5.071
+              ]
+            ],
+            "selection": "adjacent_or_lower"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pe0fko-20080524",
+    "original_sha256": "b7ec0625d2ddcb6b546db3831cb4599d091fcc42bb78068a4de469f5e88e3fb7",
+    "frames": 172808191,
+    "rate": 96000,
+    "surveys": [
+      {
+        "first": 38882048,
+        "stop": 47522048,
+        "ranked": [
+          {
+            "hz": 21720.7031,
+            "score": 458.38101,
+            "prominence_db": 8.692,
+            "neighbors": []
+          },
+          {
+            "hz": 12216.7969,
+            "score": 423.61739,
+            "prominence_db": 15.629,
+            "neighbors": [
+              [
+                12158.2031,
+                6.793
+              ],
+              [
+                12351.5625,
+                6.589
+              ],
+              [
+                12380.8594,
+                8.776
+              ]
+            ]
+          },
+          {
+            "hz": 21750.0,
+            "score": 404.08273,
+            "prominence_db": 5.664,
+            "neighbors": []
+          },
+          {
+            "hz": 21580.0781,
+            "score": 396.22392,
+            "prominence_db": 7.618,
+            "neighbors": []
+          },
+          {
+            "hz": 12298.8281,
+            "score": 392.78203,
+            "prominence_db": 15.878,
+            "neighbors": [
+              [
+                12158.2031,
+                7.043
+              ],
+              [
+                12187.5,
+                4.441
+              ],
+              [
+                12351.5625,
+                6.838
+              ],
+              [
+                12380.8594,
+                9.026
+              ]
+            ]
+          },
+          {
+            "hz": 12187.5,
+            "score": 374.96431,
+            "prominence_db": 11.438,
+            "neighbors": [
+              [
+                12380.8594,
+                4.585
+              ]
+            ]
+          },
+          {
+            "hz": 17144.5312,
+            "score": 371.8133,
+            "prominence_db": 6.698,
+            "neighbors": []
+          },
+          {
+            "hz": 12158.2031,
+            "score": 348.23478,
+            "prominence_db": 8.835,
+            "neighbors": []
+          },
+          {
+            "hz": 21691.4062,
+            "score": 346.80311,
+            "prominence_db": 13.023,
+            "neighbors": [
+              [
+                21550.7812,
+                7.948
+              ],
+              [
+                21580.0781,
+                5.549
+              ],
+              [
+                21750.0,
+                7.521
+              ]
+            ]
+          },
+          {
+            "hz": 21550.7812,
+            "score": 344.96227,
+            "prominence_db": 5.567,
+            "neighbors": [
+              [
+                21351.5625,
+                5.218
+              ]
+            ]
+          },
+          {
+            "hz": 21650.3906,
+            "score": 344.86912,
+            "prominence_db": 31.607,
+            "neighbors": []
+          },
+          {
+            "hz": -21515.625,
+            "score": 338.01857,
+            "prominence_db": 10.089,
+            "neighbors": []
+          },
+          {
+            "hz": -6539.0625,
+            "score": 337.9337,
+            "prominence_db": 9.055,
+            "neighbors": []
+          },
+          {
+            "hz": -21468.75,
+            "score": 336.35171,
+            "prominence_db": 22.074,
+            "neighbors": [
+              [
+                -21650.3906,
+                13.457
+              ],
+              [
+                -21515.625,
+                11.986
+              ],
+              [
+                -21363.2812,
+                8.562
+              ]
+            ]
+          },
+          {
+            "hz": -6656.25,
+            "score": 332.32536,
+            "prominence_db": 10.974,
+            "neighbors": [
+              [
+                -6539.0625,
+                4.455
+              ],
+              [
+                -6503.9062,
+                7.481
+              ]
+            ]
+          },
+          {
+            "hz": 21884.7656,
+            "score": 324.18645,
+            "prominence_db": 23.452,
+            "neighbors": [
+              [
+                21691.4062,
+                7.016
+              ],
+              [
+                21720.7031,
+                11.347
+              ]
+            ]
+          },
+          {
+            "hz": 16974.6094,
+            "score": 319.89624,
+            "prominence_db": 19.555,
+            "neighbors": [
+              [
+                16927.7344,
+                9.153
+              ],
+              [
+                17097.6562,
+                8.857
+              ],
+              [
+                17144.5312,
+                13.177
+              ]
+            ]
+          },
+          {
+            "hz": 966.7969,
+            "score": 318.0568,
+            "prominence_db": 9.735,
+            "neighbors": []
+          },
+          {
+            "hz": 16927.7344,
+            "score": 316.53829,
+            "prominence_db": 8.705,
+            "neighbors": [
+              [
+                17144.5312,
+                4.024
+              ]
+            ]
+          },
+          {
+            "hz": -2689.4531,
+            "score": 313.27012,
+            "prominence_db": 27.591,
+            "neighbors": [
+              [
+                -2583.9844,
+                9.617
+              ]
+            ]
+          },
+          {
+            "hz": 12380.8594,
+            "score": 301.58632,
+            "prominence_db": 6.852,
+            "neighbors": []
+          },
+          {
+            "hz": -6568.3594,
+            "score": 299.53488,
+            "prominence_db": 13.337,
+            "neighbors": [
+              [
+                -6685.5469,
+                5.498
+              ],
+              [
+                -6503.9062,
+                7.885
+              ]
+            ]
+          },
+          {
+            "hz": 12351.5625,
+            "score": 296.64897,
+            "prominence_db": 9.04,
+            "neighbors": []
+          },
+          {
+            "hz": 1166.0156,
+            "score": 292.83546,
+            "prominence_db": 8.287,
+            "neighbors": []
+          },
+          {
+            "hz": 2794.9219,
+            "score": 291.88621,
+            "prominence_db": 12.218,
+            "neighbors": []
+          },
+          {
+            "hz": 937.5,
+            "score": 290.78218,
+            "prominence_db": 6.003,
+            "neighbors": []
+          },
+          {
+            "hz": 16628.9062,
+            "score": 290.65413,
+            "prominence_db": 28.119,
+            "neighbors": []
+          },
+          {
+            "hz": 2765.625,
+            "score": 287.28615,
+            "prominence_db": 6.118,
+            "neighbors": []
+          },
+          {
+            "hz": 17050.7812,
+            "score": 286.02319,
+            "prominence_db": 17.023,
+            "neighbors": [
+              [
+                16927.7344,
+                6.301
+              ],
+              [
+                17097.6562,
+                6.005
+              ],
+              [
+                17144.5312,
+                10.325
+              ]
+            ]
+          },
+          {
+            "hz": 2882.8125,
+            "score": 280.71531,
+            "prominence_db": 14.686,
+            "neighbors": [
+              [
+                2765.625,
+                5.922
+              ]
+            ]
+          },
+          {
+            "hz": -13294.9219,
+            "score": 279.40639,
+            "prominence_db": 12.304,
+            "neighbors": []
+          },
+          {
+            "hz": -6685.5469,
+            "score": 279.04799,
+            "prominence_db": 5.88,
+            "neighbors": []
+          },
+          {
+            "hz": -6503.9062,
+            "score": 275.30936,
+            "prominence_db": 6.806,
+            "neighbors": []
+          },
+          {
+            "hz": 1066.4062,
+            "score": 274.53886,
+            "prominence_db": 35.613,
+            "neighbors": []
+          },
+          {
+            "hz": 14929.6875,
+            "score": 273.3377,
+            "prominence_db": 32.539,
+            "neighbors": []
+          },
+          {
+            "hz": -21427.7344,
+            "score": 271.84192,
+            "prominence_db": 40.504,
+            "neighbors": []
+          },
+          {
+            "hz": -12421.875,
+            "score": 271.52695,
+            "prominence_db": 28.8,
+            "neighbors": [
+              [
+                -12257.8125,
+                9.066
+              ]
+            ]
+          },
+          {
+            "hz": 1136.7188,
+            "score": 270.14826,
+            "prominence_db": 13.415,
+            "neighbors": [
+              [
+                937.5,
+                8.179
+              ],
+              [
+                966.7969,
+                4.447
+              ]
+            ]
+          },
+          {
+            "hz": -1066.4062,
+            "score": 263.28983,
+            "prominence_db": 20.333,
+            "neighbors": []
+          },
+          {
+            "hz": -6914.0625,
+            "score": 260.02499,
+            "prominence_db": 21.2,
+            "neighbors": []
+          },
+          {
+            "hz": -4494.1406,
+            "score": 256.43335,
+            "prominence_db": 33.148,
+            "neighbors": []
+          },
+          {
+            "hz": -13552.7344,
+            "score": 256.20722,
+            "prominence_db": 22.191,
+            "neighbors": [
+              [
+                -13376.9531,
+                9.321
+              ]
+            ]
+          },
+          {
+            "hz": 12257.8125,
+            "score": 250.25545,
+            "prominence_db": 35.368,
+            "neighbors": []
+          },
+          {
+            "hz": 17009.7656,
+            "score": 249.49112,
+            "prominence_db": 36.298,
+            "neighbors": []
+          },
+          {
+            "hz": 298.8281,
+            "score": 247.52173,
+            "prominence_db": 33.953,
+            "neighbors": []
+          },
+          {
+            "hz": -1458.9844,
+            "score": 246.28909,
+            "prominence_db": 26.653,
+            "neighbors": []
+          },
+          {
+            "hz": -17402.3438,
+            "score": 244.47561,
+            "prominence_db": 23.927,
+            "neighbors": [
+              [
+                -17343.75,
+                13.82
+              ]
+            ]
+          },
+          {
+            "hz": 1511.7188,
+            "score": 242.20563,
+            "prominence_db": 31.781,
+            "neighbors": []
+          },
+          {
+            "hz": -15503.9062,
+            "score": 241.93787,
+            "prominence_db": 30.094,
+            "neighbors": []
+          },
+          {
+            "hz": -13335.9375,
+            "score": 240.85749,
+            "prominence_db": 29.614,
+            "neighbors": [
+              [
+                -13552.7344,
+                8.582
+              ]
+            ]
+          },
+          {
+            "hz": 21427.7344,
+            "score": 240.0199,
+            "prominence_db": 19.751,
+            "neighbors": [
+              [
+                21550.7812,
+                10.551
+              ],
+              [
+                21580.0781,
+                8.152
+              ]
+            ]
+          },
+          {
+            "hz": 257.8125,
+            "score": 231.77292,
+            "prominence_db": 14.948,
+            "neighbors": []
+          },
+          {
+            "hz": 17097.6562,
+            "score": 231.05989,
+            "prominence_db": 11.018,
+            "neighbors": [
+              [
+                17144.5312,
+                4.32
+              ]
+            ]
+          },
+          {
+            "hz": -18908.2031,
+            "score": 228.46886,
+            "prominence_db": 35.777,
+            "neighbors": []
+          },
+          {
+            "hz": -20373.0469,
+            "score": 228.40107,
+            "prominence_db": 9.109,
+            "neighbors": []
+          },
+          {
+            "hz": -20343.75,
+            "score": 227.99038,
+            "prominence_db": 15.695,
+            "neighbors": [
+              [
+                -20232.4219,
+                8.045
+              ]
+            ]
+          },
+          {
+            "hz": 5455.0781,
+            "score": 226.48157,
+            "prominence_db": 20.752,
+            "neighbors": [
+              [
+                5390.625,
+                11.553
+              ]
+            ]
+          },
+          {
+            "hz": -7259.7656,
+            "score": 226.43646,
+            "prominence_db": 31.348,
+            "neighbors": []
+          },
+          {
+            "hz": -972.6562,
+            "score": 225.82681,
+            "prominence_db": 33.485,
+            "neighbors": [
+              [
+                -1066.4062,
+                13.152
+              ]
+            ]
+          },
+          {
+            "hz": -13376.9531,
+            "score": 222.46064,
+            "prominence_db": 11.731,
+            "neighbors": []
+          },
+          {
+            "hz": 2484.375,
+            "score": 221.81217,
+            "prominence_db": 9.438,
+            "neighbors": [
+              [
+                2332.0312,
+                6.477
+              ]
+            ]
+          },
+          {
+            "hz": 3779.2969,
+            "score": 221.0066,
+            "prominence_db": 30.349,
+            "neighbors": []
+          },
+          {
+            "hz": -21867.1875,
+            "score": 219.56298,
+            "prominence_db": 21.534,
+            "neighbors": [
+              [
+                -22060.5469,
+                10.695
+              ],
+              [
+                -22031.25,
+                7.814
+              ]
+            ]
+          },
+          {
+            "hz": 1107.4219,
+            "score": 218.37269,
+            "prominence_db": 19.073,
+            "neighbors": [
+              [
+                937.5,
+                13.322
+              ],
+              [
+                966.7969,
+                9.59
+              ],
+              [
+                1166.0156,
+                8.655
+              ]
+            ]
+          },
+          {
+            "hz": -12375.0,
+            "score": 218.17009,
+            "prominence_db": 31.553,
+            "neighbors": [
+              [
+                -12257.8125,
+                9.991
+              ]
+            ]
+          },
+          {
+            "hz": 14285.1562,
+            "score": 218.00457,
+            "prominence_db": 30.002,
+            "neighbors": []
+          },
+          {
+            "hz": 10107.4219,
+            "score": 214.99877,
+            "prominence_db": 28.848,
+            "neighbors": [
+              [
+                10007.8125,
+                6.938
+              ]
+            ]
+          },
+          {
+            "hz": -20261.7188,
+            "score": 214.78236,
+            "prominence_db": 10.547,
+            "neighbors": []
+          },
+          {
+            "hz": 1019.5312,
+            "score": 212.53037,
+            "prominence_db": 18.605,
+            "neighbors": [
+              [
+                937.5,
+                12.603
+              ],
+              [
+                966.7969,
+                8.871
+              ],
+              [
+                1136.7188,
+                4.423
+              ],
+              [
+                1166.0156,
+                7.936
+              ]
+            ]
+          },
+          {
+            "hz": -6609.375,
+            "score": 211.14886,
+            "prominence_db": 29.967,
+            "neighbors": []
+          },
+          {
+            "hz": 14601.5625,
+            "score": 209.0405,
+            "prominence_db": 22.828,
+            "neighbors": []
+          },
+          {
+            "hz": -14291.0156,
+            "score": 206.25137,
+            "prominence_db": 34.484,
+            "neighbors": []
+          },
+          {
+            "hz": -20232.4219,
+            "score": 205.42917,
+            "prominence_db": 5.66,
+            "neighbors": []
+          },
+          {
+            "hz": 11373.0469,
+            "score": 205.39432,
+            "prominence_db": 32.766,
+            "neighbors": []
+          },
+          {
+            "hz": 20583.9844,
+            "score": 204.73908,
+            "prominence_db": 38.001,
+            "neighbors": []
+          },
+          {
+            "hz": -13066.4062,
+            "score": 202.69244,
+            "prominence_db": 15.342,
+            "neighbors": []
+          },
+          {
+            "hz": -21363.2812,
+            "score": 201.22831,
+            "prominence_db": 13.513,
+            "neighbors": []
+          },
+          {
+            "hz": -11490.2344,
+            "score": 200.09457,
+            "prominence_db": 21.727,
+            "neighbors": []
+          },
+          {
+            "hz": -16394.5312,
+            "score": 198.93204,
+            "prominence_db": 25.569,
+            "neighbors": []
+          },
+          {
+            "hz": -10359.375,
+            "score": 198.92502,
+            "prominence_db": 22.75,
+            "neighbors": []
+          },
+          {
+            "hz": 19986.3281,
+            "score": 197.77995,
+            "prominence_db": 33.619,
+            "neighbors": []
+          },
+          {
+            "hz": 22546.875,
+            "score": 197.43155,
+            "prominence_db": 5.391,
+            "neighbors": []
+          },
+          {
+            "hz": 2835.9375,
+            "score": 195.58086,
+            "prominence_db": 32.355,
+            "neighbors": []
+          },
+          {
+            "hz": -12257.8125,
+            "score": 195.43296,
+            "prominence_db": 19.735,
+            "neighbors": []
+          },
+          {
+            "hz": -17800.7812,
+            "score": 194.58003,
+            "prominence_db": 26.041,
+            "neighbors": [
+              [
+                -18017.5781,
+                4.817
+              ]
+            ]
+          },
+          {
+            "hz": -10617.1875,
+            "score": 192.64877,
+            "prominence_db": 17.221,
+            "neighbors": [
+              [
+                -10816.4062,
+                4.909
+              ]
+            ]
+          },
+          {
+            "hz": 2525.3906,
+            "score": 192.40466,
+            "prominence_db": 27.335,
+            "neighbors": []
+          },
+          {
+            "hz": -20302.7344,
+            "score": 191.53141,
+            "prominence_db": 29.409,
+            "neighbors": []
+          },
+          {
+            "hz": -15785.1562,
+            "score": 191.32287,
+            "prominence_db": 18.596,
+            "neighbors": [
+              [
+                -15591.7969,
+                12.839
+              ]
+            ]
+          },
+          {
+            "hz": -21650.3906,
+            "score": 189.28995,
+            "prominence_db": 10.365,
+            "neighbors": []
+          },
+          {
+            "hz": 5841.7969,
+            "score": 189.12212,
+            "prominence_db": 34.245,
+            "neighbors": []
+          },
+          {
+            "hz": 19324.2188,
+            "score": 187.95231,
+            "prominence_db": 32.846,
+            "neighbors": []
+          },
+          {
+            "hz": 18544.9219,
+            "score": 187.7096,
+            "prominence_db": 29.407,
+            "neighbors": []
+          },
+          {
+            "hz": 2566.4062,
+            "score": 183.64921,
+            "prominence_db": 5.891,
+            "neighbors": []
+          },
+          {
+            "hz": 22593.75,
+            "score": 183.6258,
+            "prominence_db": 25.969,
+            "neighbors": []
+          },
+          {
+            "hz": -7640.625,
+            "score": 182.52116,
+            "prominence_db": 24.344,
+            "neighbors": []
+          },
+          {
+            "hz": 10007.8125,
+            "score": 181.87548,
+            "prominence_db": 22.665,
+            "neighbors": [
+              [
+                9796.875,
+                8.969
+              ]
+            ]
+          },
+          {
+            "hz": -22664.0625,
+            "score": 178.18767,
+            "prominence_db": 26.397,
+            "neighbors": []
+          },
+          {
+            "hz": -5150.3906,
+            "score": 175.41657,
+            "prominence_db": 11.906,
+            "neighbors": []
+          },
+          {
+            "hz": -17150.3906,
+            "score": 174.36851,
+            "prominence_db": 13.531,
+            "neighbors": [
+              [
+                -17343.75,
+                7.583
+              ],
+              [
+                -17044.9219,
+                4.7
+              ]
+            ]
+          },
+          {
+            "hz": 8460.9375,
+            "score": 173.22257,
+            "prominence_db": 22.566,
+            "neighbors": []
+          },
+          {
+            "hz": 3708.9844,
+            "score": 172.38505,
+            "prominence_db": 25.717,
+            "neighbors": []
+          },
+          {
+            "hz": -2583.9844,
+            "score": 172.3088,
+            "prominence_db": 19.275,
+            "neighbors": []
+          },
+          {
+            "hz": 19417.9688,
+            "score": 171.96382,
+            "prominence_db": 6.235,
+            "neighbors": []
+          },
+          {
+            "hz": -3357.4219,
+            "score": 171.23808,
+            "prominence_db": 34.021,
+            "neighbors": []
+          },
+          {
+            "hz": 7259.7656,
+            "score": 170.90839,
+            "prominence_db": 28.323,
+            "neighbors": []
+          },
+          {
+            "hz": 22892.5781,
+            "score": 169.81087,
+            "prominence_db": 23.27,
+            "neighbors": [
+              [
+                22675.7812,
+                10.817
+              ]
+            ]
+          },
+          {
+            "hz": -17343.75,
+            "score": 169.53043,
+            "prominence_db": 7.267,
+            "neighbors": []
+          },
+          {
+            "hz": -15076.1719,
+            "score": 169.43456,
+            "prominence_db": 12.022,
+            "neighbors": []
+          },
+          {
+            "hz": 19259.7656,
+            "score": 167.94444,
+            "prominence_db": 12.555,
+            "neighbors": [
+              [
+                19207.0312,
+                5.21
+              ],
+              [
+                19417.9688,
+                4.243
+              ]
+            ]
+          },
+          {
+            "hz": -6087.8906,
+            "score": 167.56521,
+            "prominence_db": 17.245,
+            "neighbors": []
+          },
+          {
+            "hz": 8080.0781,
+            "score": 164.92849,
+            "prominence_db": 25.103,
+            "neighbors": [
+              [
+                8296.875,
+                4.934
+              ]
+            ]
+          },
+          {
+            "hz": -17074.2188,
+            "score": 164.0899,
+            "prominence_db": 14.359,
+            "neighbors": []
+          },
+          {
+            "hz": -17009.7656,
+            "score": 163.45543,
+            "prominence_db": 19.867,
+            "neighbors": []
+          },
+          {
+            "hz": 22945.3125,
+            "score": 162.99418,
+            "prominence_db": 22.575,
+            "neighbors": []
+          },
+          {
+            "hz": -14185.5469,
+            "score": 162.97058,
+            "prominence_db": 11.942,
+            "neighbors": []
+          },
+          {
+            "hz": -2021.4844,
+            "score": 161.44894,
+            "prominence_db": 5.252,
+            "neighbors": []
+          },
+          {
+            "hz": 19207.0312,
+            "score": 161.14879,
+            "prominence_db": 6.561,
+            "neighbors": []
+          },
+          {
+            "hz": -2912.1094,
+            "score": 160.84881,
+            "prominence_db": 23.105,
+            "neighbors": [
+              [
+                -2835.9375,
+                12.91
+              ]
+            ]
+          },
+          {
+            "hz": -9087.8906,
+            "score": 160.80076,
+            "prominence_db": 33.051,
+            "neighbors": []
+          },
+          {
+            "hz": -15041.0156,
+            "score": 160.61667,
+            "prominence_db": 8.459,
+            "neighbors": []
+          },
+          {
+            "hz": -14900.3906,
+            "score": 159.55748,
+            "prominence_db": 31.506,
+            "neighbors": []
+          },
+          {
+            "hz": -17109.375,
+            "score": 159.53084,
+            "prominence_db": 33.613,
+            "neighbors": []
+          },
+          {
+            "hz": -9621.0938,
+            "score": 159.26164,
+            "prominence_db": 33.266,
+            "neighbors": []
+          },
+          {
+            "hz": 14214.8438,
+            "score": 158.81403,
+            "prominence_db": 8.269,
+            "neighbors": []
+          },
+          {
+            "hz": -18146.4844,
+            "score": 158.1725,
+            "prominence_db": 20.147,
+            "neighbors": [
+              [
+                -18228.5156,
+                10.709
+              ]
+            ]
+          },
+          {
+            "hz": 1447.2656,
+            "score": 157.87098,
+            "prominence_db": 6.571,
+            "neighbors": []
+          },
+          {
+            "hz": -9158.2031,
+            "score": 157.82519,
+            "prominence_db": 8.76,
+            "neighbors": []
+          },
+          {
+            "hz": -22306.6406,
+            "score": 157.03691,
+            "prominence_db": 25.942,
+            "neighbors": []
+          },
+          {
+            "hz": 11771.4844,
+            "score": 156.12385,
+            "prominence_db": 25.589,
+            "neighbors": []
+          },
+          {
+            "hz": -1992.1875,
+            "score": 153.75349,
+            "prominence_db": 8.374,
+            "neighbors": []
+          },
+          {
+            "hz": -20583.9844,
+            "score": 153.34666,
+            "prominence_db": 22.393,
+            "neighbors": [
+              [
+                -20373.0469,
+                13.503
+              ]
+            ]
+          },
+          {
+            "hz": 6158.2031,
+            "score": 152.55004,
+            "prominence_db": 28.604,
+            "neighbors": []
+          },
+          {
+            "hz": 6609.375,
+            "score": 152.12151,
+            "prominence_db": 25.104,
+            "neighbors": [
+              [
+                6708.9844,
+                8.875
+              ]
+            ]
+          },
+          {
+            "hz": 14865.2344,
+            "score": 151.42908,
+            "prominence_db": 6.796,
+            "neighbors": []
+          },
+          {
+            "hz": -9046.875,
+            "score": 150.62509,
+            "prominence_db": 13.835,
+            "neighbors": [
+              [
+                -9263.6719,
+                5.901
+              ],
+              [
+                -9158.2031,
+                4.577
+              ]
+            ]
+          },
+          {
+            "hz": -12779.2969,
+            "score": 150.37662,
+            "prominence_db": 18.616,
+            "neighbors": []
+          },
+          {
+            "hz": 4218.75,
+            "score": 148.64708,
+            "prominence_db": 26.831,
+            "neighbors": []
+          },
+          {
+            "hz": 13863.2812,
+            "score": 147.10505,
+            "prominence_db": 19.322,
+            "neighbors": []
+          },
+          {
+            "hz": 8525.3906,
+            "score": 146.72287,
+            "prominence_db": 25.304,
+            "neighbors": []
+          },
+          {
+            "hz": 16183.5938,
+            "score": 145.92384,
+            "prominence_db": 29.815,
+            "neighbors": []
+          },
+          {
+            "hz": 6914.0625,
+            "score": 145.848,
+            "prominence_db": 18.293,
+            "neighbors": []
+          },
+          {
+            "hz": -18105.4688,
+            "score": 145.71869,
+            "prominence_db": 13.765,
+            "neighbors": [
+              [
+                -18228.5156,
+                5.065
+              ]
+            ]
+          },
+          {
+            "hz": 18585.9375,
+            "score": 143.77835,
+            "prominence_db": 27.087,
+            "neighbors": []
+          },
+          {
+            "hz": 9263.6719,
+            "score": 143.77186,
+            "prominence_db": 27.828,
+            "neighbors": [
+              [
+                9375.0,
+                10.239
+              ]
+            ]
+          },
+          {
+            "hz": 9375.0,
+            "score": 143.66447,
+            "prominence_db": 17.589,
+            "neighbors": [
+              [
+                9480.4688,
+                13.988
+              ]
+            ]
+          },
+          {
+            "hz": -12744.1406,
+            "score": 140.92318,
+            "prominence_db": 22.34,
+            "neighbors": []
+          },
+          {
+            "hz": 10236.3281,
+            "score": 140.78807,
+            "prominence_db": 8.537,
+            "neighbors": [
+              [
+                10359.375,
+                6.811
+              ]
+            ]
+          },
+          {
+            "hz": -19939.4531,
+            "score": 140.252,
+            "prominence_db": 29.154,
+            "neighbors": [
+              [
+                -19722.6562,
+                9.089
+              ]
+            ]
+          },
+          {
+            "hz": -8648.4375,
+            "score": 138.58099,
+            "prominence_db": 16.466,
+            "neighbors": [
+              [
+                -8753.9062,
+                8.334
+              ]
+            ]
+          },
+          {
+            "hz": 1476.5625,
+            "score": 138.17423,
+            "prominence_db": 12.098,
+            "neighbors": [
+              [
+                1576.1719,
+                4.975
+              ]
+            ]
+          },
+          {
+            "hz": 22980.4688,
+            "score": 137.43399,
+            "prominence_db": 7.243,
+            "neighbors": []
+          },
+          {
+            "hz": -5109.375,
+            "score": 136.67609,
+            "prominence_db": 29.907,
+            "neighbors": []
+          },
+          {
+            "hz": -19722.6562,
+            "score": 136.35226,
+            "prominence_db": 23.205,
+            "neighbors": []
+          },
+          {
+            "hz": -1916.0156,
+            "score": 136.17998,
+            "prominence_db": 33.069,
+            "neighbors": []
+          },
+          {
+            "hz": 1576.1719,
+            "score": 134.87218,
+            "prominence_db": 8.651,
+            "neighbors": []
+          },
+          {
+            "hz": -9017.5781,
+            "score": 134.40879,
+            "prominence_db": 7.698,
+            "neighbors": []
+          },
+          {
+            "hz": 20724.6094,
+            "score": 133.62369,
+            "prominence_db": 5.056,
+            "neighbors": []
+          },
+          {
+            "hz": -298.8281,
+            "score": 132.39098,
+            "prominence_db": 15.999,
+            "neighbors": [
+              [
+                -474.6094,
+                4.369
+              ]
+            ]
+          },
+          {
+            "hz": -8712.8906,
+            "score": 131.85302,
+            "prominence_db": 24.59,
+            "neighbors": [
+              [
+                -8648.4375,
+                8.695
+              ]
+            ]
+          },
+          {
+            "hz": -3322.2656,
+            "score": 131.37289,
+            "prominence_db": 19.81,
+            "neighbors": []
+          },
+          {
+            "hz": -10886.7188,
+            "score": 131.12821,
+            "prominence_db": 31.808,
+            "neighbors": []
+          },
+          {
+            "hz": 8496.0938,
+            "score": 129.31094,
+            "prominence_db": 8.098,
+            "neighbors": []
+          },
+          {
+            "hz": 19365.2344,
+            "score": 128.49886,
+            "prominence_db": 16.02,
+            "neighbors": [
+              [
+                19207.0312,
+                10.41
+              ],
+              [
+                19259.7656,
+                5.201
+              ],
+              [
+                19417.9688,
+                9.443
+              ]
+            ]
+          },
+          {
+            "hz": -4136.7188,
+            "score": 127.73363,
+            "prominence_db": 22.353,
+            "neighbors": []
+          },
+          {
+            "hz": -8613.2812,
+            "score": 127.66709,
+            "prominence_db": 10.873,
+            "neighbors": []
+          },
+          {
+            "hz": 6667.9688,
+            "score": 127.63236,
+            "prominence_db": 26.827,
+            "neighbors": []
+          },
+          {
+            "hz": -23097.6562,
+            "score": 127.45354,
+            "prominence_db": 13.767,
+            "neighbors": [
+              [
+                -23021.4844,
+                6.147
+              ]
+            ]
+          },
+          {
+            "hz": -2835.9375,
+            "score": 127.43682,
+            "prominence_db": 8.935,
+            "neighbors": []
+          },
+          {
+            "hz": 22283.2031,
+            "score": 127.00271,
+            "prominence_db": 23.487,
+            "neighbors": [
+              [
+                22330.0781,
+                5.369
+              ]
+            ]
+          },
+          {
+            "hz": 2296.875,
+            "score": 126.46654,
+            "prominence_db": 24.624,
+            "neighbors": [
+              [
+                2484.375,
+                10.818
+              ]
+            ]
+          },
+          {
+            "hz": -16001.9531,
+            "score": 123.86899,
+            "prominence_db": 25.004,
+            "neighbors": [
+              [
+                -16154.2969,
+                4.053
+              ],
+              [
+                -15785.1562,
+                5.021
+              ]
+            ]
+          },
+          {
+            "hz": -9585.9375,
+            "score": 123.49065,
+            "prominence_db": 17.693,
+            "neighbors": []
+          },
+          {
+            "hz": -19259.7656,
+            "score": 123.25325,
+            "prominence_db": 21.705,
+            "neighbors": [
+              [
+                -19324.2188,
+                8.963
+              ]
+            ]
+          },
+          {
+            "hz": -16681.6406,
+            "score": 123.19732,
+            "prominence_db": 18.7,
+            "neighbors": [
+              [
+                -16816.4062,
+                9.965
+              ],
+              [
+                -16628.9062,
+                7.324
+              ]
+            ]
+          },
+          {
+            "hz": -20777.3438,
+            "score": 122.86254,
+            "prominence_db": 26.214,
+            "neighbors": []
+          },
+          {
+            "hz": -5841.7969,
+            "score": 122.69304,
+            "prominence_db": 19.006,
+            "neighbors": [
+              [
+                -5701.1719,
+                6.311
+              ]
+            ]
+          },
+          {
+            "hz": -22582.0312,
+            "score": 122.52049,
+            "prominence_db": 9.758,
+            "neighbors": []
+          },
+          {
+            "hz": 22640.625,
+            "score": 122.10621,
+            "prominence_db": 5.647,
+            "neighbors": []
+          },
+          {
+            "hz": -445.3125,
+            "score": 121.24727,
+            "prominence_db": 21.806,
+            "neighbors": [
+              [
+                -298.8281,
+                5.254
+              ]
+            ]
+          },
+          {
+            "hz": 13412.1094,
+            "score": 120.84749,
+            "prominence_db": 21.589,
+            "neighbors": [
+              [
+                13335.9375,
+                7.157
+              ]
+            ]
+          },
+          {
+            "hz": 7593.75,
+            "score": 120.40649,
+            "prominence_db": 25.541,
+            "neighbors": [
+              [
+                7640.625,
+                6.938
+              ]
+            ]
+          },
+          {
+            "hz": 8425.7812,
+            "score": 120.27253,
+            "prominence_db": 5.912,
+            "neighbors": []
+          },
+          {
+            "hz": -16628.9062,
+            "score": 119.50312,
+            "prominence_db": 12.357,
+            "neighbors": []
+          },
+          {
+            "hz": -15421.875,
+            "score": 119.35129,
+            "prominence_db": 7.195,
+            "neighbors": []
+          },
+          {
+            "hz": -11929.6875,
+            "score": 119.29534,
+            "prominence_db": 19.893,
+            "neighbors": [
+              [
+                -11771.4844,
+                13.755
+              ]
+            ]
+          },
+          {
+            "hz": 13335.9375,
+            "score": 119.28969,
+            "prominence_db": 14.442,
+            "neighbors": [
+              [
+                13189.4531,
+                7.927
+              ]
+            ]
+          },
+          {
+            "hz": 8121.0938,
+            "score": 118.25742,
+            "prominence_db": 5.605,
+            "neighbors": []
+          },
+          {
+            "hz": 13576.1719,
+            "score": 116.13361,
+            "prominence_db": 18.738,
+            "neighbors": [
+              [
+                13371.0938,
+                12.367
+              ]
+            ]
+          },
+          {
+            "hz": 10886.7188,
+            "score": 115.04201,
+            "prominence_db": 28.335,
+            "neighbors": []
+          },
+          {
+            "hz": 7640.625,
+            "score": 114.20753,
+            "prominence_db": 19.208,
+            "neighbors": []
+          },
+          {
+            "hz": -22728.5156,
+            "score": 113.12442,
+            "prominence_db": 11.171,
+            "neighbors": []
+          },
+          {
+            "hz": 21351.5625,
+            "score": 112.32688,
+            "prominence_db": 6.231,
+            "neighbors": []
+          },
+          {
+            "hz": 17800.7812,
+            "score": 112.02097,
+            "prominence_db": 31.532,
+            "neighbors": [
+              [
+                17677.7344,
+                13.859
+              ]
+            ]
+          },
+          {
+            "hz": -17044.9219,
+            "score": 111.5412,
+            "prominence_db": 10.343,
+            "neighbors": []
+          },
+          {
+            "hz": -15591.7969,
+            "score": 110.76469,
+            "prominence_db": 7.605,
+            "neighbors": []
+          },
+          {
+            "hz": -14947.2656,
+            "score": 110.2382,
+            "prominence_db": 34.1,
+            "neighbors": []
+          },
+          {
+            "hz": -22060.5469,
+            "score": 109.10585,
+            "prominence_db": 11.271,
+            "neighbors": []
+          },
+          {
+            "hz": 1546.875,
+            "score": 109.01094,
+            "prominence_db": 13.857,
+            "neighbors": [
+              [
+                1447.2656,
+                5.518
+              ]
+            ]
+          },
+          {
+            "hz": 8044.9219,
+            "score": 108.87374,
+            "prominence_db": 6.886,
+            "neighbors": []
+          },
+          {
+            "hz": -251.9531,
+            "score": 108.62776,
+            "prominence_db": 26.229,
+            "neighbors": [
+              [
+                -445.3125,
+                5.862
+              ],
+              [
+                -298.8281,
+                11.117
+              ]
+            ]
+          },
+          {
+            "hz": 21609.375,
+            "score": 108.05959,
+            "prominence_db": 11.671,
+            "neighbors": [
+              [
+                21550.7812,
+                6.595
+              ],
+              [
+                21750.0,
+                6.169
+              ]
+            ]
+          },
+          {
+            "hz": 9796.875,
+            "score": 107.65275,
+            "prominence_db": 16.017,
+            "neighbors": []
+          },
+          {
+            "hz": -16154.2969,
+            "score": 107.07192,
+            "prominence_db": 19.362,
+            "neighbors": [
+              [
+                -16212.8906,
+                13.72
+              ]
+            ]
+          },
+          {
+            "hz": 20970.7031,
+            "score": 106.63515,
+            "prominence_db": 19.531,
+            "neighbors": []
+          },
+          {
+            "hz": -1494.1406,
+            "score": 106.39047,
+            "prominence_db": 19.253,
+            "neighbors": [
+              [
+                -1552.7344,
+                7.08
+              ]
+            ]
+          },
+          {
+            "hz": 22330.0781,
+            "score": 105.37309,
+            "prominence_db": 18.16,
+            "neighbors": [
+              [
+                22546.875,
+                12.78
+              ]
+            ]
+          },
+          {
+            "hz": -4535.1562,
+            "score": 105.11431,
+            "prominence_db": 13.198,
+            "neighbors": []
+          },
+          {
+            "hz": -1839.8438,
+            "score": 104.76959,
+            "prominence_db": 7.358,
+            "neighbors": []
+          },
+          {
+            "hz": 14513.6719,
+            "score": 104.43437,
+            "prominence_db": 7.284,
+            "neighbors": []
+          },
+          {
+            "hz": -19230.4688,
+            "score": 104.22006,
+            "prominence_db": 26.023,
+            "neighbors": []
+          },
+          {
+            "hz": -22031.25,
+            "score": 103.57465,
+            "prominence_db": 14.378,
+            "neighbors": []
+          },
+          {
+            "hz": 15902.3438,
+            "score": 103.3155,
+            "prominence_db": 20.301,
+            "neighbors": [
+              [
+                15949.2188,
+                13.592
+              ]
+            ]
+          },
+          {
+            "hz": 17677.7344,
+            "score": 101.8628,
+            "prominence_db": 16.245,
+            "neighbors": []
+          },
+          {
+            "hz": 19617.1875,
+            "score": 101.3697,
+            "prominence_db": 14.028,
+            "neighbors": [
+              [
+                19417.9688,
+                10.123
+              ]
+            ]
+          },
+          {
+            "hz": -3914.0625,
+            "score": 101.03641,
+            "prominence_db": 16.09,
+            "neighbors": [
+              [
+                -4095.7031,
+                11.012
+              ]
+            ]
+          },
+          {
+            "hz": -9263.6719,
+            "score": 100.80482,
+            "prominence_db": 5.146,
+            "neighbors": []
+          },
+          {
+            "hz": -18539.0625,
+            "score": 100.17497,
+            "prominence_db": 26.384,
+            "neighbors": []
+          },
+          {
+            "hz": -2525.3906,
+            "score": 99.69711,
+            "prominence_db": 6.651,
+            "neighbors": []
+          },
+          {
+            "hz": -13927.7344,
+            "score": 97.3066,
+            "prominence_db": 10.145,
+            "neighbors": []
+          },
+          {
+            "hz": 22675.7812,
+            "score": 95.96819,
+            "prominence_db": 12.453,
+            "neighbors": [
+              [
+                22546.875,
+                6.323
+              ]
+            ]
+          },
+          {
+            "hz": 13107.4219,
+            "score": 95.93647,
+            "prominence_db": 8.52,
+            "neighbors": []
+          },
+          {
+            "hz": 18908.2031,
+            "score": 94.879,
+            "prominence_db": 16.641,
+            "neighbors": [
+              [
+                18955.0781,
+                9.064
+              ]
+            ]
+          },
+          {
+            "hz": 6199.2188,
+            "score": 94.31005,
+            "prominence_db": 10.001,
+            "neighbors": []
+          },
+          {
+            "hz": 2332.0312,
+            "score": 93.31349,
+            "prominence_db": 6.218,
+            "neighbors": []
+          },
+          {
+            "hz": 12820.3125,
+            "score": 93.18834,
+            "prominence_db": 11.887,
+            "neighbors": []
+          },
+          {
+            "hz": -10927.7344,
+            "score": 93.12353,
+            "prominence_db": 13.964,
+            "neighbors": [
+              [
+                -10816.4062,
+                6.002
+              ]
+            ]
+          },
+          {
+            "hz": -13898.4375,
+            "score": 92.96173,
+            "prominence_db": 11.137,
+            "neighbors": []
+          },
+          {
+            "hz": -3849.6094,
+            "score": 92.29387,
+            "prominence_db": 17.939,
+            "neighbors": []
+          },
+          {
+            "hz": -474.6094,
+            "score": 91.6078,
+            "prominence_db": 11.959,
+            "neighbors": []
+          },
+          {
+            "hz": -10816.4062,
+            "score": 91.20102,
+            "prominence_db": 7.962,
+            "neighbors": []
+          },
+          {
+            "hz": 3357.4219,
+            "score": 90.80698,
+            "prominence_db": 16.335,
+            "neighbors": []
+          },
+          {
+            "hz": 2261.7188,
+            "score": 90.24174,
+            "prominence_db": 6.623,
+            "neighbors": []
+          },
+          {
+            "hz": 5390.625,
+            "score": 89.52261,
+            "prominence_db": 10.233,
+            "neighbors": []
+          },
+          {
+            "hz": 19289.0625,
+            "score": 89.14328,
+            "prominence_db": 17.049,
+            "neighbors": [
+              [
+                19207.0312,
+                9.778
+              ],
+              [
+                19417.9688,
+                8.811
+              ]
+            ]
+          },
+          {
+            "hz": 13189.4531,
+            "score": 88.79624,
+            "prominence_db": 8.944,
+            "neighbors": []
+          },
+          {
+            "hz": 7822.2656,
+            "score": 88.25634,
+            "prominence_db": 14.23,
+            "neighbors": []
+          },
+          {
+            "hz": 23191.4062,
+            "score": 87.02547,
+            "prominence_db": 6.612,
+            "neighbors": []
+          },
+          {
+            "hz": 6568.3594,
+            "score": 86.70351,
+            "prominence_db": 7.644,
+            "neighbors": []
+          },
+          {
+            "hz": -9650.3906,
+            "score": 86.49978,
+            "prominence_db": 16.848,
+            "neighbors": []
+          },
+          {
+            "hz": -10845.7031,
+            "score": 86.38965,
+            "prominence_db": 13.855,
+            "neighbors": []
+          },
+          {
+            "hz": 8554.6875,
+            "score": 86.26057,
+            "prominence_db": 6.022,
+            "neighbors": []
+          },
+          {
+            "hz": -5519.5312,
+            "score": 84.29169,
+            "prominence_db": 19.903,
+            "neighbors": [
+              [
+                -5701.1719,
+                5.505
+              ]
+            ]
+          },
+          {
+            "hz": 15339.8438,
+            "score": 83.79626,
+            "prominence_db": 27.232,
+            "neighbors": [
+              [
+                15492.1875,
+                9.51
+              ]
+            ]
+          },
+          {
+            "hz": -19974.6094,
+            "score": 83.16805,
+            "prominence_db": 17.085,
+            "neighbors": []
+          },
+          {
+            "hz": -4816.4062,
+            "score": 83.05459,
+            "prominence_db": 19.067,
+            "neighbors": [
+              [
+                -4998.0469,
+                10.003
+              ]
+            ]
+          },
+          {
+            "hz": 4863.2812,
+            "score": 82.99458,
+            "prominence_db": 25.459,
+            "neighbors": [
+              [
+                4998.0469,
+                10.905
+              ]
+            ]
+          },
+          {
+            "hz": -11378.9062,
+            "score": 82.38495,
+            "prominence_db": 22.719,
+            "neighbors": [
+              [
+                -11554.6875,
+                5.914
+              ]
+            ]
+          },
+          {
+            "hz": -18826.1719,
+            "score": 82.25141,
+            "prominence_db": 8.964,
+            "neighbors": []
+          },
+          {
+            "hz": -8753.9062,
+            "score": 80.70568,
+            "prominence_db": 7.561,
+            "neighbors": []
+          },
+          {
+            "hz": 13148.4375,
+            "score": 80.67627,
+            "prominence_db": 30.245,
+            "neighbors": [
+              [
+                13335.9375,
+                13.772
+              ]
+            ]
+          },
+          {
+            "hz": -8414.0625,
+            "score": 79.98471,
+            "prominence_db": 27.866,
+            "neighbors": []
+          },
+          {
+            "hz": 6117.1875,
+            "score": 79.54303,
+            "prominence_db": 7.953,
+            "neighbors": []
+          },
+          {
+            "hz": 9621.0938,
+            "score": 79.13085,
+            "prominence_db": 14.668,
+            "neighbors": []
+          },
+          {
+            "hz": 7224.6094,
+            "score": 78.62703,
+            "prominence_db": 19.342,
+            "neighbors": [
+              [
+                7177.7344,
+                12.95
+              ]
+            ]
+          },
+          {
+            "hz": 9087.8906,
+            "score": 78.07305,
+            "prominence_db": 5.685,
+            "neighbors": []
+          },
+          {
+            "hz": -7177.7344,
+            "score": 77.93031,
+            "prominence_db": 5.322,
+            "neighbors": []
+          },
+          {
+            "hz": -10107.4219,
+            "score": 77.22783,
+            "prominence_db": 10.17,
+            "neighbors": []
+          },
+          {
+            "hz": -9451.1719,
+            "score": 76.28894,
+            "prominence_db": 14.672,
+            "neighbors": [
+              [
+                -9263.6719,
+                10.071
+              ]
+            ]
+          },
+          {
+            "hz": -18017.5781,
+            "score": 75.06534,
+            "prominence_db": 19.52,
+            "neighbors": [
+              [
+                -18228.5156,
+                13.676
+              ],
+              [
+                -18105.4688,
+                8.61
+              ]
+            ]
+          },
+          {
+            "hz": 18140.625,
+            "score": 74.89209,
+            "prominence_db": 20.377,
+            "neighbors": [
+              [
+                18234.375,
+                9.011
+              ]
+            ]
+          },
+          {
+            "hz": -16816.4062,
+            "score": 73.81354,
+            "prominence_db": 7.618,
+            "neighbors": []
+          },
+          {
+            "hz": 5291.0156,
+            "score": 73.51419,
+            "prominence_db": 22.089,
+            "neighbors": [
+              [
+                5390.625,
+                10.082
+              ]
+            ]
+          },
+          {
+            "hz": 13371.0938,
+            "score": 72.90475,
+            "prominence_db": 5.649,
+            "neighbors": []
+          },
+          {
+            "hz": 1886.7188,
+            "score": 72.76905,
+            "prominence_db": 22.125,
+            "neighbors": []
+          },
+          {
+            "hz": 3451.1719,
+            "score": 71.12615,
+            "prominence_db": 18.389,
+            "neighbors": []
+          },
+          {
+            "hz": -9902.3438,
+            "score": 69.67236,
+            "prominence_db": 18.364,
+            "neighbors": [
+              [
+                -10107.4219,
+                9.466
+              ]
+            ]
+          },
+          {
+            "hz": -23021.4844,
+            "score": 68.03931,
+            "prominence_db": 9.953,
+            "neighbors": []
+          },
+          {
+            "hz": 10927.7344,
+            "score": 67.70439,
+            "prominence_db": 10.649,
+            "neighbors": [
+              [
+                10722.6562,
+                5.452
+              ]
+            ]
+          },
+          {
+            "hz": 16224.6094,
+            "score": 66.60898,
+            "prominence_db": 9.8,
+            "neighbors": []
+          },
+          {
+            "hz": -5484.375,
+            "score": 66.44139,
+            "prominence_db": 20.235,
+            "neighbors": [
+              [
+                -5701.1719,
+                5.837
+              ]
+            ]
+          },
+          {
+            "hz": 18234.375,
+            "score": 65.89486,
+            "prominence_db": 11.841,
+            "neighbors": []
+          },
+          {
+            "hz": 6708.9844,
+            "score": 65.80182,
+            "prominence_db": 15.943,
+            "neighbors": [
+              [
+                6568.3594,
+                8.585
+              ]
+            ]
+          },
+          {
+            "hz": -16212.8906,
+            "score": 65.3747,
+            "prominence_db": 5.691,
+            "neighbors": []
+          },
+          {
+            "hz": 11800.7812,
+            "score": 63.88662,
+            "prominence_db": 6.336,
+            "neighbors": []
+          },
+          {
+            "hz": 3421.875,
+            "score": 63.25011,
+            "prominence_db": 12.899,
+            "neighbors": []
+          },
+          {
+            "hz": -18228.5156,
+            "score": 63.23761,
+            "prominence_db": 10.091,
+            "neighbors": []
+          },
+          {
+            "hz": 4494.1406,
+            "score": 63.02608,
+            "prominence_db": 13.343,
+            "neighbors": []
+          },
+          {
+            "hz": -11554.6875,
+            "score": 62.88924,
+            "prominence_db": 19.661,
+            "neighbors": []
+          },
+          {
+            "hz": 15492.1875,
+            "score": 62.7333,
+            "prominence_db": 18.189,
+            "neighbors": []
+          },
+          {
+            "hz": -7957.0312,
+            "score": 61.99698,
+            "prominence_db": 14.08,
+            "neighbors": []
+          },
+          {
+            "hz": 10388.6719,
+            "score": 61.07656,
+            "prominence_db": 16.73,
+            "neighbors": []
+          },
+          {
+            "hz": 11490.2344,
+            "score": 58.744,
+            "prominence_db": 6.698,
+            "neighbors": []
+          },
+          {
+            "hz": 9480.4688,
+            "score": 58.28133,
+            "prominence_db": 5.064,
+            "neighbors": []
+          },
+          {
+            "hz": -20015.625,
+            "score": 57.59582,
+            "prominence_db": 9.503,
+            "neighbors": []
+          },
+          {
+            "hz": 8941.4062,
+            "score": 57.56833,
+            "prominence_db": 8.874,
+            "neighbors": []
+          },
+          {
+            "hz": -4095.7031,
+            "score": 57.01227,
+            "prominence_db": 5.651,
+            "neighbors": []
+          },
+          {
+            "hz": 8296.875,
+            "score": 56.47204,
+            "prominence_db": 18.25,
+            "neighbors": [
+              [
+                8496.0938,
+                12.681
+              ]
+            ]
+          },
+          {
+            "hz": 10845.7031,
+            "score": 55.68973,
+            "prominence_db": 10.107,
+            "neighbors": [
+              [
+                10722.6562,
+                4.855
+              ]
+            ]
+          },
+          {
+            "hz": 10617.1875,
+            "score": 54.45726,
+            "prominence_db": 10.543,
+            "neighbors": [
+              [
+                10722.6562,
+                4.228
+              ]
+            ]
+          },
+          {
+            "hz": 13751.9531,
+            "score": 53.15466,
+            "prominence_db": 20.149,
+            "neighbors": []
+          },
+          {
+            "hz": -1869.1406,
+            "score": 52.95585,
+            "prominence_db": 12.427,
+            "neighbors": [
+              [
+                -2021.4844,
+                8.395
+              ],
+              [
+                -1992.1875,
+                5.273
+              ]
+            ]
+          },
+          {
+            "hz": 11085.9375,
+            "score": 51.94859,
+            "prominence_db": 10.525,
+            "neighbors": []
+          },
+          {
+            "hz": -20812.5,
+            "score": 51.23302,
+            "prominence_db": 7.53,
+            "neighbors": []
+          },
+          {
+            "hz": 15949.2188,
+            "score": 49.76367,
+            "prominence_db": 5.112,
+            "neighbors": []
+          },
+          {
+            "hz": -19324.2188,
+            "score": 47.09433,
+            "prominence_db": 14.23,
+            "neighbors": []
+          },
+          {
+            "hz": -1552.7344,
+            "score": 44.08222,
+            "prominence_db": 12.122,
+            "neighbors": []
+          },
+          {
+            "hz": 5109.375,
+            "score": 43.58029,
+            "prominence_db": 5.16,
+            "neighbors": []
+          },
+          {
+            "hz": -18498.0469,
+            "score": 41.60288,
+            "prominence_db": 6.617,
+            "neighbors": []
+          },
+          {
+            "hz": -15960.9375,
+            "score": 41.11327,
+            "prominence_db": 5.783,
+            "neighbors": []
+          },
+          {
+            "hz": 10816.4062,
+            "score": 40.03511,
+            "prominence_db": 7.021,
+            "neighbors": []
+          },
+          {
+            "hz": 1916.0156,
+            "score": 39.80723,
+            "prominence_db": 13.403,
+            "neighbors": []
+          },
+          {
+            "hz": -8314.4531,
+            "score": 39.12734,
+            "prominence_db": 7.302,
+            "neighbors": []
+          },
+          {
+            "hz": 4564.4531,
+            "score": 38.79808,
+            "prominence_db": 17.478,
+            "neighbors": [
+              [
+                4494.1406,
+                4.135
+              ]
+            ]
+          },
+          {
+            "hz": 7177.7344,
+            "score": 32.37916,
+            "prominence_db": 6.393,
+            "neighbors": []
+          },
+          {
+            "hz": 10359.375,
+            "score": 31.88601,
+            "prominence_db": 6.54,
+            "neighbors": []
+          },
+          {
+            "hz": 18955.0781,
+            "score": 30.74368,
+            "prominence_db": 7.577,
+            "neighbors": []
+          },
+          {
+            "hz": 10722.6562,
+            "score": 26.52623,
+            "prominence_db": 6.25,
+            "neighbors": []
+          },
+          {
+            "hz": -11771.4844,
+            "score": 26.1877,
+            "prominence_db": 5.313,
+            "neighbors": []
+          },
+          {
+            "hz": -5701.1719,
+            "score": 25.26249,
+            "prominence_db": 13.277,
+            "neighbors": []
+          },
+          {
+            "hz": 4136.7188,
+            "score": 20.78645,
+            "prominence_db": 5.782,
+            "neighbors": []
+          },
+          {
+            "hz": -4998.0469,
+            "score": 13.12722,
+            "prominence_db": 11.905,
+            "neighbors": []
+          },
+          {
+            "hz": 4998.0469,
+            "score": 6.93209,
+            "prominence_db": 14.795,
+            "neighbors": [
+              [
+                5109.375,
+                6.965
+              ]
+            ]
+          }
+        ],
+        "selected": [
+          {
+            "hz": 21720.7031,
+            "score": 458.38101,
+            "prominence_db": 8.692,
+            "neighbors": [],
+            "selection": "strong"
+          },
+          {
+            "hz": -8712.8906,
+            "score": 131.85302,
+            "prominence_db": 24.59,
+            "neighbors": [
+              [
+                -8648.4375,
+                8.695
+              ]
+            ],
+            "selection": "median"
+          },
+          {
+            "hz": 12216.7969,
+            "score": 423.61739,
+            "prominence_db": 15.629,
+            "neighbors": [
+              [
+                12158.2031,
+                6.793
+              ],
+              [
+                12351.5625,
+                6.589
+              ],
+              [
+                12380.8594,
+                8.776
+              ]
+            ],
+            "selection": "adjacent_or_lower"
+          }
+        ]
+      },
+      {
+        "first": 125286143,
+        "stop": 133926143,
+        "ranked": [
+          {
+            "hz": 12298.8281,
+            "score": 327.36126,
+            "prominence_db": 15.543,
+            "neighbors": [
+              [
+                12187.5,
+                4.783
+              ],
+              [
+                12351.5625,
+                7.303
+              ],
+              [
+                12380.8594,
+                9.701
+              ]
+            ]
+          },
+          {
+            "hz": 12187.5,
+            "score": 323.37278,
+            "prominence_db": 10.761,
+            "neighbors": [
+              [
+                12380.8594,
+                4.918
+              ]
+            ]
+          },
+          {
+            "hz": -9703.125,
+            "score": 317.57933,
+            "prominence_db": 10.174,
+            "neighbors": []
+          },
+          {
+            "hz": -9023.4375,
+            "score": 310.55402,
+            "prominence_db": 29.498,
+            "neighbors": []
+          },
+          {
+            "hz": -9134.7656,
+            "score": 307.9105,
+            "prominence_db": 9.9,
+            "neighbors": []
+          },
+          {
+            "hz": 12216.7969,
+            "score": 307.47855,
+            "prominence_db": 15.286,
+            "neighbors": [
+              [
+                12351.5625,
+                7.045
+              ],
+              [
+                12380.8594,
+                9.443
+              ]
+            ]
+          },
+          {
+            "hz": -6539.0625,
+            "score": 304.63884,
+            "prominence_db": 7.792,
+            "neighbors": []
+          },
+          {
+            "hz": 6667.9688,
+            "score": 297.33174,
+            "prominence_db": 32.242,
+            "neighbors": []
+          },
+          {
+            "hz": 22675.7812,
+            "score": 289.3295,
+            "prominence_db": 29.228,
+            "neighbors": [
+              [
+                22593.75,
+                9.726
+              ],
+              [
+                22892.5781,
+                7.377
+              ]
+            ]
+          },
+          {
+            "hz": -15503.9062,
+            "score": 281.13462,
+            "prominence_db": 29.939,
+            "neighbors": []
+          },
+          {
+            "hz": -9533.2031,
+            "score": 277.24931,
+            "prominence_db": 11.939,
+            "neighbors": []
+          },
+          {
+            "hz": 1160.1562,
+            "score": 276.62776,
+            "prominence_db": 5.041,
+            "neighbors": []
+          },
+          {
+            "hz": -6685.5469,
+            "score": 270.80279,
+            "prominence_db": 5.743,
+            "neighbors": []
+          },
+          {
+            "hz": -6656.25,
+            "score": 270.38837,
+            "prominence_db": 10.836,
+            "neighbors": [
+              [
+                -6539.0625,
+                4.513
+              ]
+            ]
+          },
+          {
+            "hz": 13177.7344,
+            "score": 270.18545,
+            "prominence_db": 22.538,
+            "neighbors": [
+              [
+                13283.2031,
+                6.226
+              ],
+              [
+                13335.9375,
+                8.574
+              ]
+            ]
+          },
+          {
+            "hz": 1224.6094,
+            "score": 270.03339,
+            "prominence_db": 24.539,
+            "neighbors": [
+              [
+                1025.3906,
+                10.992
+              ],
+              [
+                1107.4219,
+                11.108
+              ]
+            ]
+          },
+          {
+            "hz": 12351.5625,
+            "score": 269.91875,
+            "prominence_db": 8.241,
+            "neighbors": []
+          },
+          {
+            "hz": -9621.0938,
+            "score": 257.81961,
+            "prominence_db": 36.771,
+            "neighbors": []
+          },
+          {
+            "hz": -13898.4375,
+            "score": 254.52016,
+            "prominence_db": 22.032,
+            "neighbors": []
+          },
+          {
+            "hz": -4494.1406,
+            "score": 254.30459,
+            "prominence_db": 30.19,
+            "neighbors": []
+          },
+          {
+            "hz": 10107.4219,
+            "score": 253.33678,
+            "prominence_db": 31.285,
+            "neighbors": []
+          },
+          {
+            "hz": -2689.4531,
+            "score": 251.95544,
+            "prominence_db": 26.274,
+            "neighbors": []
+          },
+          {
+            "hz": 9304.6875,
+            "score": 251.11211,
+            "prominence_db": 13.443,
+            "neighbors": [
+              [
+                9087.8906,
+                4.578
+              ]
+            ]
+          },
+          {
+            "hz": 19664.0625,
+            "score": 249.29469,
+            "prominence_db": 30.796,
+            "neighbors": []
+          },
+          {
+            "hz": -17074.2188,
+            "score": 239.9734,
+            "prominence_db": 17.776,
+            "neighbors": [
+              [
+                -17203.125,
+                8.324
+              ],
+              [
+                -16998.0469,
+                10.683
+              ]
+            ]
+          },
+          {
+            "hz": -14232.4219,
+            "score": 238.54635,
+            "prominence_db": 14.175,
+            "neighbors": []
+          },
+          {
+            "hz": -9087.8906,
+            "score": 236.115,
+            "prominence_db": 28.739,
+            "neighbors": []
+          },
+          {
+            "hz": 22593.75,
+            "score": 235.79573,
+            "prominence_db": 18.392,
+            "neighbors": [
+              [
+                22722.6562,
+                9.26
+              ]
+            ]
+          },
+          {
+            "hz": 12380.8594,
+            "score": 234.94873,
+            "prominence_db": 5.843,
+            "neighbors": []
+          },
+          {
+            "hz": 1066.4062,
+            "score": 233.76985,
+            "prominence_db": 31.261,
+            "neighbors": [
+              [
+                1224.6094,
+                6.287
+              ]
+            ]
+          },
+          {
+            "hz": 14255.8594,
+            "score": 233.54507,
+            "prominence_db": 33.469,
+            "neighbors": []
+          },
+          {
+            "hz": 2455.0781,
+            "score": 231.28227,
+            "prominence_db": 9.759,
+            "neighbors": [
+              [
+                2320.3125,
+                4.708
+              ]
+            ]
+          },
+          {
+            "hz": 20583.9844,
+            "score": 229.7061,
+            "prominence_db": 37.009,
+            "neighbors": []
+          },
+          {
+            "hz": 13142.5781,
+            "score": 229.53114,
+            "prominence_db": 9.289,
+            "neighbors": []
+          },
+          {
+            "hz": 2566.4062,
+            "score": 229.1373,
+            "prominence_db": 11.6,
+            "neighbors": [
+              [
+                2455.0781,
+                6.048
+              ]
+            ]
+          },
+          {
+            "hz": 12128.9062,
+            "score": 229.07941,
+            "prominence_db": 16.743,
+            "neighbors": [
+              [
+                12187.5,
+                6.18
+              ]
+            ]
+          },
+          {
+            "hz": 19693.3594,
+            "score": 227.24006,
+            "prominence_db": 15.035,
+            "neighbors": [
+              [
+                19546.875,
+                9.295
+              ],
+              [
+                19582.0312,
+                6.459
+              ],
+              [
+                19617.1875,
+                5.001
+              ]
+            ]
+          },
+          {
+            "hz": -6568.3594,
+            "score": 226.24617,
+            "prominence_db": 11.848,
+            "neighbors": [
+              [
+                -6685.5469,
+                5.224
+              ]
+            ]
+          },
+          {
+            "hz": -17044.9219,
+            "score": 225.18165,
+            "prominence_db": 13.223,
+            "neighbors": [
+              [
+                -16998.0469,
+                5.495
+              ]
+            ]
+          },
+          {
+            "hz": 2525.3906,
+            "score": 223.83421,
+            "prominence_db": 34.359,
+            "neighbors": []
+          },
+          {
+            "hz": 14941.4062,
+            "score": 222.64689,
+            "prominence_db": 29.496,
+            "neighbors": []
+          },
+          {
+            "hz": -21468.75,
+            "score": 222.33866,
+            "prominence_db": 29.667,
+            "neighbors": [
+              [
+                -21650.3906,
+                8.193
+              ]
+            ]
+          },
+          {
+            "hz": -5988.2812,
+            "score": 220.01549,
+            "prominence_db": 20.477,
+            "neighbors": [
+              [
+                -6087.8906,
+                6.354
+              ]
+            ]
+          },
+          {
+            "hz": 5455.0781,
+            "score": 215.79961,
+            "prominence_db": 25.5,
+            "neighbors": [
+              [
+                5396.4844,
+                4.749
+              ],
+              [
+                5654.2969,
+                6.55
+              ]
+            ]
+          },
+          {
+            "hz": -972.6562,
+            "score": 215.70977,
+            "prominence_db": 27.139,
+            "neighbors": [
+              [
+                -1066.4062,
+                8.335
+              ]
+            ]
+          },
+          {
+            "hz": 10787.1094,
+            "score": 214.95299,
+            "prominence_db": 32.15,
+            "neighbors": [
+              [
+                10886.7188,
+                6.789
+              ]
+            ]
+          },
+          {
+            "hz": -6609.375,
+            "score": 214.92378,
+            "prominence_db": 28.695,
+            "neighbors": [
+              [
+                -6427.7344,
+                8.979
+              ]
+            ]
+          },
+          {
+            "hz": 9621.0938,
+            "score": 212.44169,
+            "prominence_db": 23.161,
+            "neighbors": [
+              [
+                9421.875,
+                12.606
+              ],
+              [
+                9791.0156,
+                12.048
+              ]
+            ]
+          },
+          {
+            "hz": -21878.9062,
+            "score": 211.67478,
+            "prominence_db": 29.452,
+            "neighbors": []
+          },
+          {
+            "hz": -7259.7656,
+            "score": 210.93206,
+            "prominence_db": 29.396,
+            "neighbors": []
+          },
+          {
+            "hz": 9339.8438,
+            "score": 210.55552,
+            "prominence_db": 9.652,
+            "neighbors": []
+          },
+          {
+            "hz": 3779.2969,
+            "score": 210.03924,
+            "prominence_db": 32.214,
+            "neighbors": [
+              [
+                3662.1094,
+                11.796
+              ]
+            ]
+          },
+          {
+            "hz": 17683.5938,
+            "score": 207.09822,
+            "prominence_db": 12.27,
+            "neighbors": []
+          },
+          {
+            "hz": 17162.1094,
+            "score": 206.95034,
+            "prominence_db": 36.687,
+            "neighbors": []
+          },
+          {
+            "hz": 13283.2031,
+            "score": 206.32815,
+            "prominence_db": 14.558,
+            "neighbors": [
+              [
+                13113.2812,
+                10.199
+              ],
+              [
+                13142.5781,
+                6.958
+              ]
+            ]
+          },
+          {
+            "hz": 7546.875,
+            "score": 205.28327,
+            "prominence_db": 31.083,
+            "neighbors": [
+              [
+                7617.1875,
+                9.989
+              ]
+            ]
+          },
+          {
+            "hz": -6427.7344,
+            "score": 204.36148,
+            "prominence_db": 19.121,
+            "neighbors": [
+              [
+                -6568.3594,
+                8.56
+              ],
+              [
+                -6539.0625,
+                13.204
+              ]
+            ]
+          },
+          {
+            "hz": 16681.6406,
+            "score": 204.35874,
+            "prominence_db": 31.907,
+            "neighbors": []
+          },
+          {
+            "hz": 12257.8125,
+            "score": 204.16233,
+            "prominence_db": 35.683,
+            "neighbors": []
+          },
+          {
+            "hz": 18503.9062,
+            "score": 203.38521,
+            "prominence_db": 27.422,
+            "neighbors": []
+          },
+          {
+            "hz": 11771.4844,
+            "score": 202.2656,
+            "prominence_db": 25.852,
+            "neighbors": []
+          },
+          {
+            "hz": -17800.7812,
+            "score": 200.37587,
+            "prominence_db": 26.182,
+            "neighbors": []
+          },
+          {
+            "hz": 2835.9375,
+            "score": 197.96726,
+            "prominence_db": 28.77,
+            "neighbors": []
+          },
+          {
+            "hz": 21802.7344,
+            "score": 197.96016,
+            "prominence_db": 5.372,
+            "neighbors": []
+          },
+          {
+            "hz": 21720.7031,
+            "score": 197.0476,
+            "prominence_db": 10.686,
+            "neighbors": [
+              [
+                21802.7344,
+                6.005
+              ]
+            ]
+          },
+          {
+            "hz": -15416.0156,
+            "score": 194.98823,
+            "prominence_db": 9.893,
+            "neighbors": []
+          },
+          {
+            "hz": -7617.1875,
+            "score": 194.66656,
+            "prominence_db": 29.036,
+            "neighbors": []
+          },
+          {
+            "hz": -15919.9219,
+            "score": 194.60457,
+            "prominence_db": 7.569,
+            "neighbors": []
+          },
+          {
+            "hz": 13242.1875,
+            "score": 193.74596,
+            "prominence_db": 35.891,
+            "neighbors": [
+              [
+                13177.7344,
+                13.724
+              ]
+            ]
+          },
+          {
+            "hz": -12257.8125,
+            "score": 191.67396,
+            "prominence_db": 12.151,
+            "neighbors": []
+          },
+          {
+            "hz": -16681.6406,
+            "score": 191.56076,
+            "prominence_db": 22.37,
+            "neighbors": []
+          },
+          {
+            "hz": 996.0938,
+            "score": 190.83148,
+            "prominence_db": 8.544,
+            "neighbors": []
+          },
+          {
+            "hz": -1992.1875,
+            "score": 189.95676,
+            "prominence_db": 9.575,
+            "neighbors": [
+              [
+                -2050.7812,
+                4.627
+              ]
+            ]
+          },
+          {
+            "hz": 19582.0312,
+            "score": 189.18881,
+            "prominence_db": 9.165,
+            "neighbors": []
+          },
+          {
+            "hz": -2021.4844,
+            "score": 189.01322,
+            "prominence_db": 6.942,
+            "neighbors": []
+          },
+          {
+            "hz": -20583.9844,
+            "score": 188.23386,
+            "prominence_db": 23.774,
+            "neighbors": [
+              [
+                -20783.2031,
+                4.307
+              ]
+            ]
+          },
+          {
+            "hz": -20302.7344,
+            "score": 187.80904,
+            "prominence_db": 29.39,
+            "neighbors": []
+          },
+          {
+            "hz": 21550.7812,
+            "score": 185.64993,
+            "prominence_db": 6.804,
+            "neighbors": []
+          },
+          {
+            "hz": 7617.1875,
+            "score": 184.85232,
+            "prominence_db": 23.272,
+            "neighbors": [
+              [
+                7505.8594,
+                7.698
+              ]
+            ]
+          },
+          {
+            "hz": -445.3125,
+            "score": 183.95254,
+            "prominence_db": 30.341,
+            "neighbors": [
+              [
+                -591.7969,
+                10.175
+              ]
+            ]
+          },
+          {
+            "hz": 22892.5781,
+            "score": 183.80558,
+            "prominence_db": 21.85,
+            "neighbors": [
+              [
+                22722.6562,
+                11.609
+              ]
+            ]
+          },
+          {
+            "hz": 13113.2812,
+            "score": 183.10925,
+            "prominence_db": 6.048,
+            "neighbors": []
+          },
+          {
+            "hz": -9580.0781,
+            "score": 182.64097,
+            "prominence_db": 18.77,
+            "neighbors": [
+              [
+                -9703.125,
+                7.87
+              ],
+              [
+                -9533.2031,
+                8.482
+              ]
+            ]
+          },
+          {
+            "hz": -16066.4062,
+            "score": 182.56171,
+            "prominence_db": 8.607,
+            "neighbors": []
+          },
+          {
+            "hz": -22664.0625,
+            "score": 182.55815,
+            "prominence_db": 25.104,
+            "neighbors": [
+              [
+                -22816.4062,
+                5.529
+              ],
+              [
+                -22757.8125,
+                12.07
+              ],
+              [
+                -22728.5156,
+                13.019
+              ]
+            ]
+          },
+          {
+            "hz": -17402.3438,
+            "score": 181.3794,
+            "prominence_db": 22.42,
+            "neighbors": [
+              [
+                -17203.125,
+                9.943
+              ]
+            ]
+          },
+          {
+            "hz": -8050.7812,
+            "score": 180.83337,
+            "prominence_db": 31.607,
+            "neighbors": []
+          },
+          {
+            "hz": -5654.2969,
+            "score": 180.56185,
+            "prominence_db": 34.51,
+            "neighbors": []
+          },
+          {
+            "hz": -16394.5312,
+            "score": 177.81693,
+            "prominence_db": 26.955,
+            "neighbors": []
+          },
+          {
+            "hz": -4816.4062,
+            "score": 177.21569,
+            "prominence_db": 24.901,
+            "neighbors": [
+              [
+                -4998.0469,
+                6.187
+              ]
+            ]
+          },
+          {
+            "hz": 11443.3594,
+            "score": 176.90527,
+            "prominence_db": 33.556,
+            "neighbors": []
+          },
+          {
+            "hz": 2912.1094,
+            "score": 176.16166,
+            "prominence_db": 8.028,
+            "neighbors": []
+          },
+          {
+            "hz": -2912.1094,
+            "score": 174.93324,
+            "prominence_db": 27.511,
+            "neighbors": []
+          },
+          {
+            "hz": -1066.4062,
+            "score": 172.82161,
+            "prominence_db": 18.721,
+            "neighbors": [
+              [
+                -1224.6094,
+                6.169
+              ],
+              [
+                -1013.6719,
+                8.795
+              ],
+              [
+                -931.6406,
+                9.394
+              ]
+            ]
+          },
+          {
+            "hz": -18228.5156,
+            "score": 172.62278,
+            "prominence_db": 27.057,
+            "neighbors": [
+              [
+                -18105.4688,
+                10.544
+              ]
+            ]
+          },
+          {
+            "hz": -13400.3906,
+            "score": 172.49606,
+            "prominence_db": 10.463,
+            "neighbors": []
+          },
+          {
+            "hz": -11490.2344,
+            "score": 172.23851,
+            "prominence_db": 27.183,
+            "neighbors": []
+          },
+          {
+            "hz": 591.7969,
+            "score": 171.69722,
+            "prominence_db": 33.651,
+            "neighbors": []
+          },
+          {
+            "hz": 1107.4219,
+            "score": 170.35047,
+            "prominence_db": 13.432,
+            "neighbors": [
+              [
+                996.0938,
+                5.097
+              ],
+              [
+                1160.1562,
+                8.391
+              ]
+            ]
+          },
+          {
+            "hz": -8712.8906,
+            "score": 169.81875,
+            "prominence_db": 21.664,
+            "neighbors": []
+          },
+          {
+            "hz": -1916.0156,
+            "score": 169.66909,
+            "prominence_db": 33.929,
+            "neighbors": []
+          },
+          {
+            "hz": -6181.6406,
+            "score": 167.89078,
+            "prominence_db": 19.725,
+            "neighbors": [
+              [
+                -6087.8906,
+                7.926
+              ]
+            ]
+          },
+          {
+            "hz": 2484.375,
+            "score": 166.62637,
+            "prominence_db": 14.853,
+            "neighbors": [
+              [
+                2320.3125,
+                10.642
+              ]
+            ]
+          },
+          {
+            "hz": 9380.8594,
+            "score": 166.57663,
+            "prominence_db": 29.476,
+            "neighbors": []
+          },
+          {
+            "hz": -20349.6094,
+            "score": 166.05464,
+            "prominence_db": 9.399,
+            "neighbors": []
+          },
+          {
+            "hz": 14677.7344,
+            "score": 165.88831,
+            "prominence_db": 27.726,
+            "neighbors": []
+          },
+          {
+            "hz": 4435.5469,
+            "score": 164.8645,
+            "prominence_db": 30.147,
+            "neighbors": []
+          },
+          {
+            "hz": 7505.8594,
+            "score": 164.54598,
+            "prominence_db": 11.482,
+            "neighbors": []
+          },
+          {
+            "hz": -1552.7344,
+            "score": 163.54598,
+            "prominence_db": 14.893,
+            "neighbors": []
+          },
+          {
+            "hz": 5865.2344,
+            "score": 163.30895,
+            "prominence_db": 24.601,
+            "neighbors": [
+              [
+                5654.2969,
+                12.463
+              ]
+            ]
+          },
+          {
+            "hz": -9656.25,
+            "score": 162.97635,
+            "prominence_db": 19.328,
+            "neighbors": [
+              [
+                -9703.125,
+                9.153
+              ],
+              [
+                -9533.2031,
+                9.765
+              ]
+            ]
+          },
+          {
+            "hz": -16001.9531,
+            "score": 162.8616,
+            "prominence_db": 34.256,
+            "neighbors": []
+          },
+          {
+            "hz": 21650.3906,
+            "score": 161.63416,
+            "prominence_db": 33.648,
+            "neighbors": []
+          },
+          {
+            "hz": 1025.3906,
+            "score": 161.54604,
+            "prominence_db": 14.577,
+            "neighbors": [
+              [
+                1160.1562,
+                8.507
+              ]
+            ]
+          },
+          {
+            "hz": -14619.1406,
+            "score": 161.49853,
+            "prominence_db": 22.537,
+            "neighbors": []
+          },
+          {
+            "hz": 16353.5156,
+            "score": 159.92589,
+            "prominence_db": 23.83,
+            "neighbors": []
+          },
+          {
+            "hz": -20255.8594,
+            "score": 157.86104,
+            "prominence_db": 10.93,
+            "neighbors": []
+          },
+          {
+            "hz": -6896.4844,
+            "score": 157.84282,
+            "prominence_db": 20.029,
+            "neighbors": []
+          },
+          {
+            "hz": -14273.4375,
+            "score": 157.74595,
+            "prominence_db": 33.486,
+            "neighbors": []
+          },
+          {
+            "hz": 21351.5625,
+            "score": 157.16955,
+            "prominence_db": 9.39,
+            "neighbors": []
+          },
+          {
+            "hz": 6609.375,
+            "score": 156.7619,
+            "prominence_db": 15.938,
+            "neighbors": []
+          },
+          {
+            "hz": -16236.3281,
+            "score": 156.68074,
+            "prominence_db": 7.449,
+            "neighbors": []
+          },
+          {
+            "hz": -12128.9062,
+            "score": 156.66392,
+            "prominence_db": 41.309,
+            "neighbors": []
+          },
+          {
+            "hz": 20724.6094,
+            "score": 155.26541,
+            "prominence_db": 5.108,
+            "neighbors": []
+          },
+          {
+            "hz": 19546.875,
+            "score": 152.84882,
+            "prominence_db": 6.33,
+            "neighbors": []
+          },
+          {
+            "hz": 7224.6094,
+            "score": 149.87094,
+            "prominence_db": 24.629,
+            "neighbors": []
+          },
+          {
+            "hz": -21650.3906,
+            "score": 149.76321,
+            "prominence_db": 18.85,
+            "neighbors": [
+              [
+                -21837.8906,
+                10.302
+              ]
+            ]
+          },
+          {
+            "hz": -16998.0469,
+            "score": 149.74352,
+            "prominence_db": 6.528,
+            "neighbors": []
+          },
+          {
+            "hz": -20783.2031,
+            "score": 149.55263,
+            "prominence_db": 24.978,
+            "neighbors": []
+          },
+          {
+            "hz": 16283.2031,
+            "score": 146.85633,
+            "prominence_db": 10.044,
+            "neighbors": [
+              [
+                16218.75,
+                5.047
+              ]
+            ]
+          },
+          {
+            "hz": -14935.5469,
+            "score": 145.72429,
+            "prominence_db": 23.186,
+            "neighbors": [
+              [
+                -14859.375,
+                5.126
+              ]
+            ]
+          },
+          {
+            "hz": -12744.1406,
+            "score": 145.6158,
+            "prominence_db": 17.132,
+            "neighbors": []
+          },
+          {
+            "hz": -5583.9844,
+            "score": 145.06201,
+            "prominence_db": 8.319,
+            "neighbors": []
+          },
+          {
+            "hz": 21750.0,
+            "score": 145.04575,
+            "prominence_db": 7.965,
+            "neighbors": []
+          },
+          {
+            "hz": -20044.9219,
+            "score": 144.53482,
+            "prominence_db": 19.708,
+            "neighbors": [
+              [
+                -20255.8594,
+                5.875
+              ],
+              [
+                -19992.1875,
+                6.496
+              ]
+            ]
+          },
+          {
+            "hz": 19617.1875,
+            "score": 144.46585,
+            "prominence_db": 10.624,
+            "neighbors": [
+              [
+                19546.875,
+                4.293
+              ]
+            ]
+          },
+          {
+            "hz": 11402.3438,
+            "score": 143.45492,
+            "prominence_db": 14.828,
+            "neighbors": []
+          },
+          {
+            "hz": 9000.0,
+            "score": 143.21994,
+            "prominence_db": 24.227,
+            "neighbors": [
+              [
+                9087.8906,
+                12.496
+              ]
+            ]
+          },
+          {
+            "hz": -17109.375,
+            "score": 143.1753,
+            "prominence_db": 34.539,
+            "neighbors": []
+          },
+          {
+            "hz": -21837.8906,
+            "score": 142.80323,
+            "prominence_db": 12.433,
+            "neighbors": []
+          },
+          {
+            "hz": 6228.5156,
+            "score": 142.5114,
+            "prominence_db": 8.894,
+            "neighbors": []
+          },
+          {
+            "hz": 15896.4844,
+            "score": 142.37245,
+            "prominence_db": 23.584,
+            "neighbors": []
+          },
+          {
+            "hz": -11185.5469,
+            "score": 140.57945,
+            "prominence_db": 8.118,
+            "neighbors": []
+          },
+          {
+            "hz": 7259.7656,
+            "score": 139.64007,
+            "prominence_db": 23.578,
+            "neighbors": []
+          },
+          {
+            "hz": -19992.1875,
+            "score": 138.22413,
+            "prominence_db": 14.502,
+            "neighbors": []
+          },
+          {
+            "hz": -14859.375,
+            "score": 136.75896,
+            "prominence_db": 15.808,
+            "neighbors": []
+          },
+          {
+            "hz": -1289.0625,
+            "score": 136.55766,
+            "prominence_db": 16.11,
+            "neighbors": [
+              [
+                -1476.5625,
+                4.721
+              ],
+              [
+                -1224.6094,
+                5.272
+              ]
+            ]
+          },
+          {
+            "hz": -15966.7969,
+            "score": 136.40709,
+            "prominence_db": 15.252,
+            "neighbors": [
+              [
+                -16066.4062,
+                4.965
+              ],
+              [
+                -15919.9219,
+                7.683
+              ]
+            ]
+          },
+          {
+            "hz": 6158.2031,
+            "score": 134.14849,
+            "prominence_db": 32.049,
+            "neighbors": []
+          },
+          {
+            "hz": -17150.3906,
+            "score": 133.40051,
+            "prominence_db": 15.809,
+            "neighbors": [
+              [
+                -17203.125,
+                9.087
+              ],
+              [
+                -17044.9219,
+                5.951
+              ],
+              [
+                -16998.0469,
+                11.445
+              ]
+            ]
+          },
+          {
+            "hz": -5730.4688,
+            "score": 133.10758,
+            "prominence_db": 6.316,
+            "neighbors": []
+          },
+          {
+            "hz": -8607.4219,
+            "score": 133.0297,
+            "prominence_db": 24.657,
+            "neighbors": [
+              [
+                -8414.0625,
+                7.67
+              ]
+            ]
+          },
+          {
+            "hz": -13066.4062,
+            "score": 132.91343,
+            "prominence_db": 6.765,
+            "neighbors": []
+          },
+          {
+            "hz": 21691.4062,
+            "score": 132.14632,
+            "prominence_db": 15.105,
+            "neighbors": [
+              [
+                21550.7812,
+                7.832
+              ],
+              [
+                21750.0,
+                7.14
+              ],
+              [
+                21802.7344,
+                10.424
+              ]
+            ]
+          },
+          {
+            "hz": -2525.3906,
+            "score": 131.18121,
+            "prominence_db": 16.28,
+            "neighbors": []
+          },
+          {
+            "hz": -8414.0625,
+            "score": 131.16645,
+            "prominence_db": 16.125,
+            "neighbors": []
+          },
+          {
+            "hz": -1013.6719,
+            "score": 131.11244,
+            "prominence_db": 9.926,
+            "neighbors": []
+          },
+          {
+            "hz": -13335.9375,
+            "score": 131.07588,
+            "prominence_db": 34.252,
+            "neighbors": []
+          },
+          {
+            "hz": -19722.6562,
+            "score": 131.00044,
+            "prominence_db": 20.339,
+            "neighbors": [
+              [
+                -19646.4844,
+                4.638
+              ]
+            ]
+          },
+          {
+            "hz": -416.0156,
+            "score": 130.54794,
+            "prominence_db": 12.742,
+            "neighbors": []
+          },
+          {
+            "hz": -5238.2812,
+            "score": 130.33383,
+            "prominence_db": 27.81,
+            "neighbors": []
+          },
+          {
+            "hz": -12222.6562,
+            "score": 129.59643,
+            "prominence_db": 12.292,
+            "neighbors": []
+          },
+          {
+            "hz": -3363.2812,
+            "score": 129.48047,
+            "prominence_db": 29.709,
+            "neighbors": []
+          },
+          {
+            "hz": 17636.7188,
+            "score": 128.54839,
+            "prominence_db": 20.892,
+            "neighbors": [
+              [
+                17683.5938,
+                10.245
+              ]
+            ]
+          },
+          {
+            "hz": -5548.8281,
+            "score": 128.52358,
+            "prominence_db": 5.048,
+            "neighbors": []
+          },
+          {
+            "hz": 6708.9844,
+            "score": 127.3591,
+            "prominence_db": 12.612,
+            "neighbors": [
+              [
+                6896.4844,
+                5.084
+              ]
+            ]
+          },
+          {
+            "hz": 22283.2031,
+            "score": 125.99951,
+            "prominence_db": 22.654,
+            "neighbors": []
+          },
+          {
+            "hz": -12169.9219,
+            "score": 123.71235,
+            "prominence_db": 21.612,
+            "neighbors": [
+              [
+                -12257.8125,
+                9.064
+              ],
+              [
+                -12222.6562,
+                9.32
+              ]
+            ]
+          },
+          {
+            "hz": 21064.4531,
+            "score": 123.11084,
+            "prominence_db": 17.4,
+            "neighbors": []
+          },
+          {
+            "hz": 13335.9375,
+            "score": 122.0007,
+            "prominence_db": 12.21,
+            "neighbors": [
+              [
+                13142.5781,
+                4.609
+              ]
+            ]
+          },
+          {
+            "hz": 18140.625,
+            "score": 120.94844,
+            "prominence_db": 25.864,
+            "neighbors": []
+          },
+          {
+            "hz": 22634.7656,
+            "score": 120.32256,
+            "prominence_db": 10.34,
+            "neighbors": []
+          },
+          {
+            "hz": -931.6406,
+            "score": 120.08529,
+            "prominence_db": 10.557,
+            "neighbors": []
+          },
+          {
+            "hz": -16037.1094,
+            "score": 119.74547,
+            "prominence_db": 14.751,
+            "neighbors": [
+              [
+                -16236.3281,
+                5.585
+              ],
+              [
+                -15919.9219,
+                7.692
+              ]
+            ]
+          },
+          {
+            "hz": -6087.8906,
+            "score": 119.67597,
+            "prominence_db": 14.568,
+            "neighbors": []
+          },
+          {
+            "hz": 14572.2656,
+            "score": 119.46978,
+            "prominence_db": 8.037,
+            "neighbors": []
+          },
+          {
+            "hz": 14900.3906,
+            "score": 119.04113,
+            "prominence_db": 10.972,
+            "neighbors": [
+              [
+                15005.8594,
+                5.677
+              ]
+            ]
+          },
+          {
+            "hz": -591.7969,
+            "score": 118.67896,
+            "prominence_db": 18.806,
+            "neighbors": [
+              [
+                -416.0156,
+                8.838
+              ]
+            ]
+          },
+          {
+            "hz": -12087.8906,
+            "score": 118.61442,
+            "prominence_db": 20.396,
+            "neighbors": [
+              [
+                -12257.8125,
+                7.848
+              ],
+              [
+                -12222.6562,
+                8.104
+              ]
+            ]
+          },
+          {
+            "hz": 15005.8594,
+            "score": 118.43801,
+            "prominence_db": 6.63,
+            "neighbors": []
+          },
+          {
+            "hz": 16001.9531,
+            "score": 117.10221,
+            "prominence_db": 19.35,
+            "neighbors": [
+              [
+                16218.75,
+                7.103
+              ]
+            ]
+          },
+          {
+            "hz": 9791.0156,
+            "score": 117.09528,
+            "prominence_db": 11.453,
+            "neighbors": [
+              [
+                9656.25,
+                5.585
+              ]
+            ]
+          },
+          {
+            "hz": 9087.8906,
+            "score": 116.74413,
+            "prominence_db": 11.731,
+            "neighbors": []
+          },
+          {
+            "hz": 13570.3125,
+            "score": 115.7803,
+            "prominence_db": 19.998,
+            "neighbors": []
+          },
+          {
+            "hz": -17203.125,
+            "score": 115.76811,
+            "prominence_db": 6.722,
+            "neighbors": []
+          },
+          {
+            "hz": -4136.7188,
+            "score": 115.01971,
+            "prominence_db": 24.935,
+            "neighbors": []
+          },
+          {
+            "hz": 8085.9375,
+            "score": 114.68108,
+            "prominence_db": 28.781,
+            "neighbors": []
+          },
+          {
+            "hz": 1400.3906,
+            "score": 114.4903,
+            "prominence_db": 18.516,
+            "neighbors": []
+          },
+          {
+            "hz": 10886.7188,
+            "score": 114.32187,
+            "prominence_db": 25.32,
+            "neighbors": [
+              [
+                10746.0938,
+                13.129
+              ],
+              [
+                11085.9375,
+                11.121
+              ]
+            ]
+          },
+          {
+            "hz": -15591.7969,
+            "score": 114.21246,
+            "prominence_db": 6.536,
+            "neighbors": [
+              [
+                -15386.7188,
+                4.461
+              ]
+            ]
+          },
+          {
+            "hz": 8613.2812,
+            "score": 113.83649,
+            "prominence_db": 31.06,
+            "neighbors": []
+          },
+          {
+            "hz": 5490.2344,
+            "score": 113.09278,
+            "prominence_db": 7.589,
+            "neighbors": []
+          },
+          {
+            "hz": -18908.2031,
+            "score": 112.45962,
+            "prominence_db": 28.907,
+            "neighbors": [
+              [
+                -18826.1719,
+                8.628
+              ],
+              [
+                -18697.2656,
+                12.498
+              ]
+            ]
+          },
+          {
+            "hz": 21017.5781,
+            "score": 111.80817,
+            "prominence_db": 20.724,
+            "neighbors": []
+          },
+          {
+            "hz": -19494.1406,
+            "score": 111.38879,
+            "prominence_db": 21.246,
+            "neighbors": []
+          },
+          {
+            "hz": -2050.7812,
+            "score": 110.7244,
+            "prominence_db": 5.071,
+            "neighbors": []
+          },
+          {
+            "hz": 18791.0156,
+            "score": 110.33605,
+            "prominence_db": 27.726,
+            "neighbors": []
+          },
+          {
+            "hz": 14976.5625,
+            "score": 110.27664,
+            "prominence_db": 12.326,
+            "neighbors": []
+          },
+          {
+            "hz": -17742.1875,
+            "score": 109.47547,
+            "prominence_db": 11.773,
+            "neighbors": []
+          },
+          {
+            "hz": -3849.6094,
+            "score": 107.9395,
+            "prominence_db": 8.082,
+            "neighbors": []
+          },
+          {
+            "hz": -21919.9219,
+            "score": 107.22341,
+            "prominence_db": 11.205,
+            "neighbors": []
+          },
+          {
+            "hz": -1511.7188,
+            "score": 106.51486,
+            "prominence_db": 19.068,
+            "neighbors": []
+          },
+          {
+            "hz": -11115.2344,
+            "score": 104.78141,
+            "prominence_db": 6.402,
+            "neighbors": []
+          },
+          {
+            "hz": 12615.2344,
+            "score": 104.63775,
+            "prominence_db": 7.843,
+            "neighbors": []
+          },
+          {
+            "hz": -1957.0312,
+            "score": 104.45928,
+            "prominence_db": 14.201,
+            "neighbors": [
+              [
+                -2050.7812,
+                9.203
+              ],
+              [
+                -2021.4844,
+                7.209
+              ]
+            ]
+          },
+          {
+            "hz": -4535.1562,
+            "score": 103.38033,
+            "prominence_db": 11.432,
+            "neighbors": []
+          },
+          {
+            "hz": -3662.1094,
+            "score": 102.99978,
+            "prominence_db": 29.498,
+            "neighbors": []
+          },
+          {
+            "hz": 14718.75,
+            "score": 102.3076,
+            "prominence_db": 7.432,
+            "neighbors": []
+          },
+          {
+            "hz": 22113.2812,
+            "score": 102.11604,
+            "prominence_db": 6.073,
+            "neighbors": []
+          },
+          {
+            "hz": 6117.1875,
+            "score": 101.42898,
+            "prominence_db": 13.369,
+            "neighbors": [
+              [
+                6228.5156,
+                7.128
+              ]
+            ]
+          },
+          {
+            "hz": -23021.4844,
+            "score": 100.74114,
+            "prominence_db": 14.07,
+            "neighbors": []
+          },
+          {
+            "hz": 20302.7344,
+            "score": 100.44898,
+            "prominence_db": 9.608,
+            "neighbors": []
+          },
+          {
+            "hz": 11806.6406,
+            "score": 100.26723,
+            "prominence_db": 8.106,
+            "neighbors": []
+          },
+          {
+            "hz": 22722.6562,
+            "score": 100.26542,
+            "prominence_db": 10.241,
+            "neighbors": []
+          },
+          {
+            "hz": 19166.0156,
+            "score": 99.81666,
+            "prominence_db": 20.652,
+            "neighbors": [
+              [
+                19101.5625,
+                5.141
+              ],
+              [
+                19341.7969,
+                10.715
+              ]
+            ]
+          },
+          {
+            "hz": 17742.1875,
+            "score": 99.70468,
+            "prominence_db": 30.254,
+            "neighbors": [
+              [
+                17636.7188,
+                6.351
+              ]
+            ]
+          },
+          {
+            "hz": -22306.6406,
+            "score": 99.07414,
+            "prominence_db": 28.326,
+            "neighbors": []
+          },
+          {
+            "hz": -5613.2812,
+            "score": 99.00319,
+            "prominence_db": 14.798,
+            "neighbors": [
+              [
+                -5730.4688,
+                5.144
+              ],
+              [
+                -5548.8281,
+                8.398
+              ]
+            ]
+          },
+          {
+            "hz": 8460.9375,
+            "score": 98.95095,
+            "prominence_db": 16.329,
+            "neighbors": [
+              [
+                8373.0469,
+                7.902
+              ]
+            ]
+          },
+          {
+            "hz": -19394.5312,
+            "score": 97.28643,
+            "prominence_db": 22.298,
+            "neighbors": []
+          },
+          {
+            "hz": -10119.1406,
+            "score": 96.14396,
+            "prominence_db": 16.47,
+            "neighbors": [
+              [
+                -10277.3438,
+                8.133
+              ]
+            ]
+          },
+          {
+            "hz": 10746.0938,
+            "score": 95.45175,
+            "prominence_db": 13.863,
+            "neighbors": []
+          },
+          {
+            "hz": -13242.1875,
+            "score": 95.34851,
+            "prominence_db": 10.187,
+            "neighbors": []
+          },
+          {
+            "hz": 4863.2812,
+            "score": 94.39302,
+            "prominence_db": 30.041,
+            "neighbors": [
+              [
+                4968.75,
+                6.211
+              ],
+              [
+                4998.0469,
+                11.076
+              ]
+            ]
+          },
+          {
+            "hz": 15251.9531,
+            "score": 93.68048,
+            "prominence_db": 15.295,
+            "neighbors": [
+              [
+                15322.2656,
+                5.209
+              ]
+            ]
+          },
+          {
+            "hz": 6199.2188,
+            "score": 91.88357,
+            "prominence_db": 14.673,
+            "neighbors": []
+          },
+          {
+            "hz": 18181.6406,
+            "score": 91.73428,
+            "prominence_db": 7.699,
+            "neighbors": []
+          },
+          {
+            "hz": 9421.875,
+            "score": 91.03913,
+            "prominence_db": 12.077,
+            "neighbors": []
+          },
+          {
+            "hz": 14636.7188,
+            "score": 90.49279,
+            "prominence_db": 8.74,
+            "neighbors": []
+          },
+          {
+            "hz": 3662.1094,
+            "score": 89.78261,
+            "prominence_db": 17.309,
+            "neighbors": []
+          },
+          {
+            "hz": -18539.0625,
+            "score": 89.43795,
+            "prominence_db": 21.849,
+            "neighbors": [
+              [
+                -18697.2656,
+                5.707
+              ]
+            ]
+          },
+          {
+            "hz": 11085.9375,
+            "score": 87.69625,
+            "prominence_db": 13.6,
+            "neighbors": []
+          },
+          {
+            "hz": -1869.1406,
+            "score": 87.53329,
+            "prominence_db": 15.917,
+            "neighbors": [
+              [
+                -2050.7812,
+                11.489
+              ],
+              [
+                -2021.4844,
+                9.495
+              ],
+              [
+                -1992.1875,
+                6.861
+              ]
+            ]
+          },
+          {
+            "hz": -22728.5156,
+            "score": 87.06789,
+            "prominence_db": 11.746,
+            "neighbors": []
+          },
+          {
+            "hz": -22757.8125,
+            "score": 86.92414,
+            "prominence_db": 12.459,
+            "neighbors": []
+          },
+          {
+            "hz": -18773.4375,
+            "score": 86.91839,
+            "prominence_db": 9.718,
+            "neighbors": [
+              [
+                -18580.0781,
+                8.181
+              ]
+            ]
+          },
+          {
+            "hz": -2835.9375,
+            "score": 86.3136,
+            "prominence_db": 5.145,
+            "neighbors": []
+          },
+          {
+            "hz": 8050.7812,
+            "score": 86.17851,
+            "prominence_db": 20.165,
+            "neighbors": []
+          },
+          {
+            "hz": 5654.2969,
+            "score": 85.84003,
+            "prominence_db": 14.833,
+            "neighbors": [
+              [
+                5490.2344,
+                10.962
+              ],
+              [
+                5800.7812,
+                6.283
+              ]
+            ]
+          },
+          {
+            "hz": -21257.8125,
+            "score": 85.77476,
+            "prominence_db": 16.359,
+            "neighbors": []
+          },
+          {
+            "hz": -19646.4844,
+            "score": 83.57078,
+            "prominence_db": 17.325,
+            "neighbors": []
+          },
+          {
+            "hz": -1476.5625,
+            "score": 82.85969,
+            "prominence_db": 12.512,
+            "neighbors": []
+          },
+          {
+            "hz": 15492.1875,
+            "score": 82.75772,
+            "prominence_db": 19.515,
+            "neighbors": [
+              [
+                15322.2656,
+                6.184
+              ]
+            ]
+          },
+          {
+            "hz": 16218.75,
+            "score": 81.6097,
+            "prominence_db": 5.527,
+            "neighbors": []
+          },
+          {
+            "hz": 19101.5625,
+            "score": 81.37857,
+            "prominence_db": 15.353,
+            "neighbors": []
+          },
+          {
+            "hz": 4394.5312,
+            "score": 80.05816,
+            "prominence_db": 11.361,
+            "neighbors": []
+          },
+          {
+            "hz": 13863.2812,
+            "score": 79.29087,
+            "prominence_db": 23.051,
+            "neighbors": []
+          },
+          {
+            "hz": 5396.4844,
+            "score": 78.30975,
+            "prominence_db": 21.205,
+            "neighbors": [
+              [
+                5238.2812,
+                12.601
+              ],
+              [
+                5490.2344,
+                12.762
+              ]
+            ]
+          },
+          {
+            "hz": 1939.4531,
+            "score": 77.82346,
+            "prominence_db": 29.979,
+            "neighbors": []
+          },
+          {
+            "hz": -5701.1719,
+            "score": 77.67025,
+            "prominence_db": 12.568,
+            "neighbors": [
+              [
+                -5583.9844,
+                6.079
+              ],
+              [
+                -5548.8281,
+                8.577
+              ]
+            ]
+          },
+          {
+            "hz": 10388.6719,
+            "score": 77.63969,
+            "prominence_db": 15.831,
+            "neighbors": [
+              [
+                10300.7812,
+                5.662
+              ]
+            ]
+          },
+          {
+            "hz": -12837.8906,
+            "score": 76.39378,
+            "prominence_db": 22.21,
+            "neighbors": [
+              [
+                -12744.1406,
+                6.482
+              ]
+            ]
+          },
+          {
+            "hz": -12615.2344,
+            "score": 75.20311,
+            "prominence_db": 27.153,
+            "neighbors": [
+              [
+                -12744.1406,
+                10.716
+              ]
+            ]
+          },
+          {
+            "hz": 3363.2812,
+            "score": 75.17118,
+            "prominence_db": 23.925,
+            "neighbors": [
+              [
+                3416.0156,
+                7.903
+              ]
+            ]
+          },
+          {
+            "hz": -7177.7344,
+            "score": 74.6899,
+            "prominence_db": 6.954,
+            "neighbors": []
+          },
+          {
+            "hz": -22341.7969,
+            "score": 74.6146,
+            "prominence_db": 9.939,
+            "neighbors": []
+          },
+          {
+            "hz": -22529.2969,
+            "score": 73.99482,
+            "prominence_db": 7.457,
+            "neighbors": []
+          },
+          {
+            "hz": 6896.4844,
+            "score": 73.0852,
+            "prominence_db": 8.632,
+            "neighbors": []
+          },
+          {
+            "hz": -22816.4062,
+            "score": 73.08437,
+            "prominence_db": 17.222,
+            "neighbors": [
+              [
+                -22757.8125,
+                6.541
+              ],
+              [
+                -22728.5156,
+                7.49
+              ]
+            ]
+          },
+          {
+            "hz": -5208.9844,
+            "score": 72.79954,
+            "prominence_db": 23.389,
+            "neighbors": [
+              [
+                -4998.0469,
+                5.959
+              ]
+            ]
+          },
+          {
+            "hz": -11425.7812,
+            "score": 71.7495,
+            "prominence_db": 11.385,
+            "neighbors": []
+          },
+          {
+            "hz": -9914.0625,
+            "score": 71.29656,
+            "prominence_db": 17.747,
+            "neighbors": [
+              [
+                -10119.1406,
+                6.969
+              ]
+            ]
+          },
+          {
+            "hz": 18099.6094,
+            "score": 70.75724,
+            "prominence_db": 8.086,
+            "neighbors": []
+          },
+          {
+            "hz": -10359.375,
+            "score": 69.92896,
+            "prominence_db": 16.63,
+            "neighbors": [
+              [
+                -10494.1406,
+                7.105
+              ],
+              [
+                -10277.3438,
+                7.332
+              ]
+            ]
+          },
+          {
+            "hz": -13095.7031,
+            "score": 69.53317,
+            "prominence_db": 10.9,
+            "neighbors": []
+          },
+          {
+            "hz": 4968.75,
+            "score": 69.33398,
+            "prominence_db": 24.004,
+            "neighbors": []
+          },
+          {
+            "hz": 19980.4688,
+            "score": 67.64515,
+            "prominence_db": 13.513,
+            "neighbors": []
+          },
+          {
+            "hz": 8373.0469,
+            "score": 67.05637,
+            "prominence_db": 5.476,
+            "neighbors": []
+          },
+          {
+            "hz": 21603.5156,
+            "score": 66.97741,
+            "prominence_db": 14.095,
+            "neighbors": [
+              [
+                21550.7812,
+                7.291
+              ],
+              [
+                21750.0,
+                6.598
+              ],
+              [
+                21802.7344,
+                9.882
+              ]
+            ]
+          },
+          {
+            "hz": -3779.2969,
+            "score": 66.17697,
+            "prominence_db": 13.196,
+            "neighbors": [
+              [
+                -3849.6094,
+                5.323
+              ]
+            ]
+          },
+          {
+            "hz": -1224.6094,
+            "score": 63.97672,
+            "prominence_db": 9.737,
+            "neighbors": []
+          },
+          {
+            "hz": 3416.0156,
+            "score": 61.89519,
+            "prominence_db": 14.829,
+            "neighbors": []
+          },
+          {
+            "hz": 9656.25,
+            "score": 61.79256,
+            "prominence_db": 5.993,
+            "neighbors": []
+          },
+          {
+            "hz": -4095.7031,
+            "score": 61.61617,
+            "prominence_db": 6.203,
+            "neighbors": []
+          },
+          {
+            "hz": -15386.7188,
+            "score": 59.36466,
+            "prominence_db": 5.49,
+            "neighbors": []
+          },
+          {
+            "hz": -2296.875,
+            "score": 58.2088,
+            "prominence_db": 8.081,
+            "neighbors": []
+          },
+          {
+            "hz": -10886.7188,
+            "score": 58.03833,
+            "prominence_db": 34.096,
+            "neighbors": []
+          },
+          {
+            "hz": -2871.0938,
+            "score": 55.73729,
+            "prominence_db": 6.941,
+            "neighbors": []
+          },
+          {
+            "hz": -18697.2656,
+            "score": 55.18096,
+            "prominence_db": 12.615,
+            "neighbors": [
+              [
+                -18580.0781,
+                11.077
+              ]
+            ]
+          },
+          {
+            "hz": 9884.7656,
+            "score": 55.14033,
+            "prominence_db": 9.838,
+            "neighbors": []
+          },
+          {
+            "hz": -4171.875,
+            "score": 54.23739,
+            "prominence_db": 6.941,
+            "neighbors": []
+          },
+          {
+            "hz": -4857.4219,
+            "score": 53.39513,
+            "prominence_db": 6.569,
+            "neighbors": []
+          },
+          {
+            "hz": 5800.7812,
+            "score": 53.29369,
+            "prominence_db": 7.949,
+            "neighbors": []
+          },
+          {
+            "hz": -18187.5,
+            "score": 52.90353,
+            "prominence_db": 10.243,
+            "neighbors": [
+              [
+                -18140.625,
+                4.546
+              ]
+            ]
+          },
+          {
+            "hz": -18826.1719,
+            "score": 52.56001,
+            "prominence_db": 16.606,
+            "neighbors": [
+              [
+                -18773.4375,
+                6.766
+              ]
+            ]
+          },
+          {
+            "hz": 23191.4062,
+            "score": 52.50543,
+            "prominence_db": 7.219,
+            "neighbors": []
+          },
+          {
+            "hz": -18105.4688,
+            "score": 51.38699,
+            "prominence_db": 14.863,
+            "neighbors": [
+              [
+                -18269.5312,
+                7.964
+              ],
+              [
+                -18187.5,
+                6.269
+              ]
+            ]
+          },
+          {
+            "hz": 1968.75,
+            "score": 50.68819,
+            "prominence_db": 11.613,
+            "neighbors": []
+          },
+          {
+            "hz": 10300.7812,
+            "score": 48.27184,
+            "prominence_db": 7.532,
+            "neighbors": []
+          },
+          {
+            "hz": -4453.125,
+            "score": 47.74574,
+            "prominence_db": 9.896,
+            "neighbors": []
+          },
+          {
+            "hz": 18861.3281,
+            "score": 47.3039,
+            "prominence_db": 6.486,
+            "neighbors": []
+          },
+          {
+            "hz": 15322.2656,
+            "score": 46.84603,
+            "prominence_db": 11.663,
+            "neighbors": []
+          },
+          {
+            "hz": -21011.7188,
+            "score": 46.7821,
+            "prominence_db": 5.411,
+            "neighbors": []
+          },
+          {
+            "hz": -6128.9062,
+            "score": 45.1953,
+            "prominence_db": 5.487,
+            "neighbors": []
+          },
+          {
+            "hz": 4476.5625,
+            "score": 43.45674,
+            "prominence_db": 11.695,
+            "neighbors": []
+          },
+          {
+            "hz": 2320.3125,
+            "score": 43.06999,
+            "prominence_db": 8.212,
+            "neighbors": []
+          },
+          {
+            "hz": -10845.7031,
+            "score": 42.56926,
+            "prominence_db": 13.971,
+            "neighbors": []
+          },
+          {
+            "hz": -18269.5312,
+            "score": 41.81378,
+            "prominence_db": 7.58,
+            "neighbors": []
+          },
+          {
+            "hz": 4998.0469,
+            "score": 41.27108,
+            "prominence_db": 19.139,
+            "neighbors": []
+          },
+          {
+            "hz": 19341.7969,
+            "score": 40.39125,
+            "prominence_db": 7.005,
+            "neighbors": []
+          },
+          {
+            "hz": -18580.0781,
+            "score": 40.10812,
+            "prominence_db": 5.065,
+            "neighbors": []
+          },
+          {
+            "hz": 12837.8906,
+            "score": 39.95237,
+            "prominence_db": 7.54,
+            "neighbors": []
+          },
+          {
+            "hz": 18568.3594,
+            "score": 39.12782,
+            "prominence_db": 9.193,
+            "neighbors": []
+          },
+          {
+            "hz": 1886.7188,
+            "score": 37.53936,
+            "prominence_db": 25.914,
+            "neighbors": []
+          },
+          {
+            "hz": 5238.2812,
+            "score": 37.02937,
+            "prominence_db": 7.536,
+            "neighbors": []
+          },
+          {
+            "hz": -10494.1406,
+            "score": 36.29992,
+            "prominence_db": 6.452,
+            "neighbors": []
+          },
+          {
+            "hz": -18140.625,
+            "score": 32.90717,
+            "prominence_db": 5.615,
+            "neighbors": []
+          },
+          {
+            "hz": -10277.3438,
+            "score": 31.39984,
+            "prominence_db": 9.72,
+            "neighbors": []
+          },
+          {
+            "hz": 18228.5156,
+            "score": 24.46135,
+            "prominence_db": 5.382,
+            "neighbors": []
+          },
+          {
+            "hz": -13681.6406,
+            "score": 17.56754,
+            "prominence_db": 7.297,
+            "neighbors": []
+          },
+          {
+            "hz": 14115.2344,
+            "score": 15.3501,
+            "prominence_db": 5.827,
+            "neighbors": []
+          },
+          {
+            "hz": 1787.1094,
+            "score": 13.83834,
+            "prominence_db": 6.535,
+            "neighbors": []
+          },
+          {
+            "hz": -4998.0469,
+            "score": 6.92781,
+            "prominence_db": 16.473,
+            "neighbors": [
+              [
+                -4857.4219,
+                12.144
+              ]
+            ]
+          }
+        ],
+        "selected": [
+          {
+            "hz": 12298.8281,
+            "score": 327.36126,
+            "prominence_db": 15.543,
+            "neighbors": [
+              [
+                12187.5,
+                4.783
+              ],
+              [
+                12351.5625,
+                7.303
+              ],
+              [
+                12380.8594,
+                9.701
+              ]
+            ],
+            "selection": "strong"
+          },
+          {
+            "hz": -416.0156,
+            "score": 130.54794,
+            "prominence_db": 12.742,
+            "neighbors": [],
+            "selection": "median"
+          },
+          {
+            "hz": 22675.7812,
+            "score": 289.3295,
+            "prominence_db": 29.228,
+            "neighbors": [
+              [
+                22593.75,
+                9.726
+              ],
+              [
+                22892.5781,
+                7.377
+              ]
+            ],
+            "selection": "adjacent_or_lower"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kc2lrc-20170821",
+    "original_sha256": "f193b685c834d138464e42e34342a5085b2386bedf6aba287d3e15d7c22314a3",
+    "frames": 172666880,
+    "rate": 192000,
+    "surveys": [
+      {
+        "first": 34526720,
+        "stop": 51806720,
+        "ranked": [
+          {
+            "hz": -6744.1406,
+            "score": 269.30126,
+            "prominence_db": 38.424,
+            "neighbors": []
+          },
+          {
+            "hz": -7781.25,
+            "score": 200.68151,
+            "prominence_db": 33.653,
+            "neighbors": []
+          },
+          {
+            "hz": 10324.2188,
+            "score": 176.65313,
+            "prominence_db": 13.926,
+            "neighbors": []
+          },
+          {
+            "hz": 10400.3906,
+            "score": 173.87518,
+            "prominence_db": 40.845,
+            "neighbors": []
+          },
+          {
+            "hz": 1705.0781,
+            "score": 172.24716,
+            "prominence_db": 33.194,
+            "neighbors": []
+          },
+          {
+            "hz": 7001.9531,
+            "score": 161.94744,
+            "prominence_db": 26.976,
+            "neighbors": []
+          },
+          {
+            "hz": -3222.6562,
+            "score": 156.80382,
+            "prominence_db": 32.194,
+            "neighbors": []
+          },
+          {
+            "hz": -3515.625,
+            "score": 148.33475,
+            "prominence_db": 27.739,
+            "neighbors": []
+          },
+          {
+            "hz": 13166.0156,
+            "score": 145.41539,
+            "prominence_db": 35.813,
+            "neighbors": []
+          },
+          {
+            "hz": 14501.9531,
+            "score": 141.20617,
+            "prominence_db": 36.896,
+            "neighbors": []
+          },
+          {
+            "hz": 2777.3438,
+            "score": 139.113,
+            "prominence_db": 39.315,
+            "neighbors": []
+          },
+          {
+            "hz": 5976.5625,
+            "score": 128.02137,
+            "prominence_db": 24.488,
+            "neighbors": []
+          },
+          {
+            "hz": 257.8125,
+            "score": 121.46353,
+            "prominence_db": 33.696,
+            "neighbors": []
+          },
+          {
+            "hz": -1880.8594,
+            "score": 115.18595,
+            "prominence_db": 35.017,
+            "neighbors": []
+          },
+          {
+            "hz": 10429.6875,
+            "score": 112.70696,
+            "prominence_db": 22.873,
+            "neighbors": [
+              [
+                10324.2188,
+                8.947
+              ]
+            ]
+          },
+          {
+            "hz": 12005.8594,
+            "score": 110.96606,
+            "prominence_db": 23.726,
+            "neighbors": []
+          },
+          {
+            "hz": -10957.0312,
+            "score": 104.90945,
+            "prominence_db": 33.251,
+            "neighbors": []
+          },
+          {
+            "hz": 8472.6562,
+            "score": 99.81459,
+            "prominence_db": 30.22,
+            "neighbors": []
+          },
+          {
+            "hz": 10365.2344,
+            "score": 94.54908,
+            "prominence_db": 23.654,
+            "neighbors": []
+          },
+          {
+            "hz": -11636.7188,
+            "score": 94.49242,
+            "prominence_db": 20.234,
+            "neighbors": [
+              [
+                -11572.2656,
+                7.016
+              ]
+            ]
+          },
+          {
+            "hz": -7283.2031,
+            "score": 93.67748,
+            "prominence_db": 25.215,
+            "neighbors": []
+          },
+          {
+            "hz": -14818.3594,
+            "score": 92.39855,
+            "prominence_db": 28.706,
+            "neighbors": []
+          },
+          {
+            "hz": 4951.1719,
+            "score": 88.11254,
+            "prominence_db": 27.499,
+            "neighbors": []
+          },
+          {
+            "hz": 2314.4531,
+            "score": 84.47097,
+            "prominence_db": 33.46,
+            "neighbors": []
+          },
+          {
+            "hz": 1259.7656,
+            "score": 83.62845,
+            "prominence_db": 20.557,
+            "neighbors": []
+          },
+          {
+            "hz": -11888.6719,
+            "score": 77.09303,
+            "prominence_db": 22.6,
+            "neighbors": []
+          },
+          {
+            "hz": -2917.9688,
+            "score": 73.91867,
+            "prominence_db": 30.002,
+            "neighbors": []
+          },
+          {
+            "hz": -14021.4844,
+            "score": 69.03557,
+            "prominence_db": 25.482,
+            "neighbors": []
+          },
+          {
+            "hz": -16195.3125,
+            "score": 64.29286,
+            "prominence_db": 18.755,
+            "neighbors": []
+          },
+          {
+            "hz": -16224.6094,
+            "score": 63.23658,
+            "prominence_db": 29.376,
+            "neighbors": []
+          },
+          {
+            "hz": 19980.4688,
+            "score": 56.52375,
+            "prominence_db": 21.275,
+            "neighbors": []
+          },
+          {
+            "hz": -6222.6562,
+            "score": 56.41012,
+            "prominence_db": 17.488,
+            "neighbors": [
+              [
+                -6169.9219,
+                9.66
+              ]
+            ]
+          },
+          {
+            "hz": 16968.75,
+            "score": 52.96683,
+            "prominence_db": 25.006,
+            "neighbors": []
+          },
+          {
+            "hz": -3292.9688,
+            "score": 52.92535,
+            "prominence_db": 7.284,
+            "neighbors": []
+          },
+          {
+            "hz": -17027.3438,
+            "score": 52.44254,
+            "prominence_db": 15.211,
+            "neighbors": []
+          },
+          {
+            "hz": 9474.6094,
+            "score": 48.36943,
+            "prominence_db": 17.213,
+            "neighbors": []
+          },
+          {
+            "hz": -19816.4062,
+            "score": 42.43478,
+            "prominence_db": 20.179,
+            "neighbors": []
+          },
+          {
+            "hz": 3304.6875,
+            "score": 38.4824,
+            "prominence_db": 6.728,
+            "neighbors": []
+          },
+          {
+            "hz": -11572.2656,
+            "score": 31.09779,
+            "prominence_db": 13.307,
+            "neighbors": []
+          },
+          {
+            "hz": -15046.875,
+            "score": 30.29061,
+            "prominence_db": 11.796,
+            "neighbors": []
+          },
+          {
+            "hz": 3849.6094,
+            "score": 29.11207,
+            "prominence_db": 21.868,
+            "neighbors": []
+          },
+          {
+            "hz": -13031.25,
+            "score": 27.95156,
+            "prominence_db": 8.159,
+            "neighbors": []
+          },
+          {
+            "hz": -15673.8281,
+            "score": 24.38281,
+            "prominence_db": 9.647,
+            "neighbors": []
+          },
+          {
+            "hz": 16933.5938,
+            "score": 24.22386,
+            "prominence_db": 13.612,
+            "neighbors": []
+          },
+          {
+            "hz": -5419.9219,
+            "score": 24.17063,
+            "prominence_db": 6.641,
+            "neighbors": []
+          },
+          {
+            "hz": -257.8125,
+            "score": 20.17631,
+            "prominence_db": 7.062,
+            "neighbors": []
+          },
+          {
+            "hz": -12082.0312,
+            "score": 17.74621,
+            "prominence_db": 7.659,
+            "neighbors": []
+          },
+          {
+            "hz": 22921.875,
+            "score": 17.37233,
+            "prominence_db": 5.407,
+            "neighbors": []
+          },
+          {
+            "hz": -8830.0781,
+            "score": 16.6088,
+            "prominence_db": 8.01,
+            "neighbors": []
+          },
+          {
+            "hz": -7148.4375,
+            "score": 16.50949,
+            "prominence_db": 5.689,
+            "neighbors": []
+          },
+          {
+            "hz": -6169.9219,
+            "score": 15.9544,
+            "prominence_db": 7.698,
+            "neighbors": []
+          },
+          {
+            "hz": -5103.5156,
+            "score": 15.58669,
+            "prominence_db": 6.775,
+            "neighbors": []
+          },
+          {
+            "hz": 22980.4688,
+            "score": 13.74971,
+            "prominence_db": 15.298,
+            "neighbors": [
+              [
+                22921.875,
+                9.829
+              ]
+            ]
+          }
+        ],
+        "selected": [
+          {
+            "hz": -6744.1406,
+            "score": 269.30126,
+            "prominence_db": 38.424,
+            "neighbors": [],
+            "selection": "strong"
+          },
+          {
+            "hz": -2917.9688,
+            "score": 73.91867,
+            "prominence_db": 30.002,
+            "neighbors": [],
+            "selection": "median"
+          },
+          {
+            "hz": 10429.6875,
+            "score": 112.70696,
+            "prominence_db": 22.873,
+            "neighbors": [
+              [
+                10324.2188,
+                8.947
+              ]
+            ],
+            "selection": "adjacent_or_lower"
+          }
+        ]
+      },
+      {
+        "first": 120860160,
+        "stop": 138140160,
+        "ranked": [
+          {
+            "hz": -3222.6562,
+            "score": 240.31749,
+            "prominence_db": 35.557,
+            "neighbors": []
+          },
+          {
+            "hz": -7781.25,
+            "score": 204.84938,
+            "prominence_db": 36.578,
+            "neighbors": []
+          },
+          {
+            "hz": -3158.2031,
+            "score": 178.24602,
+            "prominence_db": 10.855,
+            "neighbors": []
+          },
+          {
+            "hz": 6574.2188,
+            "score": 169.45227,
+            "prominence_db": 42.238,
+            "neighbors": []
+          },
+          {
+            "hz": 1705.0781,
+            "score": 165.28408,
+            "prominence_db": 38.126,
+            "neighbors": []
+          },
+          {
+            "hz": -4904.2969,
+            "score": 157.70592,
+            "prominence_db": 35.268,
+            "neighbors": []
+          },
+          {
+            "hz": -7283.2031,
+            "score": 124.52969,
+            "prominence_db": 26.689,
+            "neighbors": []
+          },
+          {
+            "hz": -3292.9688,
+            "score": 121.35545,
+            "prominence_db": 8.826,
+            "neighbors": [
+              [
+                -3486.3281,
+                4.434
+              ]
+            ]
+          },
+          {
+            "hz": -6744.1406,
+            "score": 105.85632,
+            "prominence_db": 25.99,
+            "neighbors": []
+          },
+          {
+            "hz": 257.8125,
+            "score": 101.66624,
+            "prominence_db": 33.525,
+            "neighbors": []
+          },
+          {
+            "hz": 13166.0156,
+            "score": 99.0517,
+            "prominence_db": 29.663,
+            "neighbors": []
+          },
+          {
+            "hz": 5976.5625,
+            "score": 91.58455,
+            "prominence_db": 23.632,
+            "neighbors": []
+          },
+          {
+            "hz": -8437.5,
+            "score": 91.43466,
+            "prominence_db": 29.131,
+            "neighbors": []
+          },
+          {
+            "hz": -3515.625,
+            "score": 85.87522,
+            "prominence_db": 25.008,
+            "neighbors": [
+              [
+                -3345.7031,
+                8.867
+              ]
+            ]
+          },
+          {
+            "hz": -16195.3125,
+            "score": 85.66983,
+            "prominence_db": 21.036,
+            "neighbors": []
+          },
+          {
+            "hz": 14496.0938,
+            "score": 83.25792,
+            "prominence_db": 37.774,
+            "neighbors": []
+          },
+          {
+            "hz": -13517.5781,
+            "score": 81.70452,
+            "prominence_db": 33.377,
+            "neighbors": []
+          },
+          {
+            "hz": -11636.7188,
+            "score": 81.68899,
+            "prominence_db": 21.775,
+            "neighbors": []
+          },
+          {
+            "hz": -8876.9531,
+            "score": 77.52987,
+            "prominence_db": 23.679,
+            "neighbors": []
+          },
+          {
+            "hz": -3345.7031,
+            "score": 75.63849,
+            "prominence_db": 13.185,
+            "neighbors": [
+              [
+                -3544.9219,
+                9.284
+              ],
+              [
+                -3486.3281,
+                9.105
+              ],
+              [
+                -3292.9688,
+                4.671
+              ],
+              [
+                -3158.2031,
+                5.735
+              ]
+            ]
+          },
+          {
+            "hz": 16968.75,
+            "score": 74.48287,
+            "prominence_db": 22.232,
+            "neighbors": []
+          },
+          {
+            "hz": -3544.9219,
+            "score": 68.70158,
+            "prominence_db": 6.857,
+            "neighbors": []
+          },
+          {
+            "hz": -6222.6562,
+            "score": 66.65259,
+            "prominence_db": 17.314,
+            "neighbors": [
+              [
+                -6169.9219,
+                9.281
+              ]
+            ]
+          },
+          {
+            "hz": -9433.5938,
+            "score": 64.15539,
+            "prominence_db": 29.229,
+            "neighbors": []
+          },
+          {
+            "hz": 2244.1406,
+            "score": 58.47512,
+            "prominence_db": 18.415,
+            "neighbors": []
+          },
+          {
+            "hz": -19816.4062,
+            "score": 57.69358,
+            "prominence_db": 20.066,
+            "neighbors": []
+          },
+          {
+            "hz": -3486.3281,
+            "score": 51.29362,
+            "prominence_db": 6.951,
+            "neighbors": []
+          },
+          {
+            "hz": 8906.25,
+            "score": 51.20396,
+            "prominence_db": 17.566,
+            "neighbors": []
+          },
+          {
+            "hz": -11894.5312,
+            "score": 50.30067,
+            "prominence_db": 19.857,
+            "neighbors": []
+          },
+          {
+            "hz": -9404.2969,
+            "score": 50.00303,
+            "prominence_db": 19.47,
+            "neighbors": []
+          },
+          {
+            "hz": 4968.75,
+            "score": 48.35085,
+            "prominence_db": 15.376,
+            "neighbors": []
+          },
+          {
+            "hz": 7001.9531,
+            "score": 45.17002,
+            "prominence_db": 14.59,
+            "neighbors": []
+          },
+          {
+            "hz": 13470.7031,
+            "score": 41.96674,
+            "prominence_db": 16.783,
+            "neighbors": []
+          },
+          {
+            "hz": 5496.0938,
+            "score": 36.10944,
+            "prominence_db": 15.934,
+            "neighbors": [
+              [
+                5390.625,
+                6.19
+              ]
+            ]
+          },
+          {
+            "hz": -15673.8281,
+            "score": 31.9074,
+            "prominence_db": 12.179,
+            "neighbors": []
+          },
+          {
+            "hz": -6802.7344,
+            "score": 30.40671,
+            "prominence_db": 11.899,
+            "neighbors": []
+          },
+          {
+            "hz": -5419.9219,
+            "score": 27.78558,
+            "prominence_db": 5.842,
+            "neighbors": []
+          },
+          {
+            "hz": 3304.6875,
+            "score": 26.58192,
+            "prominence_db": 15.618,
+            "neighbors": []
+          },
+          {
+            "hz": -3955.0781,
+            "score": 23.97965,
+            "prominence_db": 8.011,
+            "neighbors": []
+          },
+          {
+            "hz": -23039.0625,
+            "score": 18.09222,
+            "prominence_db": 9.049,
+            "neighbors": []
+          },
+          {
+            "hz": 14589.8438,
+            "score": 17.77055,
+            "prominence_db": 6.199,
+            "neighbors": []
+          },
+          {
+            "hz": -11244.1406,
+            "score": 17.22144,
+            "prominence_db": 8.103,
+            "neighbors": []
+          },
+          {
+            "hz": 11572.2656,
+            "score": 16.80686,
+            "prominence_db": 5.065,
+            "neighbors": []
+          },
+          {
+            "hz": 9966.7969,
+            "score": 16.30681,
+            "prominence_db": 10.443,
+            "neighbors": []
+          },
+          {
+            "hz": -6169.9219,
+            "score": 15.61462,
+            "prominence_db": 7.843,
+            "neighbors": []
+          },
+          {
+            "hz": 20496.0938,
+            "score": 15.26556,
+            "prominence_db": 6.717,
+            "neighbors": []
+          },
+          {
+            "hz": -7148.4375,
+            "score": 14.06323,
+            "prominence_db": 6.326,
+            "neighbors": []
+          },
+          {
+            "hz": -8062.5,
+            "score": 12.8264,
+            "prominence_db": 9.019,
+            "neighbors": []
+          }
+        ],
+        "selected": [
+          {
+            "hz": -3222.6562,
+            "score": 240.31749,
+            "prominence_db": 35.557,
+            "neighbors": [],
+            "selection": "strong"
+          },
+          {
+            "hz": 8906.25,
+            "score": 51.20396,
+            "prominence_db": 17.566,
+            "neighbors": [],
+            "selection": "median"
+          },
+          {
+            "hz": -6222.6562,
+            "score": 66.65259,
+            "prominence_db": 17.314,
+            "neighbors": [
+              [
+                -6169.9219,
+                9.281
+              ]
+            ],
+            "selection": "adjacent_or_lower"
+          }
+        ]
+      }
+    ]
+  }
+]
