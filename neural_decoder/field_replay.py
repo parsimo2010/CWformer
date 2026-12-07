@@ -10,6 +10,7 @@ from contextlib import ExitStack
 from pathlib import Path
 
 import numpy as np
+import scipy
 import soundfile as sf
 import torch
 
@@ -193,6 +194,8 @@ def main():
         or lock["torch"] != str(torch.__version__)
         or lock["libsndfile"] != sf.__libsndfile_version__
         or lock["numpy"] != np.__version__
+        or lock.get("scipy", scipy.__version__) != scipy.__version__
+        or lock.get("soundfile", sf.__version__) != sf.__version__
         or lock["python"] != platform.python_version()
     ):
         raise ValueError("Frozen runtime settings changed")
@@ -255,6 +258,9 @@ def main():
             "python": platform.python_version(),
             "torch": str(torch.__version__),
             "libsndfile": sf.__libsndfile_version__,
+            "numpy": np.__version__,
+            "scipy": scipy.__version__,
+            "soundfile": sf.__version__,
             "cpu": platform.processor(),
             "os": platform.platform(),
             "threads": THREADS,

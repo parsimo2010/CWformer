@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import scipy
 import soundfile as sf
 import torch
 
@@ -55,6 +56,8 @@ def main():
         "interop_threads": 1,
         "torch": str(torch.__version__),
         "numpy": np.__version__,
+        "scipy": scipy.__version__,
+        "soundfile": sf.__version__,
         "libsndfile": sf.__libsndfile_version__,
         "python": platform.python_version(),
         "runtime": "PyTorch CPU FP32",
