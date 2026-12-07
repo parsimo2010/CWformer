@@ -1,0 +1,149 @@
+"""Compare the original acoustic weights on the five sessions after the final winner is frozen."""
+
+import argparse
+import itertools
+import json
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from neural_decoder.rf_pairs import sha256
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, default=Path("runs/receiver-views/final"))
+    args = p.parse_args()
+    root = args.root
+    dest = root / "released-comparison"
+    dest.mkdir(exist_ok=True)
+    selected_file = root / "frozen/replication-lock.json"
+    selected = read(selected_file)
+    measured = read(root / "replication-paced.json")
+    if (
+        measured["lock"] != sha256(selected_file)
+        or not measured["same_copy_as_unpaced"]
+    ):
+        raise ValueError(
+            "The development-selected candidate must be frozen and measured first"
+        )
+    prior = read(HERE.parent / "greedy-field/workstation/released-greedy-baseline.json")
+    source = Path("runs/v3-publication/cwformer-field-v3-single.pt")
+    if sha256(source) != prior["source_weights"] or selected["manifest"] != sha256(
+        HERE / "replication.json"
+    ):
+        raise ValueError(
+            "Expected the pinned v3 single and independent replication manifest"
+        )
+    row = {
+        "path": source.as_posix(),
+        "sha256": sha256(source),
+        "mode": "greedy",
+        "value": 1,
+        "startup_silence_ms": prior["development_startup"]["selected"],
+    }
+    selection = dest / "selection.json"
+    selection.write_bytes(
+        (
+            json.dumps(
+                {"neural": row, "development": prior["development_startup"]}, indent=2
+            )
+            + "\n"
+        ).encode()
+    )
+    package = dest / "released-single.pt"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "neural_decoder.package_field",
+            str(selection),
+            str(package),
+        ],
+        check=True,
+    )
+    lock = {
+        **selected,
+        "checkpoint": sha256(package),
+        "source": row["sha256"],
+        "selection": sha256(selection),
+        "startup_silence_ms": row["startup_silence_ms"],
+        "purpose": "Matched released-model comparison after final freeze",
+    }
+    file = dest / "replication-lock.json"
+    file.write_bytes((json.dumps(lock, indent=2) + "\n").encode())
+    out = dest / "replication-unpaced.json"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "neural_decoder.field_replay",
+            "--checkpoint",
+            str(package),
+            "--manifest",
+            str(HERE / "replication.json"),
+            "--lock",
+            str(file),
+            "--audio-root",
+            "runs/receiver-views/replication/originals",
+            "--out",
+            str(out),
+        ],
+        check=True,
+    )
+    a, b = read(out), read(root / "replication-unpaced.json")
+    counts = defaultdict(lambda: [0, 0, 0])
+    wins = ties = losses = 0
+    with (
+        out.with_suffix(".jsonl").open(encoding="utf8") as src,
+        (root / "replication-unpaced.jsonl").open(encoding="utf8") as hyp,
+    ):
+        for line, other in zip(src, hyp, strict=True):
+            x, y = json.loads(line), json.loads(other)
+            if x["id"] != y["id"] or x["expected"] != y["expected"]:
+                raise ValueError("Unmatched comparison intervals")
+            n = counts[x["source"]]
+            n[0] += x["characters"]
+            n[1] += x["edits"]
+            n[2] += y["edits"]
+            wins += x["edits"] > y["edits"]
+            ties += x["edits"] == y["edits"]
+            losses += x["edits"] < y["edits"]
+    sessions = np.array(list(counts.values()))
+    draws = np.array(
+        list(itertools.product(range(len(sessions)), repeat=len(sessions)))
+    )
+    summed = sessions[draws].sum(1)
+    interval = np.percentile(
+        100 * (summed[:, 2] - summed[:, 1]) / summed[:, 0], [2.5, 97.5]
+    ).tolist()
+    result = {
+        "baseline": a["all"],
+        "selected": b["all"],
+        "selected_lock": sha256(selected_file),
+        "baseline_lock": sha256(file),
+        "paired_cases": {"fewer_edits": wins, "equal": ties, "more": losses},
+        "sessions": {
+            k: {"characters": n[0], "baseline_edits": n[1], "selected_edits": n[2]}
+            for k, n in counts.items()
+        },
+        "paired_delta_percentage_points_cluster_bootstrap_95": interval,
+        "bootstrap": "Exact resampling of five original sessions with replacement. The sessions came from two operators.",
+    }
+    (dest / "comparison.json").write_bytes(
+        (json.dumps(result, indent=2) + "\n").encode()
+    )
+    print(json.dumps(result), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -290,6 +290,9 @@ class SessionPool:
             (json.dumps({"step": step, "rows": rows}, indent=2) + "\n").encode()
         )
         temp.replace(path)
+        snapshots = path.parent / "session-usage-history"
+        snapshots.mkdir(exist_ok=True)
+        (snapshots / f"{step:05}.json").write_bytes(path.read_bytes())
 
     def example(self, seed, front, duration, return_clean):
         rng = np.random.default_rng(seed)

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sys
 import zipfile
 from collections import Counter, defaultdict
@@ -14,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from neural_decoder.rf_pairs import sha256
 from neural_decoder.select_receiver import LOCAL_ARMS, PHASE_ARMS, RF_ARMS
+from neural_decoder.train_field import distance
 
 
 def read(path):
@@ -31,10 +33,10 @@ def audit_stations(manifest, ledger):
                 if "index" not in item:
                     continue
                 ref = case["characters"][item["index"]]
-                mode = ref["station_mode"]
-                slices[mode][item["status"]] += 1
-                if item["status"] == "timed":
-                    delay[mode].append(item["latency_ms"])
+                for mode in [ref["station_mode"], *ref.get("conditions", [])]:
+                    slices[mode][item["status"]] += 1
+                    if item["status"] == "timed":
+                        delay[mode].append(item["latency_ms"])
     return {
         k: {
             "reference_keyed": sum(v.values()),
@@ -43,6 +45,18 @@ def audit_stations(manifest, ledger):
         }
         for k, v in slices.items()
     }
+
+
+def keyed_and_space(ledger):
+    edits, size = 0, 0
+    with ledger.open(encoding="utf8") as stream:
+        for row in map(json.loads, stream):
+            ref, hyp = [
+                re.findall(r"<[A-Z]+>|.", row[k]) for k in ("expected", "observed")
+            ]
+            size += len(ref)
+            edits += distance(ref, hyp)
+    return {"edits": edits, "characters_including_spaces": size, "cer": edits / size}
 
 
 def main():
@@ -91,6 +105,10 @@ def main():
             if read(usage)["step"] != curve[-1]["step"]:
                 raise ValueError("Training-capture usage log incomplete")
             paths.append(usage)
+            snapshots = sorted((directory / "session-usage-history").glob("*.json"))
+            if best["step"] and not any(read(p)["step"] == best["step"] for p in snapshots):
+                raise ValueError("Missing development-retained checkpoint source usage")
+            paths.extend(snapshots)
     for row in selection["candidates"]:
         paths.extend(
             root / "development-scores" / v["cache"]
@@ -141,6 +159,24 @@ def main():
         (json.dumps(modes, indent=2) + "\n").encode()
     )
     paths.append(final / "replication-station-modes.json")
+    tokenized = {
+        name: keyed_and_space(final / (name + "-paced.jsonl"))
+        for name in ("replication", "archive", "20m")
+    }
+    secondary = final / "keyed-and-spaces.json"
+    secondary.write_bytes((json.dumps(tokenized, indent=2) + "\n").encode())
+    paths.append(secondary)
+    comparison = final / "released-comparison"
+    paths.extend(
+        comparison / name
+        for name in (
+            "selection.json",
+            "replication-lock.json",
+            "comparison.json",
+            "replication-unpaced.json",
+            "replication-unpaced.jsonl",
+        )
+    )
     checksums = {p.as_posix(): sha256(p) for p in [model, *paths]}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.out.with_suffix(".partial")

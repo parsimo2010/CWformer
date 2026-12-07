@@ -69,6 +69,11 @@ def main():
         temp.write_bytes((json.dumps(results, indent=2) + "\n").encode())
         temp.replace(report_path)
         print(stem, results[stem]["gates"], flush=True)
+        if stem == "replication":
+            subprocess.run(
+                [sys.executable, str(HERE / "baseline.py"), "--root", str(root)],
+                check=True,
+            )
 
 
 if __name__ == "__main__":
