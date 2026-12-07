@@ -1,0 +1,164 @@
+"""Bundle the final per-character outcomes, measured single-network configuration and training audit."""
+
+import argparse
+import importlib.util
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from neural_decoder.checkpoint_io import load_checkpoint
+from neural_decoder.rf_pairs import sha256
+
+# Both evidence commands are standalone entry points outside the Python package.
+spec = importlib.util.spec_from_file_location(
+    "receiver_evidence", HERE.parent / "receiver-views/evidence.py"
+)
+receiver = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(receiver)
+read = receiver.read
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, default=Path("runs/continuous-field"))
+    p.add_argument("--out", type=Path, required=True)
+    args = p.parse_args()
+    root = args.root
+    final = root / "final"
+    selected = read(root / "selection.json")
+    model = final / "cwformer-field-greedy.pt"
+    result = read(final / "results.json")
+    if (
+        selected["partial"]
+        or len(selected["candidates"]) != 12
+        or set(result) != {"confirmation", "replication", "20m"}
+    ):
+        raise ValueError("Incomplete continuous study")
+    snapshots = {r["path"]: r for r in selected["candidates"]}
+    training = {}
+    files = [
+        root / "selection.json",
+        final / "results.json",
+        final / "handoffs.json",
+        HERE / "reference-lock.json",
+    ]
+    files.extend(sorted((final / "frozen").glob("*-lock.json")))
+    for arm in ("crop", "context", "context-marks"):
+        folder = root / "trials" / arm
+        files.append(folder / "log.txt")
+        curve = []
+        for step in (1500, 3000, 4500):
+            p = folder / f"ema-{step}.pt"
+            st = load_checkpoint(p, mmap=True, map_location="meta")
+            if (
+                st["step"] != step
+                or st["args"]["arm"] != arm
+                or sha256(p) != snapshots[p.as_posix()]["sha256"]
+            ):
+                raise ValueError(
+                    "Trained network differs from the registered development table"
+                )
+            curve.append(
+                dict(
+                    step=step,
+                    source_usage=st["validation"]["training_usage"],
+                    sha256=sha256(p),
+                    prior=st["args"]["parent_sha256"],
+                    reference_checksums=st["args"]["reference_sha256"],
+                )
+            )
+        training[arm] = curve
+    details = {}
+    for stem in ("confirmation", "replication"):
+        ref = (
+            HERE / "confirmation.json"
+            if stem == "confirmation"
+            else HERE.parent / "receiver-views/replication.json"
+        )
+        which = read(final / "frozen" / (stem + "-lock.json"))
+        if (
+            which["manifest"] != sha256(ref)
+            or which["checkpoint"] != sha256(model)
+            or which["selection"] != sha256(root / "selection.json")
+        ):
+            raise ValueError("Final package, selection or reference differs")
+        for mode in ("unpaced", "paced"):
+            files.extend(
+                final / (stem + "-" + mode + suffix)
+                for suffix in (".json", ".jsonl", ".txt")
+            )
+        files.extend(final / (stem + s) for s in ("-eof-only.csv", "-misses.csv"))
+        name = "conversation-continuous" if stem == "confirmation" else "continuous"
+        files.extend(
+            final / (name + s) for s in ("-turns.json", "-unpaced.txt", "-paced.txt")
+        )
+        c = final / (
+            "conversation-released-comparison"
+            if stem == "confirmation"
+            else "released-comparison"
+        )
+        files.extend(
+            c / f
+            for f in (
+                "comparison.json",
+                "selection.json",
+                stem + "-lock.json",
+                stem + "-unpaced.json",
+                stem + "-unpaced.jsonl",
+            )
+        )
+        details[stem] = dict(
+            keyed=receiver.audit_stations(ref, final / (stem + "-paced.jsonl")),
+            passages=receiver.complete_turns(ref, final, stem),
+            per_session=read(final / (stem + "-paced.json"))["slices"],
+        )
+    files.extend(
+        final / ("20m-unpaced" + suffix) for suffix in (".json", ".jsonl", ".txt")
+    )
+    details["historical"] = receiver.historical_comparison(
+        Path("runs/strict-field/published-baseline/20m-published-convention.jsonl"),
+        final / "20m-unpaced.jsonl",
+    )
+    files.extend(
+        (
+            HERE.parent / "receiver-views/workstation/historical-reference-audit.json",
+            Path("runs/strict-field/historical-edge-audit/audit.json.gz"),
+        )
+    )
+    (final / "station-results.json").write_bytes(
+        (json.dumps(details, indent=2) + "\n").encode()
+    )
+    (final / "training-results.json").write_bytes(
+        (json.dumps(training, indent=2) + "\n").encode()
+    )
+    files.extend((final / "station-results.json", final / "training-results.json"))
+    # Include prediction caches actually used by development ranking for each new network.
+    cache = Path("runs/receiver-views/development-scores")
+    files.extend(
+        {
+            cache / cohort["cache"]
+            for r in selected["candidates"]
+            for cohort in r["development"].values()
+        }
+    )
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = args.out.with_suffix(".partial")
+    checks = {p.as_posix(): sha256(p) for p in sorted(set(files) | {model})}
+    with zipfile.ZipFile(
+        tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=7
+    ) as z:
+        for p in sorted(set(files)):
+            z.write(p, p.as_posix())
+        z.writestr("sha256.json", json.dumps(checks, indent=2))
+    with zipfile.ZipFile(tmp) as z:
+        if error := z.testzip():
+            raise ValueError(f"Incomplete evidence archive: {error}")
+    tmp.replace(args.out)
+    print(args.out, sha256(args.out), len(checks), flush=True)
+
+
+if __name__ == "__main__":
+    main()

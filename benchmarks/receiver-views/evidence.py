@@ -85,7 +85,7 @@ def audit_stations(manifest, ledger):
     }
 
 
-def complete_turns(manifest, final):
+def complete_turns(manifest, final, stem="replication"):
     groups = defaultdict(set)
     for case in read(manifest)["cases"]:
         modes = {key["station_mode"] for key in case["characters"]}
@@ -95,9 +95,11 @@ def complete_turns(manifest, final):
     summary = {}
     for paced in (False, True):
         mode = "paced" if paced else "unpaced"
-        with (final / ("replication-" + mode + ".jsonl")).open(encoding="utf8") as f:
+        with (final / (stem + "-" + mode + ".jsonl")).open(encoding="utf8") as f:
             rows = {r["id"]: r for r in map(json.loads, f)}
         for group, ids in groups.items():
+            if not ids:
+                continue
             by_mode = summary.setdefault(group, {})
             by_mode[mode] = aggregate([rows[k] for k in sorted(ids)], paced)
     return summary
