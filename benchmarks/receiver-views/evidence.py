@@ -224,6 +224,8 @@ def main():
     received = final / "replication-complete-turns.json"
     received.write_bytes((json.dumps(complete_turns(HERE / "replication.json", final), indent=2) + "\n").encode())
     paths.append(received)
+    for name in ("continuous-turns.json", "continuous-paced.txt", "continuous-unpaced.txt"):
+        paths.append(final / name)
     tokenized = {
         name: keyed_and_space(final / (name + "-paced.jsonl"))
         for name in ("replication", "archive", "20m")

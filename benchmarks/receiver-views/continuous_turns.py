@@ -1,0 +1,154 @@
+"""Measure incoming Morse on entire original receiver windows, including all uncertain gaps."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from neural_decoder.field_replay import symbols
+from neural_decoder.greedy_receiver import acoustic_model, receive_file
+from neural_decoder.rf_pairs import sha256
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def prefix_delivery(keys, events, start):
+    """First contiguous three-symbol copy whose permanent emissions follow their final marks within 800 ms."""
+    stream = [
+        (token, start + e["wall_s"])
+        for e in events
+        if not e["eof"]
+        for token in symbols(e["text"])
+    ]
+    expected = [c["symbol"] for c in keys]
+    for i in range(len(stream) - len(keys) + 1):
+        part = stream[i : i + len(keys)]
+        if [x[0] for x in part] != expected:
+            continue
+        delays = [1000 * (time - key["end"]) for (_, time), key in zip(part, keys)]
+        if all(0 <= delay < 800 for delay in delays):
+            return delays
+    return None
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--checkpoint", type=Path, required=True)
+    args = p.parse_args()
+    root = args.root
+    parent = Path("runs/receiver-views/replication")
+    ref_file = HERE / "replication.json"
+    lock_file = root / "frozen/replication-lock.json"
+    lock = read(lock_file)
+    scored = read(root / "replication-paced.json")
+    if (
+        lock["checkpoint"] != sha256(args.checkpoint)
+        or lock["manifest"] != sha256(ref_file)
+        or scored["lock"] != sha256(lock_file)
+        or not scored["same_copy_as_unpaced"]
+    ):
+        raise ValueError(
+            "Measure the frozen primary receiver before continuous-window replay"
+        )
+    manifest = read(ref_file)
+    mapping = read(parent / "map.json")
+    expected = {r["path"]: r["sha256"] for r in manifest["files"]}
+    if (
+        set(mapping) != set(manifest["reviewed_windows"])
+        or mapping != manifest["reviewed_windows"]
+    ):
+        raise ValueError("Original sampling windows differ from the acoustic reference")
+    for name, digest in expected.items():
+        if sha256(parent / "originals" / name) != digest:
+            raise ValueError("Original audio changed")
+    model = acoustic_model(args.checkpoint)
+    copies = {}
+    for paced in (False, True):
+        mode = "paced" if paced else "unpaced"
+        rows = {}
+        with (root / ("continuous-" + mode + ".txt")).open(
+            "w", encoding="utf8"
+        ) as output:
+            for name, window in sorted(mapping.items()):
+                r = receive_file(
+                    model,
+                    parent / "originals" / window["path"],
+                    output,
+                    start=window["start"],
+                    end=window["end"],
+                    channel=window["channel"],
+                    paced=paced,
+                    record=True,
+                )
+                rows[name] = {
+                    "seconds": r.seconds,
+                    "elapsed": r.elapsed,
+                    "emissions": r.events,
+                }
+                output.write("\n")
+        copies[mode] = rows
+    if any(
+        [e["text"] for e in copies["paced"][k]["emissions"]]
+        != [e["text"] for e in r["emissions"]]
+        for k, r in copies["unpaced"].items()
+    ):
+        raise ValueError("Pacing changed a complete window's delivered text")
+    with (root / "replication-paced.jsonl").open(encoding="utf8") as f:
+        passages = {r["id"]: r for r in map(json.loads, f)}
+    turns = []
+    for case in manifest["cases"]:
+        window = mapping[case["window"]]
+        for idx in case["handoffs"]:
+            keys = case["characters"][idx : idx + 3]
+            if len(keys) != 3:
+                continue
+            passage = passages[case["id"]]
+            turns.append(
+                dict(
+                    case=case["id"],
+                    index=idx,
+                    expected=[c["symbol"] for c in keys],
+                    station_mode=keys[0]["station_mode"],
+                    complete_window_lag_ms=prefix_delivery(
+                        keys,
+                        copies["paced"][case["window"]]["emissions"],
+                        window["start"],
+                    ),
+                    scored_passage_lag_ms=prefix_delivery(
+                        keys, passage["emissions"], passage["source_start"]
+                    ),
+                )
+            )
+    if len(turns) != scored["all"]["complete_prefixes"]:
+        raise ValueError(
+            "The continuous comparison must cover every complete incoming prefix"
+        )
+    fast = copies["unpaced"].values()
+    seconds = sum(r["seconds"] for r in fast)
+    summary = dict(
+        lock=sha256(lock_file),
+        windows=len(mapping),
+        seconds=seconds,
+        rtf=sum(r["elapsed"] for r in fast) / seconds,
+        handoffs=len(turns),
+        full_window_prefix_hits=sum(
+            t["complete_window_lag_ms"] is not None for t in turns
+        ),
+        passage_prefix_hits=sum(t["scored_passage_lag_ms"] is not None for t in turns),
+    )
+    (root / "continuous-turns.json").write_bytes(
+        (
+            json.dumps(dict(summary=summary, turns=turns, windows=copies), indent=2)
+            + "\n"
+        ).encode()
+    )
+    print("Complete-window handoffs", json.dumps(summary), flush=True)
+
+
+if __name__ == "__main__":
+    main()

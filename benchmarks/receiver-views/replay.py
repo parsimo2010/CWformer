@@ -71,6 +71,10 @@ def main():
         print(stem, results[stem]["gates"], flush=True)
         if stem == "replication":
             subprocess.run(
+                [sys.executable, str(HERE / "continuous_turns.py"), "--root", str(root), "--checkpoint", str(args.checkpoint)],
+                check=True,
+            )
+            subprocess.run(
                 [sys.executable, str(HERE / "baseline.py"), "--root", str(root)],
                 check=True,
             )
