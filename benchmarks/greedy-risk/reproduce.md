@@ -1,5 +1,26 @@
 # Reproduce the displayed-character training comparison
 
+## Replay the frozen receiver
+
+Run the release benchmark from a CWformer checkout with the published `cwformer-field-greedy.pt`. On the measured Windows configuration use Python 3.12.10, CPU PyTorch 2.11.0, NumPy 2.5.5, SciPy 1.18.1 and SoundFile 0.14.0 with libsndfile 1.2.2. The command downloads the six conversation originals and five club/contest originals when needed, verifies the registered hashes, and uses the saved workstation locks. It measures both paced and unpaced replay, runs every full continuous receiver window and writes the separate off-air-only result. Training checkpoints and training audio are unnecessary for this command.
+
+```powershell
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 imageio-ffmpeg==0.6.0
+python benchmarks/greedy-risk/replay_release.py cwformer-field-greedy.pt
+```
+
+The following checkout supplies the 1,174 historical receiver WAVs. The optional argument adds their unpaced micro-CER to the same report. The benchmark only reads PCM from this directory.
+
+```powershell
+git clone --filter=blob:none --no-checkout https://github.com/parsimo2010/MorseDecode.git data/regression-input
+git -C data/regression-input sparse-checkout set --no-cone '/benchmarks/cw/audio/hdsdr-20m-*'
+git -C data/regression-input checkout --detach 278d871a327d6a2a7bfb03ccc699987b523568c7
+python benchmarks/greedy-risk/replay_release.py cwformer-field-greedy.pt --historical-audio data/regression-input/benchmarks/cw
+```
+
+## Reconstruct training and selection
+
 The four studies completed 86,500 optimizer updates across 30 training runs. The deployed lineage consists of the released single acoustic checkpoint, its transferred wideband receiver retained at update 750, and 4,500 updates of real-context training. The other runs compared alternatives. In the last seven-candidate comparison, the real-context EMA retained the lowest registered development objective (0.110107). The expected-edit arm at update 4,500 reached 136/1,645 on local 20 m development and 98/2,565 on local 40 m, with a weighted objective of 0.112655. The earlier and later selections produced byte-identical deployment packages. [Selection and error counts](workstation/selection.json) · [Learning curves](workstation/training-inventory.json) · [Original training logs](workstation/training-curves.zip)
 
 The selected 4,500-update checkpoint records 2,290 reviewed batches, 1,106 original-field batches, 531 synthetic batches and 573 hybrid batches. Its reviewed sampler drew 2,032 examples from the new 40 m original and 1,635 from the new 20 m original, with 29,393 verified keys seen across all reviewed sources. These are training draws with replacement. Both local validation tails stayed outside the sampler.

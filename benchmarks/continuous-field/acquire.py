@@ -204,7 +204,7 @@ def intervals(event):
 
 
 def render(root, events):
-    maps = {name: {} for name, _ in YEARS.values()}
+    maps = {event["split"]: {} for event in events}
     for event in events:
         split = event["split"]
         wavs = root / split / "blind"
