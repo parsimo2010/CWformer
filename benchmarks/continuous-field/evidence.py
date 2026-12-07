@@ -21,6 +21,7 @@ spec.loader.exec_module(receiver)
 read = receiver.read
 from conditions import overlay
 from native_coverage import continuous_coverage
+from spacing_audit import sensitivity
 
 
 def main():
@@ -136,6 +137,22 @@ def main():
             passages=receiver.complete_turns(evaluated, final, stem),
             per_session=read(final / (stem + "-paced.json"))["slices"],
         )
+        if stem == "confirmation":
+            gap_audit = HERE / "confirmation-spacing.json"
+            gap_reads = HERE / "confirmation-spacing-reads.json.gz"
+            if which["spacing_audit"] != sha256(gap_audit) or which[
+                "spacing_reads"
+            ] != sha256(gap_reads):
+                raise ValueError("Gap observations changed after freeze")
+            with (final / "confirmation-unpaced.jsonl").open(encoding="utf8") as f:
+                outputs = {r["id"]: r["observed"] for r in map(json.loads, f)}
+            gap_result = sensitivity(read(ref), read(gap_audit), outputs)
+            if gap_result["official_edits"] != result[stem]["unpaced"]["edits"]:
+                raise ValueError(
+                    "Spacing sensitivity disagrees with official fixed-reference edits"
+                )
+            details[stem]["spacing_sensitivity"] = gap_result
+            files.extend([gap_audit, gap_reads])
         coverage = continuous_coverage(read(ref), read(final / (name + "-turns.json")))
         coverage_file = final / (stem + "-continuous-coverage.json")
         coverage_file.write_bytes((json.dumps(coverage, indent=2) + "\n").encode())

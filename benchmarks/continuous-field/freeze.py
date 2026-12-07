@@ -175,6 +175,12 @@ def main():
                 reference_lock=sha256(lock),
                 manifest=sha256(manifest),
                 condition_lock=sha256(aux) if name == "confirmation" else None,
+                spacing_audit=sha256(HERE / "confirmation-spacing.json")
+                if name == "confirmation"
+                else None,
+                spacing_reads=sha256(HERE / "confirmation-spacing-reads.json.gz")
+                if name == "confirmation"
+                else None,
             ),
         )
 
