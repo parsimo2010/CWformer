@@ -7,10 +7,34 @@ import torch
 from neural_decoder.character_risk import display, gap_variants, string_risk
 from neural_decoder.continuous_training import partial_ctc
 from neural_decoder.train_field import distance
+from neural_decoder.hybrid_audio import keying_tempo
 
 
 def collapse(path):
     return tuple(k for k, _ in itertools.groupby(path) if k)
+
+
+def test_slowing_fast_keying_preserves_every_mark_and_its_end_time():
+    from scipy.ndimage import gaussian_filter1d
+    from scipy.signal import hilbert
+
+    rate = 8000
+    t = np.arange(rate) / rate
+    intervals = [(0.12, 0.15), (0.18, 0.27), (0.30, 0.33), (0.42, 0.45)]
+    envelope = sum(
+        np.clip(np.minimum(t - a, b - t) / 0.003, 0, 1) for a, b in intervals
+    )
+    x = (envelope * np.sin(2 * np.pi * 700 * t)).astype(np.float32)
+    speed = 0.45
+    y = keying_tempo(x, speed, rate)
+
+    def ends(wave):
+        mask = gaussian_filter1d(abs(hilbert(wave)), 6) > 0.5
+        return np.flatnonzero(mask[:-1] & ~mask[1:]) + 1
+
+    assert len(y) == round(len(x) / speed)
+    assert len(ends(y)) == len(intervals)
+    np.testing.assert_allclose(ends(y), ends(x) / speed, atol=rate * 0.002)
 
 
 def test_optional_interior_gap_and_edge_variants_equal_exhaustive_ctc_paths():
