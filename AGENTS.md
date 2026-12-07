@@ -6,6 +6,8 @@ Use all 1,174 clips of the published 20 m capture as the main historical compari
 
 ## Starting point
 
+The wider receiver experiment recovers synchronized real RF views, compares a three-band frontend with the released narrow frontend, and adapts to the new 20 m and 40 m recordings. Keep the last quarter of each new original for development, with a one-minute separation from training. Independent readers establish keyed text and mark ends. Five separate public reception dates supply the additional final benchmark. Preserve the complete historical 20 m regression. [Selection and recording protocol](benchmarks/receiver-views/protocol.md)
+
 | Measure | Field v3 baseline |
 | --- | --- |
 | Natural 20 m field test | 922 edits / 8,998 characters (10.25% CER), 741 of 1,174 clips exact. Under 9% requires at most 809 edits, a net reduction of 113. |

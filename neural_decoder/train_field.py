@@ -54,7 +54,7 @@ def make_model(profile, weights=None):
                 weights.setdefault("encoder.mid_logits." + name, weights["ctc_head." + name])
             weights.setdefault("encoder.mid_feedback.weight", model.encoder.mid_feedback.weight.detach())
         for key, tensor in model.state_dict().items():
-            if key.startswith(("spectral_residual.", "carrier.", "ctc_head.spelling.", "ctc_head.mix.", "lookahead.")) or key == "encoder.refine_gate":
+            if key.startswith(("spectral_residual.", "receiver_band.", "carrier.", "ctc_head.spelling.", "ctc_head.mix.", "lookahead.")) or key == "encoder.refine_gate":
                 weights.setdefault(key, tensor)
         model.load_state_dict(weights, strict=True)
     return model
@@ -344,6 +344,8 @@ def train(args):
         model.carrier.register_forward_hook(retain_supervision)
         fast_params.extend(model.carrier.parameters())
     fast_params.extend(model.spectral_residual.parameters())
+    if model.receiver_band is not None:
+        fast_params.extend(model.receiver_band.parameters())
     mid_outputs = []
     if model.encoder.mid_logits is not None:
         def retain_mid(module, inputs, output):
@@ -391,6 +393,16 @@ def train(args):
         from neural_decoder.hybrid_audio import HybridAudio
         hybrid = HybridAudio(args.catalog.parent, field.clips, Path(__file__).resolve().parents[1] / "recordings",
                              extended=args.profile in EXTENDED_PROFILES)
+    receiver_views = None
+    if args.rf_replay:
+        from neural_decoder.rf_pairs import ReceiverViews
+        receiver_views = ReceiverViews(args.rf_cache, field.clips, field.meta,
+                                       extended=args.profile in EXTENDED_PROFILES)
+    additional = None
+    if args.session_labels:
+        from neural_decoder.session_training import SessionPool
+        additional = SessionPool(args.session_labels)
+        hybrid.noise.extend(additional.bed_samples())
     marks = None
     timings = None
     if args.mark_targets:
@@ -447,7 +459,17 @@ def train(args):
                 hard = step > max(30, round(args.synthetic_warmup * 0.60))
                 duration = (shape - 1) / fps
                 if is_hybrid:
+                    use_rf = receiver_views is not None and rng.random() < args.rf_replay
+                    use_local = additional is not None and rng.random() < args.session_replay
                     def generate(s):
+                        if use_local:
+                            local = additional.example(s, replay_frontend(args.profile), duration,
+                                                       return_clean=clean_teacher is not None)
+                            if local is not None:
+                                return local
+                        if use_rf:
+                            return receiver_views.example(s, replay_frontend(args.profile), duration,
+                                                          return_clean=clean_teacher is not None, wide_rate=args.rf_wide_rate)
                         return hybrid.example(s, replay_frontend(args.profile), duration, stress=args.field_stress,
                                               return_clean=clean_teacher is not None, balance_tempo=args.tempo_balance)
                 elif is_weak:
@@ -580,7 +602,7 @@ def main():
     p.add_argument("--catalog", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--cache", type=Path, required=True)
-    p.add_argument("--profile", choices=("warm", "compact", "dual", "loop", "fine", "literal", "keytrack", "keycode", "context", "pcen", "rhythm", "interctc"), default="warm")
+    p.add_argument("--profile", choices=("warm", "compact", "dual", "loop", "fine", "literal", "keytrack", "keycode", "context", "pcen", "rhythm", "interctc", "receiver"), default="warm")
     state = p.add_mutually_exclusive_group()
     state.add_argument("--init", type=Path)
     state.add_argument("--resume", type=Path)
@@ -612,6 +634,11 @@ def main():
     p.add_argument("--element-loss", type=float, default=0, help="Weight of intermediate mark-sequence CTC loss")
     p.add_argument("--branch-lr-scale", type=float, default=1, help="Learning rate multiplier for new heads")
     p.add_argument("--hybrid", type=float, default=0, help="Fraction of non-replay batches drawn from waveform mixtures")
+    p.add_argument("--rf-cache", type=Path, help="Verified baseband extracted from original training RF")
+    p.add_argument("--rf-replay", type=float, default=0, help="Fraction of hybrid batches re-rendered from original RF")
+    p.add_argument("--rf-wide-rate", type=float, default=0, help="Fraction of RF turns shifted to an upper receiver audio band")
+    p.add_argument("--session-labels", nargs="+", type=Path, help="Time-reserved local RF training manifests")
+    p.add_argument("--session-replay", type=float, default=0, help="Fraction of hybrid batches using additional local RF")
     p.add_argument("--capture-balance", type=float, default=0.0, help="Boost field captures with fewer clips")
     p.add_argument("--pair-rate", type=float, default=0.0, help="Join some real utterances without resetting encoder state")
     p.add_argument("--teacher", type=Path, help="Optional train-only posterior cache for compact alignment")
@@ -633,6 +660,12 @@ def main():
         p.error("Empirical sender synthesis requires --weak-replay and --mark-targets")
     if args.greedy_margin < 0:
         p.error("Greedy margin weight must be nonnegative")
+    if not 0 <= args.rf_replay <= 1 or (args.rf_replay and (not args.rf_cache or not args.hybrid)):
+        p.error("RF replay requires a training RF cache, nonzero hybrid fraction and probability in [0,1]")
+    if not 0 <= args.rf_wide_rate <= 1 or (args.rf_wide_rate and not args.rf_replay):
+        p.error("Wideband RF training requires RF replay and a probability in [0,1]")
+    if not 0 <= args.session_replay <= 1 or (args.session_replay and not args.session_labels) or (args.session_labels and not args.hybrid):
+        p.error("Local RF replay requires training-partition labels and hybrid waveform batches")
     if args.branch_lr_scale <= 0 or args.element_loss < 0:
         p.error("Check auxiliary loss and branch LR scale")
     if args.teacher and (args.profile != "compact" or args.teacher_weight <= 0):

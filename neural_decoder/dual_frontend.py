@@ -31,6 +31,15 @@ class DualFrontend(nn.Module):
         if self.config.n_mels >= 264:
             fast = torch.fft.rfft(frames[..., center - 56 : center + 56] * self.fast_window, n=512)
             bands.append(fast[..., 10:122].abs().square())
+            if self.config.n_mels == 792:
+                # One FFT at each aperture. Integer 1 kHz shifts on both FFT grids
+                # represent the original receiver bands at 0, +1 and +2 kHz.
+                short_power = short.abs().square()
+                for shift in (1, 2):
+                    start = 25 * shift
+                    bands.append(short_power[..., start:] @ self.basis[:, :-start].T)
+                    bins = slice(10 + 64 * shift, 122 + 64 * shift)
+                    bands.extend((long[..., bins].abs().square(), fast[..., bins].abs().square()))
         if self.config.n_mels == 344:
             for offset in (320, 640):
                 aperture = frames[..., center + offset - 100 : center + offset + 100]
@@ -54,6 +63,41 @@ class DualFrontend(nn.Module):
         features, _ = self.compute_streaming(F.pad(audio, (0, self.config.n_fft // 2)))
         lengths = None if audio_lengths is None else audio_lengths // self.config.hop_length + 1
         return features, lengths
+
+
+class ReceiverBandAttention(nn.Module):
+    """Select a receiver band from present and past spectra before the acoustic encoder."""
+
+    history = 23
+
+    def __init__(self):
+        super().__init__()
+        self.correction = nn.Sequential(nn.Linear(5, 16), nn.SiLU(), nn.Linear(16, 1))
+        nn.init.zeros_(self.correction[-1].weight)
+        nn.init.zeros_(self.correction[-1].bias)
+        self.bias = nn.Parameter(torch.tensor([0.0, -2.3, -2.3]))
+
+    def forward(self, frames, past=None):
+        views = frames.float().reshape(*frames.shape[:-1], 3, 264)
+        long = views[..., 40:152]
+        # Restrict crest measurements to the portion supported by the 200–1400 Hz mel bank.
+        key_band = long[..., 9:79]
+        peak = key_band.amax(-1)
+        contrast = peak - long.mean(-1)
+        fast = views[..., 152:264]
+        fast_peak = fast[..., 9:79].amax(-1)
+        sharpness = peak - torch.logsumexp(key_band, -1)
+        stats = torch.stack((peak, contrast, fast_peak, fast_peak - fast.mean(-1), sharpness), -1)
+        strength = contrast + 0.35 * peak + 0.5 * sharpness + self.correction(stats).squeeze(-1)
+        history = (
+            F.pad(strength.transpose(1, 2), (self.history, 0), mode="replicate").transpose(1, 2)
+            if past is None
+            else torch.cat((past, strength), 1)
+        )
+        average = F.avg_pool1d(history.transpose(1, 2), self.history + 1, stride=1).transpose(1, 2)
+        weights = (0.70 * average + 0.30 * strength + self.bias).log_softmax(-1)
+        combined = torch.logsumexp(views + weights.unsqueeze(-1), dim=-2)
+        return combined, history[:, -self.history :].clone()
 
 
 class SpectralResidual(nn.Module):

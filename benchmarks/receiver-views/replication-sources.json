@@ -1,0 +1,97 @@
+[
+  {
+    "id": "arrl-dx-cw-2022",
+    "page": "https://k5zd.com/audio-k5zd-arrl-dx-cw-2022/",
+    "event": "audio-k5zd-arrl-dx-cw-2022 1100Z",
+    "hour_20m_contacts": 182,
+    "url": "https://k5zd-audio.s3.us-east-2.amazonaws.com/arrldxcw2022/ReceivedAudio036.mp3",
+    "windows": [
+      [
+        720,
+        810
+      ],
+      [
+        2520,
+        2610
+      ]
+    ],
+    "sha256": "8a81a8a95b0b5b9e7be63a9f4d60ef21a8ac4b57345b955eaf31f4f5ac16f107",
+    "rate": 11025,
+    "channels": 2,
+    "frames": 39890664
+  },
+  {
+    "id": "arrl-sweepstakes-cw-2023",
+    "page": "https://k5zd.com/audio-k5zd-arrl-sweepstakes-cw-2023/",
+    "event": "audio-k5zd-arrl-sweepstakes-cw-2023 2100Z",
+    "hour_20m_contacts": 75,
+    "url": "https://k5zd-audio.s3.us-east-2.amazonaws.com/sscw2023/ReceivedAudio170.mp3",
+    "windows": [
+      [
+        720,
+        810
+      ],
+      [
+        2520,
+        2610
+      ]
+    ],
+    "sha256": "db9ce0f3c7b163a3ca3fefcf40181605edf9e9fb86bbb53032deeb35c52b361e",
+    "rate": 11025,
+    "channels": 2,
+    "frames": 39890664
+  },
+  {
+    "id": "cq-ww-cw-2022",
+    "page": "https://k5zd.com/audio-k5zd-cq-ww-cw-2022/",
+    "event": "audio-k5zd-cq-ww-cw-2022 1700Z",
+    "hour_20m_contacts": 146,
+    "url": "https://k5zd-audio.s3.us-east-2.amazonaws.com/wwcw2022/k5zd_wwcw22_26-1700z.mp3",
+    "windows": [
+      [
+        720,
+        810
+      ],
+      [
+        2520,
+        2610
+      ]
+    ],
+    "sha256": "c7f3f9a1288bd0c51df385bdb29c6feedef6c3c01c6b8f9b917fc53699204ac5",
+    "rate": 11025,
+    "channels": 2,
+    "frames": 39703680
+  },
+  {
+    "id": "g6nhu-1",
+    "page": "https://qso365.co.uk/audio-snippets/",
+    "event": "CY9C (Saint Paul Island) on 20m CW, QSO date: 26/08/2024",
+    "url": "https://qso365.co.uk/wp-content/uploads/2024/08/cy9c-20m-CW.mp3",
+    "windows": [
+      [
+        0,
+        null
+      ]
+    ],
+    "sha256": "4507db6873935e96d6e5dd78817bfb5f531d2762aea576f9b62a1be885017c04",
+    "rate": 44100,
+    "channels": 1,
+    "frames": 744901
+  },
+  {
+    "id": "g6nhu-2",
+    "page": "https://qso365.co.uk/audio-snippets/",
+    "event": "Z60A (Kosovo) on 20m CW, QSO date: 24/01/2018",
+    "url": "https://qso365.co.uk/wp-content/uploads/2018/01/z60a-20m-CW.mp3",
+    "windows": [
+      [
+        0,
+        null
+      ]
+    ],
+    "sha256": "e9d1ff6dcbed1ec5dd5cd14d1f52b1317bb5052447a56f072c29355f16a74eac",
+    "rate": 44100,
+    "channels": 2,
+    "frames": 699392
+  }
+]

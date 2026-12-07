@@ -24,7 +24,7 @@ CODEC = {"AR": "+", "BT": "=", "AS": "&"}  # Same keyed patterns, one class per 
 EXTRA_TOKENS = {tok: i for i, tok in enumerate(EXTENDED_CODES, vocab.num_classes)}
 EXTRA_BY_ID = {i: tok for tok, i in EXTRA_TOKENS.items()}
 VALID_DAYS = {"2026-11-19", "2026-11-20", "2026-12-05"}
-SPELLING_PROFILES = {"keycode", "context", "pcen", "rhythm", "interctc"}
+SPELLING_PROFILES = {"keycode", "context", "pcen", "rhythm", "interctc", "receiver"}
 EXTENDED_PROFILES = SPELLING_PROFILES | {"literal"}
 TEST_CAPTURE = "HDSDR_20261206_170425Z_14046kHz_RF.wav"
 
@@ -183,8 +183,8 @@ def mel_config(profile):
     if profile in {"dual", "loop", "fine", "literal", "keytrack", *SPELLING_PROFILES}:
         return MelFrontendConfig(sample_rate=8000, n_fft=1480 if profile == "context" else 512,
                                  hop_length=40 if profile == "fine" else 80,
-                                 n_mels=344 if profile == "context" else 264 if profile in {"keytrack", *SPELLING_PROFILES} else 152,
-                                 f_min=156.25, f_max=1890.625, spec_augment=False, dual_aperture=True)
+                                 n_mels=792 if profile == "receiver" else 344 if profile == "context" else 264 if profile in {"keytrack", *SPELLING_PROFILES} else 152,
+                                 f_min=156.25, f_max=3890.625 if profile == "receiver" else 1890.625, spec_augment=False, dual_aperture=True)
     if profile == "compact":
         # Native 8 kHz, fine hop from MorseNeural (10 ms after subsampling),
         # and a longer aperture for separating closely spaced narrow CW carriers.

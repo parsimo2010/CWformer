@@ -228,6 +228,8 @@ class CWFormer(nn.Module):
 
         # Mel spectrogram frontend
         self.mel_frontend = DualFrontend(config.mel) if config.mel.dual_aperture else MelFrontend(config.mel)
+        from neural_decoder.dual_frontend import ReceiverBandAttention
+        self.receiver_band = ReceiverBandAttention() if config.mel.n_mels == 792 else None
         from neural_decoder.carrier_encoder import CarrierEncoder
         self.carrier = (CarrierEncoder(config.conformer.d_model, config.channel_normalization, config.timing_context)
                         if config.mel.dual_aperture and config.mel.n_mels >= 264 else None)
@@ -287,6 +289,8 @@ class CWFormer(nn.Module):
         self, mel: Tensor, mel_lengths: Optional[Tensor] = None,
     ) -> Tuple[Tensor, Optional[Tensor]]:
         """Run the encoder on precomputed frontend frames, without SpecAugment."""
+        if self.receiver_band is not None:
+            mel, _ = self.receiver_band(mel)
         # Conv subsampling (causal)
         x, out_lengths = self.subsampling(self.acoustic_frames(mel), mel_lengths)
 
@@ -380,6 +384,9 @@ class CWFormer(nn.Module):
                 dict(state),
             )
 
+        band_state = None
+        if self.receiver_band is not None:
+            mel_chunk, band_state = self.receiver_band(mel_chunk, state.get("band_state"))
         # Conv subsampling (causal, streaming)
         x, new_sub_buf1, new_sub_buf2 = self.subsampling.forward_streaming(
             self.acoustic_frames(mel_chunk), state['sub_buf1'], state['sub_buf2'],
@@ -398,6 +405,7 @@ class CWFormer(nn.Module):
             new_state['sub_buf1'] = new_sub_buf1
             new_state['sub_buf2'] = new_sub_buf2
             new_state['carrier_state'] = carrier_state
+            new_state['band_state'] = band_state
             return torch.zeros(0, x.shape[0], self.config.num_classes,
                                device=x.device), new_state
 
@@ -448,6 +456,7 @@ class CWFormer(nn.Module):
             'stft_buffer': state.get('stft_buffer'),
             'pos_offset': pos_offset + T_out,
             'carrier_state': carrier_state,
+            'band_state': band_state,
         }
 
         return log_probs, new_state
