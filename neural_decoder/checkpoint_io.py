@@ -12,9 +12,14 @@ def portable_args(args):
 
 
 def load_checkpoint(path, *, map_location="cpu", mmap=False):
-    aliases = [(PurePosixPath, "pathlib.PosixPath"), (PureWindowsPath, "pathlib.WindowsPath")]
+    aliases = [
+        (PurePosixPath, "pathlib.PosixPath"),
+        (PureWindowsPath, "pathlib.WindowsPath"),
+    ]
     with torch.serialization.safe_globals(aliases):
-        snapshot = torch.load(path, map_location=map_location, mmap=mmap, weights_only=True)
+        snapshot = torch.load(
+            path, map_location=map_location, mmap=mmap, weights_only=True
+        )
     if "args" in snapshot:
         snapshot["args"] = portable_args(snapshot["args"])
     return snapshot

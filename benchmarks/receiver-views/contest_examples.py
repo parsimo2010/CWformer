@@ -24,7 +24,10 @@ def main():
     locked = json.loads((HERE / "contest-sources.json").read_bytes())
     reference = json.loads(args.reference.read_bytes())
     windows = json.loads((root / "map.json").read_bytes())
-    if reference["corpus"] != "club-training-and-development" or reference["reviewed_windows"] != windows:
+    if (
+        reference["corpus"] != "club-training-and-development"
+        or reference["reviewed_windows"] != windows
+    ):
         raise ValueError("Club adjudication differs from its anonymous audio map")
     for split in ("train", "valid"):
         sources = {r["id"]: r["sha256"] for r in locked if r["split"] == split}
@@ -34,8 +37,14 @@ def main():
         cases = [r for r in reference["cases"] if r["source"] in sources]
         if {r["source"] for r in cases} != set(sources):
             raise ValueError("Each registered event requires acoustic coverage")
-        files = [{"path": name + ".mp3", "sha256": digest} for name, digest in sources.items()]
-        write(root / (split + ".json"), {"sources": sources, "files": files, "cases": cases})
+        files = [
+            {"path": name + ".mp3", "sha256": digest}
+            for name, digest in sources.items()
+        ]
+        write(
+            root / (split + ".json"),
+            {"sources": sources, "files": files, "cases": cases},
+        )
         if split == "valid":
             continue
         examples = []
@@ -47,16 +56,38 @@ def main():
                 raise ValueError("Club training parent changed")
             origin = round(window["start"] * 8000)
             for crop in split_review(case):
-                crop.update(channel=name, source=case["source"], label_type="independent literal", clean_ok=False)
+                crop.update(
+                    channel=name,
+                    source=case["source"],
+                    label_type="independent literal",
+                    clean_ok=False,
+                )
                 crop["start"] -= origin
                 crop["stop"] -= origin
-                if not 0 <= crop["start"] < crop["stop"] <= round((window["end"] - window["start"]) * 8000):
+                if (
+                    not 0
+                    <= crop["start"]
+                    < crop["stop"]
+                    <= round((window["end"] - window["start"]) * 8000)
+                ):
                     raise ValueError("Club training crop exceeds original window")
                 hashes[name] = window["sha256"]
                 examples.append(crop)
-        write(root / "training.json", {"format": "reviewed-contest-audio-v1", "sources": sources,
-              "reference": sha256(args.reference), "windows": hashes, "examples": examples})
-        print(len(examples), sum(len(r["text"]) for r in examples), "cross-station training crops / characters")
+        write(
+            root / "training.json",
+            {
+                "format": "reviewed-contest-audio-v1",
+                "sources": sources,
+                "reference": sha256(args.reference),
+                "windows": hashes,
+                "examples": examples,
+            },
+        )
+        print(
+            len(examples),
+            sum(len(r["text"]) for r in examples),
+            "cross-station training crops / characters",
+        )
 
 
 if __name__ == "__main__":
