@@ -3,8 +3,10 @@
 import argparse
 import itertools
 import json
+from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 
 import numpy as np
 import soundfile as sf
@@ -22,9 +24,14 @@ def training_survey(folder):
     rate = survey["sample_rate"]
     stop = survey["original_frames"] * 3 // 4 - 60 * rate
     if survey["split"] != "train" or survey["source_bounds"] != [0, stop]:
-        raise ValueError("Only training audio strictly before the reserved time boundary is eligible")
+        raise ValueError(
+            "Only training audio strictly before the reserved time boundary is eligible"
+        )
     for row in survey["channels"].values():
-        if row["source"] != survey["source"] or not 0 <= row["start_frame"] < row["end_frame"] <= stop:
+        if (
+            row["source"] != survey["source"]
+            or not 0 <= row["start_frame"] < row["end_frame"] <= stop
+        ):
             raise ValueError("RF window crosses the training boundary")
     return survey
 
@@ -37,11 +44,17 @@ def segments(narrow):
     lo, hi = np.percentile(level, [12, 84])
     low = level < lo + 0.30 * (hi - lo)
     edges = np.flatnonzero(np.r_[True, np.diff(low), True])
-    centers = [(a + b) * 20 for a, b in zip(edges[:-1], edges[1:]) if low[a] and b - a >= 30]
+    centers = [
+        (a + b) * 20 for a, b in itertools.pairwise(edges) if low[a] and b - a >= 30
+    ]
     first = 0
     while len(narrow) - first > 10 * 8000:
         good = [x for x in centers if first + 3.0 * 8000 < x < first + 9.1 * 8000]
-        cutoff = min(good, key=lambda x: abs(x - first - 6.5 * 8000)) if good else first + 7 * 8000
+        cutoff = (
+            min(good, key=lambda x: abs(x - first - 6.5 * 8000))
+            if good
+            else first + 7 * 8000
+        )
         yield first, int(cutoff)
         first = int(cutoff)
     if len(narrow) - first >= 2400:
@@ -95,7 +108,9 @@ def prepare(folder, checkpoint, out):
             block = windows[i : i + 4]
             views = [v[a:b] for a, b in block for v in (clean, medium)]
             estimates.extend(transcribe(model, front, views))
-        for (a, b), (first, p), (second, q) in zip(windows, estimates[::2], estimates[1::2], strict=True):
+        for (a, b), (first, p), (second, q) in zip(
+            windows, estimates[::2], estimates[1::2], strict=True
+        ):
             probs = p + q
             reason = "accepted"
             if not first and not second:
@@ -119,7 +134,9 @@ def prepare(folder, checkpoint, out):
                         "confidence": float(np.exp(np.mean(probs))),
                         "lowest": float(np.exp(min(probs))),
                         "source_start_frame": row["start_frame"] + 6 * a,
-                        "source_end_frame": min(row["end_frame"], row["start_frame"] + 6 * b),
+                        "source_end_frame": min(
+                            row["end_frame"], row["start_frame"] + 6 * b
+                        ),
                     }
                 )
             else:
@@ -148,6 +165,12 @@ class SessionPool:
     def __init__(self, manifests):
         self.groups = []
         self.beds = []
+        self.negatives = []
+        self.unlabeled_groups = []
+        self.usage = Counter()
+        self.frames_used = Counter()
+        self.unique = defaultdict(set)
+        self.usage_lock = Lock()
         for path in manifests:
             folder = path.parent
             survey = training_survey(folder)
@@ -156,13 +179,26 @@ class SessionPool:
                 data["survey_sha256"] != sha256(folder / "survey.json")
                 or data["source"] != survey["source"]
             ):
-                raise ValueError("Additional training labels do not match the reserved RF partition")
-            utilized = {r["channel"] for r in data["examples"] + data["receiver_beds"]}
-            for name in utilized:
+                raise ValueError(
+                    "Additional training labels do not match the reserved RF partition"
+                )
+            from neural_decoder.receiver_consistency import windows
+
+            spans = windows(survey["channels"])
+            sequence = np.random.default_rng(int(survey["source"][:8], 16)).permutation(
+                len(spans)
+            )
+            self.unlabeled_groups.append((folder, [spans[i] for i in sequence]))
+            for name in survey["channels"]:
                 ch = survey["channels"][name]
-                for view, digest in (("blind", "reader_sha256"), ("narrow", "narrow_sha256")):
+                for view, digest in (
+                    ("blind", "reader_sha256"),
+                    ("narrow", "narrow_sha256"),
+                ):
                     if sha256(folder / view / ch["path"]) != ch[digest]:
-                        raise ValueError("Additional training PCM differs from the acoustic labels")
+                        raise ValueError(
+                            "Additional training PCM differs from the acoustic labels"
+                        )
             examples = []
             for r in data["examples"]:
                 ch = survey["channels"][r["channel"]]
@@ -173,11 +209,19 @@ class SessionPool:
                     < r["source_end_frame"]
                     <= ch["end_frame"]
                 ):
-                    raise ValueError("Additional RF training interval crosses its parent")
+                    raise ValueError(
+                        "Additional RF training interval crosses its parent"
+                    )
                 examples.append((folder, r))
             if examples:
                 self.groups.append(examples)
             self.beds.extend((folder, r) for r in data["receiver_beds"])
+            self.negatives.extend(
+                (folder, r)
+                for r in data["receiver_beds"]
+                if r.get("label_type") == "independent negative"
+                and r["stop"] - r["start"] >= 8000
+            )
         if not self.groups:
             raise ValueError("No supported additional training text")
 
@@ -205,6 +249,48 @@ class SessionPool:
                 tail = np.empty(0, np.float32)
         return bank
 
+    def unlabeled(self, index):
+        source = index % len(self.unlabeled_groups)
+        folder, spans = self.unlabeled_groups[source]
+        name, start, stop = spans[(index // len(self.unlabeled_groups)) % len(spans)]
+        self.record(folder, "masked paired audio", name, start, stop)
+        return tuple(
+            self.audio(folder, name, view)[start:stop] for view in ("blind", "narrow")
+        )
+
+    def negative(self, rng):
+        if not self.negatives:
+            return None
+        folder, span = self.negatives[rng.integers(len(self.negatives))]
+        n = min(span["stop"] - span["start"], 40000)
+        start = int(rng.integers(span["start"], span["stop"] - n + 1))
+        self.record(folder, "independent negative", span["channel"], start, start + n)
+        return self.audio(folder, span["channel"], "blind")[start : start + n]
+
+    def record(self, folder, kind, channel, start, stop):
+        key = (folder.parent.name, kind)
+        with self.usage_lock:
+            self.usage[key] += 1
+            self.frames_used[key] += stop - start
+            self.unique[key].add((channel, start, stop))
+
+    def save_usage(self, path, step):
+        rows = [
+            {
+                "capture": source,
+                "use": k,
+                "draws": n,
+                "seconds": self.frames_used[source, k] / 8000,
+                "distinct_crops": len(self.unique[source, k]),
+            }
+            for (source, k), n in sorted(self.usage.items())
+        ]
+        temp = path.with_suffix(".partial")
+        temp.write_bytes(
+            (json.dumps({"step": step, "rows": rows}, indent=2) + "\n").encode()
+        )
+        temp.replace(path)
+
     def example(self, seed, front, duration, return_clean):
         rng = np.random.default_rng(seed)
         limit = int((duration - 0.49) * 8000)
@@ -218,8 +304,25 @@ class SessionPool:
             if not by_source:
                 return None
             group = by_source[rng.integers(len(by_source))]
+            verified = [
+                (root, r)
+                for root, r in group
+                if r.get("label_type") == "independent literal"
+            ]
+            if verified and rng.random() < 0.65:
+                group = verified
             root, r = group[rng.integers(len(group))]
-            views = [self.audio(root, r["channel"], v)[r["start"] : r["stop"]] for v in ("blind", "narrow")]
+            self.record(
+                root,
+                r.get("label_type", "two-view acoustic pseudo-label"),
+                r["channel"],
+                r["start"],
+                r["stop"],
+            )
+            pair = ("blind", "narrow" if r.get("clean_ok", True) else "blind")
+            views = [
+                self.audio(root, r["channel"], v)[r["start"] : r["stop"]] for v in pair
+            ]
             return views[0], views[1], r["text"]
 
         row = choose(limit)

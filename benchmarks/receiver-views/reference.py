@@ -70,6 +70,15 @@ def confirmed_turns(a, b):
 
 def confirmed_quiet(a, b, rows):
     intervals = []
+    for x in a.get("negative_intervals", []):
+        for y in b.get("coverage", []):
+            if isinstance(y, dict) and y.get("status") in (
+                "no_detectable_primary_keying",
+                "continuous_modulated_carrier",
+            ):
+                left, right = max(x["start"], y["start"]), min(x["end"], y["end"])
+                if right > left:
+                    intervals.append((left, right))
     for x in a.get("uncertain", []):
         if (
             x.get("reason")
@@ -346,7 +355,9 @@ def main():
             native_stop = src["end"] if replication else src["seconds"]
             row["end"] = min(native_stop, row["end"])
             if any(k["end"] > row["end"] + 0.000125 for k in row["characters"]):
-                raise ValueError("A keyed reference extends beyond its native recording")
+                raise ValueError(
+                    "A keyed reference extends beyond its native recording"
+                )
             cases.append(row)
         audit.append(ledger)
     value = {
@@ -358,23 +369,13 @@ def main():
         "reads_sha256": sha(args.reads),
     }
     if not replication:
-        # All simultaneous RF settings at one source instant share a partition.
-        # Detect duplicate keyed material from partially overlapping receiver filters.
-        seen = {}
-        for row in cases:
-            src = mapping[row["window"]]
-            for key in row["characters"]:
-                end = src["start_frame"] / survey["sample_rate"] + key["end"]
-                carrier = src["native_offset_hz"] + key["pitch"] - 700
-                others = seen.setdefault((src["source"], key["symbol"]), [])
-                if any(
-                    abs(t - end) < 0.035
-                    and abs(f - carrier) < 32
-                    and channel != row["window"]
-                    for t, f, channel in others
-                ):
-                    raise ValueError("The same source mark appears in two RF settings")
-                others.append((end, carrier, row["window"]))
+        sys.path.insert(0, str(HERE.parents[1]))
+        from neural_decoder.source_marks import unique_source_marks
+
+        cases, duplicates = unique_source_marks(cases, mapping, survey["sample_rate"])
+        value["cases"] = cases
+        if duplicates:
+            value["duplicate_source_marks"] = duplicates
         value.update(
             source_bounds=survey["source_bounds"],
             survey_sha256=sha(args.root / "survey.json"),

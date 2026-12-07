@@ -6,6 +6,64 @@ from neural_decoder.dual_frontend import DualFrontend, ReceiverBandAttention
 from neural_decoder.field_data import mel_config
 from neural_decoder.rf_pairs import audible, filtered
 from neural_decoder.session_training import copy, training_survey
+from neural_decoder.source_marks import unique_source_marks
+
+
+def test_simultaneous_receiver_copies_keep_the_centered_original_and_other_characters():
+    windows = {
+        k: {"source": "rf", "start_frame": 48000, "native_offset_hz": f}
+        for k, f in [("center", 0), ("offset", 490)]
+    }
+
+    def mark(symbol, pitch, t):
+        return {
+            "symbol": symbol,
+            "code": {"E": ".", "T": "-"}[symbol],
+            "pitch": pitch,
+            "start": t,
+            "end": t + 0.06,
+        }
+
+    cases = [
+        {
+            "id": "far",
+            "window": "offset",
+            "text": "E T",
+            "characters": [mark("E", 210, 2), mark("T", 210, 3)],
+            "start": 1.9,
+            "end": 3.2,
+            "handoffs": [],
+        },
+        {
+            "id": "near",
+            "window": "center",
+            "text": "E",
+            "characters": [mark("E", 700, 2.006)],
+            "start": 1.9,
+            "end": 2.2,
+            "handoffs": [],
+        },
+    ]
+    result, duplicate = unique_source_marks(cases, windows, 48000)
+    assert [(r["text"], r["window"]) for r in result] == [
+        ("T", "offset"),
+        ("E", "center"),
+    ]
+    assert duplicate[0]["retained_case"] == "near" and result[0]["start"] > 2.06
+
+
+def test_reviewed_word_boundary_split_preserves_prosign_and_source_span():
+    from neural_decoder.reviewed_training import split_review
+
+    keys = [
+        {"symbol": k, "start": i * 1.0, "end": i + 0.2, "pitch": 700}
+        for i, k in enumerate(["<BT>", "A", "B", "C", "D", "E", "F", "G", "H", "I"])
+    ]
+    row = {"characters": keys, "text": "<BT>ABC DEF GHI", "start": 0.0, "end": 9.4}
+    parts = list(split_review(row))
+    assert " ".join(p["text"] for p in parts) == row["text"]
+    assert parts[0]["start"] == 0 and parts[-1]["stop"] == round(9.4 * 8000)
+    assert parts[0]["stop"] == parts[1]["start"]
 
 
 def test_session_adaptation_rejects_validation_and_overlapping_parent(tmp_path):
@@ -24,7 +82,11 @@ def test_session_adaptation_rejects_validation_and_overlapping_parent(tmp_path):
     with pytest.raises(ValueError, match="training audio"):
         training_survey(tmp_path)
     survey["split"] = "train"
-    survey["channels"]["render"] = {"source": "one", "start_frame": 100, "end_frame": 48000 * 241}
+    survey["channels"]["render"] = {
+        "source": "one",
+        "start_frame": 100,
+        "end_frame": 48000 * 241,
+    }
     path.write_text(json.dumps(survey))
     with pytest.raises(ValueError, match="training boundary"):
         training_survey(tmp_path)
@@ -51,7 +113,9 @@ def test_upper_band_translation_reuses_the_original_feature_grid():
         shifted = high[:, 5:-5, 264 * bands + 40 : 264 * bands + 152]
         # The shared long-aperture peak tracks the same carrier bin and level.
         torch.testing.assert_close(shifted.argmax(-1), original.argmax(-1))
-        torch.testing.assert_close(shifted.amax(-1), original.amax(-1), atol=1e-4, rtol=1e-5)
+        torch.testing.assert_close(
+            shifted.amax(-1), original.amax(-1), atol=1e-4, rtol=1e-5
+        )
 
 
 def test_receiver_band_attention_has_identical_history_at_arbitrary_block_edges():

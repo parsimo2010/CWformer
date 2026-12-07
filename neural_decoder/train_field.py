@@ -569,6 +569,11 @@ def train(args):
             if aux is not None:
                 auxiliary_logits = aux(intermediate.pop().float()).transpose(0, 1)
                 loss = loss + args.element_loss * element_ctc(auxiliary_logits, rows, lengths)
+            if args.masked_receiver and step % 4 == 0:
+                from neural_decoder.receiver_consistency import masked_loss
+                loss = loss + args.masked_receiver * masked_loss(
+                    model, clean_teacher, replay_frontend(args.profile), clean_front, receiver_views,
+                    additional, args.seed, step, device, use_bf16, hybrid.noise)
             loss.backward()
             grad = torch.nn.utils.clip_grad_norm_(trainable, 3.0, error_if_nonfinite=True,
                                                  foreach=device.type == "cuda")
@@ -594,6 +599,8 @@ def train(args):
                         checkpoint(args.out / "best.pt", model, args, step, best, aux=aux)
             if evaluated or step % args.save_every == 0:
                 checkpoint(args.out / "last.pt", model, args, step, best, optimizer=opt, rng=rng, aux=aux, ema=average)
+                if additional is not None:
+                    additional.save_usage(args.out / "session-usage.json", step)
                 clock = time.perf_counter()
 
 
@@ -639,6 +646,7 @@ def main():
     p.add_argument("--rf-wide-rate", type=float, default=0, help="Fraction of RF turns shifted to an upper receiver audio band")
     p.add_argument("--session-labels", nargs="+", type=Path, help="Time-reserved local RF training manifests")
     p.add_argument("--session-replay", type=float, default=0, help="Fraction of hybrid batches using additional local RF")
+    p.add_argument("--masked-receiver", type=float, default=0, help="Paired masked consistency on unlabeled RF")
     p.add_argument("--capture-balance", type=float, default=0.0, help="Boost field captures with fewer clips")
     p.add_argument("--pair-rate", type=float, default=0.0, help="Join some real utterances without resetting encoder state")
     p.add_argument("--teacher", type=Path, help="Optional train-only posterior cache for compact alignment")
@@ -666,6 +674,8 @@ def main():
         p.error("Wideband RF training requires RF replay and a probability in [0,1]")
     if not 0 <= args.session_replay <= 1 or (args.session_replay and not args.session_labels) or (args.session_labels and not args.hybrid):
         p.error("Local RF replay requires training-partition labels and hybrid waveform batches")
+    if args.masked_receiver < 0 or (args.masked_receiver and not (args.clean_teacher and args.rf_replay)):
+        p.error("Masked receiver consistency requires a clean acoustic teacher and paired RF")
     if args.branch_lr_scale <= 0 or args.element_loss < 0:
         p.error("Check auxiliary loss and branch LR scale")
     if args.teacher and (args.profile != "compact" or args.teacher_weight <= 0):
