@@ -197,16 +197,21 @@ def acoustic_example(part, front, history):
     return features, part.tokens, (lower, upper), ends
 
 
-def partial_ctc(log_probs, examples):
+def partial_ctc(log_probs, examples, alternatives=None):
     """Marginalize optional edge spaces. Only reviewed frames participate in CTC."""
     segments, targets, owners, lengths, target_lengths = [], [], [], [], []
     for i, (_, tokens, (left, right), _) in enumerate(examples):
         segments.append(log_probs[left:right, i])
-        variants = (
-            [tokens]
-            if not tokens
-            else [tokens, (1, *tokens), (*tokens, 1), (1, *tokens, 1)]
-        )
+        spellings = [tokens] if alternatives is None else alternatives[i]
+        variants = [
+            y
+            for spelling in spellings
+            for y in (
+                [spelling]
+                if not spelling
+                else [spelling, (1, *spelling), (*spelling, 1), (1, *spelling, 1)]
+            )
+        ]
         for y in variants:
             if len(y) + sum(a == b for a, b in zip(y, y[1:])) > right - left:
                 continue

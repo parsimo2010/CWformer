@@ -13,6 +13,12 @@ import torch.nn.functional as F
 from filelock import FileLock
 
 from neural_decoder.checkpoint_io import load_checkpoint
+from neural_decoder.character_risk import (
+    cold_example,
+    gap_variants,
+    optional_indices,
+    string_risk,
+)
 from neural_decoder.continuous_training import (
     BENCH,
     CONVERSATIONS,
@@ -56,6 +62,8 @@ def train(args):
     average = MovingAverage(model, 0.991, prior["ema"] if args.resume else None)
     start, usage = 0, Counter()
     args.parent_sha256 = sha256(args.init)
+    risk_study = args.arm in ("mixed", "spacing", "risk")
+    uncertain = set()
     refs = [
         BENCH / (f + ".json")
         for f in (
@@ -75,6 +83,21 @@ def train(args):
             args.marks,
         ]
     )
+    if risk_study:
+        experiment = Path("benchmarks/greedy-risk")
+        refs.append(experiment / "protocol.md")
+        if args.arm in ("spacing", "risk"):
+            gap_file = experiment / "training-gaps.json"
+            gaps = json.loads(gap_file.read_bytes())
+            if (
+                gaps["manifest"] != sha256(CONVERSATIONS / "train.json")
+                or not gaps["uncertain"]
+            ):
+                raise ValueError(
+                    "Uncertain internal gaps require reviewed training audio"
+                )
+            uncertain = {tuple(g) for g in gaps["uncertain"]}
+            refs.append(gap_file)
     args.reference_sha256 = {p.as_posix(): sha256(p) for p in refs}
     if args.resume:
         old = prior["args"]
@@ -121,13 +144,23 @@ def train(args):
             ["reviewed", "field", "synthetic", "hybrid"], p=[0.50, 0.25, 0.12, 0.13]
         )
         samples = []
+        alternatives = []
         if kind == "reviewed":
-            for _ in range(3):
+            for i in range(3):
                 part = reviewed.draw(rng)
                 history = round(rng.uniform(2, 8) * 8000)
-                sample = acoustic_example(
-                    part, front, 0 if args.arm == "crop" else history
-                )
+                variant_rng = np.random.default_rng([args.seed, step, i, 1])
+                if risk_study and variant_rng.random() < 0.5:
+                    sample = cold_example(part, front)
+                    usage["reviewed_cold_start"] += 1
+                else:
+                    sample = acoustic_example(
+                        part, front, 0 if args.arm == "crop" else history
+                    )
+                if risk_study:
+                    optional = optional_indices(part, uncertain, variant_rng)
+                    alternatives.append(gap_variants(part.tokens, optional))
+                    usage["marginalized_internal_joins"] += len(optional)
                 samples.append(sample)
                 usage["reviewed:" + part.source] += 1
                 usage["verified_keyed"] += len(part.ends)
@@ -175,7 +208,7 @@ def train(args):
         ):
             scores = model.forward_features(x.to(device))[0]
         if samples:
-            loss = partial_ctc(scores, samples)
+            loss = partial_ctc(scores, samples, alternatives or None)
             if args.arm == "context-marks":
                 guides = [
                     (i, tok, end) for i, r in enumerate(samples) for end, tok in r[3]
@@ -187,6 +220,15 @@ def train(args):
             loss = F.ctc_loss(
                 scores.float(), target.to(device), lengths, counts, reduction="sum"
             ) / max(1, sum(counts))
+            if args.arm == "risk":
+                risk = string_risk(
+                    scores,
+                    lengths,
+                    [r[1] for r in rows],
+                    np.random.default_rng([args.seed, step, 2]),
+                )
+                loss = loss + 0.25 * risk
+                usage["expected_edit_batches"] += 1
         loss.backward()
         torch.nn.utils.clip_grad_norm_(
             model.parameters(),
@@ -237,7 +279,11 @@ def train(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--arm", choices=("crop", "context", "context-marks"), required=True)
+    p.add_argument(
+        "--arm",
+        choices=("crop", "context", "context-marks", "mixed", "spacing", "risk"),
+        required=True,
+    )
     p.add_argument("--out", type=Path, required=True)
     p.add_argument(
         "--catalog", type=Path, default=Path("data/morsedecode-cw/corpus.json")

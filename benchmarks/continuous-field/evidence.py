@@ -28,6 +28,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("runs/continuous-field"))
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--risk-study",
+        action="store_true",
+        help="Verify the final character-risk study",
+    )
     args = p.parse_args()
     root = args.root
     final = root / "final"
@@ -36,7 +41,7 @@ def main():
     result = read(final / "results.json")
     if (
         selected["partial"]
-        or len(selected["candidates"]) != 12
+        or len(selected["candidates"]) != (7 if args.risk_study else 12)
         or set(result) != {"confirmation", "replication", "20m"}
     ):
         raise ValueError("Incomplete continuous study")
@@ -49,11 +54,43 @@ def main():
         HERE / "reference-lock.json",
     ]
     files.extend(sorted((final / "frozen").glob("*-lock.json")))
-    for arm in ("crop", "context", "context-marks"):
+    if args.risk_study:
+        archive = final / "archival-regression"
+        if read(archive / "archive-paced.json")["lock"] != sha256(
+            final / "frozen/archive-lock.json"
+        ):
+            raise ValueError("Archival regression used a different acoustic package")
+        files.extend(
+            archive / name
+            for name in (
+                "archive-unpaced.json",
+                "archive-unpaced.jsonl",
+                "archive-paced.json",
+                "archive-paced.jsonl",
+                "archive-misses.csv",
+                "archive-eof-only.csv",
+                "results.json",
+            )
+        )
+        files.extend(
+            HERE.parent / "greedy-risk" / name
+            for name in (
+                "training-gaps.json",
+                "training-spacing-reads.json.gz",
+                "protocol.md",
+            )
+        )
+    arms = (
+        ("mixed", "spacing", "risk")
+        if args.risk_study
+        else ("crop", "context", "context-marks")
+    )
+    steps = (1500, 4500) if args.risk_study else (1500, 3000, 4500)
+    for arm in arms:
         folder = root / "trials" / arm
         files.append(folder / "log.txt")
         curve = []
-        for step in (1500, 3000, 4500):
+        for step in steps:
             p = folder / f"ema-{step}.pt"
             st = load_checkpoint(p, mmap=True, map_location="meta")
             if (

@@ -113,6 +113,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("runs/continuous-field"))
     p.add_argument("--checkpoint", type=Path)
+    p.add_argument(
+        "--risk-study",
+        action="store_true",
+        help="Bind the final character-risk development selection",
+    )
     args = p.parse_args()
     root = args.root
     ref_lock = HERE / "reference-lock.json"
@@ -130,19 +135,29 @@ def main():
         raise ValueError(
             "Received-mode annotations differ from their independent freeze"
         )
-    selection = root / "selection.json"
+    study_root = Path("runs/greedy-risk") if args.risk_study else root
+    protocol = (
+        HERE.parent / "greedy-risk/protocol.md"
+        if args.risk_study
+        else HERE / "protocol.md"
+    )
+    selection = study_root / "selection.json"
     study = read(selection)
     if (
         study["partial"]
-        or len(study["candidates"]) != 12
-        or study["protocol"] != sha256(HERE / "protocol.md")
+        or len(study["candidates"]) != (7 if args.risk_study else 12)
+        or study["protocol"] != sha256(protocol)
         or not study["previous_selection"]
         or "startup_development" not in study
     ):
         raise ValueError(
             "Complete all registered developmental comparisons and startup calibration"
         )
-    dest = root / "final/frozen"
+    if args.risk_study and study["previous_selection"] != sha256(
+        root / "selection.json"
+    ):
+        raise ValueError("Earlier development selection changed before final freeze")
+    dest = study_root / "final/frozen"
     subprocess.run(
         [
             sys.executable,

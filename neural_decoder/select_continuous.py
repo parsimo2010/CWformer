@@ -11,22 +11,11 @@ from neural_decoder.select_contests import development, score_candidate
 from neural_decoder.select_receiver import ROOT
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root", type=Path, default=Path("runs/continuous-field"))
-    p.add_argument("--partial", action="store_true")
-    args = p.parse_args()
-    original = ROOT / "selection.json"
-    base_path = ROOT / "selection-base.json"
-    base = read(base_path if base_path.exists() else ROOT / "interim.json")
-    # An early development run may predate the second local recording.
-    base["inputs"]["new-40m"] = sha256(
-        Path("benchmarks/receiver-views/new-40m-valid.json")
-    )
+def development_cohorts(base, root):
     sets = development(base)
     ref = CONVERSATIONS / "development.json"
     data = read(ref)
-    audio = args.root / "originals"
+    audio = root / "originals"
     events = [
         r for r in read(CONVERSATIONS / "sources.json") if r["split"] == "development"
     ]
@@ -43,6 +32,38 @@ def main():
             {"cases": [r for r in data["cases"] if r["source"] == event["id"]]},
             audio,
         )
+    return sets
+
+
+def conversation_objective(dev):
+    conversations = [
+        r["cer"] for name, r in dev.items() if name.startswith("conversation-")
+    ]
+    if len(conversations) != 2:
+        raise ValueError("Expected the two registered development conversation dates")
+    return (
+        0.25 * dev["natural"]["cer"]
+        + 0.10 * dev["stress"]["cer"]
+        + 0.10 * dev["rf"]["cer"]
+        + 0.075 * (dev["new-20m"]["cer"] + dev["new-40m"]["cer"])
+        + 0.15 * dev["club"]["cer"]
+        + 0.125 * sum(conversations)
+    )
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, default=Path("runs/continuous-field"))
+    p.add_argument("--partial", action="store_true")
+    args = p.parse_args()
+    original = ROOT / "selection.json"
+    base_path = ROOT / "selection-base.json"
+    base = read(base_path if base_path.exists() else ROOT / "interim.json")
+    # An early development run may predate the second local recording.
+    base["inputs"]["new-40m"] = sha256(
+        Path("benchmarks/receiver-views/new-40m-valid.json")
+    )
+    sets = development_cohorts(base, args.root)
     parent = ROOT / "trials/receiver-wide/best.pt"
     paths = [(parent, 0), (Path("runs/v3-publication/cwformer-field-v3-single.pt"), 0)]
     old_rows = base["candidates"]
@@ -88,16 +109,7 @@ def main():
         )
         row = score_candidate(path, sets, base, prior)
         dev = row["development"]
-        conversations = [dev["conversation-" + r["date"]]["cer"] for r in events]
-        row.update(
-            step=step,
-            continuous_objective=0.25 * dev["natural"]["cer"]
-            + 0.10 * dev["stress"]["cer"]
-            + 0.10 * dev["rf"]["cer"]
-            + 0.075 * (dev["new-20m"]["cer"] + dev["new-40m"]["cer"])
-            + 0.15 * dev["club"]["cer"]
-            + 0.125 * sum(conversations),
-        )
+        row.update(step=step, continuous_objective=conversation_objective(dev))
         scores.append(row)
         print(
             path,
