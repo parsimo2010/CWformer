@@ -63,15 +63,25 @@ def main():
     args = p.parse_args()
     registered = Path(__file__).with_name("received-pool.json")
     pool = read(registered)
+    benchmarks = registered.parent.parent
     if pool != reference():
         raise ValueError("The received-only membership changed")
-    sessions, cases = {}, Counter()
-    simulated = []
+    sessions, cases, conditions = {}, Counter(), {}
+    simulated, block_ms = [], []
     for stem, directory in (
         ("confirmation", "conversation-released-comparison"),
         ("replication", "released-comparison"),
     ):
         ids = {r["id"] for r in pool["cases"] if r["corpus"] == stem}
+        if stem == "confirmation":
+            labels = read(benchmarks / "continuous-field/confirmation-conditions.json")[
+                "cases"
+            ]
+        else:
+            labels = {
+                r["id"]: r["characters"]
+                for r in read(benchmarks / "receiver-views/replication.json")["cases"]
+            }
         lock = args.root / "frozen" / (stem + "-lock.json")
         old = args.root / directory
         comparison = read(old / "comparison.json")
@@ -97,6 +107,21 @@ def main():
                     continue
                 ids.remove(selected["id"])
                 simulated.extend(simulated_pi_lags(selected, live))
+                block_ms.extend(selected["block_work_ms"])
+                for mark in live["ledger"]:
+                    if "index" not in mark:
+                        continue
+                    key = labels[live["id"]][mark["index"]]
+                    if key["symbol"] != mark["expected"]:
+                        raise ValueError(
+                            "Condition annotation and scored character differ"
+                        )
+                    for name in key.get("conditions", []):
+                        group = {
+                            "weak": "weak signal",
+                            "irregular_gaps": "irregular timing",
+                        }.get(name, name)
+                        conditions.setdefault(group, Counter())[mark["status"]] += 1
                 sessions.setdefault(selected["source"], Counter()).update(
                     cases=1,
                     characters=selected["characters"],
@@ -124,9 +149,16 @@ def main():
         received_pool=sha(registered),
         totals=totals,
         paired_cases=cases,
+        paced_keyed_conditions=conditions,
         sessions=sessions,
         exact_session_bootstrap=original_intervals(sessions),
         uninterrupted=whole_windows(args.root, pool),
+        unpaced_blocks=dict(
+            count=len(block_ms),
+            longer_than_120ms=sum(t > 120 for t in block_ms),
+            p95_work_ms=float(np.percentile(block_ms, 95)),
+            max_work_ms=max(block_ms),
+        ),
         pi5_cpu_estimate=dict(
             workstation_to_pi_slowdown=PI_SLOWDOWN,
             estimated_rtf=fast["rtf"] * PI_SLOWDOWN,

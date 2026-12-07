@@ -1,0 +1,82 @@
+{
+  "baseline": {
+    "cases": 298,
+    "seconds": 779.88125,
+    "elapsed": 110.47816750011407,
+    "edits": 182,
+    "characters": 1503,
+    "cer": 0.12109115103127079,
+    "edit_types": {
+      "insertions": 20,
+      "deletions": 122,
+      "substitutions": 40
+    },
+    "rtf": 0.14166024314613804
+  },
+  "selected": {
+    "cases": 298,
+    "seconds": 779.88125,
+    "elapsed": 159.52458850001858,
+    "edits": 57,
+    "characters": 1503,
+    "cer": 0.03792415169660679,
+    "edit_types": {
+      "insertions": 9,
+      "deletions": 29,
+      "substitutions": 19
+    },
+    "rtf": 0.20454984460777662
+  },
+  "selected_lock": "7f87c8e241d528759f5b0a4217c3ca471f7a63a80d49f8c39557e739c894c013",
+  "baseline_lock": "6ba1fac842220ef8d788bae6ec4eea2cd00f1cdde6036b510ea7455c07ab2c9d",
+  "paired_cases": {
+    "fewer_edits": 66,
+    "equal": 223,
+    "more": 9
+  },
+  "sessions": {
+    "10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7": {
+      "characters": 208,
+      "baseline_edits": 3,
+      "selected_edits": 2
+    },
+    "1J4-iANQFrqGPn7Xc35yvRp0vfFwQN5Fe": {
+      "characters": 267,
+      "baseline_edits": 10,
+      "selected_edits": 8
+    },
+    "1dWFYdIJQP1RXitPrV3xpAs06-zX5lw68": {
+      "characters": 162,
+      "baseline_edits": 138,
+      "selected_edits": 20
+    },
+    "1WsgxqDUsamKBtMPx6hi_go0saf44cdwl": {
+      "characters": 244,
+      "baseline_edits": 14,
+      "selected_edits": 12
+    },
+    "1CnCoqxX8UJZCBFJ9LjKZL6a2CgqRratc": {
+      "characters": 382,
+      "baseline_edits": 4,
+      "selected_edits": 3
+    },
+    "1PBBDgIiUIfa_dPMX1qvNtIMsVGHSRbLl": {
+      "characters": 240,
+      "baseline_edits": 13,
+      "selected_edits": 12
+    }
+  },
+  "paired_delta_percentage_points_cluster_bootstrap_95": [
+    -29.57166392092257,
+    -0.3952569169960474
+  ],
+  "selected_cer_percent_cluster_bootstrap_95": [
+    1.694915254237288,
+    6.832298136645963
+  ],
+  "baseline_cer_percent_cluster_bootstrap_95": [
+    2.142857142857143,
+    36.59751037344398
+  ],
+  "bootstrap": "Exact resampling of six distinct recording dates with replacement from one receiver archive."
+}

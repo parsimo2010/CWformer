@@ -1,0 +1,48 @@
+{
+  "bundle": "c6bae99f1185a5cbeaef61063151fcbaaf56a8acd6b78cc536c8080b33814f15",
+  "checkpoint": "a288eeadf4aaed74e9969eb0107af83085a79d4b897f14328e63329cee7ca023",
+  "code_revision": "370d9d4cb499bf2120dbbbcc6455fca0c2368b7f",
+  "runtime_modules": {
+    "config.py": "a83742633c5798944c70815af24146bf37893375ccd161e361208aa7a508441c",
+    "morse_generator.py": "8e178ccfc3b56d41113a8f9aa88608a7dec77f73277f697219c6efac43840789",
+    "neural_decoder/acoustic_ensemble.py": "cc4988d5ba54d1976cde40f5c7edc8213eb6ed6840532da1d37be5ff52a71166",
+    "neural_decoder/alphabet.py": "cb34262d62d6d03348a4c9467eb24d021b66655344409596e809b61f350d0db2",
+    "neural_decoder/carrier_encoder.py": "796a97646f511a886023ea41706c13cf2d54563c885dbe0bd3666b8c7c5c8c92",
+    "neural_decoder/checkpoint_io.py": "d489d8fc18f387e29e82bfba1052ed84fa299f8f712f47b41e0e56da0daa2a4d",
+    "neural_decoder/conformer.py": "610c9075cc59550ad711282e6fcce7572933ef8401a51f636ad4fbdf2f75e0e3",
+    "neural_decoder/cwformer.py": "2fbb1144b1071c415d2691edf7dcd16412c2c5f41ec71d9dba32392b42329fc1",
+    "neural_decoder/dual_frontend.py": "3ada5a172eb70185986b93328e2664f0f5c5adabc94bc134a49488b95617cf68",
+    "neural_decoder/field_data.py": "85c8762fe14c0d6d012e9b48df10ab571b3f4622906da79fc92e0b1232aaa27f",
+    "neural_decoder/greedy_receiver.py": "1448fecf006d447781667468f6dffcadf03216d07f0fa199e0c0f4ebfdf1cbe6",
+    "neural_decoder/listen_field.py": "cce4808eb11e16c5698a1d96db8cc05823a57814e4cbd63044632e05c9d77bed",
+    "neural_decoder/mel_frontend.py": "c9706a17705aa705fd5ca80f94ca13bc96147314a1a0183ad53f688043b3328c",
+    "neural_decoder/morse_head.py": "760da2954de05a9a2b3ffd83821cd1fe1042aca34cb23aa16a08c4e772403de3",
+    "neural_decoder/phase_evidence.py": "ab0f25e58bc234212a2640d0c7d0c677c87367ed91c94eb8705b9ad291dd5e35",
+    "neural_decoder/rope.py": "ac3a08a65146645121f62c35a334c4a0cb314eb6d88b05864e67bfa5a67560f6",
+    "neural_decoder/train_field.py": "54f41e87ca1c1710a8168cadc21ad0346c828ad83181096a267651b20f869c90",
+    "qso_corpus.py": "b94cdb855d5e34f4cd05bcce1a92d78278d43cf849fa55f46c45b528392ffd88",
+    "vocab.py": "92d84263152a7e02786405ee533e2368b24172652eeaa56adb64eafa14352593"
+  },
+  "windows": [
+    {
+      "corpus": "confirmation",
+      "window": "06d40de71bf8",
+      "source": "10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7",
+      "rate": 8000,
+      "frames": 720000,
+      "receiver_wav_sha256": "6bfe3a98417ad5b1171fbb605db408a01f18b9f53320572ecae92d42fabb71c1",
+      "display_characters": 114,
+      "text": "KILTUOR \" R HT 5 5N 5 5NK R R CARO PEPPE = BUONGIORNO=TUO RST 559 559 = OP OP LUIGI LUIGI E I QB QB Q6 T NR NR CAI"
+    },
+    {
+      "corpus": "replication",
+      "window": "227bfa9ba27c",
+      "source": "arrl-dx-cw-2022",
+      "rate": 11025,
+      "frames": 992250,
+      "receiver_wav_sha256": "5929416823549385c742db497db498e5b855c5bf7103f9d49d2e959be1d86b43",
+      "display_characters": 52,
+      "text": "N3P OJ W1W9CD AR 5NN 1T 5NN AMT OJB 5NN 100 Y WP6 XY"
+    }
+  ]
+}

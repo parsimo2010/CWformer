@@ -10,6 +10,14 @@ python -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 imageio-ffmpe
 python benchmarks/greedy-risk/replay_release.py cwformer-field-greedy.pt
 ```
 
+Completed measurements in the output directory are reused after checking their locks and row counts. For a fresh timing on a different workstation, supply a new directory with `--out runs/my-workstation-replay`. Its `release-benchmark.json` contains the separate corpus results and uninterrupted-window coverage. The original measurement files and per-character ledgers are in the release evidence ZIP.
+
+To audit the published measurements offline, download `greedy-risk-evidence.zip` and the released `.pt` file. The command below uses Python's standard library to verify each archive member, recompute Levenshtein edits from the actual emitted strings and recalculate received-only latency from final marks and wall-clock writes.
+
+```powershell
+python benchmarks/greedy-risk/check_evidence.py greedy-risk-evidence.zip cwformer-field-greedy.pt
+```
+
 The following checkout supplies the 1,174 historical receiver WAVs. The optional argument adds their unpaced micro-CER to the same report. The benchmark only reads PCM from this directory.
 
 ```powershell
@@ -24,6 +32,13 @@ python benchmarks/greedy-risk/replay_release.py cwformer-field-greedy.pt --histo
 The four studies completed 86,500 optimizer updates across 30 training runs. The deployed lineage consists of the released single acoustic checkpoint, its transferred wideband receiver retained at update 750, and 4,500 updates of real-context training. The other runs compared alternatives. In the last seven-candidate comparison, the real-context EMA retained the lowest registered development objective (0.110107). The expected-edit arm at update 4,500 reached 136/1,645 on local 20 m development and 98/2,565 on local 40 m, with a weighted objective of 0.112655. The earlier and later selections produced byte-identical deployment packages. [Selection and error counts](workstation/selection.json) · [Learning curves](workstation/training-inventory.json) · [Original training logs](workstation/training-curves.zip)
 
 The selected 4,500-update checkpoint records 2,290 reviewed batches, 1,106 original-field batches, 531 synthetic batches and 573 hybrid batches. Its reviewed sampler drew 2,032 examples from the new 40 m original and 1,635 from the new 20 m original, with 29,393 verified keys seen across all reviewed sources. These are training draws with replacement. Both local validation tails stayed outside the sampler.
+
+For training reproduction, the release also supplies the wideband parent, crop-control parent and selected unpackaged training snapshot at their original relative paths. Extract these from the repository root. The standalone receiver instructions above require only the deployed weights. [Training snapshot identities](workstation/training-snapshots.json)
+
+```powershell
+gh release download v0.4.0 -R parsimo2010/CWformer -p cwformer-training-snapshots.zip --dir runs/greedy-risk
+python -m zipfile -e runs/greedy-risk/cwformer-training-snapshots.zip .
+```
 
 Start with the released v3 single network and follow the three earlier studies to reconstruct its wideband descendant and the development-selected incumbent. The acoustic parent for all three new training arms is `runs/continuous-field/trials/crop/ema-1500.pt`. The independent spacing observations refer only to the reviewed windows of the sixteen training conversation dates. The two local development tails, six conversation confirmation sessions, five replication sessions and the historical 20 m capture never supply a gradient. [Initial acoustic adaptation](../greedy-field/) · [Wideband training](../receiver-views/train-and-score.md) · [Continuous context and audio provenance](../continuous-field/reproduce.md) · [Selection rule](protocol.md)
 
@@ -53,7 +68,8 @@ python benchmarks/continuous-field/replay.py --root runs/greedy-risk/final
 New-Item -ItemType Directory -Force runs/greedy-risk/final/archival-regression/frozen | Out-Null
 Copy-Item runs/greedy-risk/final/frozen/archive-lock.json runs/greedy-risk/final/archival-regression/frozen/
 python benchmarks/receiver-views/replay.py --root runs/greedy-risk/final/archival-regression --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --corpus archive
-python -m neural_decoder.handoff_eval --catalog data/morsedecode-cw/corpus.json --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --threads 2 --out runs/greedy-risk/final/handoffs.json
+python -m neural_decoder.handoff_eval --catalog data/morsedecode-cw/corpus.json --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --threads 2 --startup-silence-ms 0 --out runs/greedy-risk/final/handoffs.json
+python -m neural_decoder.handoff_eval --catalog data/morsedecode-cw/corpus.json --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --threads 2 --out runs/greedy-risk/final/handoffs-deployment.json
 python benchmarks/continuous-field/evidence.py --risk-study --root runs/greedy-risk --out runs/greedy-risk/final/greedy-risk-evidence.zip
 python benchmarks/greedy-risk/received_comparison.py --root runs/greedy-risk/final --out runs/greedy-risk/final/received-comparison.json
 python benchmarks/receiver-views/portable.py --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --lock runs/greedy-risk/final/frozen/confirmation-lock.json --out runs/greedy-risk/final/cwformer-field-greedy-standalone.zip
@@ -61,4 +77,4 @@ python benchmarks/receiver-views/portable.py --checkpoint runs/greedy-risk/final
 
 For the isolated release check, give the portable packager `--verify-python PATH_TO_CLEAN_PYTHON` and run `python benchmarks/greedy-risk/verify_bundle.py --python PATH_TO_CLEAN_PYTHON --out runs/greedy-risk/final/isolated-real-replay.json`. It checks every bundled Python module against the source revision in the freeze and compares the delivered text on two complete native sender-handoff windows with the original unpaced ledgers.
 
-The supplemental input-level control uses two deterministically selected clips per original natural development capture. It scales each entire waveform by 0, −18, −36 and −54 dB in floating point. Carrier, receiver noise, interference and transmission timing retain their original relationships. Use `python benchmarks/greedy-risk/level_control.py --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --out runs/greedy-risk/final/development-level-control.json`. This diagnostic is performed after receiver selection.
+The supplemental input-level control uses up to two deterministically selected clips per original natural development capture. Two of the eleven captures have one eligible clip each, yielding 20 clips in total. It scales each entire waveform by 0, −18, −36 and −54 dB in floating point. Carrier, receiver noise, interference and transmission timing retain their original relationships. Use `python benchmarks/greedy-risk/level_control.py --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --out runs/greedy-risk/final/development-level-control.json`. This diagnostic is performed after receiver selection.

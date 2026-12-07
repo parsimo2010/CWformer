@@ -288,12 +288,11 @@ def recorded_qso_replays(catalog_path, recordings):
         yield f"development-on-air/{i:02d}-{suffix}", pcm, turns
 
 
-def neural_reader(checkpoint):
-    model = load_model(checkpoint, torch.device("cpu"))
+def neural_reader(model, startup_ms):
     options = decoding_options(model)
 
     def decode(x):
-        d = live_decoder(model, 120, **options)
+        d = live_decoder(model, 120, seeded_crop=startup_ms == 160, **options)
         out = [d.feed(x[i : i + d.n]) for i in range(0, len(x), d.n)]
         return normalize("".join(out) + d.flush())
 
@@ -395,11 +394,23 @@ def main():
         help="Replay four documented on-air switches from original Utah development recordings",
     )
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument(
+        "--startup-silence-ms", type=int, choices=(0, 160),
+        help="Override the checkpoint startup, for example 0 for the historical fixture convention",
+    )
     args = parser.parse_args()
     if min(args.count, args.threads) < 1:
         parser.error("Use positive case and thread counts")
     torch.set_num_threads(args.threads)
-    readers = {"v3": neural_reader(args.checkpoint)}
+    if torch.get_num_interop_threads() != 1:
+        torch.set_num_interop_threads(1)
+    model = load_model(args.checkpoint, torch.device("cpu"))
+    startup_ms = args.startup_silence_ms
+    if startup_ms is None:
+        startup_ms = getattr(model, "decoder_defaults", {}).get("startup_silence_ms", 0)
+    if startup_ms not in (0, 160):
+        raise ValueError("Unknown checkpoint startup")
+    readers = {"v3": neural_reader(model, startup_ms)}
     if args.april_release:
         readers["april"] = april_reader(args.april_release, args.threads)
     results = {key: defaultdict(lambda: defaultdict(int)) for key in readers}
@@ -428,6 +439,10 @@ def main():
         partition="development replay" if args.recorded_qso_only else "held field and synthetic",
         catalog_sha256=digest(args.catalog),
         checkpoint_sha256=digest(args.checkpoint),
+        startup_silence_ms=startup_ms,
+        threads=args.threads,
+        interop_threads=torch.get_num_interop_threads(),
+        chunk_ms=120,
         april_sha256=digest(args.april_release / "cwformer_streaming_fp32.onnx")
         if args.april_release
         else None,

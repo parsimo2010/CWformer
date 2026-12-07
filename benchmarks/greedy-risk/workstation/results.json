@@ -1,0 +1,328 @@
+{
+  "confirmation": {
+    "unpaced": {
+      "cases": 298,
+      "seconds": 779.88125,
+      "elapsed": 159.52458850001858,
+      "edits": 57,
+      "characters": 1503,
+      "cer": 0.03792415169660679,
+      "edit_types": {
+        "insertions": 9,
+        "deletions": 29,
+        "substitutions": 19
+      },
+      "rtf": 0.20454984460777662
+    },
+    "cold_model_load_seconds": 0.13903420000860933,
+    "rtf_including_one_cold_model_load": 0.20472812072354243,
+    "paced": {
+      "cases": 298,
+      "seconds": 779.88125,
+      "elapsed": 804.007883300088,
+      "edits": 57,
+      "characters": 1503,
+      "cer": 0.03792415169660679,
+      "edit_types": {
+        "insertions": 9,
+        "deletions": 29,
+        "substitutions": 19
+      },
+      "statuses": {
+        "timed": 967,
+        "eof_only": 237,
+        "deletion": 15,
+        "substitution": 19,
+        "insertion": 3
+      },
+      "reference_keyed": 1238,
+      "negative_lags": 0,
+      "correct_in_stream_within_800_ms": 967,
+      "latency_ms_p50_p95_p99": [
+        273.93629999539826,
+        365.52855000450097,
+        398.71733600883323
+      ],
+      "handoffs": 3,
+      "complete_prefixes": 3,
+      "exact_three_symbol_prefixes": 3,
+      "shorter_prefixes": []
+    },
+    "same_copy": true,
+    "gates": {
+      "cer_below_9_percent": true,
+      "rtf_below_one": true,
+      "paced_p95_below_800_ms": true
+    },
+    "all_three": true,
+    "pi5_cpu_estimate": {
+      "workstation_to_pi_slowdown": 3.794904458598726,
+      "estimated_rtf": 0.776247117307728,
+      "simulated_p95_ms": 421.3037395413682,
+      "assumption": "Constant x86-to-AArch64 slowdown applied to full block work, two threads; paced arrivals and queueing simulated. No device timing.",
+      "workstation_proxy": "https://browser.geekbench.com/v6/cpu/13643863",
+      "pi5_proxy": "https://browser.geekbench.com/v6/cpu/11949508"
+    },
+    "continuous_windows": {
+      "lock": "7f87c8e241d528759f5b0a4217c3ca471f7a63a80d49f8c39557e739c894c013",
+      "windows": 12,
+      "seconds": 1080.0,
+      "rtf": 0.17143079287037566,
+      "handoffs": 3,
+      "full_window_prefix_hits": 3,
+      "passage_prefix_hits": 3,
+      "all_independently_measured_prefixes": 5,
+      "all_independently_measured_prefix_hits": 5
+    },
+    "released_model": {
+      "baseline": {
+        "cases": 298,
+        "seconds": 779.88125,
+        "elapsed": 110.47816750011407,
+        "edits": 182,
+        "characters": 1503,
+        "cer": 0.12109115103127079,
+        "edit_types": {
+          "insertions": 20,
+          "deletions": 122,
+          "substitutions": 40
+        },
+        "rtf": 0.14166024314613804
+      },
+      "selected": {
+        "cases": 298,
+        "seconds": 779.88125,
+        "elapsed": 159.52458850001858,
+        "edits": 57,
+        "characters": 1503,
+        "cer": 0.03792415169660679,
+        "edit_types": {
+          "insertions": 9,
+          "deletions": 29,
+          "substitutions": 19
+        },
+        "rtf": 0.20454984460777662
+      },
+      "selected_lock": "7f87c8e241d528759f5b0a4217c3ca471f7a63a80d49f8c39557e739c894c013",
+      "baseline_lock": "6ba1fac842220ef8d788bae6ec4eea2cd00f1cdde6036b510ea7455c07ab2c9d",
+      "paired_cases": {
+        "fewer_edits": 66,
+        "equal": 223,
+        "more": 9
+      },
+      "sessions": {
+        "10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7": {
+          "characters": 208,
+          "baseline_edits": 3,
+          "selected_edits": 2
+        },
+        "1J4-iANQFrqGPn7Xc35yvRp0vfFwQN5Fe": {
+          "characters": 267,
+          "baseline_edits": 10,
+          "selected_edits": 8
+        },
+        "1dWFYdIJQP1RXitPrV3xpAs06-zX5lw68": {
+          "characters": 162,
+          "baseline_edits": 138,
+          "selected_edits": 20
+        },
+        "1WsgxqDUsamKBtMPx6hi_go0saf44cdwl": {
+          "characters": 244,
+          "baseline_edits": 14,
+          "selected_edits": 12
+        },
+        "1CnCoqxX8UJZCBFJ9LjKZL6a2CgqRratc": {
+          "characters": 382,
+          "baseline_edits": 4,
+          "selected_edits": 3
+        },
+        "1PBBDgIiUIfa_dPMX1qvNtIMsVGHSRbLl": {
+          "characters": 240,
+          "baseline_edits": 13,
+          "selected_edits": 12
+        }
+      },
+      "paired_delta_percentage_points_cluster_bootstrap_95": [
+        -29.57166392092257,
+        -0.3952569169960474
+      ],
+      "selected_cer_percent_cluster_bootstrap_95": [
+        1.694915254237288,
+        6.832298136645963
+      ],
+      "baseline_cer_percent_cluster_bootstrap_95": [
+        2.142857142857143,
+        36.59751037344398
+      ],
+      "bootstrap": "Exact resampling of six distinct recording dates with replacement from one receiver archive."
+    }
+  },
+  "replication": {
+    "unpaced": {
+      "cases": 96,
+      "seconds": 476.4281632653061,
+      "elapsed": 69.96280299995851,
+      "edits": 313,
+      "characters": 992,
+      "cer": 0.3155241935483871,
+      "edit_types": {
+        "insertions": 18,
+        "deletions": 270,
+        "substitutions": 25
+      },
+      "rtf": 0.14684858787619295
+    },
+    "cold_model_load_seconds": 0.13624709998839535,
+    "rtf_including_one_cold_model_load": 0.14713456404320752,
+    "paced": {
+      "cases": 96,
+      "seconds": 476.4281632653061,
+      "elapsed": 481.7347029000812,
+      "edits": 313,
+      "characters": 992,
+      "cer": 0.3155241935483871,
+      "edit_types": {
+        "insertions": 18,
+        "deletions": 270,
+        "substitutions": 25
+      },
+      "statuses": {
+        "deletion": 218,
+        "timed": 538,
+        "substitution": 21,
+        "eof_only": 29,
+        "insertion": 8,
+        "before_reference": 1
+      },
+      "reference_keyed": 807,
+      "negative_lags": 1,
+      "correct_in_stream_within_800_ms": 537,
+      "latency_ms_p50_p95_p99": [
+        239.78034999341614,
+        307.5467950061977,
+        354.57273899551524
+      ],
+      "handoffs": 55,
+      "complete_prefixes": 55,
+      "exact_three_symbol_prefixes": 28,
+      "shorter_prefixes": []
+    },
+    "same_copy": true,
+    "gates": {
+      "cer_below_9_percent": false,
+      "rtf_below_one": true,
+      "paced_p95_below_800_ms": true
+    },
+    "all_three": false,
+    "pi5_cpu_estimate": {
+      "workstation_to_pi_slowdown": 3.794904458598726,
+      "estimated_rtf": 0.5572763608702914,
+      "simulated_p95_ms": 350.68613821640304,
+      "assumption": "Constant x86-to-AArch64 slowdown applied to full block work, two threads; paced arrivals and queueing simulated. No device timing.",
+      "workstation_proxy": "https://browser.geekbench.com/v6/cpu/13643863",
+      "pi5_proxy": "https://browser.geekbench.com/v6/cpu/11949508"
+    },
+    "continuous_windows": {
+      "lock": "735e40cbdd20e2f68175bd7da7e7203f0cc1340a81bf40398a2059b22e761a65",
+      "windows": 8,
+      "seconds": 572.7504081632653,
+      "rtf": 0.12859137671539062,
+      "handoffs": 55,
+      "full_window_prefix_hits": 28,
+      "passage_prefix_hits": 29
+    },
+    "released_model": {
+      "baseline": {
+        "cases": 96,
+        "seconds": 476.4281632653061,
+        "elapsed": 68.78895810001995,
+        "edits": 386,
+        "characters": 992,
+        "cer": 0.38911290322580644,
+        "edit_types": {
+          "insertions": 48,
+          "deletions": 287,
+          "substitutions": 51
+        },
+        "rtf": 0.14438474339669505
+      },
+      "selected": {
+        "cases": 96,
+        "seconds": 476.4281632653061,
+        "elapsed": 69.96280299995851,
+        "edits": 313,
+        "characters": 992,
+        "cer": 0.3155241935483871,
+        "edit_types": {
+          "insertions": 18,
+          "deletions": 270,
+          "substitutions": 25
+        },
+        "rtf": 0.14684858787619295
+      },
+      "selected_lock": "735e40cbdd20e2f68175bd7da7e7203f0cc1340a81bf40398a2059b22e761a65",
+      "baseline_lock": "41e18985054430b90e68a3579fcf1908f646708aeff4ea69736927623e413de9",
+      "paired_cases": {
+        "fewer_edits": 24,
+        "equal": 69,
+        "more": 3
+      },
+      "sessions": {
+        "arrl-dx-cw-2022": {
+          "characters": 308,
+          "baseline_edits": 239,
+          "selected_edits": 235
+        },
+        "arrl-sweepstakes-cw-2023": {
+          "characters": 297,
+          "baseline_edits": 29,
+          "selected_edits": 27
+        },
+        "g6nhu-2": {
+          "characters": 33,
+          "baseline_edits": 17,
+          "selected_edits": 11
+        },
+        "cq-ww-cw-2022": {
+          "characters": 322,
+          "baseline_edits": 98,
+          "selected_edits": 40
+        },
+        "g6nhu-1": {
+          "characters": 32,
+          "baseline_edits": 3,
+          "selected_edits": 0
+        }
+      },
+      "paired_delta_percentage_points_cluster_bootstrap_95": [
+        -17.654986522911052,
+        -1.2077294685990339
+      ],
+      "selected_cer_percent_cluster_bootstrap_95": [
+        9.37062937062937,
+        68.90756302521008
+      ],
+      "baseline_cer_percent_cluster_bootstrap_95": [
+        11.722141823444284,
+        72.12885154061625
+      ],
+      "bootstrap": "Exact resampling of five original sessions with replacement. The sessions came from two operators."
+    }
+  },
+  "20m": {
+    "unpaced": {
+      "cases": 1174,
+      "seconds": 5454.81875,
+      "elapsed": 782.5914950999577,
+      "edits": 874,
+      "characters": 8998,
+      "cer": 0.09713269615470105,
+      "edit_types": {
+        "insertions": 170,
+        "deletions": 489,
+        "substitutions": 215
+      },
+      "rtf": 0.1434679190944626
+    }
+  }
+}

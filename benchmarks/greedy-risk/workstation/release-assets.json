@@ -1,0 +1,22 @@
+{
+  "cwformer-field-greedy-standalone.zip": {
+    "sha256": "c6bae99f1185a5cbeaef61063151fcbaaf56a8acd6b78cc536c8080b33814f15",
+    "bytes": 73380114,
+    "use": "Standalone receiver, pinned dependencies and deployed weights"
+  },
+  "cwformer-field-greedy.pt": {
+    "sha256": "a288eeadf4aaed74e9969eb0107af83085a79d4b897f14328e63329cee7ca023",
+    "bytes": 79107455,
+    "use": "Deployed checkpoint for a source checkout"
+  },
+  "greedy-risk-evidence.zip": {
+    "sha256": "21cfd25de905dc912aba7501607053e5278fa0306ce04a08bf3df18d66b336c6",
+    "bytes": 2816737,
+    "use": "Frozen scoring evidence for the selected receiver"
+  },
+  "cwformer-training-snapshots.zip": {
+    "sha256": "6321e24ffe34b0ea4ee81575d2477716d4b99fba06d529ef03fda38707bb86fd",
+    "bytes": 237305797,
+    "use": "Training and packaging reproduction"
+  }
+}

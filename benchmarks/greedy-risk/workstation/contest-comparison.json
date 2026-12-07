@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "cases": 96,
+    "seconds": 476.4281632653061,
+    "elapsed": 68.78895810001995,
+    "edits": 386,
+    "characters": 992,
+    "cer": 0.38911290322580644,
+    "edit_types": {
+      "insertions": 48,
+      "deletions": 287,
+      "substitutions": 51
+    },
+    "rtf": 0.14438474339669505
+  },
+  "selected": {
+    "cases": 96,
+    "seconds": 476.4281632653061,
+    "elapsed": 69.96280299995851,
+    "edits": 313,
+    "characters": 992,
+    "cer": 0.3155241935483871,
+    "edit_types": {
+      "insertions": 18,
+      "deletions": 270,
+      "substitutions": 25
+    },
+    "rtf": 0.14684858787619295
+  },
+  "selected_lock": "735e40cbdd20e2f68175bd7da7e7203f0cc1340a81bf40398a2059b22e761a65",
+  "baseline_lock": "41e18985054430b90e68a3579fcf1908f646708aeff4ea69736927623e413de9",
+  "paired_cases": {
+    "fewer_edits": 24,
+    "equal": 69,
+    "more": 3
+  },
+  "sessions": {
+    "arrl-dx-cw-2022": {
+      "characters": 308,
+      "baseline_edits": 239,
+      "selected_edits": 235
+    },
+    "arrl-sweepstakes-cw-2023": {
+      "characters": 297,
+      "baseline_edits": 29,
+      "selected_edits": 27
+    },
+    "g6nhu-2": {
+      "characters": 33,
+      "baseline_edits": 17,
+      "selected_edits": 11
+    },
+    "cq-ww-cw-2022": {
+      "characters": 322,
+      "baseline_edits": 98,
+      "selected_edits": 40
+    },
+    "g6nhu-1": {
+      "characters": 32,
+      "baseline_edits": 3,
+      "selected_edits": 0
+    }
+  },
+  "paired_delta_percentage_points_cluster_bootstrap_95": [
+    -17.654986522911052,
+    -1.2077294685990339
+  ],
+  "selected_cer_percent_cluster_bootstrap_95": [
+    9.37062937062937,
+    68.90756302521008
+  ],
+  "baseline_cer_percent_cluster_bootstrap_95": [
+    11.722141823444284,
+    72.12885154061625
+  ],
+  "bootstrap": "Exact resampling of five original sessions with replacement. The sessions came from two operators."
+}

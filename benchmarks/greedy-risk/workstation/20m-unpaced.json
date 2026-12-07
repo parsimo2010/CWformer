@@ -1,0 +1,163 @@
+{
+  "lock": "9adb5de93c972605cc8a45a2442c720e2f3c1b7805701c9efa5b247de76623b9",
+  "scorer_sha256": "d58c8923248e074e05547a9d859ef576196cd82777198724b648474acbbe712f",
+  "review_eof_padding_frames": {},
+  "paced": false,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cpu",
+    "libsndfile": "1.2.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0",
+    "cpu": "AMD64 Family 26 Model 112 Stepping 0, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 2,
+    "interop_threads": 1,
+    "chunk_ms": 120,
+    "startup_silence_ms": 160
+  },
+  "cold_model_seconds": 0.13904019999608863,
+  "all": {
+    "cases": 1174,
+    "seconds": 5454.81875,
+    "elapsed": 782.5914950999577,
+    "edits": 874,
+    "characters": 8998,
+    "cer": 0.09713269615470105,
+    "edit_types": {
+      "insertions": 170,
+      "deletions": 489,
+      "substitutions": 215
+    },
+    "rtf": 0.1434679190944626
+  },
+  "slices": {
+    "0cc40ca0a4a88ccf34d5f911716a1a0beff5641cdb80dcb926a60f083dc05c73": {
+      "cases": 1174,
+      "seconds": 5454.81875,
+      "elapsed": 782.5914950999577,
+      "edits": 874,
+      "characters": 8998,
+      "cer": 0.09713269615470105,
+      "edit_types": {
+        "insertions": 170,
+        "deletions": 489,
+        "substitutions": 215
+      },
+      "rtf": 0.1434679190944626
+    },
+    "QRM tagged": {
+      "cases": 14,
+      "seconds": 63.805,
+      "elapsed": 9.152422499988461,
+      "edits": 15,
+      "characters": 92,
+      "cer": 0.16304347826086957,
+      "edit_types": {
+        "insertions": 5,
+        "deletions": 2,
+        "substitutions": 8
+      },
+      "rtf": 0.14344365645307516
+    },
+    "element jitter >10%": {
+      "cases": 81,
+      "seconds": 280.67775,
+      "elapsed": 40.99321060003422,
+      "edits": 173,
+      "characters": 437,
+      "cer": 0.39588100686498856,
+      "edit_types": {
+        "insertions": 22,
+        "deletions": 103,
+        "substitutions": 48
+      },
+      "rtf": 0.1460508023882699
+    },
+    "snr 5-10": {
+      "cases": 291,
+      "seconds": 1325.9735,
+      "elapsed": 188.93690949989832,
+      "edits": 189,
+      "characters": 2189,
+      "cer": 0.08634079488350845,
+      "edit_types": {
+        "insertions": 37,
+        "deletions": 107,
+        "substitutions": 45
+      },
+      "rtf": 0.1424892047238488
+    },
+    "snr <=5": {
+      "cases": 234,
+      "seconds": 872.23425,
+      "elapsed": 128.83139940004912,
+      "edits": 435,
+      "characters": 1444,
+      "cer": 0.3012465373961219,
+      "edit_types": {
+        "insertions": 20,
+        "deletions": 305,
+        "substitutions": 110
+      },
+      "rtf": 0.1477027523283443
+    },
+    "snr >10": {
+      "cases": 649,
+      "seconds": 3256.611,
+      "elapsed": 464.82318620001024,
+      "edits": 250,
+      "characters": 5365,
+      "cer": 0.046598322460391424,
+      "edit_types": {
+        "insertions": 113,
+        "deletions": 77,
+        "substitutions": 60
+      },
+      "rtf": 0.14273217961863122
+    },
+    "wpm 20-35": {
+      "cases": 445,
+      "seconds": 1904.01975,
+      "elapsed": 275.82246599992504,
+      "edits": 188,
+      "characters": 3542,
+      "cer": 0.05307735742518351,
+      "edit_types": {
+        "insertions": 20,
+        "deletions": 121,
+        "substitutions": 47
+      },
+      "rtf": 0.14486323789442052
+    },
+    "wpm 35-45": {
+      "cases": 3,
+      "seconds": 4.954750000000001,
+      "elapsed": 1.0229122999880929,
+      "edits": 8,
+      "characters": 27,
+      "cer": 0.2962962962962963,
+      "edit_types": {
+        "insertions": 0,
+        "deletions": 7,
+        "substitutions": 1
+      },
+      "rtf": 0.20645084010052833
+    },
+    "wpm <=20": {
+      "cases": 726,
+      "seconds": 3545.84425,
+      "elapsed": 505.74611680004455,
+      "edits": 678,
+      "characters": 5429,
+      "cer": 0.12488487750967028,
+      "edit_types": {
+        "insertions": 150,
+        "deletions": 361,
+        "substitutions": 167
+      },
+      "rtf": 0.14263066314885223
+    }
+  }
+}

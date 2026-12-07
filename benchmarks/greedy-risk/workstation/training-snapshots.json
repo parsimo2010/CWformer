@@ -1,0 +1,23 @@
+{
+  "archive": "cwformer-training-snapshots.zip",
+  "snapshots": [
+    {
+      "role": "Retained wideband parent for all three continuous-context training arms",
+      "path": "runs/receiver-views/trials/receiver-wide/best.pt",
+      "sha256": "d8f2042d8eaeb9d97371f720b26e44ef27f21bf915b1e70099c8ff65c6e14d28",
+      "bytes": 79082224
+    },
+    {
+      "role": "Common parent for all three displayed-character training arms",
+      "path": "runs/continuous-field/trials/crop/ema-1500.pt",
+      "sha256": "dcd42de33fe7915ac5f0403f42a5c4f3d193f86ffc89af547c1bb72170ec93fb",
+      "bytes": 79111020
+    },
+    {
+      "role": "Selected acoustic training snapshot before deployment packaging",
+      "path": "runs/continuous-field/trials/context/ema-4500.pt",
+      "sha256": "9beb158cb4575a5ccccca76ffbbccdb90e07c3058877ad1129666941d4eb870d",
+      "bytes": 79111020
+    }
+  ]
+}

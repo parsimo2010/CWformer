@@ -11,6 +11,7 @@ benchmarks/continuous-field/**/*.json text eol=lf
 benchmarks/greedy-risk/*.md text eol=lf
 benchmarks/greedy-risk/*.json text eol=lf
 benchmarks/greedy-risk/**/*.json text eol=lf
+benchmarks/greedy-risk/workstation/*.csv text eol=lf
 benchmarks/greedy-field/**/*.json text eol=lf
 benchmarks/greedy-field/**/*.md text eol=lf
 benchmarks/local-carriers/*.json text eol=lf

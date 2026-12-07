@@ -1,0 +1,49 @@
+{
+  "checkpoint": "a288eeadf4aaed74e9969eb0107af83085a79d4b897f14328e63329cee7ca023",
+  "validated_members": 133,
+  "results": {
+    "confirmation": {
+      "cases": 298,
+      "edits": 57,
+      "characters": 1503,
+      "cer": 0.03792415169660679,
+      "rtf": 0.20454984460777662
+    },
+    "replication": {
+      "cases": 96,
+      "edits": 313,
+      "characters": 992,
+      "cer": 0.3155241935483871,
+      "rtf": 0.14684858787619295
+    },
+    "20m": {
+      "cases": 1174,
+      "edits": 874,
+      "characters": 8998,
+      "cer": 0.09713269615470105,
+      "rtf": 0.1434679190944626
+    },
+    "archival-regression/archive": {
+      "cases": 63,
+      "edits": 190,
+      "characters": 619,
+      "cer": 0.3069466882067851,
+      "rtf": 0.15731619666631655
+    },
+    "received_only": {
+      "cases": 165,
+      "edits": 66,
+      "characters": 942,
+      "cer": 0.07006369426751592,
+      "rtf": 0.18839125955522043,
+      "p95_ms": 335.01966999929203,
+      "keyed_outcomes": {
+        "eof_only": 101,
+        "timed": 607,
+        "substitution": 10,
+        "deletion": 34,
+        "insertion": 4
+      }
+    }
+  }
+}

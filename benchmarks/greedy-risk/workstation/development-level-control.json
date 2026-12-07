@@ -1,0 +1,749 @@
+{
+  "checkpoint": "a288eeadf4aaed74e9969eb0107af83085a79d4b897f14328e63329cee7ca023",
+  "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "sources": 11,
+  "results": {
+    "0": {
+      "cases": 20,
+      "edits": 20,
+      "characters": 654
+    },
+    "-18": {
+      "cases": 20,
+      "edits": 32,
+      "characters": 654
+    },
+    "-36": {
+      "cases": 20,
+      "edits": 78,
+      "characters": 654
+    },
+    "-54": {
+      "cases": 20,
+      "edits": 298,
+      "characters": 654
+    }
+  },
+  "cases": [
+    {
+      "capture": "6b4a0b6c43f3fbc40ac6ad338956bcb083e01970f3606c0022d5f35aa6468745",
+      "id": "utah-20261119-044453-0",
+      "gain_db": 0,
+      "expected": "FB VIN SLD CPY <BT> HERE RIG K3 RUNNING 90 W TO EDZ OF 270 FT WIRE CENTER FED WITH 450 LADDER LINE CENTER UP 50 FT <BT> USE ANT FOR 160 TO 30",
+      "observed": "FB VIN SLD CPY <BT> HERE RIG K3 RUNNING 90 W TO EDZ OF 270 FT WIRE CENTER FED WITH 450 LADDER LINE CENTER UP 50 FT <BT> USE ANT FOR 160 TO 30",
+      "edits": 0,
+      "characters": 141
+    },
+    {
+      "capture": "6b4a0b6c43f3fbc40ac6ad338956bcb083e01970f3606c0022d5f35aa6468745",
+      "id": "utah-20261119-044453-0",
+      "gain_db": -18,
+      "expected": "FB VIN SLD CPY <BT> HERE RIG K3 RUNNING 90 W TO EDZ OF 270 FT WIRE CENTER FED WITH 450 LADDER LINE CENTER UP 50 FT <BT> USE ANT FOR 160 TO 30",
+      "observed": "FB VIN SLD CPY <BT> HERE RIG K3 RUNNING 90 W TO EDZ OF 270 FT WIRE CENTER FED WITH 450 LADDER LINE CENTER UP 50 FT <BT> USE ANT FOR 160 TO 30",
+      "edits": 0,
+      "characters": 141
+    },
+    {
+      "capture": "6b4a0b6c43f3fbc40ac6ad338956bcb083e01970f3606c0022d5f35aa6468745",
+      "id": "utah-20261119-044453-0",
+      "gain_db": -36,
+      "expected": "FB VIN SLD CPY <BT> HERE RIG K3 RUNNING 90 W TO EDZ OF 270 FT WIRE CENTER FED WITH 450 LADDER LINE CENTER UP 50 FT <BT> USE ANT FOR 160 TO 30",
+      "observed": "B V N SLD CPY <BT> HER RIG K3 RUNNING 90 W TO DZ OF 270 FT WIRE CENTER FED WITH 450 LADDER LINE CENTER UP 50 FT <BT> USE ANT FOR 160 TO 30",
+      "edits": 4,
+      "characters": 141
+    },
+    {
+      "capture": "6b4a0b6c43f3fbc40ac6ad338956bcb083e01970f3606c0022d5f35aa6468745",
+      "id": "utah-20261119-044453-0",
+      "gain_db": -54,
+      "expected": "FB VIN SLD CPY <BT> HERE RIG K3 RUNNING 90 W TO EDZ OF 270 FT WIRE CENTER FED WITH 450 LADDER LINE CENTER UP 50 FT <BT> USE ANT FOR 160 TO 30",
+      "observed": "B V N SLCPY <BT> H R RIG K3 UNNING 90W TO D7 OF 270 FT WIR CNTER FED WIH 450 LADD R LIN CNTR UP 50 FT <BT> US ANT FOR 160 TO 30",
+      "edits": 18,
+      "characters": 141
+    },
+    {
+      "capture": "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7",
+      "id": "utah-20261119-044640-256960",
+      "gain_db": 0,
+      "expected": "NU STILL",
+      "observed": "NU STILL",
+      "edits": 0,
+      "characters": 8
+    },
+    {
+      "capture": "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7",
+      "id": "utah-20261119-044640-256960",
+      "gain_db": -18,
+      "expected": "NU STILL",
+      "observed": "NU STLL",
+      "edits": 1,
+      "characters": 8
+    },
+    {
+      "capture": "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7",
+      "id": "utah-20261119-044640-256960",
+      "gain_db": -36,
+      "expected": "NU STILL",
+      "observed": "A",
+      "edits": 8,
+      "characters": 8
+    },
+    {
+      "capture": "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7",
+      "id": "utah-20261119-044640-256960",
+      "gain_db": -54,
+      "expected": "NU STILL",
+      "observed": "",
+      "edits": 8,
+      "characters": 8
+    },
+    {
+      "capture": "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7",
+      "id": "utah-20261119-044640-1752",
+      "gain_db": 0,
+      "expected": "WAT",
+      "observed": "WAT",
+      "edits": 0,
+      "characters": 3
+    },
+    {
+      "capture": "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7",
+      "id": "utah-20261119-044640-1752",
+      "gain_db": -18,
+      "expected": "WAT",
+      "observed": "WAT",
+      "edits": 0,
+      "characters": 3
+    },
+    {
+      "capture": "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7",
+      "id": "utah-20261119-044640-1752",
+      "gain_db": -36,
+      "expected": "WAT",
+      "observed": "WT",
+      "edits": 1,
+      "characters": 3
+    },
+    {
+      "capture": "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7",
+      "id": "utah-20261119-044640-1752",
+      "gain_db": -54,
+      "expected": "WAT",
+      "observed": "",
+      "edits": 3,
+      "characters": 3
+    },
+    {
+      "capture": "ca93763ce1eb787b173a46ec82ee739b138bf68a728501d85774868bfdcd5425",
+      "id": "utah-20261119-044727-0",
+      "gain_db": 0,
+      "expected": "GE 67 67 ES HAM 38 3 ZY ALSO MOSTLY CW <BT> RETIRED IN SUR ANCE / FINANCIAL",
+      "observed": "GE 67 67 ES HAM 38 3 ZY ALSO MOSTLY CW <BT> RETIRED IN SUR ANCE / FINANCIAL",
+      "edits": 0,
+      "characters": 75
+    },
+    {
+      "capture": "ca93763ce1eb787b173a46ec82ee739b138bf68a728501d85774868bfdcd5425",
+      "id": "utah-20261119-044727-0",
+      "gain_db": -18,
+      "expected": "GE 67 67 ES HAM 38 3 ZY ALSO MOSTLY CW <BT> RETIRED IN SUR ANCE / FINANCIAL",
+      "observed": "GE 67 67 ES HAM 38 3 ZY ALSO MOSTLY CW <BT> RETIRED IN SUR ANCE / FINANCIAL",
+      "edits": 0,
+      "characters": 75
+    },
+    {
+      "capture": "ca93763ce1eb787b173a46ec82ee739b138bf68a728501d85774868bfdcd5425",
+      "id": "utah-20261119-044727-0",
+      "gain_db": -36,
+      "expected": "GE 67 67 ES HAM 38 3 ZY ALSO MOSTLY CW <BT> RETIRED IN SUR ANCE / FINANCIAL",
+      "observed": "G67 67 38 3 ZY AL O MOSTLY CW <BT> R TIND IN SAR CE / FINNC L",
+      "edits": 19,
+      "characters": 75
+    },
+    {
+      "capture": "ca93763ce1eb787b173a46ec82ee739b138bf68a728501d85774868bfdcd5425",
+      "id": "utah-20261119-044727-0",
+      "gain_db": -54,
+      "expected": "GE 67 67 ES HAM 38 3 ZY ALSO MOSTLY CW <BT> RETIRED IN SUR ANCE / FINANCIAL",
+      "observed": "67 67 M 38 3 ZY AL O MO STLY CW <BT> R IR D N SUR C / FINNCL",
+      "edits": 20,
+      "characters": 75
+    },
+    {
+      "capture": "68fce7a702ee1b1bad6b825aadc06d1fcf09419eefb6f5b7e85909d638cd7700",
+      "id": "utah-20261119-044904-274960",
+      "gain_db": 0,
+      "expected": "W2GLN W2GLN K RR W2GLN DE K3PR GE TNX CALL UR 57N 57N QTH TRENTON , TX TRENT",
+      "observed": "W2 GLN @ GLN K RR W2GLN DE K3PR GE TNX CALL UR 5 7N 57N QTH TREN TON , TX TR EN T",
+      "edits": 7,
+      "characters": 76
+    },
+    {
+      "capture": "68fce7a702ee1b1bad6b825aadc06d1fcf09419eefb6f5b7e85909d638cd7700",
+      "id": "utah-20261119-044904-274960",
+      "gain_db": -18,
+      "expected": "W2GLN W2GLN K RR W2GLN DE K3PR GE TNX CALL UR 57N 57N QTH TRENTON , TX TRENT",
+      "observed": "W2 GLN @ GLN K RR W2GLN DE K3PR GE TNX CALL UR 5 7N 57N QTH TREN TON , TX TR EN T",
+      "edits": 7,
+      "characters": 76
+    },
+    {
+      "capture": "68fce7a702ee1b1bad6b825aadc06d1fcf09419eefb6f5b7e85909d638cd7700",
+      "id": "utah-20261119-044904-274960",
+      "gain_db": -36,
+      "expected": "W2GLN W2GLN K RR W2GLN DE K3PR GE TNX CALL UR 57N 57N QTH TRENTON , TX TRENT",
+      "observed": "2 GLN , LN K RR W2GLN DE K3PR GE TNX CALL UR 5 7N 57N QTH TR EN TON ,TX T R N T",
+      "edits": 12,
+      "characters": 76
+    },
+    {
+      "capture": "68fce7a702ee1b1bad6b825aadc06d1fcf09419eefb6f5b7e85909d638cd7700",
+      "id": "utah-20261119-044904-274960",
+      "gain_db": -54,
+      "expected": "W2GLN W2GLN K RR W2GLN DE K3PR GE TNX CALL UR 57N 57N QTH TRENTON , TX TRENT",
+      "observed": "2 GLN J LN K R R W2GLDE K3PR GNX C LL R 7 5 7N Q R ON , X",
+      "edits": 29,
+      "characters": 76
+    },
+    {
+      "capture": "68fce7a702ee1b1bad6b825aadc06d1fcf09419eefb6f5b7e85909d638cd7700",
+      "id": "utah-20261119-044904-0",
+      "gain_db": 0,
+      "expected": "Q DE K3PR K3PR CQ DE K3PR K K3PR K3PR",
+      "observed": "Q DE K3PR K3PR CQ DE K3PR K K3PR K3PR",
+      "edits": 0,
+      "characters": 37
+    },
+    {
+      "capture": "68fce7a702ee1b1bad6b825aadc06d1fcf09419eefb6f5b7e85909d638cd7700",
+      "id": "utah-20261119-044904-0",
+      "gain_db": -18,
+      "expected": "Q DE K3PR K3PR CQ DE K3PR K K3PR K3PR",
+      "observed": "Q DE K3PR K3PR CQ DE K3PR K 3PR K3PR",
+      "edits": 1,
+      "characters": 37
+    },
+    {
+      "capture": "68fce7a702ee1b1bad6b825aadc06d1fcf09419eefb6f5b7e85909d638cd7700",
+      "id": "utah-20261119-044904-0",
+      "gain_db": -36,
+      "expected": "Q DE K3PR K3PR CQ DE K3PR K K3PR K3PR",
+      "observed": "Q DE K3PR K3PR CQ DE K 3PR K V3PK3P",
+      "edits": 5,
+      "characters": 37
+    },
+    {
+      "capture": "68fce7a702ee1b1bad6b825aadc06d1fcf09419eefb6f5b7e85909d638cd7700",
+      "id": "utah-20261119-044904-0",
+      "gain_db": -54,
+      "expected": "Q DE K3PR K3PR CQ DE K3PR K K3PR K3PR",
+      "observed": "D K3K3PR CQ DE K3R K K3",
+      "edits": 14,
+      "characters": 37
+    },
+    {
+      "capture": "41e981996c309c8215552d889191e71ecf202ea7f3dffa06758661e1203d2383",
+      "id": "utah-20261119-123710-567120",
+      "gain_db": 0,
+      "expected": "HE BOUGHT A NEW",
+      "observed": "HE BOUGHT A NEW",
+      "edits": 0,
+      "characters": 15
+    },
+    {
+      "capture": "41e981996c309c8215552d889191e71ecf202ea7f3dffa06758661e1203d2383",
+      "id": "utah-20261119-123710-567120",
+      "gain_db": -18,
+      "expected": "HE BOUGHT A NEW",
+      "observed": "HE BOUGHT A NEW",
+      "edits": 0,
+      "characters": 15
+    },
+    {
+      "capture": "41e981996c309c8215552d889191e71ecf202ea7f3dffa06758661e1203d2383",
+      "id": "utah-20261119-123710-567120",
+      "gain_db": -36,
+      "expected": "HE BOUGHT A NEW",
+      "observed": "HE BOUG HT A NEW",
+      "edits": 1,
+      "characters": 15
+    },
+    {
+      "capture": "41e981996c309c8215552d889191e71ecf202ea7f3dffa06758661e1203d2383",
+      "id": "utah-20261119-123710-567120",
+      "gain_db": -54,
+      "expected": "HE BOUGHT A NEW",
+      "observed": "BOUG HT A NE W",
+      "edits": 5,
+      "characters": 15
+    },
+    {
+      "capture": "41e981996c309c8215552d889191e71ecf202ea7f3dffa06758661e1203d2383",
+      "id": "utah-20261119-123710-1387120",
+      "gain_db": 0,
+      "expected": "JUDYS",
+      "observed": "J?YS",
+      "edits": 2,
+      "characters": 5
+    },
+    {
+      "capture": "41e981996c309c8215552d889191e71ecf202ea7f3dffa06758661e1203d2383",
+      "id": "utah-20261119-123710-1387120",
+      "gain_db": -18,
+      "expected": "JUDYS",
+      "observed": "J?YS",
+      "edits": 2,
+      "characters": 5
+    },
+    {
+      "capture": "41e981996c309c8215552d889191e71ecf202ea7f3dffa06758661e1203d2383",
+      "id": "utah-20261119-123710-1387120",
+      "gain_db": -36,
+      "expected": "JUDYS",
+      "observed": "J?YS",
+      "edits": 2,
+      "characters": 5
+    },
+    {
+      "capture": "41e981996c309c8215552d889191e71ecf202ea7f3dffa06758661e1203d2383",
+      "id": "utah-20261119-123710-1387120",
+      "gain_db": -54,
+      "expected": "JUDYS",
+      "observed": "O?Y",
+      "edits": 4,
+      "characters": 5
+    },
+    {
+      "capture": "d9ee40380d4675193b3010f9effb2461da96e605f285d01a87b67b782357d66f",
+      "id": "utah-20261119-124156-362240",
+      "gain_db": 0,
+      "expected": "THE SHORT QSO TODAY ES CATCH U TOMORROW, BK TO U <BT> N8CT DE WA3UCR K",
+      "observed": "THE SHORT QSO TODAY ES CATCH U TOMORROW, BK TO U <BT> N8CT DE WA3UCR K",
+      "edits": 0,
+      "characters": 70
+    },
+    {
+      "capture": "d9ee40380d4675193b3010f9effb2461da96e605f285d01a87b67b782357d66f",
+      "id": "utah-20261119-124156-362240",
+      "gain_db": -18,
+      "expected": "THE SHORT QSO TODAY ES CATCH U TOMORROW, BK TO U <BT> N8CT DE WA3UCR K",
+      "observed": "THE SHORT MTSO TODAY ES CATCH U TOMWRROW,BK TO U <BT> N8CT DE WA3UCR K",
+      "edits": 4,
+      "characters": 70
+    },
+    {
+      "capture": "d9ee40380d4675193b3010f9effb2461da96e605f285d01a87b67b782357d66f",
+      "id": "utah-20261119-124156-362240",
+      "gain_db": -36,
+      "expected": "THE SHORT QSO TODAY ES CATCH U TOMORROW, BK TO U <BT> N8CT DE WA3UCR K",
+      "observed": "TH SHORT MQSO TODAY ES CATCH U TOMWRROW, BK TO U <BT> N8CT DE WA3UCR K",
+      "edits": 3,
+      "characters": 70
+    },
+    {
+      "capture": "d9ee40380d4675193b3010f9effb2461da96e605f285d01a87b67b782357d66f",
+      "id": "utah-20261119-124156-362240",
+      "gain_db": -54,
+      "expected": "THE SHORT QSO TODAY ES CATCH U TOMORROW, BK TO U <BT> N8CT DE WA3UCR K",
+      "observed": "ORT Q SO TODAY S CATCH U TOMWRROW,BK TO U <BT> N8CT D MA3UCR K",
+      "edits": 12,
+      "characters": 70
+    },
+    {
+      "capture": "d9ee40380d4675193b3010f9effb2461da96e605f285d01a87b67b782357d66f",
+      "id": "utah-20261119-124156-1219840",
+      "gain_db": 0,
+      "expected": "TINKERING GUY HI",
+      "observed": "TINKERING GUY HI",
+      "edits": 0,
+      "characters": 16
+    },
+    {
+      "capture": "d9ee40380d4675193b3010f9effb2461da96e605f285d01a87b67b782357d66f",
+      "id": "utah-20261119-124156-1219840",
+      "gain_db": -18,
+      "expected": "TINKERING GUY HI",
+      "observed": "TINKERING GUY HI",
+      "edits": 0,
+      "characters": 16
+    },
+    {
+      "capture": "d9ee40380d4675193b3010f9effb2461da96e605f285d01a87b67b782357d66f",
+      "id": "utah-20261119-124156-1219840",
+      "gain_db": -36,
+      "expected": "TINKERING GUY HI",
+      "observed": "TINKERING GUY HI",
+      "edits": 0,
+      "characters": 16
+    },
+    {
+      "capture": "d9ee40380d4675193b3010f9effb2461da96e605f285d01a87b67b782357d66f",
+      "id": "utah-20261119-124156-1219840",
+      "gain_db": -54,
+      "expected": "TINKERING GUY HI",
+      "observed": "NKRING GUY 5I",
+      "edits": 4,
+      "characters": 16
+    },
+    {
+      "capture": "46fe5fcd963a6aa6f02db5a50db6e4949b80073343c624d4ffabcfd9eb2f80ed",
+      "id": "utah-20261119-124625-750160",
+      "gain_db": 0,
+      "expected": "EEEEHEATHKIT",
+      "observed": "EEEEH EATHKIT",
+      "edits": 1,
+      "characters": 12
+    },
+    {
+      "capture": "46fe5fcd963a6aa6f02db5a50db6e4949b80073343c624d4ffabcfd9eb2f80ed",
+      "id": "utah-20261119-124625-750160",
+      "gain_db": -18,
+      "expected": "EEEEHEATHKIT",
+      "observed": "EEEEH EATHKIT",
+      "edits": 1,
+      "characters": 12
+    },
+    {
+      "capture": "46fe5fcd963a6aa6f02db5a50db6e4949b80073343c624d4ffabcfd9eb2f80ed",
+      "id": "utah-20261119-124625-750160",
+      "gain_db": -36,
+      "expected": "EEEEHEATHKIT",
+      "observed": "EEEH ATHKIT",
+      "edits": 2,
+      "characters": 12
+    },
+    {
+      "capture": "46fe5fcd963a6aa6f02db5a50db6e4949b80073343c624d4ffabcfd9eb2f80ed",
+      "id": "utah-20261119-124625-750160",
+      "gain_db": -54,
+      "expected": "EEEEHEATHKIT",
+      "observed": "KD",
+      "edits": 11,
+      "characters": 12
+    },
+    {
+      "capture": "46fe5fcd963a6aa6f02db5a50db6e4949b80073343c624d4ffabcfd9eb2f80ed",
+      "id": "utah-20261119-124625-1211352",
+      "gain_db": 0,
+      "expected": "0M",
+      "observed": "TM",
+      "edits": 1,
+      "characters": 2
+    },
+    {
+      "capture": "46fe5fcd963a6aa6f02db5a50db6e4949b80073343c624d4ffabcfd9eb2f80ed",
+      "id": "utah-20261119-124625-1211352",
+      "gain_db": -18,
+      "expected": "0M",
+      "observed": "TM",
+      "edits": 1,
+      "characters": 2
+    },
+    {
+      "capture": "46fe5fcd963a6aa6f02db5a50db6e4949b80073343c624d4ffabcfd9eb2f80ed",
+      "id": "utah-20261119-124625-1211352",
+      "gain_db": -36,
+      "expected": "0M",
+      "observed": "M",
+      "edits": 1,
+      "characters": 2
+    },
+    {
+      "capture": "46fe5fcd963a6aa6f02db5a50db6e4949b80073343c624d4ffabcfd9eb2f80ed",
+      "id": "utah-20261119-124625-1211352",
+      "gain_db": -54,
+      "expected": "0M",
+      "observed": "",
+      "edits": 2,
+      "characters": 2
+    },
+    {
+      "capture": "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a",
+      "id": "na5b-20261120-010303-1790880",
+      "gain_db": 0,
+      "expected": "CONTEST.",
+      "observed": "COITESTT",
+      "edits": 2,
+      "characters": 8
+    },
+    {
+      "capture": "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a",
+      "id": "na5b-20261120-010303-1790880",
+      "gain_db": -18,
+      "expected": "CONTEST.",
+      "observed": "CO ITEST",
+      "edits": 3,
+      "characters": 8
+    },
+    {
+      "capture": "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a",
+      "id": "na5b-20261120-010303-1790880",
+      "gain_db": -36,
+      "expected": "CONTEST.",
+      "observed": "COIT S RT",
+      "edits": 5,
+      "characters": 8
+    },
+    {
+      "capture": "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a",
+      "id": "na5b-20261120-010303-1790880",
+      "gain_db": -54,
+      "expected": "CONTEST.",
+      "observed": "CQ R",
+      "edits": 7,
+      "characters": 8
+    },
+    {
+      "capture": "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a",
+      "id": "na5b-20261120-010303-999440",
+      "gain_db": 0,
+      "expected": "MALDIVES.",
+      "observed": "MA5DIVES.",
+      "edits": 1,
+      "characters": 9
+    },
+    {
+      "capture": "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a",
+      "id": "na5b-20261120-010303-999440",
+      "gain_db": -18,
+      "expected": "MALDIVES.",
+      "observed": "A5DIVESLA",
+      "edits": 4,
+      "characters": 9
+    },
+    {
+      "capture": "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a",
+      "id": "na5b-20261120-010303-999440",
+      "gain_db": -36,
+      "expected": "MALDIVES.",
+      "observed": "A5DIVS.",
+      "edits": 3,
+      "characters": 9
+    },
+    {
+      "capture": "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a",
+      "id": "na5b-20261120-010303-999440",
+      "gain_db": -54,
+      "expected": "MALDIVES.",
+      "observed": "VY",
+      "edits": 8,
+      "characters": 9
+    },
+    {
+      "capture": "4f53e4a2ec045b1141f863f6b9b4862b071c6d4c879fc35fef918ea785876e8d",
+      "id": "w2db-20261120-010928-237600",
+      "gain_db": 0,
+      "expected": "PARTICIPATION IN THE CQ WORLD WIDE DX CW CONTEST.",
+      "observed": "PARTICIPATION IN THE CQ WORLD WIDE DX CW CONTEST.",
+      "edits": 0,
+      "characters": 49
+    },
+    {
+      "capture": "4f53e4a2ec045b1141f863f6b9b4862b071c6d4c879fc35fef918ea785876e8d",
+      "id": "w2db-20261120-010928-237600",
+      "gain_db": -18,
+      "expected": "PARTICIPATION IN THE CQ WORLD WIDE DX CW CONTEST.",
+      "observed": "PARTICIPATIONIN THE CQ WORLD WIDE DX CW CONTEST.",
+      "edits": 1,
+      "characters": 49
+    },
+    {
+      "capture": "4f53e4a2ec045b1141f863f6b9b4862b071c6d4c879fc35fef918ea785876e8d",
+      "id": "w2db-20261120-010928-237600",
+      "gain_db": -36,
+      "expected": "PARTICIPATION IN THE CQ WORLD WIDE DX CW CONTEST.",
+      "observed": "PARTICIPATION IN TSE CQ WORLD MIDE DX CW CONTEST.",
+      "edits": 2,
+      "characters": 49
+    },
+    {
+      "capture": "4f53e4a2ec045b1141f863f6b9b4862b071c6d4c879fc35fef918ea785876e8d",
+      "id": "w2db-20261120-010928-237600",
+      "gain_db": -54,
+      "expected": "PARTICIPATION IN THE CQ WORLD WIDE DX CW CONTEST.",
+      "observed": "",
+      "edits": 49,
+      "characters": 49
+    },
+    {
+      "capture": "4f53e4a2ec045b1141f863f6b9b4862b071c6d4c879fc35fef918ea785876e8d",
+      "id": "w2db-20261120-010928-891360",
+      "gain_db": 0,
+      "expected": "OX, GREENLAND. NADIA, OZ7AM, WILL BE QRV AS OX7AM FROM",
+      "observed": "OX , GREENLAND. NADIA, OZ7AM, WILL BE QRV AS OX7AM FROM",
+      "edits": 1,
+      "characters": 54
+    },
+    {
+      "capture": "4f53e4a2ec045b1141f863f6b9b4862b071c6d4c879fc35fef918ea785876e8d",
+      "id": "w2db-20261120-010928-891360",
+      "gain_db": -18,
+      "expected": "OX, GREENLAND. NADIA, OZ7AM, WILL BE QRV AS OX7AM FROM",
+      "observed": "JX, GREENLAND. NADIA, OZ7AM, WILL BE QRV AS OX7AM FROM",
+      "edits": 1,
+      "characters": 54
+    },
+    {
+      "capture": "4f53e4a2ec045b1141f863f6b9b4862b071c6d4c879fc35fef918ea785876e8d",
+      "id": "w2db-20261120-010928-891360",
+      "gain_db": -36,
+      "expected": "OX, GREENLAND. NADIA, OZ7AM, WILL BE QRV AS OX7AM FROM",
+      "observed": "WX, GREENLAND. NADIA, OZ7AM, WILL BE QRV AS OX7AM FROM",
+      "edits": 1,
+      "characters": 54
+    },
+    {
+      "capture": "4f53e4a2ec045b1141f863f6b9b4862b071c6d4c879fc35fef918ea785876e8d",
+      "id": "w2db-20261120-010928-891360",
+      "gain_db": -54,
+      "expected": "OX, GREENLAND. NADIA, OZ7AM, WILL BE QRV AS OX7AM FROM",
+      "observed": "",
+      "edits": 54,
+      "characters": 54
+    },
+    {
+      "capture": "4a41dceee7c767a0511b058dd3b17ce5ecc793e3ca14aac926da2a284a9be058",
+      "id": "w2db-20261120-011544-8160",
+      "gain_db": 0,
+      "expected": "DRIFTED AWAY HEE BUT ACTUALLY FULLY RETIRED JAN OF 2T17",
+      "observed": "DRIFTED AWAYHEE BUT ACTUALLYFULLYRETIRED JAN OF2T17",
+      "edits": 4,
+      "characters": 55
+    },
+    {
+      "capture": "4a41dceee7c767a0511b058dd3b17ce5ecc793e3ca14aac926da2a284a9be058",
+      "id": "w2db-20261120-011544-8160",
+      "gain_db": -18,
+      "expected": "DRIFTED AWAY HEE BUT ACTUALLY FULLY RETIRED JAN OF 2T17",
+      "observed": "DRIFTED AWAYHEE BUT ACTUALLYFULLYRTIRED JAN OF2T17",
+      "edits": 5,
+      "characters": 55
+    },
+    {
+      "capture": "4a41dceee7c767a0511b058dd3b17ce5ecc793e3ca14aac926da2a284a9be058",
+      "id": "w2db-20261120-011544-8160",
+      "gain_db": -36,
+      "expected": "DRIFTED AWAY HEE BUT ACTUALLY FULLY RETIRED JAN OF 2T17",
+      "observed": "DRIFTED AWAY HE BU CUALLYFULLYR TIRED JAN OF2T17",
+      "edits": 8,
+      "characters": 55
+    },
+    {
+      "capture": "4a41dceee7c767a0511b058dd3b17ce5ecc793e3ca14aac926da2a284a9be058",
+      "id": "w2db-20261120-011544-8160",
+      "gain_db": -54,
+      "expected": "DRIFTED AWAY HEE BUT ACTUALLY FULLY RETIRED JAN OF 2T17",
+      "observed": "LYFLLYRJAOF217",
+      "edits": 41,
+      "characters": 55
+    },
+    {
+      "capture": "4a41dceee7c767a0511b058dd3b17ce5ecc793e3ca14aac926da2a284a9be058",
+      "id": "w2db-20261120-011544-988000",
+      "gain_db": 0,
+      "expected": "OK <BT>S",
+      "observed": "OK <BT> S",
+      "edits": 1,
+      "characters": 8
+    },
+    {
+      "capture": "4a41dceee7c767a0511b058dd3b17ce5ecc793e3ca14aac926da2a284a9be058",
+      "id": "w2db-20261120-011544-988000",
+      "gain_db": -18,
+      "expected": "OK <BT>S",
+      "observed": "OK <BT> S",
+      "edits": 1,
+      "characters": 8
+    },
+    {
+      "capture": "4a41dceee7c767a0511b058dd3b17ce5ecc793e3ca14aac926da2a284a9be058",
+      "id": "w2db-20261120-011544-988000",
+      "gain_db": -36,
+      "expected": "OK <BT>S",
+      "observed": "OK <BT> S",
+      "edits": 1,
+      "characters": 8
+    },
+    {
+      "capture": "4a41dceee7c767a0511b058dd3b17ce5ecc793e3ca14aac926da2a284a9be058",
+      "id": "w2db-20261120-011544-988000",
+      "gain_db": -54,
+      "expected": "OK <BT>S",
+      "observed": "",
+      "edits": 8,
+      "characters": 8
+    },
+    {
+      "capture": "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd",
+      "id": "rescan-6839a2168a-28400",
+      "gain_db": 0,
+      "expected": "LIN",
+      "observed": "LIN",
+      "edits": 0,
+      "characters": 3
+    },
+    {
+      "capture": "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd",
+      "id": "rescan-6839a2168a-28400",
+      "gain_db": -18,
+      "expected": "LIN",
+      "observed": "LIN",
+      "edits": 0,
+      "characters": 3
+    },
+    {
+      "capture": "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd",
+      "id": "rescan-6839a2168a-28400",
+      "gain_db": -36,
+      "expected": "LIN",
+      "observed": "LIN",
+      "edits": 0,
+      "characters": 3
+    },
+    {
+      "capture": "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd",
+      "id": "rescan-6839a2168a-28400",
+      "gain_db": -54,
+      "expected": "LIN",
+      "observed": "LIN",
+      "edits": 0,
+      "characters": 3
+    },
+    {
+      "capture": "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd",
+      "id": "hdsdr-dec05-a00248-158840",
+      "gain_db": 0,
+      "expected": "HH<AR>NT",
+      "observed": "HH<AR>NT",
+      "edits": 0,
+      "characters": 8
+    },
+    {
+      "capture": "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd",
+      "id": "hdsdr-dec05-a00248-158840",
+      "gain_db": -18,
+      "expected": "HH<AR>NT",
+      "observed": "HH<AR>NT",
+      "edits": 0,
+      "characters": 8
+    },
+    {
+      "capture": "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd",
+      "id": "hdsdr-dec05-a00248-158840",
+      "gain_db": -36,
+      "expected": "HH<AR>NT",
+      "observed": "HH<AR>NT",
+      "edits": 0,
+      "characters": 8
+    },
+    {
+      "capture": "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd",
+      "id": "hdsdr-dec05-a00248-158840",
+      "gain_db": -54,
+      "expected": "HH<AR>NT",
+      "observed": "H<AR>NT",
+      "edits": 1,
+      "characters": 8
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "checkpoint": "a288eeadf4aaed74e9969eb0107af83085a79d4b897f14328e63329cee7ca023",
+  "measurements": {
+    "confirmation": {
+      "prior_lock": "a3bc69579f501bf239e4a6a56f69f7fdd06b35f69a43226b9676c5a67e0e1d60",
+      "measured_lock": "7f87c8e241d528759f5b0a4217c3ca471f7a63a80d49f8c39557e739c894c013",
+      "results": "runs/greedy-risk/final/results.json",
+      "edits": 57,
+      "characters": 1503
+    },
+    "replication": {
+      "prior_lock": "b86ffac23ef68b3b71f54d2a8b08c941ae60a5dc0486df7591acc867382e31f0",
+      "measured_lock": "735e40cbdd20e2f68175bd7da7e7203f0cc1340a81bf40398a2059b22e761a65",
+      "results": "runs/greedy-risk/final/results.json",
+      "edits": 313,
+      "characters": 992
+    },
+    "published_20m": {
+      "prior_lock": "a9b2dbe115b2d43f4d7f2bf5cfa1371413947015540a6fa4741da152e7707526",
+      "measured_lock": "9adb5de93c972605cc8a45a2442c720e2f3c1b7805701c9efa5b247de76623b9",
+      "results": "runs/greedy-risk/final/results.json",
+      "edits": 874,
+      "characters": 8998
+    },
+    "archive": {
+      "prior_lock": "269c871d3f473b86784808183c37c9839f5391e0992cc77533dccf1217c03e41",
+      "measured_lock": "5d981ccb433fbdf245e9ec076066e918c35987bd441464e8a91a762b6b869aec",
+      "results": "runs/greedy-risk/final/archival-regression/results.json",
+      "edits": 190,
+      "characters": 619
+    }
+  },
+  "interpretation": "Both studies selected the same receiver. The timings and predictions were collected once under the listed measured locks."
+}

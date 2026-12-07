@@ -1,6 +1,23 @@
 # CWformer
 
-CWformer field v3 decodes a CW station from receiver audio and emits characters as they are confirmed. The native 8 kHz model learns the carrier and key timing alongside a streaming Conformer. It accepts WAV files, live sound devices and PCM pipes.
+CWformer copies a CW station from receiver audio and emits text while the operator is sending. Field v4 uses one wideband acoustic Conformer with greedy CTC. It accepts native-rate receiver audio from files, sound devices and PCM pipes.
+
+## Run the field v4 receiver
+
+Download the standalone ZIP and run the following commands in a Python 3.12 environment. The measured workstation used Python 3.12.10. The ZIP contains the acoustic weights, streaming implementation and dependency versions.
+
+```bash
+gh release download v0.4.0 -R parsimo2010/CWformer -p cwformer-field-greedy-standalone.zip
+python -m zipfile -e cwformer-field-greedy-standalone.zip cwformer-receiver
+cd cwformer-receiver
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -m neural_decoder.greedy_receiver cwformer-field-greedy.pt --wav recording.wav
+```
+
+For a live sound input, install `sounddevice` and use `--device` or `--device INDEX`. The receiver also accepts `--stdin-rate HZ` for signed 16-bit little-endian mono PCM.
+
+On the locked received-only corpus, the receiver scored **66 edits / 942 display characters (7.01% CER)**. Workstation RTF was **0.188** and p95 final-mark-to-permanent-character latency was **335 ms** for 607 in-stream correct keys. It scored **9.71%** on all 1,174 published 20 m clips, down from 10.48% with released greedy v3. A separate five-session contest and club benchmark including local sidetones scored 31.55% CER. [Full results and timing coverage](docs/field-greedy-results.md) · [Benchmark reproduction](benchmarks/greedy-risk/reproduce.md) · [Release downloads](https://github.com/parsimo2010/CWformer/releases/tag/v0.4.0)
 
 ## Run the field v3 decoder
 
