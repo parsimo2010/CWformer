@@ -1,4 +1,5 @@
 import io
+import pathlib
 from itertools import product
 from types import SimpleNamespace
 
@@ -7,12 +8,26 @@ import pytest
 import torch
 
 from neural_decoder.carrier_encoder import CarrierEncoder
+from neural_decoder.checkpoint_io import load_checkpoint, portable_args
 from neural_decoder.conformer import ConformerConfig, ConformerEncoder
 from neural_decoder.field_replay import aggregate, native_end, score_case
 from neural_decoder.greedy_alignment import forced_path, greedy_margin
 from neural_decoder.greedy_receiver import Replay, receive
 from neural_decoder.mark_targets import word_gap_loss
 from neural_decoder.sender_timing import empirical_elements
+
+
+def test_read_training_path_list_from_a_posix_checkpoint(tmp_path):
+    class OldTrainingPath:
+        def __reduce__(self):
+            return pathlib.PosixPath, ("runs", "new-40m", "train")
+
+    checkpoint = tmp_path / "model.pt"
+    torch.save({"step": 300, "args": {"session_labels": [OldTrainingPath()]}, "weight": torch.ones(1)}, checkpoint)
+    loaded = load_checkpoint(checkpoint, mmap=True)
+    assert loaded["args"] == {"session_labels": ["runs/new-40m/train"]}
+    assert torch.equal(loaded["weight"], torch.ones(1))
+    assert portable_args({"session_labels": [tmp_path]})["session_labels"] == [str(tmp_path)]
 
 
 def test_resampled_review_can_round_up_only_unkeyed_eof_padding():

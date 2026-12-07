@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 
 import torch
+from neural_decoder.checkpoint_io import load_checkpoint
 
 
 def main():
@@ -23,7 +24,7 @@ def main():
     profile = None
     metadata = {}
     for path in args.inputs:
-        ckpt = torch.load(path, map_location="cpu", weights_only=True)
+        ckpt = load_checkpoint(path)
         weights = ckpt["model_state_dict"]
         if args.ema:
             from neural_decoder.train_field import make_model

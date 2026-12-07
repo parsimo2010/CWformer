@@ -14,6 +14,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from neural_decoder.rf_pairs import sha256
+from neural_decoder.checkpoint_io import load_checkpoint
 from neural_decoder.field_replay import aggregate
 from neural_decoder.select_receiver import LOCAL_ARMS, PHASE_ARMS, RF_ARMS
 from neural_decoder.select_contests import ARMS as CONTEST_ARMS
@@ -137,7 +138,7 @@ def main():
             if line.startswith("{")
         ]
         curve = [r for r in rows if "step" in r and isinstance(r.get("valid"), dict)]
-        best = torch.load(directory / "best.pt", map_location="meta", weights_only=True)
+        best = load_checkpoint(directory / "best.pt", map_location="meta")
         retained = candidates[(directory / "best.pt").as_posix()]
         for name in ("best.pt", "final-ema.pt"):
             path = directory / name

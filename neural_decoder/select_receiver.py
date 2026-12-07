@@ -9,6 +9,7 @@ from pathlib import Path
 
 import soundfile as sf
 import torch
+from neural_decoder.checkpoint_io import load_checkpoint
 
 from neural_decoder.field_challenge import load_challenge
 from neural_decoder.field_data import Features, catalog
@@ -61,7 +62,7 @@ def checkpoint_paths(partial):
                 continue
             raise ValueError(f"Incomplete training arm {arm}")
         if (
-            torch.load(last, mmap=True, map_location="cpu", weights_only=True)["step"]
+            load_checkpoint(last, mmap=True)["step"]
             != end
         ):
             if partial:

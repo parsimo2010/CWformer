@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import torch
+from neural_decoder.checkpoint_io import load_checkpoint
 
 from neural_decoder.field_challenge import load_challenge
 from neural_decoder.field_data import catalog
@@ -96,7 +97,7 @@ def main():
     for arm in ARMS:
         folder = ROOT / "trials" / arm
         last = folder / "last.pt"
-        if torch.load(last, mmap=True, map_location="meta", weights_only=True)["step"] != 3600:
+        if load_checkpoint(last, mmap=True, map_location="meta")["step"] != 3600:
             raise ValueError(f"Incomplete training for {arm}")
         ema = folder / "final-ema.pt"
         if not ema.exists() or ema.stat().st_mtime_ns < last.stat().st_mtime_ns:

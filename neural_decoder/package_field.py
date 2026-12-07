@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import torch
+from neural_decoder.checkpoint_io import load_checkpoint
 
 from neural_decoder.select_field import digest
 from neural_decoder.train_field import load_model
@@ -20,7 +21,7 @@ def main():
     path = Path(row["path"])
     if digest(path) != row["sha256"] or row["mode"] not in {"greedy", "beam", "lm"} or row.get("focus_mix"):
         raise ValueError("Expected the frozen single-view neural selection")
-    snapshot = torch.load(path, map_location="cpu", weights_only=True)
+    snapshot = load_checkpoint(path)
     result = {k: snapshot[k] for k in ("profile", "model_state_dict", "step", "catalog_sha256", "config")}
     result["config"]["inference_chunk_ms"] = 120
     for k in ("members", "second_weight", "parents", "spelling_offset"):

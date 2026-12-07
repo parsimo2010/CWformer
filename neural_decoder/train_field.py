@@ -17,6 +17,7 @@ import torch
 import torch.nn.functional as F
 
 from config import create_default_config
+from neural_decoder.checkpoint_io import load_checkpoint, portable_args
 from morse_generator import generate_sample, generate_text
 from qso_corpus import QSOCorpusGenerator
 from neural_decoder.conformer import ConformerConfig
@@ -61,7 +62,7 @@ def make_model(profile, weights=None):
 
 
 def load_model(path, device):
-    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    checkpoint = load_checkpoint(path)
     if checkpoint.get("profile") == "ensemble":
         from neural_decoder.acoustic_ensemble import AcousticEnsemble
         model = AcousticEnsemble([make_model(p) for p in checkpoint["members"]], checkpoint["second_weight"])
@@ -285,7 +286,7 @@ class MovingAverage:
 def checkpoint(path, model, args, step, best, *, optimizer=None, rng=None, aux=None, ema=None):
     data = {"catalog_sha256": args.catalog_sha256, "profile": args.profile, "model_state_dict": model.state_dict(), "step": step,
             "validation": best, "config": asdict(model.config),
-            "args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}}
+            "args": portable_args(vars(args))}
     if aux is not None:
         data["element_head"] = aux.state_dict()
     if ema and ema.shadow:
@@ -312,7 +313,7 @@ def train(args):
     rocm = device.type == "cuda" and torch.version.hip is not None
     # Highly variable lengths make per-shape MIOpen autotuning unprofitable for short batches.
     torch.backends.cudnn.benchmark = False
-    prior = torch.load(args.resume or args.init, map_location="cpu", weights_only=True) if args.resume or args.init else None
+    prior = load_checkpoint(args.resume or args.init) if args.resume or args.init else None
     if prior and prior.get("profile") == "ensemble":
         raise ValueError("Initialize training with an individual acoustic checkpoint, such as field-balanced-init.pt")
     if args.resume and prior["profile"] != args.profile:
