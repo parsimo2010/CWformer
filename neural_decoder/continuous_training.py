@@ -39,33 +39,50 @@ class Interval:
     ends: tuple
 
 
-def review_sources():
+def review_sources(additional=False):
     for band, bundles in (
         ("new-20m", ["new-20m-train", "new-20m-remaining"]),
         ("new-40m", ["new-40m-train"]),
     ):
-        folder = Path("runs") / band / "train"
-        survey = training_survey(folder)
+        folders = [
+            (Path("runs") / band / "train", [BENCH / (b + ".json") for b in bundles])
+        ]
+        if additional:
+            folders.append(
+                (
+                    Path("runs/local-carriers") / band,
+                    [Path("benchmarks/local-carriers") / (band + "-train.json")],
+                )
+            )
         rows, windows = [], {}
-        for name in bundles:
-            ref = read(BENCH / (name + ".json"))
+        grouped = []
+        for folder, references in folders:
+            survey = training_survey(folder)
+            local = {}
+            for path in references:
+                ref = read(path)
+                if (
+                    not ref["corpus"].endswith("-train")
+                    or ref["source_bounds"] != survey["source_bounds"]
+                    or ref["survey_sha256"] != sha256(folder / "survey.json")
+                ):
+                    raise ValueError(
+                        "Local training reference crosses the reserved partition"
+                    )
+                rows.extend(ref["cases"])
+                local.update(ref["reviewed_windows"])
             if (
-                not ref["corpus"].endswith("-train")
-                or ref["source_bounds"] != survey["source_bounds"]
-                or ref["survey_sha256"] != sha256(folder / "survey.json")
+                any(w != survey["channels"][key] for key, w in local.items())
+                or windows.keys() & local.keys()
             ):
                 raise ValueError(
-                    "Local training reference crosses the reserved partition"
+                    "Reviewed local channel changed or duplicated a previous setting"
                 )
-            rows.extend(ref["cases"])
-            windows.update(ref["reviewed_windows"])
-        for key, w in windows.items():
-            if w != survey["channels"][key]:
-                raise ValueError(
-                    "Reviewed local channel differs from the training survey"
-                )
+            windows.update(local)
+            grouped.append((folder, local))
         cases, _ = unique_source_marks(rows, windows, survey["sample_rate"])
-        yield band, folder, windows, cases
+        for folder, local in grouped:
+            yield band, folder, local, [r for r in cases if r["window"] in local]
     for family, folder, ref_path, registry in [
         (
             "club",
@@ -96,10 +113,10 @@ def review_sources():
 
 
 class ReviewedIntervals:
-    def __init__(self):
+    def __init__(self, additional=False):
         groups = defaultdict(lambda: defaultdict(list))
         self.quiet = []
-        for family, folder, windows, cases in review_sources():
+        for family, folder, windows, cases in review_sources(additional):
             for name, w in windows.items():
                 path = folder / "blind" / (name + ".wav")
                 if sha256(path) != w.get("reader_sha256", w["sha256"]):

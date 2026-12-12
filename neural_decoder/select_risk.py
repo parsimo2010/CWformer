@@ -17,13 +17,19 @@ ROOT = Path("runs/greedy-risk")
 BENCH = Path("benchmarks/greedy-risk")
 ARMS = ("mixed", "spacing", "risk")
 STEPS = (1500, 4500)
+LOCAL_ARMS = ("expanded", "spliced", "future")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
+        "--local-carriers",
+        action="store_true",
+        help="Select the registered additional-carrier and bounded-attention continuation",
+    )
+    p.add_argument(
         "--cache-arm",
-        choices=ARMS,
+        choices=ARMS + LOCAL_ARMS,
         help="Score only already saved eligible snapshots for this arm",
     )
     args = p.parse_args()
@@ -32,12 +38,31 @@ def main():
         raise ValueError("Expected complete original development inventory")
     sets = development_cohorts(base, SOURCE)
     inputs = {k: sha256(v[0]) for k, v in sets.items()}
-    protocol = sha256(BENCH / "protocol.md")
-    parent = sha256(SOURCE / "trials/crop/ema-1500.pt")
+    if args.local_carriers:
+        dest = Path("runs/local-carriers")
+        source = ROOT / "selection.json"
+        arms, steps, seed, rate, prior_count = (
+            LOCAL_ARMS,
+            (3000, 6000),
+            417902,
+            0.000010,
+            7,
+        )
+        protocol_file = Path("benchmarks/local-carriers/acoustic-study.md")
+        parent = read(source)["neural"]["sha256"]
+    else:
+        dest = ROOT
+        source = SOURCE / "selection.json"
+        arms, steps, seed, rate, prior_count = ARMS, STEPS, 741926, 0.000012, 12
+        protocol_file = BENCH / "protocol.md"
+        parent = sha256(SOURCE / "trials/crop/ema-1500.pt")
+    protocol = sha256(protocol_file)
+    if args.cache_arm and args.cache_arm not in arms:
+        p.error("Arm belongs to a different registered comparison")
     scores = []
-    for arm in (args.cache_arm,) if args.cache_arm else ARMS:
-        for step in STEPS:
-            path = ROOT / "trials" / arm / f"ema-{step}.pt"
+    for arm in (args.cache_arm,) if args.cache_arm else arms:
+        for step in steps:
+            path = dest / "trials" / arm / f"ema-{step}.pt"
             if not path.exists() and args.cache_arm:
                 continue
             state = load_checkpoint(path, mmap=True, map_location="meta")
@@ -50,13 +75,22 @@ def main():
                 recipe["steps"],
                 recipe["lr"],
                 recipe["parent_sha256"],
-                refs["benchmarks/greedy-risk/protocol.md"],
-            ) != (step, arm, 741926, 4500, 0.000012, parent, protocol):
+                refs[protocol_file.as_posix()],
+            ) != (step, arm, seed, steps[-1], rate, parent, protocol):
                 raise ValueError(f"Unregistered acoustic snapshot {path}")
-            if arm != "mixed" and refs[
+            if arm in ("spacing", "risk") and refs[
                 "benchmarks/greedy-risk/training-gaps.json"
             ] != sha256(BENCH / "training-gaps.json"):
                 raise ValueError("Training spacing labels changed")
+            if args.local_carriers:
+                for f in (
+                    "new-20m-train.json",
+                    "new-40m-train.json",
+                    "splice-audit.json",
+                ):
+                    ref = protocol_file.parent / f
+                    if sha256(ref) != refs[ref.as_posix()]:
+                        raise ValueError(f"Changed training reference {ref}")
             with FileLock(str(path) + ".development.lock"):
                 row = score_candidate(path, sets, base)
             row.update(
@@ -73,9 +107,12 @@ def main():
             )
     if args.cache_arm:
         return
-    source = SOURCE / "selection.json"
     prior = read(source)
-    if prior["partial"] or len(prior["candidates"]) != 12 or prior["inputs"] != inputs:
+    if (
+        prior["partial"]
+        or len(prior["candidates"]) != prior_count
+        or prior["inputs"] != inputs
+    ):
         raise ValueError(
             "Expected the complete incumbent selection on identical development sessions"
         )
@@ -104,7 +141,7 @@ def main():
         protocol=protocol,
         previous_selection=sha256(source),
     )
-    out = ROOT / "selection.json"
+    out = dest / "selection.json"
     tmp = out.with_suffix(".partial")
     tmp.write_bytes((json.dumps(selection, indent=2) + "\n").encode())
     tmp.replace(out)

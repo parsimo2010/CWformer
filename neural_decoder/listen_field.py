@@ -140,6 +140,9 @@ class OnlineCW:
         wave = torch.from_numpy(np.ascontiguousarray(samples)).to(self.device).unsqueeze(0)
         features, self.stft = self.model.mel_frontend.compute_streaming(wave, self.stft)
         scores, self.state = self.model.forward_streaming(features, self.state)
+        return self._emit_scores(scores)
+
+    def _emit_scores(self, scores):
         values = scores[:, 0].cpu().numpy()
         if self.observe is not None and len(values):
             self.observe(values)
@@ -161,6 +164,7 @@ class OnlineCW:
         self.pending = audio[upto:].copy()
         return "".join(out)
 
+    @torch.inference_mode()
     def flush(self, tail_sec=0.32):
         if self.finished:
             return ""
@@ -169,7 +173,12 @@ class OnlineCW:
         tail = np.pad(self.pending, (0, self.cfg.n_fft // 2))
         self.pending = np.empty(0, dtype=np.float32)
         self.finished = True
-        return response + self._part(tail) + self._tokens(self.ctc.flush())
+        response += self._part(tail)
+        if getattr(self.model, "future_context", None) is not None:
+            last = self.model.finish_future_context(self.state)
+            if last is not None:
+                response += self._emit_scores(last)
+        return response + self._tokens(self.ctc.flush())
 
 
 def live_decoder(model, chunk_ms, beam=1, *, focus_mix=0., seeded_crop=False, observe=None,

@@ -39,7 +39,8 @@ def make_model(profile, weights=None):
     model = CWFormer(CWFormerConfig(mel=mel, conformer=encoder, subsample_channels=channels,
                                    subsample_dropout=0.05, num_classes=classes, spelling_head=profile in SPELLING_PROFILES,
                                    channel_normalization=profile == "pcen", timing_context=profile == "rhythm",
-                                   self_conditioning=profile == "interctc", inference_chunk_ms=120))
+                                   self_conditioning=profile == "interctc", inference_chunk_ms=120,
+                                   future_context_frames=8 if profile == "receiver-future" else 0))
     if weights is not None:
         weights = dict(weights)
         missing = classes - weights["ctc_head.weight"].shape[0]
@@ -55,7 +56,7 @@ def make_model(profile, weights=None):
                 weights.setdefault("encoder.mid_logits." + name, weights["ctc_head." + name])
             weights.setdefault("encoder.mid_feedback.weight", model.encoder.mid_feedback.weight.detach())
         for key, tensor in model.state_dict().items():
-            if key.startswith(("spectral_residual.", "receiver_band.", "phase_correction.", "carrier.", "ctc_head.spelling.", "ctc_head.mix.", "lookahead.")) or key == "encoder.refine_gate":
+            if key.startswith(("spectral_residual.", "receiver_band.", "phase_correction.", "carrier.", "ctc_head.spelling.", "ctc_head.mix.", "lookahead.", "future_context.")) or key == "encoder.refine_gate":
                 weights.setdefault(key, tensor)
         model.load_state_dict(weights, strict=True)
     return model

@@ -113,10 +113,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("runs/continuous-field"))
     p.add_argument("--checkpoint", type=Path)
-    p.add_argument(
+    study_mode = p.add_mutually_exclusive_group()
+    study_mode.add_argument(
         "--risk-study",
         action="store_true",
         help="Bind the final character-risk development selection",
+    )
+    study_mode.add_argument(
+        "--local-study",
+        action="store_true",
+        help="Bind the extra-carrier acoustic study and RF holdout",
     )
     args = p.parse_args()
     root = args.root
@@ -141,11 +147,17 @@ def main():
         if args.risk_study
         else HERE / "protocol.md"
     )
+    previous = root / "selection.json"
+    if args.local_study:
+        study_root = Path("runs/local-carriers")
+        protocol = HERE.parent / "local-carriers/acoustic-study.md"
+        previous = Path("runs/greedy-risk/selection.json")
     selection = study_root / "selection.json"
     study = read(selection)
     if (
         study["partial"]
-        or len(study["candidates"]) != (7 if args.risk_study else 12)
+        or len(study["candidates"])
+        != (7 if args.risk_study or args.local_study else 12)
         or study["protocol"] != sha256(protocol)
         or not study["previous_selection"]
         or "startup_development" not in study
@@ -153,12 +165,12 @@ def main():
         raise ValueError(
             "Complete all registered developmental comparisons and startup calibration"
         )
-    if args.risk_study and study["previous_selection"] != sha256(
-        root / "selection.json"
+    if (args.risk_study or args.local_study) and study["previous_selection"] != sha256(
+        previous
     ):
         raise ValueError("Earlier development selection changed before final freeze")
     received_lock = {}
-    if args.risk_study:
+    if args.risk_study or args.local_study:
         sys.path.insert(0, str(HERE.parent / "greedy-risk"))
         from received_pool import reference
 
@@ -181,6 +193,23 @@ def main():
         check=True,
     )
     base = read(dest / "archive-lock.json")
+    if args.local_study:
+        location = HERE.parent / "local-carriers"
+        sys.path.insert(0, str(location))
+        from rf_lock import verify
+
+        locked = location / "rf-reference-lock.json"
+        if verify() != read(locked):
+            raise ValueError("RF references changed after independent freeze")
+        write_once(
+            dest / "rf-lock.json",
+            dict(
+                base,
+                corpus="three-station-rf",
+                reference_lock=sha256(locked),
+                manifest=sha256(location / "rf-reference.json"),
+            ),
+        )
     for name, lock, manifest in (
         (
             "replication",
@@ -200,12 +229,16 @@ def main():
                 reference_lock=sha256(lock),
                 manifest=sha256(manifest),
                 condition_lock=sha256(aux) if name == "confirmation" else None,
-                spacing_audit=sha256(HERE / "confirmation-spacing.json")
-                if name == "confirmation"
-                else None,
-                spacing_reads=sha256(HERE / "confirmation-spacing-reads.json.gz")
-                if name == "confirmation"
-                else None,
+                spacing_audit=(
+                    sha256(HERE / "confirmation-spacing.json")
+                    if name == "confirmation"
+                    else None
+                ),
+                spacing_reads=(
+                    sha256(HERE / "confirmation-spacing-reads.json.gz")
+                    if name == "confirmation"
+                    else None
+                ),
             ),
         )
 

@@ -9,3 +9,25 @@ Start three matched 6,000-update continuations from the acoustic weights selecte
 - **Bounded future attention.** Use the same expanded data and spliced transmissions and add four-head acoustic attention to the upper encoder states at offsets zero through eight. Each output frame can use up to 160 ms of additional real audio. Hold the corresponding encoded frames until those samples arrive. At EOF mask unavailable future keys and drain every final frame once. Initialize the residual projection to zero, keeping the transferred offline logits intact. Train the new attention parameters at five times the trunk rate. This is a single acoustic network with greedy CTC output. [Bounded lookahead in streaming speech recognition](https://proceedings.mlr.press/v48/amodei16.html) · [CTC with configurable latency](https://arxiv.org/abs/2203.15613)
 
 Consider the 3,000- and 6,000-update EMA of all three arms and the previous winner. Use the previous nine development cohorts and their registered objective and tie breaks. The additional attention must pass chunkwise numerical equivalence, true EOF and padded batch tests before training. Run startup calibration on the selected model and freeze one two-thread CPU configuration with the existing 120 ms chunk size before any prediction on the three new RF origins. Run both the paced and unpaced path on that corpus, preserving copy, deadlines, timing coverage and continuous handoffs. Keep the complete published 20 m regression and prior public session results visible.
+
+The implementation added 66,532 parameters to the 19,738,441-parameter wide receiver. On an original training waveform yielding 186 encoder steps, the zero-initialized projection reproduced every transferred offline logit exactly. With a nonzero projection the full-window and irregular-chunk paths agreed on every greedy frame. Maximum absolute log-probability difference was 0.00000954. Tests also exercised an odd-length final drain, true shorter lengths in a padded batch and the BF16 backward path on the Radeon 8060S.
+
+The 512-seed waveform check generated 5,075 keyed symbols using 2,126 different real training clips from 18 original captures. There were 167 actual sender changes and 287 examples with a separately keyed interfering station. Every generated mark had ordered endpoints inside the waveform and every returned target encoded the intended keys. This check establishes the provenance and structure of the examples. Accuracy and latency require receiver training and replay. [Waveform check](splice_check.py) · [Measured usage and levels](splice-audit.json)
+
+After rebuilding both training surveys and the supplied blind reads, reproduce the registered comparison with the following commands. The standalone deployment command is still `python -m neural_decoder.greedy_receiver CHECKPOINT --wav RECEIVER_AUDIO`.
+
+```bash
+python benchmarks/local-carriers/local_references.py
+python benchmarks/local-carriers/splice_check.py
+bash scripts/train_local_carriers.sh
+python -m neural_decoder.select_risk --local-carriers
+python -m neural_decoder.calibrate_startup --selection runs/local-carriers/selection.json --out runs/local-carriers/selection.json
+python -m neural_decoder.package_field runs/local-carriers/selection.json runs/local-carriers/final/cwformer-field-greedy.pt
+python benchmarks/local-carriers/rf_reference.py
+python benchmarks/local-carriers/rf_lock.py
+python benchmarks/continuous-field/freeze.py --local-study --checkpoint runs/local-carriers/final/cwformer-field-greedy.pt
+python benchmarks/local-carriers/rf_benchmark.py
+python benchmarks/continuous-field/replay.py --root runs/local-carriers/final
+```
+
+The additional 20 m settings contributed 3,259 display characters (2,885 keyed) across 1,722 adjudicated passages, including 505 quiet passages. The additional 40 m settings contributed 8,391 display characters (7,310 keyed) across 3,741 passages, including 267 quiet passages. These totals precede deduplication across simultaneous receiver settings. After deduplication and training-example splitting, the combined training sampler contains 5,892 timed keys on 20 m and 12,385 on 40 m, alongside 8,744 from the club contests and 10,998 from the conversations. It also has 836 quiet intervals at least a second long. The 60 s guard and final quarter of each local recording stay outside training. [Local 20 m transcript](new-20m-train.json) · [Local 40 m transcript](new-40m-train.json)

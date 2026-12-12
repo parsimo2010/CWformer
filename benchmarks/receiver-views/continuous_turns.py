@@ -39,13 +39,20 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--checkpoint", type=Path, required=True)
-    p.add_argument("--conversations", action="store_true", help="Measure the six independent conversation dates")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--conversations", action="store_true", help="Measure the six independent conversation dates")
+    mode.add_argument("--rf", action="store_true", help="Measure the three observing-station I/Q sessions")
     args = p.parse_args()
     root = args.root
     stem = "confirmation" if args.conversations else "replication"
     parent = Path("runs/continuous-field/confirmation" if args.conversations else "runs/receiver-views/replication")
     originals = (parent.parent if args.conversations else parent) / "originals"
     ref_file = HERE.parent / "continuous-field/confirmation.json" if args.conversations else HERE / "replication.json"
+    if args.rf:
+        stem = "rf"
+        parent = Path("runs/local-carriers/rf-holdout")
+        originals = parent / "audio"
+        ref_file = HERE.parent / "local-carriers/rf-reference.json"
     lock_file = root / "frozen" / (stem + "-lock.json")
     lock = read(lock_file)
     scored = read(root / (stem + "-paced.json"))
@@ -74,7 +81,7 @@ def main():
     for paced in (False, True):
         mode = "paced" if paced else "unpaced"
         rows = {}
-        prefix = "conversation-continuous" if args.conversations else "continuous"
+        prefix = "rf-continuous" if args.rf else "conversation-continuous" if args.conversations else "continuous"
         with (root / (prefix + "-" + mode + ".txt")).open(
             "w", encoding="utf8"
         ) as output:
@@ -108,7 +115,8 @@ def main():
     for case in manifest["cases"]:
         window = mapping[case["window"]]
         for idx in case["handoffs"]:
-            keys = case["characters"][idx : idx + 3]
+            next_sender = next((i for i in case["handoffs"] if i > idx), len(case["characters"]))
+            keys = case["characters"][idx : min(idx + 3, next_sender)]
             if len(keys) != 3:
                 continue
             passage = passages[case["id"]]
@@ -146,13 +154,17 @@ def main():
         passage_prefix_hits=sum(t["scored_passage_lag_ms"] is not None for t in turns),
     )
     boundary_events = []
-    if args.conversations:
-        registry = HERE.parent / "continuous-field/reference-lock.json"
-        labels = HERE.parent / "continuous-field/confirmation-whole-window-turns.json"
-        tagged = read(labels)
-        if sha256(registry)!=lock["reference_lock"] or read(registry)["files"][labels.name]!=sha256(labels) or tagged["manifest"]!=lock["manifest"]:
-            raise ValueError("Whole-window handoff labels changed after freezing")
-        for t in tagged["events"]:
+    if args.conversations or args.rf:
+        if args.rf:
+            events = manifest["whole_window_turns"]
+        else:
+            registry = HERE.parent / "continuous-field/reference-lock.json"
+            labels = HERE.parent / "continuous-field/confirmation-whole-window-turns.json"
+            tagged = read(labels)
+            if sha256(registry)!=lock["reference_lock"] or read(registry)["files"][labels.name]!=sha256(labels) or tagged["manifest"]!=lock["manifest"]:
+                raise ValueError("Whole-window handoff labels changed after freezing")
+            events = tagged["events"]
+        for t in events:
             source = mapping[t["window"]]
             lag = prefix_delivery(t["characters"],copies["paced"][t["window"]]["emissions"],source["start"])
             boundary_events.append(dict(**t, prefix_lag_ms=lag))
