@@ -36,7 +36,18 @@ from neural_decoder.train_field import (
 )
 from neural_decoder.weak_signal import waveform
 
-ARMS = ("base", "measured", "real", "combined", "tail", "risk", "refine", "coverage", "balanced")
+ARMS = (
+    "base",
+    "measured",
+    "real",
+    "combined",
+    "tail",
+    "risk",
+    "refine",
+    "coverage",
+    "balanced",
+    "inventory",
+)
 ORIGINAL = "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7"
 
 
@@ -162,7 +173,7 @@ class Batches:
             args.extra_sha256 = self.survey.identity
             args.extra_sources = dict(self.survey.by_source)
             args.extra_removed = dict(self.survey.dropped)
-            if args.arm in ("coverage", "balanced"):
+            if args.arm in ("coverage", "balanced", "inventory"):
                 from neural_decoder.survey_rhythm import SurveyRhythms
 
                 self.rhythms = SurveyRhythms(self.survey)
@@ -171,6 +182,16 @@ class Batches:
                 args.survey_batches = len(self.survey.batches)
                 if args.arm == "coverage":
                     args.steps = coverage_steps(args.survey_batches, args.cycles)
+                elif args.arm == "inventory":
+                    from neural_decoder.inventory import Inventory
+
+                    self.inventory = Inventory(
+                        field, self.reviewed, self.survey, args.seed, args.frame_budget
+                    )
+                    args.inventory_sha256 = self.inventory.identity
+                    args.inventory_batches = dict(self.inventory.counts)
+                    args.inventory_expected = dict(self.inventory.expected)
+                    args.steps = len(self.inventory.plan)
         elif args.surveys:
             raise ValueError("Matched old-data control cannot take new audio")
         args.catalog_sha256 = field.meta["sha256"]
@@ -179,13 +200,24 @@ class Batches:
         args, u = self.args, self.usage
         rng = seed_for(args.seed, step)
         gain = seed_for(args.seed, step, 3)
-        kind = kind_for(args.seed, step, args.arm)
+        if args.arm == "inventory":
+            kind, shape, indexes = self.inventory.take(step)
+        else:
+            kind = kind_for(args.seed, step, args.arm)
         chance = 0.18 if args.arm == "refine" else 0.29
         examples = []
         rows = []
-        if kind == "reviewed":
-            for _ in range(3):
-                part = self.reviewed.draw(rng)
+        if kind in ("reviewed", "interval"):
+            for j in indexes if kind == "interval" else range(3):
+                if kind == "interval":
+                    part = self.inventory.parts[j]
+                    u["interval:" + part.source] += 1
+                    u["interval_count"] += 1
+                    u["interval_keyed"] += len(part.ends)
+                    if not part.ends:
+                        u["confirmed_quiet_samples"] += part.stop - part.start
+                else:
+                    part = self.reviewed.draw(rng)
                 if rng.random() < 0.32:
                     sample = cold_example(part, self.front)
                     u["cold"] += 1
@@ -204,8 +236,14 @@ class Batches:
             block = pack(rows, pad_to=shape)
             u["new_wavs"] += len(rows)
             u["new_keyed"] += sum(sum(i != 1 for i in r[1]) for r in rows)
-        elif kind == "field":
-            rows, shape, _ = self.field.train_batch(rng, 12, 2048, pair_rate=0.17)
+        elif kind in ("field", "original"):
+            if kind == "original":
+                rows = [self.field.row(i) for i in indexes]
+                for i in indexes:
+                    u["original:" + self.field.clips[i].capture] += 1
+                    u["original_count"] += 1
+            else:
+                rows, shape, _ = self.field.train_batch(rng, 12, 2048, pair_rate=0.17)
             rows = [(attenuate(x, gain, u, chance), y, txt) for x, y, txt in rows]
             block = pack(rows, pad_to=shape)
             u["field_wavs"] += len(rows)
@@ -259,7 +297,12 @@ class Batches:
                 "current_batches": part,
                 "batches_per_cycle": len(self.survey.batches),
             }
-            if self.args.arm == "coverage" and self.usage["updates"] == self.args.steps:
+            if (
+                self.args.arm in ("coverage", "inventory")
+                and self.usage["updates"] == self.args.steps
+            ):
+                if self.args.arm == "inventory":
+                    self.inventory.check(self.usage)
                 expected = {k: v * self.args.cycles for k, v in self.survey.by_source.items()}
                 if cycles != self.args.cycles or part or dict(self.survey.seen) != expected:
                     raise ValueError("Survey cycle incomplete, repeated, or undercounted")
@@ -294,8 +337,10 @@ def reference_paths(args):
     ]
     refs += sorted(Path("recordings").glob("noise_*.wav"))
     refs += [folder / "lock.json" for folder in args.surveys]
-    if args.arm in ("coverage", "balanced"):
+    if args.arm in ("coverage", "balanced", "inventory"):
         refs += [BENCH / p for p in ("receiver-study.md", "coverage.md", "hdsdr-synthesis.json")]
+    if args.arm == "inventory":
+        refs += [BENCH / "inventory.md", Path("neural_decoder/inventory.py")]
     return {p.as_posix(): sha256(p) for p in refs}
 
 
@@ -348,6 +393,7 @@ def train(args):
             "parent_sha256",
             "reference_sha256",
             "extra_sha256",
+            "inventory_sha256",
             "lr",
             "profile",
         ):
@@ -467,7 +513,7 @@ def main():
         p.error("Invalid checkpoint interval, cycle count or risk weight")
     if args.arm != "coverage" and args.cycles != 1:
         p.error("Use --cycles only for coverage training")
-    if args.arm not in ("coverage", "balanced") and (
+    if args.arm not in ("coverage", "balanced", "inventory") and (
         args.risk_weight or args.frame_budget != 2048
     ):
         p.error("Keep registered loss and batch sizes for the other trials")
