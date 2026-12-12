@@ -213,6 +213,12 @@ class SurveyAudio:
         self.by_source = Counter(c.capture for _, c, _ in self.rows)
         self.cycle = -1
         self.batches = []
+        self.bank = None
+
+    def use_bank(self, directory):
+        from neural_decoder.survey_cache import Bank
+
+        self.bank = Bank(directory, self.identity, [c for _, c, _ in self.rows])
 
     def plan(self, cycle):
         rng = np.random.default_rng([self.seed, cycle, 2186])
@@ -238,7 +244,7 @@ class SurveyAudio:
         result = []
         for i in indices:
             folder, c, label = self.rows[i]
-            audio = read_clip(folder, c)
+            audio = self.bank.read(i, c) if self.bank else read_clip(folder, c)
             if augment and rng.random() < 0.66:
                 audio = translate(audio, rng.uniform(-237, 225))
             if augment and rng.random() < 0.28:

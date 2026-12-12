@@ -5,7 +5,13 @@ import numpy as np
 import pytest
 from scipy import signal
 
-from neural_decoder.field5_data import LOCAL, SurveyAudio, allocation, sources, translate
+from neural_decoder.field5_data import (
+    LOCAL,
+    SurveyAudio,
+    allocation,
+    sources,
+    translate,
+)
 from neural_decoder.train_field5 import kind_for
 
 

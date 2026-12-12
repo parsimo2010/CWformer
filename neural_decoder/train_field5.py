@@ -124,6 +124,9 @@ class Batches:
             if not args.surveys:
                 raise ValueError("New field training requires sealed additional reviews")
             self.survey = SurveyAudio(args.surveys, args.seed, (c.sha for c in field.clips))
+            if getattr(args, "bank", None):
+                self.survey.use_bank(args.bank)
+                args.audio_hash = self.survey.bank.hash
             args.extra_sha256 = self.survey.identity
             args.extra_sources = dict(self.survey.by_source)
             args.extra_removed = dict(self.survey.dropped)
@@ -361,6 +364,7 @@ def main():
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
     p.add_argument("--init", type=Path, required=True)
     p.add_argument("--surveys", type=Path, nargs="*", default=[])
+    p.add_argument("--bank", type=Path, help="Optional checked train-only PCM cache")
     p.add_argument(
         "--cache", type=Path, default=Path.home() / ".local/share/cw-field-cache/receiver-band"
     )
