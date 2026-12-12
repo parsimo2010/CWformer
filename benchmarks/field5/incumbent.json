@@ -1,0 +1,140 @@
+{
+  "path": "runs/continuous-field/trials/context/ema-4500.pt",
+  "sha256": "9beb158cb4575a5ccccca76ffbbccdb90e07c3058877ad1129666941d4eb870d",
+  "profile": "receiver",
+  "mode": "greedy",
+  "value": 1,
+  "params": 19738441,
+  "incumbent": true,
+  "arm": "context",
+  "seed": 921703,
+  "step": 4500,
+  "parent": "d8f2042d8eaeb9d97371f720b26e44ef27f21bf915b1e70099c8ff65c6e14d28",
+  "survey": null,
+  "development": {
+    "natural": {
+      "edits": 214,
+      "characters": 4537,
+      "symbol_edits": 113,
+      "symbols": 3616,
+      "exact": 289,
+      "clips": 362,
+      "cer": 0.047167731981485564,
+      "ser": 0.03125
+    },
+    "stress": {
+      "edits": 338,
+      "characters": 1689,
+      "symbol_edits": 287,
+      "symbols": 1404,
+      "exact": 71,
+      "clips": 192,
+      "cer": 0.20011841326228538,
+      "ser": 0.20441595441595442,
+      "conditions": {
+        "added-noise": {
+          "edits": 113,
+          "characters": 563,
+          "symbol_edits": 98,
+          "symbols": 468,
+          "exact": 24,
+          "clips": 64,
+          "cer": 0.20071047957371227,
+          "ser": 0.2094017094017094
+        },
+        "uneven-tempo-noise": {
+          "edits": 169,
+          "characters": 563,
+          "symbol_edits": 150,
+          "symbols": 468,
+          "exact": 12,
+          "clips": 64,
+          "cer": 0.30017761989342806,
+          "ser": 0.32051282051282054
+        },
+        "adjacent-station": {
+          "edits": 56,
+          "characters": 563,
+          "symbol_edits": 39,
+          "symbols": 468,
+          "exact": 35,
+          "clips": 64,
+          "cer": 0.0994671403197158,
+          "ser": 0.08333333333333333
+        }
+      }
+    },
+    "rf": {
+      "edits": 649,
+      "characters": 4368,
+      "symbol_edits": 509,
+      "symbols": 3600,
+      "exact": 528,
+      "clips": 768,
+      "cer": 0.14858058608058608,
+      "ser": 0.1413888888888889
+    },
+    "dec5": {
+      "clips": 37,
+      "characters": 361,
+      "edits": 21,
+      "cer": 0.05817174515235457
+    },
+    "new-20m": {
+      "clips": 369,
+      "characters": 1645,
+      "edits": 177,
+      "cer": 0.10759878419452888
+    },
+    "new-40m": {
+      "clips": 873,
+      "characters": 2565,
+      "edits": 112,
+      "cer": 0.04366471734892788
+    },
+    "club": {
+      "clips": 80,
+      "characters": 522,
+      "edits": 47,
+      "cer": 0.09003831417624521
+    },
+    "conversation-20240114": {
+      "clips": 162,
+      "characters": 490,
+      "edits": 97,
+      "cer": 0.19795918367346937
+    },
+    "conversation-20250202": {
+      "clips": 55,
+      "characters": 352,
+      "edits": 39,
+      "cer": 0.11079545454545454
+    },
+    "minus36": {
+      "edits": 782,
+      "characters": 4537,
+      "symbol_edits": 586,
+      "symbols": 3616,
+      "exact": 172,
+      "clips": 362,
+      "cer": 0.17236059069869958,
+      "ser": 0.1620575221238938
+    }
+  },
+  "predictions": {
+    "natural": "d03469d31615c5e0d1738dd97082fa9c3b60d08b9dd247232581148373aacd24.json",
+    "stress": "dab6e5ed5eaf5de2e4cb529662f899cf2ad8dd0ec70df369754b874049cf6479.json",
+    "rf": "c9a671d0174d831b3b92cf65fdca3bde61bffc54f425ffc1fed1c33afd3bc503.json",
+    "dec5": "5c6ac100048901221a3e2911309f875a70cc4148fc3122a16cf60620b5ac9d01.json",
+    "new-20m": "786e6f397606f1ac3d9e95efd226cce5d96a21c76293afebcd036b2cd643a1c8.json",
+    "new-40m": "eee69c046f0ddd7d2f1ff90c75887f8e7c3f0c3b6e047d80512772278381fa0b.json",
+    "club": "f09168c8005499b60b8f9dccc3ee529271551a00d08c7f24828b760eead07523.json",
+    "conversation-20240114": "a8e00cd19a3fd1dce4d86fd66591bb39df0b829f17dde6878ae019a8fcb86313.json",
+    "conversation-20250202": "50ad12d929835b8e73d904edcace23b9179297780a655ead0e6687c77e77f4e6.json",
+    "minus36": "dc2ab11092dbee617bfa0e14f614d035c535a3dcbdc06e35f0a30e5cb71a88a3.json"
+  },
+  "continuous_objective": 0.11010667244922007,
+  "stress_mean": 0.20011841326228538,
+  "gain": 0.17236059069869958,
+  "partial_objective": 0.1262584991075941
+}
