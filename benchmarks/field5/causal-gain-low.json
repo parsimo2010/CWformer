@@ -1,0 +1,180 @@
+{
+  "layer": "9fe54babd067462de4c6fa2fff679c442f2fb094d14bd7c91cce5eae23d48164",
+  "method": "receiver-level",
+  "metrics": {
+    "club": {
+      "level": {
+        "cer": 0.08237547892720307,
+        "characters": 522,
+        "clips": 80,
+        "edits": 43
+      },
+      "previous": {
+        "cer": 0.09003831417624521,
+        "characters": 522,
+        "clips": 80,
+        "edits": 47
+      }
+    },
+    "minus36": {
+      "level": {
+        "cer": 0.06391888913378885,
+        "characters": 4537,
+        "clips": 362,
+        "edits": 290,
+        "exact": 260,
+        "ser": 0.05060840707964602,
+        "symbol_edits": 183,
+        "symbols": 3616
+      },
+      "previous": {
+        "cer": 0.17236059069869958,
+        "characters": 4537,
+        "clips": 362,
+        "edits": 782,
+        "exact": 172,
+        "ser": 0.1620575221238938,
+        "symbol_edits": 586,
+        "symbols": 3616
+      }
+    },
+    "natural": {
+      "level": {
+        "cer": 0.04760855190654618,
+        "characters": 4537,
+        "clips": 362,
+        "edits": 216,
+        "exact": 287,
+        "ser": 0.031803097345132744,
+        "symbol_edits": 115,
+        "symbols": 3616
+      },
+      "previous": {
+        "cer": 0.047167731981485564,
+        "characters": 4537,
+        "clips": 362,
+        "edits": 214,
+        "exact": 289,
+        "ser": 0.03125,
+        "symbol_edits": 113,
+        "symbols": 3616
+      }
+    },
+    "new-20m": {
+      "level": {
+        "cer": 0.10577507598784194,
+        "characters": 1645,
+        "clips": 369,
+        "edits": 174
+      },
+      "previous": {
+        "cer": 0.10759878419452888,
+        "characters": 1645,
+        "clips": 369,
+        "edits": 177
+      }
+    },
+    "new-40m": {
+      "level": {
+        "cer": 0.04717348927875244,
+        "characters": 2565,
+        "clips": 873,
+        "edits": 121
+      },
+      "previous": {
+        "cer": 0.04366471734892788,
+        "characters": 2565,
+        "clips": 873,
+        "edits": 112
+      }
+    },
+    "stress": {
+      "level": {
+        "cer": 0.1989342806394316,
+        "characters": 1689,
+        "clips": 192,
+        "conditions": {
+          "added-noise": {
+            "cer": 0.20071047957371227,
+            "characters": 563,
+            "clips": 64,
+            "edits": 113,
+            "exact": 24,
+            "ser": 0.2094017094017094,
+            "symbol_edits": 98,
+            "symbols": 468
+          },
+          "adjacent-station": {
+            "cer": 0.09769094138543517,
+            "characters": 563,
+            "clips": 64,
+            "edits": 55,
+            "exact": 35,
+            "ser": 0.08547008547008547,
+            "symbol_edits": 40,
+            "symbols": 468
+          },
+          "uneven-tempo-noise": {
+            "cer": 0.2984014209591474,
+            "characters": 563,
+            "clips": 64,
+            "edits": 168,
+            "exact": 11,
+            "ser": 0.3162393162393162,
+            "symbol_edits": 148,
+            "symbols": 468
+          }
+        },
+        "edits": 336,
+        "exact": 70,
+        "ser": 0.2037037037037037,
+        "symbol_edits": 286,
+        "symbols": 1404
+      },
+      "previous": {
+        "cer": 0.20011841326228538,
+        "characters": 1689,
+        "clips": 192,
+        "conditions": {
+          "added-noise": {
+            "cer": 0.20071047957371227,
+            "characters": 563,
+            "clips": 64,
+            "edits": 113,
+            "exact": 24,
+            "ser": 0.2094017094017094,
+            "symbol_edits": 98,
+            "symbols": 468
+          },
+          "adjacent-station": {
+            "cer": 0.0994671403197158,
+            "characters": 563,
+            "clips": 64,
+            "edits": 56,
+            "exact": 35,
+            "ser": 0.08333333333333333,
+            "symbol_edits": 39,
+            "symbols": 468
+          },
+          "uneven-tempo-noise": {
+            "cer": 0.30017761989342806,
+            "characters": 563,
+            "clips": 64,
+            "edits": 169,
+            "exact": 12,
+            "ser": 0.32051282051282054,
+            "symbol_edits": 150,
+            "symbols": 468
+          }
+        },
+        "edits": 338,
+        "exact": 71,
+        "ser": 0.20441595441595442,
+        "symbol_edits": 287,
+        "symbols": 1404
+      }
+    }
+  },
+  "parent": "9beb158cb4575a5ccccca76ffbbccdb90e07c3058877ad1129666941d4eb870d",
+  "reference": 2.75
+}

@@ -13,8 +13,8 @@ from neural_decoder.field_data import catalog, read_clip
 
 
 def analyze(job):
-    group, clip, edge, row = job
-    signal = read_clip(group, clip)
+    group, clip, edge, row, bank, index = job
+    signal = bank.read(index, clip) if bank else read_clip(group, clip)
     edges = [(1000 * a, 1000 * b) for key in edge["edges"] for a, b, _ in key]
     current = {k: row.get(k) for k in MEASUREMENTS}
     current.update(levels(signal, edge["pitch"], edges))
@@ -22,7 +22,7 @@ def analyze(job):
 
 
 def inputs(plan, by_source):
-    eligible = {c.id: c for _, c, _ in plan.rows}
+    eligible = {c.id: (c, i) for i, (_, c, _) in enumerate(plan.rows)}
     directories = list(dict.fromkeys(folder for folder, _, _ in plan.rows))
     for folder in directories:
         guides = ledger(folder / "evidence.jsonl.gz")
@@ -33,7 +33,7 @@ def inputs(plan, by_source):
                     raise ValueError("Misaligned evidence")
                 if c["id"] not in eligible:
                     continue
-                clip = eligible.pop(c["id"])
+                clip, index = eligible.pop(c["id"])
                 tally = by_source[clip.capture]
                 tally["clips"] += 1
                 tally["frames"] += clip.frames
@@ -41,7 +41,7 @@ def inputs(plan, by_source):
                 tally["characters"] += len(c["text"])
                 tally[c["measurements"]["alignment"]] += 1
                 tally.update(clip.tags)
-                yield folder, clip, guide["guide"], c["measurements"]
+                yield folder, clip, guide["guide"], c["measurements"], plan.bank, index
         if next(guides, None) is not None:
             raise ValueError("Unused measurement data")
     if eligible:
@@ -54,10 +54,16 @@ def main():
     ap.add_argument("--out", type=Path, default=HERE / "survey-training-audio.json")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
+    ap.add_argument(
+        "--bank", type=Path, help="Read previously checked training PCM in batch order"
+    )
     args = ap.parse_args()
     clips, _ = catalog(args.catalog)
     s = SurveyAudio(args.folders, 586132, (c.sha for c in clips if c.split in {"train", "valid"}))
     s.plan(0)
+    if args.bank:
+        s.use_bank(args.bank)
+        s.bank.verify()
     print("training", len(s.rows), "batches", len(s.batches), s.dropped, flush=True)
     by_source = defaultdict(Counter)
     data = []

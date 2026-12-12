@@ -25,6 +25,18 @@ def audit(args):
     if marks["catalog"] != meta["sha256"]:
         raise ValueError("Guide changed")
     timings = SenderTimings([c for c in clips if c.split == "train"], marks["rows"])
+    generator = keyed_waveform
+    if args.surveys:
+        from neural_decoder.field5_data import SurveyAudio
+        from neural_decoder.survey_rhythm import SurveyRhythms
+        from neural_decoder.survey_synthetic import recorded_sender
+
+        plan = SurveyAudio(
+            args.surveys, 586132, (c.sha for c in clips if c.split in {"train", "valid"})
+        )
+        timings = SurveyRhythms(plan)
+        generator = recorded_sender
+        print(timings.counts, flush=True)
     bank = []
     noise = {}
     for path in sorted(Path("recordings").glob("noise_*.wav")):
@@ -38,7 +50,7 @@ def audit(args):
     settings = []
     tokens = 0
     for seed in range(args.seed, args.seed + args.count):
-        audio, label, m = keyed_waveform(seed, noise_bank=bank, timings=timings)
+        audio, label, m = generator(seed, noise_bank=bank, timings=timings)
         ticks = [[(a / SR, b / SR, mark) for a, b, mark in key["marks"]] for key in m["keys"]]
         if ["".join(v[2] for v in g) for g in ticks] != patterns(label)[0]:
             raise ValueError("Keyed pattern differs from training text")
@@ -58,13 +70,16 @@ def audit(args):
         counts["mode_" + m["mode"]] += 1
         counts.update({k: int(m[k]) for k in ("fading", "donor", "hand")})
         counts["qrm"] += m["qrm"] is not None
+        if args.surveys:
+            counts["delayed_path"] += int(m["selective"])
+            counts["stronger_neighbour"] += int(bool(m["qrm"] and m["qrm"]["down_db"] < 0))
         counts["recorded_noise"] += m["noise_index"] >= 0
         counts["impulse_noise"] += m["impulse_count"] > 0
         counts["set_at_or_below_0dB"] += m["snr_db"] <= 0
         counts["set_at_or_below_5dB"] += m["snr_db"] <= 5
         if len(rows) % 500 == 0:
             print(len(rows), flush=True)
-    return dict(
+    result = dict(
         catalog_sha256=meta["sha256"],
         marks_sha256=sha256(args.marks),
         noise_sha256=noise,
@@ -77,6 +92,9 @@ def audit(args):
         stress=stress_counts(rows),
         measures=descriptive(rows),
     )
+    if args.surveys:
+        result.update(survey=timings.identity, donors=timings.counts, locks=plan.reports)
+    return result
 
 
 def main():
@@ -87,7 +105,10 @@ def main():
     p.add_argument("--seed", type=int, default=823102)
     p.add_argument("--count", type=int, default=2500)
     p.add_argument("--out", type=Path, default=HERE / "synthesis.json")
+    p.add_argument("--surveys", nargs="+", type=Path)
     args = p.parse_args()
+    if args.surveys and args.out.resolve() == HERE / "synthesis.json":
+        p.error("Choose a separate output for the new training analysis")
     report = audit(args)
     args.out.write_bytes((json.dumps(report, indent=2) + "\n").encode())
     print(report["counts"], report["stress"])
