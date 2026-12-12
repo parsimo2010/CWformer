@@ -1,0 +1,50 @@
+[
+  {
+    "file": "gqrx_20261129_173639_135725860_10000000_fc.raw",
+    "sha256": "25955bf1ee154546728f7d25b642972c92624f9ea7f78482ad437567d5e05dcf",
+    "frames": 3100682281,
+    "rate": 10000000,
+    "mode": "cf32",
+    "start_utc": "2026-11-29T17:36:39+00:00",
+    "center_hz": 10720860,
+    "payload_byte": 0,
+    "channels": 2,
+    "partition": [
+      [
+        0,
+        3100682281,
+        "train"
+      ]
+    ],
+    "streams": [
+      0
+    ],
+    "hardware_center_hz": 135725860,
+    "converter_offset_hz": -125005000,
+    "frequency_uncertainty_hz": 5000
+  },
+  {
+    "file": "gqrx_20261129_174213_143656460_10000000_fc.raw",
+    "sha256": "85b289c9f8353f6b5ca8904aa78054a13716df4317bcbac0e3fa0788e7706030",
+    "frames": 3039113346,
+    "rate": 10000000,
+    "mode": "cf32",
+    "start_utc": "2026-11-29T17:42:13+00:00",
+    "center_hz": 18651460,
+    "payload_byte": 0,
+    "channels": 2,
+    "partition": [
+      [
+        0,
+        3039113346,
+        "train"
+      ]
+    ],
+    "streams": [
+      0
+    ],
+    "hardware_center_hz": 143656460,
+    "converter_offset_hz": -125005000,
+    "frequency_uncertainty_hz": 5000
+  }
+]

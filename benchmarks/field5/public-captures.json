@@ -1,0 +1,65 @@
+[
+  {
+    "file": "freesound-347147-paddle.wav",
+    "sha256": "f58d6512307c8d54e2dd0beca975a24ffa4b04ebb44edd0b5913d7762a470435",
+    "frames": 131003,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "partition": [
+      [
+        0,
+        131003,
+        "original_holdout"
+      ]
+    ],
+    "start_utc": null,
+    "center_hz": 0,
+    "original_id": "freesound-347147-paddle"
+  },
+  {
+    "file": "freesound-165450-offair.wav",
+    "sha256": "741467325596d0a187e4a7d0ac6167cb206b3f68814a1212948818bedf2ed9ba",
+    "frames": 1395840,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "partition": [
+      [
+        0,
+        1395840,
+        "original_holdout"
+      ]
+    ],
+    "start_utc": "2012-09-14T11:05:00Z",
+    "center_hz": 7013310.0,
+    "original_id": "freesound-165450-offair"
+  },
+  {
+    "file": "dod-23735-audio.wav",
+    "sha256": "48fe64e8da94f53cf481960c248049927343ada5fa8f372108a97424bd6fbb62",
+    "frames": 5842774,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "partition": [
+      [
+        0,
+        5842774,
+        "original_holdout"
+      ]
+    ],
+    "start_utc": null,
+    "center_hz": 0,
+    "original_id": "dod-23735-hand-key"
+  }
+]

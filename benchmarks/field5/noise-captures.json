@@ -1,0 +1,56 @@
+[
+  {
+    "file": "noise_20m_day.wav",
+    "sha256": "5a66a1107a3b1c6948dc455f3895d922b6cb246686bce0f435928252ab7ab5fe",
+    "frames": 5857536,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "partition": [
+      [
+        0,
+        5857536,
+        "train"
+      ]
+    ],
+    "streams": [
+      0
+    ]
+  },
+  {
+    "file": "noise_20m_night.wav",
+    "sha256": "4d52568e9db5073bfad1b94b420495d9d880fdd27bcc789d0ecec73bc35b16ad",
+    "frames": 5334528,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "partition": [
+      [
+        0,
+        5334528,
+        "train"
+      ]
+    ],
+    "streams": [
+      0
+    ]
+  },
+  {
+    "file": "noise_40m_day.wav",
+    "sha256": "bfd8517f50d2e125b53e6ceeb01a75e668624a1d62b05c90ab49a47dba2c85ad",
+    "frames": 5199360,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "partition": [
+      [
+        0,
+        5199360,
+        "train"
+      ]
+    ],
+    "streams": [
+      0
+    ]
+  }
+]

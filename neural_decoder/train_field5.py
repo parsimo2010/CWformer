@@ -1,0 +1,379 @@
+"""Matched single-network field continuations on original, expanded and measured-stress audio."""
+
+import argparse
+import json
+import math
+import time
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from filelock import FileLock
+
+from neural_decoder.character_risk import cold_example, string_risk
+from neural_decoder.checkpoint_io import load_checkpoint
+from neural_decoder.continuous_training import (
+    ReviewedIntervals,
+    acoustic_example,
+    partial_ctc,
+)
+from neural_decoder.field5_audio import keyed_waveform, rescale_features
+from neural_decoder.field5_data import BENCH, INPUTS, ROOT, SurveyAudio
+from neural_decoder.field_data import Features, encode_reference
+from neural_decoder.hybrid_audio import HybridAudio
+from neural_decoder.keyed_splices import KeyedSplices
+from neural_decoder.mark_targets import MarkTargets
+from neural_decoder.rf_pairs import sha256
+from neural_decoder.sender_timing import SenderTimings
+from neural_decoder.train_field import (
+    Field,
+    MovingAverage,
+    checkpoint,
+    make_model,
+    pack,
+)
+from neural_decoder.weak_signal import waveform
+
+ARMS = ("base", "measured", "real", "combined", "tail", "risk", "refine")
+ORIGINAL = "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7"
+
+
+def seed_for(seed, step, stream=0):
+    return np.random.default_rng([seed, step, stream, 105])
+
+
+def kind_for(seed, step, arm):
+    """Use the same branch and seed for every matched update in the four-way factorial."""
+    u = seed_for(seed, step, 1).random()
+    if arm == "tail":
+        return str(
+            seed_for(seed, step, 4).choice(
+                ["reviewed", "field", "survey", "hard", "measured", "hybrid", "spliced"],
+                p=[0.19, 0.13, 0.32, 0.10, 0.16, 0.05, 0.05],
+            )
+        )
+    if arm == "refine":
+        return str(
+            seed_for(seed, step, 4).choice(
+                ["reviewed", "field", "survey", "hard", "measured", "hybrid", "spliced"],
+                p=[0.34, 0.20, 0.26, 0.06, 0.05, 0.04, 0.05],
+            )
+        )
+    if u < 0.24:
+        return "reviewed"
+    if u < 0.42:
+        return "field"
+    if u < 0.69:
+        if arm in ("base", "measured"):
+            return "reviewed" if seed_for(seed, step, 2).random() < 0.52 else "field"
+        return "survey"
+    if u < 0.86:
+        return "synthetic" if arm in ("base", "real") else "measured"
+    if u < 0.93:
+        return "hybrid"
+    return "spliced"
+
+
+def attenuate(x, rng, usage, chance):
+    if rng.random() >= chance:
+        return x
+    db = rng.uniform(-41, -9)
+    usage["lower_gain"] += 1
+    usage["below_minus_30"] += int(db <= -30)
+    return rescale_features(x, db)
+
+
+def sample_keys(k, usage):
+    usage["synth_keyed"] += len(k["keys"])
+    usage["synth:" + k["mode"]] += 1
+    usage["set_snr_le_5"] += int(k["snr_db"] <= 5)
+    usage["set_snr_le_0"] += int(k["snr_db"] <= 0)
+    usage["set_wpm_le_10"] += int(k["wpm"] <= 10)
+    usage["set_wpm_gt_50"] += int(k["wpm"] > 50)
+    usage["synth_irregular"] += int(k["hand"])
+    usage["synth_qrm"] += int(k["qrm"] is not None)
+
+
+class Batches:
+    def __init__(self, args, model):
+        self.args = args
+        self.usage = Counter()
+        self.reviewed = ReviewedIntervals(additional=True)
+        field = Field(args.catalog, args.profile, args.cache, 3, capture_balance=0.48)
+        if field.meta["sha256"] != ORIGINAL:
+            raise ValueError("Original field catalog changed")
+        self.field = field
+        self.front = Features(model.config.mel)
+        self.hybrid = HybridAudio(
+            args.catalog.parent,
+            field.clips,
+            Path("recordings"),
+            extended=True,
+            preserve_keying=True,
+        )
+        marks = MarkTargets(args.marks, field)
+        self.hybrid.marks = marks.rows
+        self.timing = SenderTimings(field.clips, marks.rows)
+        self.splices = KeyedSplices(
+            args.catalog.parent, field.clips, marks.rows, self.hybrid.noise
+        )
+        self.survey = None
+        if args.arm not in ("base", "measured"):
+            if not args.surveys:
+                raise ValueError("New field training requires sealed additional reviews")
+            self.survey = SurveyAudio(args.surveys, args.seed, (c.sha for c in field.clips))
+            args.extra_sha256 = self.survey.identity
+            args.extra_sources = dict(self.survey.by_source)
+            args.extra_removed = dict(self.survey.dropped)
+        elif args.surveys:
+            raise ValueError("Matched old-data control cannot take new audio")
+        args.catalog_sha256 = field.meta["sha256"]
+
+    def next(self, step):
+        args, u = self.args, self.usage
+        rng = seed_for(args.seed, step)
+        gain = seed_for(args.seed, step, 3)
+        kind = kind_for(args.seed, step, args.arm)
+        chance = 0.18 if args.arm == "refine" else 0.29
+        examples = []
+        rows = []
+        if kind == "reviewed":
+            for _ in range(3):
+                part = self.reviewed.draw(rng)
+                if rng.random() < 0.32:
+                    sample = cold_example(part, self.front)
+                    u["cold"] += 1
+                else:
+                    sample = acoustic_example(part, self.front, round(rng.uniform(1, 8) * 8000))
+                    u["with_context"] += 1
+                x = attenuate(sample[0], gain, u, chance)
+                examples.append((x, *sample[1:]))
+                rows.append((x, [], ""))
+                u["reviewed:" + part.source] += 1
+                u["reviewed_keyed"] += len(part.ends)
+                u["real_negatives"] += int(not part.ends)
+            block = pack(rows, align=96)
+        elif kind == "survey" or kind == "hard":
+            rows, shape = self.survey.draw(u[kind], rng, self.front, repeat_hard=(kind == "hard"))
+            block = pack(rows, pad_to=shape)
+            u["new_wavs"] += len(rows)
+            u["new_keyed"] += sum(sum(i != 1 for i in r[1]) for r in rows)
+        elif kind == "field":
+            rows, shape, _ = self.field.train_batch(rng, 12, 2048, pair_rate=0.17)
+            rows = [(attenuate(x, gain, u, chance), y, txt) for x, y, txt in rows]
+            block = pack(rows, pad_to=shape)
+            u["field_wavs"] += len(rows)
+        else:
+            for s in rng.integers(0, 2**62, 3):
+                seed = int(s)
+                if kind == "hybrid":
+                    rows.append(
+                        self.hybrid.example(
+                            seed, self.front, 6.69, stress=True, balance_tempo=True
+                        )
+                    )
+                    continue
+                if kind == "spliced":
+                    y, lbl, info = self.splices.waveform(seed)
+                    u["spliced_keyed"] += len(info["keys"])
+                elif kind == "measured":
+                    y, lbl, info = keyed_waveform(
+                        seed, noise_bank=self.hybrid.noise, timings=self.timing
+                    )
+                    sample_keys(info, u)
+                else:
+                    y, lbl, _ = waveform(
+                        seed, 6.69, self.hybrid.noise, extended=True, timings=self.timing
+                    )
+                label = encode_reference(lbl, extended=True, synthetic=kind == "synthetic")
+                rows.append((self.front(y, 8000, field=False), label, lbl))
+            block = pack(rows, pad_to=672)
+        u[kind] += 1
+        u["examples"] += len(rows)
+        u["feature_frames"] += sum(len(row[0]) for row in rows)
+        u["updates"] += 1
+        return kind, block, examples, rows
+
+    def report(self):
+        return dict(
+            training_usage=dict(self.usage),
+            survey_usage=dict(self.survey.seen) if self.survey else {},
+        )
+
+
+def reference_paths(args):
+    refs = [
+        args.catalog,
+        args.marks,
+        BENCH / "protocol.md",
+        BENCH / "synthesis.json",
+        BENCH / "training.md",
+    ]
+    refs += [BENCH / (name + ".json") for name in INPUTS]
+    refs += [
+        Path("benchmarks/receiver-views") / (name + ".json")
+        for name in (
+            "new-20m-train",
+            "new-20m-remaining",
+            "new-40m-train",
+            "contest-reference",
+            "contest-sources",
+        )
+    ]
+    refs += [
+        Path("benchmarks/continuous-field") / (name + ".json") for name in ("train", "sources")
+    ]
+    refs += [
+        Path("benchmarks/local-carriers") / (name + ".json")
+        for name in ("new-20m-train", "new-40m-train")
+    ]
+    refs += sorted(Path("recordings").glob("noise_*.wav"))
+    refs += [folder / "lock.json" for folder in args.surveys]
+    return {p.as_posix(): sha256(p) for p in refs}
+
+
+def train(args):
+    device = torch.device(args.device)
+    torch.set_num_threads(2)
+    torch.manual_seed(args.seed)
+    torch.backends.cudnn.benchmark = False
+    args.parent_sha256 = sha256(args.init)
+    args.reference_sha256 = reference_paths(args)
+    prior = load_checkpoint(args.resume or args.init)
+    args.profile = prior["profile"]
+    if args.profile not in ("receiver", "receiver-future") or prior["catalog_sha256"] != ORIGINAL:
+        raise ValueError("Expected registered wide single acoustic weights and pinned original")
+    model = make_model(args.profile, prior["model_state_dict"]).to(device)
+    if device.type == "cuda" and torch.version.hip:
+        model.to(memory_format=torch.channels_last)
+        for layer in model.encoder.layers:
+            layer.conv.depthwise_nhwc = True
+    model.train()
+    batches = Batches(args, model)
+    opt = torch.optim.AdamW(
+        model.parameters(), lr=args.lr, weight_decay=0.01, foreach=device.type == "cuda"
+    )
+    avg = MovingAverage(model, 0.991, prior["ema"] if args.resume else None)
+    start = 0
+    if args.resume:
+        original = prior["args"]
+        for name in (
+            "seed",
+            "arm",
+            "steps",
+            "parent_sha256",
+            "reference_sha256",
+            "extra_sha256",
+            "lr",
+            "profile",
+        ):
+            if original.get(name) != getattr(args, name, None):
+                raise ValueError("Resume changed " + name)
+        opt.load_state_dict(prior["optimizer"])
+        torch.set_rng_state(prior["torch_rng"])
+        if device.type == "cuda":
+            torch.cuda.set_rng_state(prior["cuda_rng"])
+        start = prior["step"]
+        batches.usage.update(prior["validation"]["training_usage"])
+        if batches.survey:
+            batches.survey.seen.update(prior["validation"]["survey_usage"])
+    del prior
+    print(
+        json.dumps(
+            dict(
+                arm=args.arm,
+                seed=args.seed,
+                step=start,
+                profile=args.profile,
+                parent=args.parent_sha256,
+                additional=getattr(args, "extra_sources", {}),
+                removed=getattr(args, "extra_removed", {}),
+            )
+        ),
+        flush=True,
+    )
+    losses = []
+    t = time.perf_counter()
+    for step in range(start + 1, args.steps + 1):
+        kind, (x, lengths, target, counts), examples, rows = batches.next(step)
+        opt.zero_grad(set_to_none=True)
+        progress = max(0, step - 160) / max(1, args.steps - 160)
+        lr = args.lr * min(step / 160, 1) * (0.15 + 0.85 * (1 + math.cos(math.pi * progress)) / 2)
+        for group in opt.param_groups:
+            group["lr"] = lr
+        limits = torch.tensor([len(r[0]) for r in rows], device=device)
+        with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+            logits = model.forward_features(x.to(device), limits)[0]
+        rng = seed_for(args.seed, step, 9)
+        if examples:
+            loss = partial_ctc(logits, examples)
+        else:
+            loss = F.ctc_loss(
+                logits.float(), target.to(device), lengths, counts, reduction="sum"
+            ) / max(1, sum(counts))
+            if args.arm == "risk":
+                loss = loss + 0.2 * string_risk(logits, lengths, [row[1] for row in rows], rng)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(
+            model.parameters(), 3.0, error_if_nonfinite=True, foreach=device.type == "cuda"
+        )
+        opt.step()
+        avg.update()
+        losses.append(float(loss.detach()))
+        if step % 25 == 0 or step == start + 1 or step == args.steps:
+            print(
+                json.dumps(
+                    dict(
+                        step=step,
+                        kind=kind,
+                        loss=float(np.mean(losses)),
+                        lr=lr,
+                        steps_per_second=len(losses) / max(1e-6, time.perf_counter() - t),
+                    )
+                ),
+                flush=True,
+            )
+            losses.clear()
+            t = time.perf_counter()
+        if step % 1500 == 0 or step == args.steps:
+            with avg.apply():
+                checkpoint(args.out / f"ema-{step}.pt", model, args, step, batches.report())
+        if step % 300 == 0 or step == args.steps:
+            checkpoint(
+                args.out / "last.pt",
+                model,
+                args,
+                step,
+                batches.report(),
+                optimizer=opt,
+                rng=rng,
+                ema=avg,
+            )
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--arm", choices=ARMS, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
+    p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
+    p.add_argument("--init", type=Path, required=True)
+    p.add_argument("--surveys", type=Path, nargs="*", default=[])
+    p.add_argument(
+        "--cache", type=Path, default=Path.home() / ".local/share/cw-field-cache/receiver-band"
+    )
+    p.add_argument("--resume", type=Path)
+    p.add_argument("--device", default="cuda")
+    p.add_argument("--steps", type=int, default=4500)
+    p.add_argument("--seed", type=int, default=586132)
+    p.add_argument("--lr", type=float, default=0.000009)
+    args = p.parse_args()
+    args.out.mkdir(exist_ok=True, parents=True)
+    with FileLock(str(args.out / "training.lock"), timeout=0):
+        train(args)
+
+
+if __name__ == "__main__":
+    main()

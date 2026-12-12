@@ -1,0 +1,344 @@
+[
+  {
+    "file": "HDSDR_20261205_231012Z_14056kHz_RF_pcm16_001.raw",
+    "sha256": "6e8cce450d693b1cfa1e878abdc8e62111656f0d066a9a942e5211dc7469cb9b",
+    "frames": 2259968,
+    "rate": 48000,
+    "payload_byte": 0,
+    "center_hz": 14056000,
+    "start_utc": "2026-12-05T23:10:12+00:00",
+    "partition": [
+      [
+        0,
+        2259968,
+        "valid"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261205_231402Z_14056kHz_RF.wav",
+    "sha256": "be3e96d04df3781729a092702955ca8fa8b32f3277b5fd1d8dd68e02b3a7a16c",
+    "frames": 1933312,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 14055971,
+    "start_utc": "2026-12-05T23:14:02.705000+00:00",
+    "header_end_utc": "2026-12-05T23:14:42.973000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        1933312,
+        "valid"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261206_231422Z_14040kHz_RF.wav",
+    "sha256": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+    "frames": 208195584,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 14040000,
+    "start_utc": "2026-12-06T23:14:22.827000+00:00",
+    "header_end_utc": "2026-12-07T00:26:40.608000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        153266688,
+        "train"
+      ],
+      [
+        153266688,
+        156146688,
+        "guard"
+      ],
+      [
+        156146688,
+        208195584,
+        "valid"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261207_002720Z_7014kHz_RF.wav",
+    "sha256": "441e538ff68e07b6db411488062731a799fc4ca94dc6c364b55fa1f1ae5f4db2",
+    "frames": 1923072,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7014000,
+    "start_utc": "2026-12-07T00:27:20.698000+00:00",
+    "header_end_utc": "2026-12-07T00:28:00.752000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        1923072,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261207_002831Z_7040kHz_RF.wav",
+    "sha256": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+    "frames": 286571520,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7040000,
+    "start_utc": "2026-12-07T00:28:31.850000+00:00",
+    "header_end_utc": "2026-12-07T02:07:53.049000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        212048640,
+        "train"
+      ],
+      [
+        212048640,
+        214928640,
+        "guard"
+      ],
+      [
+        214928640,
+        286571520,
+        "valid"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261207_215346Z_14044kHz_RF.wav",
+    "sha256": "f62538f6899dc4945cb63aae40da46fcc9ac50e5ab46d1aae8d9be0997566aa9",
+    "frames": 350581760,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 14044000,
+    "start_utc": "2026-12-07T21:53:46.733000+00:00",
+    "header_end_utc": "2026-12-07T23:55:31.177000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        350581760,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261207_235733Z_7040kHz_RF.wav",
+    "sha256": "b2ab80d1bba5904052b6cd3a44ac2bc3960e7aefc10cf424be7a60ecda1ec715",
+    "frames": 87869440,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7040000,
+    "start_utc": "2026-12-07T23:57:33.937000+00:00",
+    "header_end_utc": "2026-12-08T00:28:04.716000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        87869440,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261208_003122Z_7045kHz_RF.wav",
+    "sha256": "7103239150369d6c40e6511dde534b97a6e0bd14b502de2a0c4640519c8d6649",
+    "frames": 499908608,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7045000,
+    "start_utc": "2026-12-08T00:31:22.394000+00:00",
+    "header_end_utc": "2026-12-08T03:24:49.866000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        499908608,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261208_032449Z_7045kHz_RF.wav",
+    "sha256": "c9b74e121cc58edf0082ee85b6059ced738c411cc824daeeed07a703e16faf53",
+    "frames": 120174592,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7045000,
+    "start_utc": "2026-12-08T03:24:49.867000+00:00",
+    "header_end_utc": "2026-12-08T03:24:49.866000+00:00",
+    "zero_length_recovered": true,
+    "partition": [
+      [
+        0,
+        120174592,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261209_015825Z_7044kHz_RF.wav",
+    "sha256": "f476f3a74f23ff0350d088eacdf760381d8d850f23c8691e99f45f3230ee3d76",
+    "frames": 136946688,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7044000,
+    "start_utc": "2026-12-09T01:58:25.812000+00:00",
+    "header_end_utc": "2026-12-09T02:45:51.298000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        136946688,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261209_024616Z_7044kHz_RF.wav",
+    "sha256": "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63",
+    "frames": 144535552,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7044000,
+    "start_utc": "2026-12-09T02:46:16.672000+00:00",
+    "header_end_utc": "2026-12-09T03:36:28.086000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        144535552,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261210_010759Z_7044kHz_RF.wav",
+    "sha256": "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6",
+    "frames": 499908608,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7044000,
+    "start_utc": "2026-12-10T01:07:59.963000+00:00",
+    "header_end_utc": "2026-12-10T04:01:35.649000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        499908608,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261210_040135Z_7044kHz_RF.wav",
+    "sha256": "e934f32cff7e8af81d492f0776cf24370c8e9960dd9fb60f9c1c0374e94b2ba0",
+    "frames": 499908608,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7044000,
+    "start_utc": "2026-12-10T04:01:35.649000+00:00",
+    "header_end_utc": "2026-12-10T06:55:11.330000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        499908608,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261210_065511Z_7044kHz_RF.wav",
+    "sha256": "12c6682e1b2df5de3ad74ae7c3bbd4ccfe5f6662bb493887a384873fd0305701",
+    "frames": 73651200,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 7044000,
+    "start_utc": "2026-12-10T06:55:11.330000+00:00",
+    "header_end_utc": "2026-12-10T06:55:11.330000+00:00",
+    "zero_length_recovered": true,
+    "partition": [
+      [
+        0,
+        73651200,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261212_155045Z_14041kHz_RF.wav",
+    "sha256": "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9",
+    "frames": 39682048,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 14041000,
+    "start_utc": "2026-12-12T15:50:45.516000+00:00",
+    "header_end_utc": "2026-12-12T16:04:32.297000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        39682048,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261212_160450Z_14047kHz_RF.wav",
+    "sha256": "0ed586c290435ff36eeda3ec170459257351db90c2ffbfa8d7fac651067d7177",
+    "frames": 190214144,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 14047000,
+    "start_utc": "2026-12-12T16:04:50.304000+00:00",
+    "header_end_utc": "2026-12-12T17:10:53.461000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        190214144,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261212_171109Z_14049kHz_RF.wav",
+    "sha256": "48193075c4d75c3a778044259b026e52d2ee05b28d4b9a51c425faa5ce00bbd4",
+    "frames": 283573248,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 14049000,
+    "start_utc": "2026-12-12T17:11:09.885000+00:00",
+    "header_end_utc": "2026-12-12T18:49:38.190000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        283573248,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "HDSDR_20261212_185001Z_14051kHz_RF.wav",
+    "sha256": "2643d00ae718dded640dbbd92e7dbc93c2aa78f120e03bac200979d2d5d034fa",
+    "frames": 185004032,
+    "rate": 48000,
+    "payload_byte": 216,
+    "center_hz": 14051000,
+    "start_utc": "2026-12-12T18:50:01.564000+00:00",
+    "header_end_utc": "2026-12-12T19:54:16.152000+00:00",
+    "zero_length_recovered": false,
+    "partition": [
+      [
+        0,
+        185004032,
+        "train"
+      ]
+    ]
+  }
+]

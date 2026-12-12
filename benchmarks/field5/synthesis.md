@@ -20,7 +20,7 @@ The analysis uses only the original 6,198 training clips across 20 original capt
 
 The generator borrows observed ratios for marks, element gaps, letter gaps and word gaps from a single training sender at a time. It cycles through that sender's measurements and varies speed, weighting and local timing. Some senders have regular dots and more variable dashes. Shape each pulse with finite rise and fall, vary carrier frequency and level continuously, and add correlated fading, independently keyed neighboring traffic, impulsive static and mixtures of receiver noise and filtered Gaussian noise. Calibrate signal and noise separately before adding the other station. Preserve complete symbols, with explicit distinctions between procedural signals and separately keyed letters. Neither a decoder nor previous test errors select the text.
 
-The 2,500 windows used 2,126 measured timing donors and 1,594 excerpts from three registered training noise files. The recipes include 554 competing stations, 677 deep-fading windows and 633 with impulsive noise. The audit confirms substantially wider bandwidth and lower gain as well as harder timing. It measures a deliberately challenging component of the training mixture. The real examples and easier simulation component remain important to avoid specializing in this artificial distribution.
+The 2,500 windows used 2,126 draws from measured timing donors and 1,594 excerpts from three registered training noise files. The recipes include 554 competing stations, 677 deep-fading windows and 633 with impulsive noise. The audit confirms substantially wider bandwidth and lower gain as well as harder timing. It measures a deliberately challenging component of the training mixture. The real examples and easier simulation component remain important to avoid specializing in this artificial distribution.
 
 From the repository root, with the pinned catalog, timing guide, receiver recordings and sibling MorseDecode checkout in place, run
 
@@ -29,4 +29,3 @@ python benchmarks/field5/acoustics.py
 python benchmarks/field5/synthetic_audit.py
 python -m pytest tests/test_field5_audio.py
 ```
-
