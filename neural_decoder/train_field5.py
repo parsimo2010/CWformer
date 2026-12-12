@@ -36,7 +36,7 @@ from neural_decoder.train_field import (
 )
 from neural_decoder.weak_signal import waveform
 
-ARMS = ("base", "measured", "real", "combined", "tail", "risk", "refine")
+ARMS = ("base", "measured", "real", "combined", "tail", "risk", "refine", "coverage", "balanced")
 ORIGINAL = "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7"
 
 
@@ -47,6 +47,22 @@ def seed_for(seed, step, stream=0):
 def kind_for(seed, step, arm):
     """Use the same branch and seed for every matched update in the four-way factorial."""
     u = seed_for(seed, step, 1).random()
+    if arm == "coverage":
+        if step % 3 != 1:
+            return "survey"
+        return str(
+            seed_for(seed, step, 4).choice(
+                ["reviewed", "field", "echo", "measured", "hybrid", "spliced"],
+                p=[0.34, 0.17, 0.26, 0.06, 0.07, 0.10],
+            )
+        )
+    if arm == "balanced":
+        return str(
+            seed_for(seed, step, 4).choice(
+                ["reviewed", "field", "survey", "hard", "echo", "measured", "hybrid", "spliced"],
+                p=[0.25, 0.14, 0.23, 0.11, 0.13, 0.04, 0.04, 0.06],
+            )
+        )
     if arm == "tail":
         return str(
             seed_for(seed, step, 4).choice(
@@ -94,6 +110,17 @@ def sample_keys(k, usage):
     usage["set_wpm_gt_50"] += int(k["wpm"] > 50)
     usage["synth_irregular"] += int(k["hand"])
     usage["synth_qrm"] += int(k["qrm"] is not None)
+    if "selective" in k:
+        usage["synth_delayed_path"] += int(k["selective"])
+        usage["synth_stronger_qrm"] += int(bool(k["qrm"] and k["qrm"]["down_db"] < 0))
+
+
+def coverage_steps(batches, cycles=1):
+    """Two survey visits per triplet, ending exactly on a complete exposure cycle."""
+    if batches < 1 or cycles < 1:
+        raise ValueError("No complete survey cycle")
+    visits = batches * cycles
+    return visits + (visits + 1) // 2
 
 
 class Batches:
@@ -123,13 +150,27 @@ class Batches:
         if args.arm not in ("base", "measured"):
             if not args.surveys:
                 raise ValueError("New field training requires sealed additional reviews")
-            self.survey = SurveyAudio(args.surveys, args.seed, (c.sha for c in field.clips))
+            self.survey = SurveyAudio(
+                args.surveys,
+                args.seed,
+                (c.sha for c in field.clips),
+                frame_budget=getattr(args, "frame_budget", 2048),
+            )
             if getattr(args, "bank", None):
                 self.survey.use_bank(args.bank)
                 args.audio_hash = self.survey.bank.hash
             args.extra_sha256 = self.survey.identity
             args.extra_sources = dict(self.survey.by_source)
             args.extra_removed = dict(self.survey.dropped)
+            if args.arm in ("coverage", "balanced"):
+                from neural_decoder.survey_rhythm import SurveyRhythms
+
+                self.rhythms = SurveyRhythms(self.survey)
+                args.timing_donors = dict(self.rhythms.counts)
+                self.survey.plan(0)
+                args.survey_batches = len(self.survey.batches)
+                if args.arm == "coverage":
+                    args.steps = coverage_steps(args.survey_batches, args.cycles)
         elif args.surveys:
             raise ValueError("Matched old-data control cannot take new audio")
         args.catalog_sha256 = field.meta["sha256"]
@@ -181,6 +222,13 @@ class Batches:
                 if kind == "spliced":
                     y, lbl, info = self.splices.waveform(seed)
                     u["spliced_keyed"] += len(info["keys"])
+                elif kind == "echo":
+                    from neural_decoder.survey_synthetic import recorded_sender
+
+                    y, lbl, info = recorded_sender(
+                        seed, noise_bank=self.hybrid.noise, timings=self.rhythms
+                    )
+                    sample_keys(info, u)
                 elif kind == "measured":
                     y, lbl, info = keyed_waveform(
                         seed, noise_bank=self.hybrid.noise, timings=self.timing
@@ -200,10 +248,22 @@ class Batches:
         return kind, block, examples, rows
 
     def report(self):
-        return dict(
+        report = dict(
             training_usage=dict(self.usage),
             survey_usage=dict(self.survey.seen) if self.survey else {},
         )
+        if self.survey and self.survey.batches:
+            cycles, part = divmod(self.usage["survey"], len(self.survey.batches))
+            report["coverage"] = {
+                "full_cycles": cycles,
+                "current_batches": part,
+                "batches_per_cycle": len(self.survey.batches),
+            }
+            if self.args.arm == "coverage" and self.usage["updates"] == self.args.steps:
+                expected = {k: v * self.args.cycles for k, v in self.survey.by_source.items()}
+                if cycles != self.args.cycles or part or dict(self.survey.seen) != expected:
+                    raise ValueError("Survey cycle incomplete, repeated, or undercounted")
+        return report
 
 
 def reference_paths(args):
@@ -234,6 +294,8 @@ def reference_paths(args):
     ]
     refs += sorted(Path("recordings").glob("noise_*.wav"))
     refs += [folder / "lock.json" for folder in args.surveys]
+    if args.arm in ("coverage", "balanced"):
+        refs += [BENCH / p for p in ("receiver-study.md", "coverage.md", "hdsdr-synthesis.json")]
     return {p.as_posix(): sha256(p) for p in refs}
 
 
@@ -246,12 +308,14 @@ def train(args):
     args.reference_sha256 = reference_paths(args)
     prior = load_checkpoint(args.resume or args.init)
     args.profile = prior["profile"]
-    if getattr(args, "level_control", False):
-        if args.profile not in ("receiver", "receiver-level"):
+    if getattr(args, "level_control", False) or getattr(args, "quiet_control", False):
+        if args.profile not in ("receiver", "receiver-level", "receiver-quiet"):
             raise ValueError("Level control requires the receiver without additional lookahead")
-        args.profile = "receiver-level"
+        args.profile = (
+            "receiver-quiet" if getattr(args, "quiet_control", False) else "receiver-level"
+        )
     if (
-        args.profile not in ("receiver", "receiver-future", "receiver-level")
+        args.profile not in ("receiver", "receiver-future", "receiver-level", "receiver-quiet")
         or prior["catalog_sha256"] != ORIGINAL
     ):
         raise ValueError("Expected registered wide single acoustic weights and pinned original")
@@ -269,6 +333,14 @@ def train(args):
     start = 0
     if args.resume:
         original = prior["args"]
+        for name, default in (
+            ("frame_budget", 2048),
+            ("cycles", 1),
+            ("save_every", 1500),
+            ("risk_weight", 0.0),
+        ):
+            if original.get(name, default) != getattr(args, name, default):
+                raise ValueError("Resume changed " + name)
         for name in (
             "seed",
             "arm",
@@ -296,6 +368,8 @@ def train(args):
                 arm=args.arm,
                 seed=args.seed,
                 step=start,
+                steps=args.steps,
+                batches_per_cycle=getattr(args, "survey_batches", None),
                 profile=args.profile,
                 parent=args.parent_sha256,
                 additional=getattr(args, "extra_sources", {}),
@@ -323,8 +397,9 @@ def train(args):
             loss = F.ctc_loss(
                 logits.float(), target.to(device), lengths, counts, reduction="sum"
             ) / max(1, sum(counts))
-            if args.arm == "risk":
-                loss = loss + 0.2 * string_risk(logits, lengths, [row[1] for row in rows], rng)
+            risk = 0.2 if args.arm == "risk" else getattr(args, "risk_weight", 0.0)
+            if risk:
+                loss = loss + risk * string_risk(logits, lengths, [row[1] for row in rows], rng)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(
             model.parameters(), 3.0, error_if_nonfinite=True, foreach=device.type == "cuda"
@@ -347,7 +422,7 @@ def train(args):
             )
             losses.clear()
             t = time.perf_counter()
-        if step % 1500 == 0 or step == args.steps:
+        if step % args.save_every == 0 or step == args.steps:
             with avg.apply():
                 checkpoint(args.out / f"ema-{step}.pt", model, args, step, batches.report())
         if step % 300 == 0 or step == args.steps:
@@ -366,7 +441,13 @@ def train(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--arm", choices=ARMS, required=True)
-    p.add_argument("--level-control", action="store_true")
+    control = p.add_mutually_exclusive_group()
+    control.add_argument("--level-control", action="store_true")
+    control.add_argument("--quiet-control", action="store_true")
+    p.add_argument("--cycles", type=int, default=1, help="Full survey cycles in the coverage arm")
+    p.add_argument("--frame-budget", type=int, default=2048)
+    p.add_argument("--save-every", type=int, default=1500)
+    p.add_argument("--risk-weight", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -382,6 +463,14 @@ def main():
     p.add_argument("--seed", type=int, default=586132)
     p.add_argument("--lr", type=float, default=0.000009)
     args = p.parse_args()
+    if args.save_every < 1 or args.cycles < 1 or not 0 <= args.risk_weight <= 1:
+        p.error("Invalid checkpoint interval, cycle count or risk weight")
+    if args.arm != "coverage" and args.cycles != 1:
+        p.error("Use --cycles only for coverage training")
+    if args.arm not in ("coverage", "balanced") and (
+        args.risk_weight or args.frame_budget != 2048
+    ):
+        p.error("Keep registered loss and batch sizes for the other trials")
     args.out.mkdir(exist_ok=True, parents=True)
     with FileLock(str(args.out / "training.lock"), timeout=0):
         train(args)

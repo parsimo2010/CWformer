@@ -88,3 +88,57 @@ def test_pitch_augmentation_keeps_modulation_and_both_carriers():
     assert abs(np.sqrt(p[640] / p[560]) - 0.19) < 0.006
     assert np.mean(y[2800:4600] ** 2) < 0.00001
     assert abs(np.mean(x**2) - np.mean(y**2)) < 0.0001
+
+
+@pytest.mark.parametrize("budget", [2048, 3072, 4096, 6144])
+@pytest.mark.parametrize("cycles", [1, 2])
+def test_coverage_including_partial_buckets_and_restarts(budget, cycles):
+    from neural_decoder.train_field5 import coverage_steps
+
+    sample = SurveyAudio.__new__(SurveyAudio)
+    sample.seed = 400013
+    sample.frame_budget = budget
+    sample.buckets = {
+        96: list(range(105)),
+        480: list(range(105, 142)),
+        1440: list(range(142, 147)),
+    }
+    sample.plan(0)
+    count = len(sample.batches)
+    steps = coverage_steps(count, cycles)
+    visit = 0
+    seen = []
+    for step in range(1, steps + 1):
+        if kind_for(sample.seed, step, "coverage") != "survey":
+            continue
+        epoch, i = divmod(visit, count)
+        if i == 0:
+            sample.plan(epoch)
+        t, idx = sample.batches[i]
+        assert t * len(idx) <= budget
+        seen.extend(idx)
+        visit += 1
+    assert visit == count * cycles
+    assert sorted(seen) == sorted(list(range(147)) * cycles)
+    for epoch in range(cycles):
+        sample.plan(epoch)
+        assert [i for _, ix in sample.batches for i in ix] == seen[
+            147 * epoch : 147 * (epoch + 1)
+        ]
+
+
+def test_final_training_report_rejects_source_imbalance():
+    from types import SimpleNamespace
+
+    from neural_decoder.train_field5 import Batches
+
+    batch = Batches.__new__(Batches)
+    batch.args = SimpleNamespace(arm="coverage", cycles=1, steps=5)
+    batch.survey = SimpleNamespace(
+        batches=list(range(3)), seen=Counter(a=2, b=4), by_source=Counter(a=2, b=4)
+    )
+    batch.usage = Counter(updates=5, survey=3)
+    assert batch.report()["coverage"]["full_cycles"] == 1
+    batch.survey.seen = Counter(a=1, b=5)
+    with pytest.raises(ValueError):
+        batch.report()

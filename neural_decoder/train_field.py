@@ -41,7 +41,8 @@ def make_model(profile, weights=None):
                                    channel_normalization=profile == "pcen", timing_context=profile == "rhythm",
                                    self_conditioning=profile == "interctc", inference_chunk_ms=120,
                                    future_context_frames=8 if profile == "receiver-future" else 0,
-                                   causal_level=profile == "receiver-level"))
+                                   causal_level=profile in {"receiver-level", "receiver-quiet"},
+                                   level_reference=2.75 if profile == "receiver-quiet" else 6.25))
     if weights is not None:
         weights = dict(weights)
         missing = classes - weights["ctc_head.weight"].shape[0]

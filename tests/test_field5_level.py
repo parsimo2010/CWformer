@@ -54,3 +54,15 @@ def test_level_control_preserves_parent_weights():
     assert child.config.mel == parent.config.mel
     for a, b in zip(parent.parameters(), child.parameters(), strict=True):
         assert torch.equal(a, b)
+
+
+def test_lower_control_uses_registered_power_and_preserves_loud_frames():
+    model = make_model("receiver-quiet")
+    assert model.config.causal_level and model.config.level_reference == 2.75
+    assert model.receiver_band.reference == 2.75
+    y = torch.full((1, 110, 792), 7.5)
+    y[:, 60:] = 2.0
+    expected = model.receiver_band.control(y)[0]
+    assert torch.equal(expected, y)
+    z = model.receiver_band.control(y[:, 60:])[0]
+    torch.testing.assert_close(z, torch.full_like(z, 2.75))

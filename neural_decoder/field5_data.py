@@ -176,13 +176,16 @@ def is_difficult(c):
 class SurveyAudio:
     """Length-bucketed shuffle without replacement, followed by repeat cycles and hard replay."""
 
-    def __init__(self, folders, seed, previous_pcm=()):
+    def __init__(self, folders, seed, previous_pcm=(), *, frame_budget=2048):
         registry = sources()
         covered = Previous(registry)
         self.rows = []
         self.reports = {}
         self.seen = Counter()
         self.seed = seed
+        if not 2048 <= frame_budget <= 8192:
+            raise ValueError("Survey frame budget must fit a complete reviewed window")
+        self.frame_budget = frame_budget
         self.dropped = Counter()
         self.buckets = defaultdict(list)
         self.hard = defaultdict(list)
@@ -225,7 +228,8 @@ class SurveyAudio:
         self.batches = []
         for shape, indices in sorted(self.buckets.items()):
             indices = rng.permutation(indices)
-            size = min(14, max(1, 2048 // shape))
+            budget = getattr(self, "frame_budget", 2048)
+            size = min(14 if budget == 2048 else 36, max(1, budget // shape))
             for i in range(0, len(indices), size):
                 self.batches.append((shape, indices[i : i + size]))
         rng.shuffle(self.batches)
