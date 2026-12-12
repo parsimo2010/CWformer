@@ -1,0 +1,1002 @@
+[
+  {
+    "file": "eu-hf-cw-2012-sn7q.wav",
+    "sha256": "4c1a48fdb187f74d68cb50a654d5c2fc7ac53bbf23bbf659650805508bd6d6b3",
+    "frames": 55802304,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "898715cb8745b47f69c5d88ccca67d2a4a83c2a7ed24f563026efd665bfb2109",
+    "original_reported_frames": 55931258,
+    "family": "contests",
+    "event": "eu-hf-cw-2012-sn7q",
+    "original_path": "runs/receiver-views/contests/originals/eu-hf-cw-2012-sn7q.mp3",
+    "original_sha256": "a69f1488a7d2d84c9cce3848d3fb8bd0be6da2af7af06ab1b6947851142b17ac",
+    "partition": [
+      [
+        0,
+        55802304,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "wae-cw-2013-sn0hq.wav",
+    "sha256": "8c1916570d90116d90fa1d8cac6806017fcbc9c966f43e102ca192b4a7e27b43",
+    "frames": 27840384,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "5d488343f24c7253faf309f02016e4a35566575b340ad973395aa1309035ff72",
+    "original_reported_frames": 27969352,
+    "family": "contests",
+    "event": "wae-cw-2013-sn0hq",
+    "original_path": "runs/receiver-views/contests/originals/wae-cw-2013-sn0hq.mp3",
+    "original_sha256": "b55b4caa5c58cfa58b04cfcfa3734bde37c86dc7a23ecab7e1b1f1fece8f171c",
+    "partition": [
+      [
+        0,
+        27840384,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "cqww-2013-cw-sn7q.wav",
+    "sha256": "84de32052cff21b7aeb4f71563134b9f9a968a4ed981ec5e49e0fe95aac503c4",
+    "frames": 27840384,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "f20adb8eca03831e536d63ce0cd0fa6c975b032254d6748f38ef168c5a6b7c09",
+    "original_reported_frames": 27969381,
+    "family": "contests",
+    "event": "cqww-2013-cw-sn7q",
+    "original_path": "runs/receiver-views/contests/originals/cqww-2013-cw-sn7q.mp3",
+    "original_sha256": "e8fa173e753894e026794ebf6fc0cfb41f6edbd62f1914074cfe072d3803a03f",
+    "partition": [
+      [
+        0,
+        27840384,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "arrl-2014-cw-sn7q.wav",
+    "sha256": "36b7a6f2dc451909046e2059685ab6698125d2d782c119b1fb542a1abd2166fa",
+    "frames": 27840384,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "f9b05d1967f5b82fb0311a84aebc3b4901b5297cf292f105ea6e14f6c613a487",
+    "original_reported_frames": 27969392,
+    "family": "contests",
+    "event": "arrl-2014-cw-sn7q",
+    "original_path": "runs/receiver-views/contests/originals/arrl-2014-cw-sn7q.mp3",
+    "original_sha256": "30046a2f0bd3673e54df89b075c98db89cf44e903c6ab84a18ec5ed784d3cf89",
+    "partition": [
+      [
+        0,
+        27840384,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "cqww-2014-cw-sn7q.wav",
+    "sha256": "47225582f8f43c160e0fff503d9d72c4cb7430bc8bd4268e51269334ac9d1b86",
+    "frames": 10584000,
+    "rate": 44100,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "84482a8832c9a8b1922780cef218001ace75aaaea2b992b31a167ce852473243",
+    "family": "contests",
+    "event": "cqww-2014-cw-sn7q",
+    "original_path": "runs/receiver-views/contests/originals/cqww-2014-cw-sn7q.mp3",
+    "original_sha256": "7800b886098f3fa2ed56052b0083edf755f2cbc1f8c6b0946516c3bf77e855cc",
+    "partition": [
+      [
+        0,
+        10584000,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "iaru-2015-cw-sn7q.wav",
+    "sha256": "c9c8fe3be4b5d509d4b6f80892ad13c5b265aa36b258db4aee2bdacca1597db4",
+    "frames": 27840384,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "9246698884fdbaecb3119a529198639dbb790194a276227928f974a420215a0d",
+    "original_reported_frames": 27969346,
+    "family": "contests",
+    "event": "iaru-2015-cw-sn7q",
+    "original_path": "runs/receiver-views/contests/originals/iaru-2015-cw-sn7q.mp3",
+    "original_sha256": "77ec9049937e1466cc278cbb3c84df65b1ccfdddb1c10873d60e6debf2ae2834",
+    "partition": [
+      [
+        0,
+        27840384,
+        "valid"
+      ]
+    ]
+  },
+  {
+    "file": "arrl-dx-cw-2022.wav",
+    "sha256": "a8c7025186b3a2972b2fd0a058d66db8e14d55f61ea45dc27f73ab9a90cf03a7",
+    "frames": 39703680,
+    "rate": 11025,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "d2cd963b155a8f40fc3040a9bfd32ddeccb3b5f73d4e04f1dc9fb0c45b425e08",
+    "original_reported_frames": 39890664,
+    "family": "replication",
+    "event": "arrl-dx-cw-2022",
+    "original_path": "runs/receiver-views/replication/originals/arrl-dx-cw-2022.mp3",
+    "original_sha256": "8a81a8a95b0b5b9e7be63a9f4d60ef21a8ac4b57345b955eaf31f4f5ac16f107",
+    "partition": [
+      [
+        0,
+        39703680,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "arrl-sweepstakes-cw-2023.wav",
+    "sha256": "5556316e67eaa7318fc97f7e52f0cfaf37e82183ebabad821faf61639f6d2949",
+    "frames": 39703680,
+    "rate": 11025,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "f0bf861f10273ae39441790133bdb3da414092bb332e8d8d4fd05876d17eb12b",
+    "original_reported_frames": 39890664,
+    "family": "replication",
+    "event": "arrl-sweepstakes-cw-2023",
+    "original_path": "runs/receiver-views/replication/originals/arrl-sweepstakes-cw-2023.mp3",
+    "original_sha256": "db9ce0f3c7b163a3ca3fefcf40181605edf9e9fb86bbb53032deeb35c52b361e",
+    "partition": [
+      [
+        0,
+        39703680,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "cq-ww-cw-2022.wav",
+    "sha256": "4423e1e4ea582f869e3e76c335d138901ad4c65676cb921e58ba6aa7fd7c0c7f",
+    "frames": 39703680,
+    "rate": 11025,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "9c94b78fb3f295f1ceac216951d4c1e1cf5cdf5b0adf147d349a3db7dd0c6e7a",
+    "family": "replication",
+    "event": "cq-ww-cw-2022",
+    "original_path": "runs/receiver-views/replication/originals/cq-ww-cw-2022.mp3",
+    "original_sha256": "c7f3f9a1288bd0c51df385bdb29c6feedef6c3c01c6b8f9b917fc53699204ac5",
+    "partition": [
+      [
+        0,
+        39703680,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "g6nhu-1.wav",
+    "sha256": "6977e62615f067547b4761f354a0c1462090aff57a9f0710a925a8919b612e37",
+    "frames": 744901,
+    "rate": 44100,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "1f23335d2e840f49e3120e9a0970cf4406d17a740a40ab01511b9faf1dda4c18",
+    "family": "replication",
+    "event": "g6nhu-1",
+    "original_path": "runs/receiver-views/replication/originals/g6nhu-1.mp3",
+    "original_sha256": "4507db6873935e96d6e5dd78817bfb5f531d2762aea576f9b62a1be885017c04",
+    "partition": [
+      [
+        0,
+        744901,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "g6nhu-2.wav",
+    "sha256": "2f5cae2cd46fff24728f20714affb3adb2a2aa9ddf15f3c738187377d3ef2acc",
+    "frames": 699392,
+    "rate": 44100,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "26ecec98c532284e38130f3175afbe8f61b94051e5b31a31f150fe802959ad4e",
+    "family": "replication",
+    "event": "g6nhu-2",
+    "original_path": "runs/receiver-views/replication/originals/g6nhu-2.mp3",
+    "original_sha256": "e9d1ff6dcbed1ec5dd5cd14d1f52b1317bb5052447a56f072c29355f16a74eac",
+    "partition": [
+      [
+        0,
+        699392,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "1dWFYdIJQP1RXitPrV3xpAs06-zX5lw68.wav",
+    "sha256": "685fa98392121a58c95d2e829e6fc7a00784eb3d1e4c7b1a8943688d793efc56",
+    "frames": 2232260,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "5a6f7ba6602424416bce05c9a1f2c5bd4f6876bf0849dcf0e8f295508542ec18",
+    "family": "conversations",
+    "event": "1dWFYdIJQP1RXitPrV3xpAs06-zX5lw68",
+    "original_path": "runs/continuous-field/originals/1dWFYdIJQP1RXitPrV3xpAs06-zX5lw68.mp3",
+    "original_sha256": "286b6a3f9dcd68c27d28449cd1c79d4e221ce44ce880e58df5cb13011ee1d54b",
+    "partition": [
+      [
+        0,
+        2232260,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "1J4-iANQFrqGPn7Xc35yvRp0vfFwQN5Fe.wav",
+    "sha256": "30cbd9c0be4e06e80a07f7ef231ea1959a2773cd3007a303e135f6ac3135bf34",
+    "frames": 6425927,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "e01194cc975f2d9113e5886dac5ae1efedfcc36834058704571aa4790bfa99c1",
+    "family": "conversations",
+    "event": "1J4-iANQFrqGPn7Xc35yvRp0vfFwQN5Fe",
+    "original_path": "runs/continuous-field/originals/1J4-iANQFrqGPn7Xc35yvRp0vfFwQN5Fe.mp3",
+    "original_sha256": "6d45016822582ae7e5edf5449972d9980be02e973146e9c0fbe6707fbb6fcdd3",
+    "partition": [
+      [
+        0,
+        6425927,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7.wav",
+    "sha256": "e4914064f3a7d6190f9d8b38ea015168cc53d46bc2a969e177eab8f5463ac95b",
+    "frames": 5919552,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "0fd06e1f96c0c17dbe0ab85ef5a86b3aa9f351ecd39532e81bc6aafce22e28e1",
+    "family": "conversations",
+    "event": "10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7",
+    "original_path": "runs/continuous-field/originals/10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7.mp3",
+    "original_sha256": "4ab5169221e7325fd645c84dedb347b6391c3a96e5c4dcd0c17f24de2bbc7494",
+    "partition": [
+      [
+        0,
+        5919552,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "1WsgxqDUsamKBtMPx6hi_go0saf44cdwl.wav",
+    "sha256": "f5d3b6e555b8c2d97de49210711f3ca4486004a47f147abf99b86d458e551881",
+    "frames": 4756608,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "736a20afb970c07c82ee69427a70b778f4f93c4439f9f8b4b0ab9dd2d1905aa8",
+    "original_reported_frames": 4756876,
+    "family": "conversations",
+    "event": "1WsgxqDUsamKBtMPx6hi_go0saf44cdwl",
+    "original_path": "runs/continuous-field/originals/1WsgxqDUsamKBtMPx6hi_go0saf44cdwl.mp3",
+    "original_sha256": "a1df92f7de05a26425ed529183f8ebdf07e2bf062f062a066b02b60d1880ed6c",
+    "partition": [
+      [
+        0,
+        4756608,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "1PBBDgIiUIfa_dPMX1qvNtIMsVGHSRbLl.wav",
+    "sha256": "ca42259e44c8047b8b245438f283bb4a5eed6c48fa131f69136379be5339351d",
+    "frames": 14110272,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "e6c138133729bb7b23d812acd41724d3f033d7a996af49cba6e20731b5d4684a",
+    "family": "conversations",
+    "event": "1PBBDgIiUIfa_dPMX1qvNtIMsVGHSRbLl",
+    "original_path": "runs/continuous-field/originals/1PBBDgIiUIfa_dPMX1qvNtIMsVGHSRbLl.mp3",
+    "original_sha256": "374aa79eab974d2b99ed8a0f1447fc97375ea160b9c07f8bd68950cbb290fbcb",
+    "partition": [
+      [
+        0,
+        14110272,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "1CnCoqxX8UJZCBFJ9LjKZL6a2CgqRratc.wav",
+    "sha256": "de88e198ab640ead83851b3a7722e6ba67191fa869d942cb0dcce3d77ae13246",
+    "frames": 10393344,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "f706d7efa8485e3a993195b5232a76af4bffb3d3d67baf771d8bd45fe965a266",
+    "family": "conversations",
+    "event": "1CnCoqxX8UJZCBFJ9LjKZL6a2CgqRratc",
+    "original_path": "runs/continuous-field/originals/1CnCoqxX8UJZCBFJ9LjKZL6a2CgqRratc.mp3",
+    "original_sha256": "82e8e97f63422c59e157a12f52f3b330ae5624d7b104ff4ed604204151b079ad",
+    "partition": [
+      [
+        0,
+        10393344,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "1CJKewOnjIO9wNauAePYuGIgJeWNB-cYZ.wav",
+    "sha256": "76bcd750dcf42cfa3df30938e39913845129ed92646425fc7f6e970d325e3dd7",
+    "frames": 13298688,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "b6175f37eff5e172c09117033fc1cbba419c0f2887ca9585ed2f9f6f273669d2",
+    "family": "conversations",
+    "event": "1CJKewOnjIO9wNauAePYuGIgJeWNB-cYZ",
+    "original_path": "runs/continuous-field/originals/1CJKewOnjIO9wNauAePYuGIgJeWNB-cYZ.mp3",
+    "original_sha256": "0b863079bfcf0fd15d014cf7b1fbc367a0d7ed225b9715690b5d22bda84faad9",
+    "partition": [
+      [
+        0,
+        13298688,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "14UX3S9q5Hf6N4ItPIVyAUK3q2mA7iJx-.wav",
+    "sha256": "3e24490b88b82dbd8171a216166538d0a00873e865f0297049754c7bb6cad571",
+    "frames": 3564288,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "be4ad1c5731b3842b68053ecfd1aa8459f55ae422c2a297ef0d6b62744975c8c",
+    "family": "conversations",
+    "event": "14UX3S9q5Hf6N4ItPIVyAUK3q2mA7iJx-",
+    "original_path": "runs/continuous-field/originals/14UX3S9q5Hf6N4ItPIVyAUK3q2mA7iJx-.mp3",
+    "original_sha256": "bd9fb13b3b6e3dbf28ba76c5358632aa7c9e5d200a4ce885d2ce71a19a2280c5",
+    "partition": [
+      [
+        0,
+        3564288,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1olU-Dp8oxob4S3L7nfUvg-07uzZI38FF.wav",
+    "sha256": "9880b6d0b29bfba3e8c31746319661307b62f5a5ddaf85e98150093cfadff9c4",
+    "frames": 3000960,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "15219580b62af9ec538bf8b5ec6de55c15f858ab0e545f6dbe81b47a1957573f",
+    "family": "conversations",
+    "event": "1olU-Dp8oxob4S3L7nfUvg-07uzZI38FF",
+    "original_path": "runs/continuous-field/originals/1olU-Dp8oxob4S3L7nfUvg-07uzZI38FF.mp3",
+    "original_sha256": "ecda9db80e88952f10596cb85ea00090142693eefc4276a1f61218b28f7450c7",
+    "partition": [
+      [
+        0,
+        3000960,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1TgFL1SMi7AJEXfTD3fYLN-rj_rmfO_rZ.wav",
+    "sha256": "c694930d652523582f3b9fa94cc6eeef29b09689f6abe1b59bb3f6f3a3d46422",
+    "frames": 4042944,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "ab8ae88523bd47ca3f2a867200a524a6c4dad23d62fc5b57687667197064f512",
+    "family": "conversations",
+    "event": "1TgFL1SMi7AJEXfTD3fYLN-rj_rmfO_rZ",
+    "original_path": "runs/continuous-field/originals/1TgFL1SMi7AJEXfTD3fYLN-rj_rmfO_rZ.mp3",
+    "original_sha256": "3acbec3edc40124f9c5f54e9e6069b517a863a64df511ea1ad80f954b78dced1",
+    "partition": [
+      [
+        0,
+        4042944,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1T8B7SNZ6A2CXU35VCp_QyIQnGpjoTS4V.wav",
+    "sha256": "6ebf29f3496c5db1f4d932cc898344b2921ba6c133c25270ae17bc964a8d6b0d",
+    "frames": 12019968,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "bd98ee2a2c8224b62a30786fd7edd79cd9b66246cc86a2cc4f0f2e116799b34e",
+    "family": "conversations",
+    "event": "1T8B7SNZ6A2CXU35VCp_QyIQnGpjoTS4V",
+    "original_path": "runs/continuous-field/originals/1T8B7SNZ6A2CXU35VCp_QyIQnGpjoTS4V.mp3",
+    "original_sha256": "038969f35152ff48533101b0d677838c29e9e75d66d8a23a1b6adb54c14478c2",
+    "partition": [
+      [
+        0,
+        12019968,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1hodCBUd3UCxIQEMGNvPeSQaopTabJQEa.wav",
+    "sha256": "aa4b9671b32c4e08b10bc78769bb2fa9c6db1abcea44c6878b3571ba2b82f02d",
+    "frames": 6839316,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "785e03cad0d5db3c39bf06c0b38c666760a6ec8c34d063f3b96a89b6d6e0cf71",
+    "family": "conversations",
+    "event": "1hodCBUd3UCxIQEMGNvPeSQaopTabJQEa",
+    "original_path": "runs/continuous-field/originals/1hodCBUd3UCxIQEMGNvPeSQaopTabJQEa.mp3",
+    "original_sha256": "3eba84100a3cd0ba7a49e325e433aabc33a0de92e8adb165f1452cb4f2e9d5fc",
+    "partition": [
+      [
+        0,
+        6839316,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1HHEFJkdJfF41CVOuguzjhOOBHL-MUeq0.wav",
+    "sha256": "9dda3dc2c2d7ed5ca340775ab20e5bb30d7a0003f0accbd14e54cd632df70aa1",
+    "frames": 24174592,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "8c23759c78f9f1384a5e203b2f609932ae82a2bdcc996cdde2b8ecfc4d31b262",
+    "family": "conversations",
+    "event": "1HHEFJkdJfF41CVOuguzjhOOBHL-MUeq0",
+    "original_path": "runs/continuous-field/originals/1HHEFJkdJfF41CVOuguzjhOOBHL-MUeq0.wav",
+    "original_sha256": "08441e4bb1d9e55c23a74c50700b55d18b99f889762ac98c98e8f333c788bba2",
+    "partition": [
+      [
+        0,
+        24174592,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1tcPFutkOtdQdBwq8iaUyStqZ4HVNqJ87.wav",
+    "sha256": "2050c3daf1e828284a33393443d4ac856f4e3dc18babc026bfa32dc0e7b23335",
+    "frames": 9417024,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "caaaec6933505357f274062707796bd6f3bf7f3a903c57d410880913ca06ea40",
+    "original_reported_frames": 9422524,
+    "family": "conversations",
+    "event": "1tcPFutkOtdQdBwq8iaUyStqZ4HVNqJ87",
+    "original_path": "runs/continuous-field/originals/1tcPFutkOtdQdBwq8iaUyStqZ4HVNqJ87.mp3",
+    "original_sha256": "2ee2585b0800ec85fd7f141ca9130104802d75397ba75bcc69b354b6674ed3cc",
+    "partition": [
+      [
+        0,
+        9417024,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "188SuSeLoElXbZ8ighR6lLo-23Jg0y0Z4.wav",
+    "sha256": "91bbf913ab0bbfafc69841452478869cde02924e32b151918571302361853d6b",
+    "frames": 52447104,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "f75a22940b5dd886817948fbede098845fd1687892d3038f77c31be8b318f06c",
+    "family": "conversations",
+    "event": "188SuSeLoElXbZ8ighR6lLo-23Jg0y0Z4",
+    "original_path": "runs/continuous-field/originals/188SuSeLoElXbZ8ighR6lLo-23Jg0y0Z4.mp3",
+    "original_sha256": "872bd6fc561d8694b4bbee0235c905d1d149744b53b8ba49af9ef4bad29c2ae8",
+    "partition": [
+      [
+        0,
+        52447104,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "18Vt4PMK7yIpsU7x4fpkjuk-LKgWn7Plq.wav",
+    "sha256": "ac15d0015b30dacf40d73567e54bfe501f9f3b8f8a13970d4d76729d35f9bef0",
+    "frames": 50262336,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "dff710b1e33b7f327b3656b23f2f28d2adb0cef97b035f0becb7b0540305332a",
+    "family": "conversations",
+    "event": "18Vt4PMK7yIpsU7x4fpkjuk-LKgWn7Plq",
+    "original_path": "runs/continuous-field/originals/18Vt4PMK7yIpsU7x4fpkjuk-LKgWn7Plq.mp3",
+    "original_sha256": "f4863805c3339fbfdcc27ed77e0499c1b21180c4a426cff841280c14f8ffcb5b",
+    "partition": [
+      [
+        0,
+        50262336,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "18ZKBwgSKvz73n40czSc_Lo1hgHjIow0O.wav",
+    "sha256": "8a229b53d2ce76c744c2cbae18fd11cf9e0ccc9cbf453d194624890b13e77284",
+    "frames": 20480832,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "3d280e02706afc1ec148ef085709bbb1b178c95a7e7eb48d2f57c9b9c6d3ff5a",
+    "family": "conversations",
+    "event": "18ZKBwgSKvz73n40czSc_Lo1hgHjIow0O",
+    "original_path": "runs/continuous-field/originals/18ZKBwgSKvz73n40czSc_Lo1hgHjIow0O.mp3",
+    "original_sha256": "dec26a79d0d55963acbc6ceac66040f58329d6ec54266fc3a2d0951c967c3293",
+    "partition": [
+      [
+        0,
+        20480832,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "18qMvES5a4O48y1dy6mF37tCG7nHfxzom.wav",
+    "sha256": "4ee60fa2d438a2ddad737d70409a6c3004a743a1923eb4185180d063d60eb6ab",
+    "frames": 9124416,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "e7fd1194c5db10481eaf2a77784836b4447a4446830f59e4a2cff4094fd81ec4",
+    "family": "conversations",
+    "event": "18qMvES5a4O48y1dy6mF37tCG7nHfxzom",
+    "original_path": "runs/continuous-field/originals/18qMvES5a4O48y1dy6mF37tCG7nHfxzom.mp3",
+    "original_sha256": "2b71b80c36a43d9f65c552ed96f7739e1035406aa29517a220f01a9554859eca",
+    "partition": [
+      [
+        0,
+        9124416,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1QNyIbXUJclcUpPNepmkhYVjYwZtwvX1O.wav",
+    "sha256": "40cb75ea39569dc7326d89ee4f1f206a9bd932bfd01404dbdf7a442953ad612e",
+    "frames": 22495680,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "3d5b1cafde1c6b7b063b1d92e5ae9e29e13b811d9e0767b61af21e54ee90428b",
+    "family": "conversations",
+    "event": "1QNyIbXUJclcUpPNepmkhYVjYwZtwvX1O",
+    "original_path": "runs/continuous-field/originals/1QNyIbXUJclcUpPNepmkhYVjYwZtwvX1O.mp3",
+    "original_sha256": "ee4a33f458ee3f18a2ffa9414169091a02e95e803a51fd9c2a64456158bb627b",
+    "partition": [
+      [
+        0,
+        22495680,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1QUwGpS1jkx-_N_7Gd_ETKRjg2Y-RuKPi.wav",
+    "sha256": "1bebb6b62aa728a3a7a0bc934d151ddca71629ca0a96124e88e9eabcb2023c60",
+    "frames": 17010432,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "cd20643af5d644a30041f2ce7bcfa26c661372a1c90008f2a15d1f408d036ace",
+    "family": "conversations",
+    "event": "1QUwGpS1jkx-_N_7Gd_ETKRjg2Y-RuKPi",
+    "original_path": "runs/continuous-field/originals/1QUwGpS1jkx-_N_7Gd_ETKRjg2Y-RuKPi.mp3",
+    "original_sha256": "445f540bcba5b24b549a30a98e48639fd6d0e70ff0f382c074a21a02f6a8881c",
+    "partition": [
+      [
+        0,
+        17010432,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1QrHeONCmGSGkV_tn5437uNAQLIkQGc4s.wav",
+    "sha256": "3c5a8ebd1fc4e3171c9c56f42cbcd98284de4dd7f151655bc23b2827b2565b60",
+    "frames": 2818368,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "fa4fcb334c94f311a799a73e9dee863b2682386a782a7f038b15b34d7f8c4fca",
+    "family": "conversations",
+    "event": "1QrHeONCmGSGkV_tn5437uNAQLIkQGc4s",
+    "original_path": "runs/continuous-field/originals/1QrHeONCmGSGkV_tn5437uNAQLIkQGc4s.mp3",
+    "original_sha256": "eef0935f6af27650eb03db1ea171f962576b9e88135730be998e0d3eebefb476",
+    "partition": [
+      [
+        0,
+        2818368,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1SlxBw-jpIdUgjYcaVkeq60PRWb8p9w2c.wav",
+    "sha256": "2d89d6471c891058213a0dd81fcd980f9621fc04b94fe89277b976178e52db62",
+    "frames": 24742656,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "4e9002fd9191c469f76254406202cfc9f875a15e402c267363bac2d2b2cc47bd",
+    "family": "conversations",
+    "event": "1SlxBw-jpIdUgjYcaVkeq60PRWb8p9w2c",
+    "original_path": "runs/continuous-field/originals/1SlxBw-jpIdUgjYcaVkeq60PRWb8p9w2c.mp3",
+    "original_sha256": "8467c9eb2ca3a3a39592969fb43dcf9abcc22bb33f26258499aa13f9855f7331",
+    "partition": [
+      [
+        0,
+        24742656,
+        "train"
+      ]
+    ]
+  },
+  {
+    "file": "1dqrboOnAbK3ZVhh0FtGXU6qHOeF-JEjR.wav",
+    "sha256": "d0d823c422eddb9678e17f6a39131bdbd316abf7dd4e2e1c1e6f37512577350c",
+    "frames": 9334656,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "b9f564d8f1ff85461fede965aa3bb5d19bb66e0240acd75a029c121e51e6a2d7",
+    "family": "conversations",
+    "event": "1dqrboOnAbK3ZVhh0FtGXU6qHOeF-JEjR",
+    "original_path": "runs/continuous-field/originals/1dqrboOnAbK3ZVhh0FtGXU6qHOeF-JEjR.mp3",
+    "original_sha256": "f98d5f618984b4dc4f7fc4883ba7627cac2d93390c44abb4083f841e0902599a",
+    "partition": [
+      [
+        0,
+        9334656,
+        "valid"
+      ]
+    ]
+  },
+  {
+    "file": "17_GpOgBFEbiq2zhCUqL-069Cr8nNaymP.wav",
+    "sha256": "cc2235ef42a6be1154326362ac3ca1bedd24174205e490149096066b627406b0",
+    "frames": 13070592,
+    "rate": 8000,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "473181033eaeed60232d8317dcededf02c75430267971285cb16bb9da1a928c3",
+    "family": "conversations",
+    "event": "17_GpOgBFEbiq2zhCUqL-069Cr8nNaymP",
+    "original_path": "runs/continuous-field/originals/17_GpOgBFEbiq2zhCUqL-069Cr8nNaymP.mp3",
+    "original_sha256": "796429a571d9c4ff93b62ad831ef8dd50958c51b22e3b1ecec5fd45058152526",
+    "partition": [
+      [
+        0,
+        13070592,
+        "valid"
+      ]
+    ]
+  },
+  {
+    "file": "miami.wav",
+    "sha256": "88478d1c2590ed0085050ed4d4d1ba3a320b57d22c08073cd20b04ea8d43c150",
+    "frames": 17385455,
+    "rate": 44100,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "c160af41fd177a508cda9bd846f42594be536150d590a75b70332947657b7beb",
+    "family": "archive",
+    "event": "miami",
+    "original_path": "runs/strict-field/sources/miami.mp3",
+    "original_sha256": "1c80059ea0ca22f4f2a18363434caab88d689a9a795a8baf1e7479c385fcdf37",
+    "partition": [
+      [
+        0,
+        17385455,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "florida.wav",
+    "sha256": "840c86e8bd4d2368a9c8a49b174b0764dc9b88a6dc04ca3f9d73078ff3671d2a",
+    "frames": 1738855,
+    "rate": 22050,
+    "mode": "audio",
+    "channels": 1,
+    "streams": [
+      0
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "455505be3b5e2b07f66a08fa661a46dfcbe2394640ee6daebcb3c6571eea336d",
+    "family": "archive",
+    "event": "florida",
+    "original_path": "runs/strict-field/sources/florida.mp3",
+    "original_sha256": "b4cdfd1e5740f50298a86767bf1f47e329523e59ca01eb015f6f7e3dc3541fa8",
+    "partition": [
+      [
+        0,
+        1738855,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "forty.wav",
+    "sha256": "4e14b4cc6390f7871e68249a8d07472d77d7d51c524635d5b86af324e83411b3",
+    "frames": 6191104,
+    "rate": 44100,
+    "mode": "audio",
+    "channels": 2,
+    "streams": [
+      0,
+      1
+    ],
+    "identical_stereo": false,
+    "pcm_sha256": "fa83e14f7522af450820bf098897391c523cba45722fdce8f1dd8322fe6dbc8e",
+    "family": "archive",
+    "event": "forty",
+    "original_path": "runs/strict-field/sources/forty.mp3",
+    "original_sha256": "ee72cd9e21eb6691047e98c25abf5337612d2d8f7090533f202b9367ba48093a",
+    "partition": [
+      [
+        0,
+        6191104,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "dk3qn-20090913.wav",
+    "sha256": "816be787178f19254c9053e8ae8651eae4da9a484bf5fa52fa07a3421c052e36",
+    "frames": 4587520,
+    "rate": 48000,
+    "mode": "iq",
+    "channels": 2,
+    "center_hz": 7020000,
+    "streams": [
+      0
+    ],
+    "family": "quadrature",
+    "event": "dk3qn-20090913",
+    "original_path": "runs/local-carriers/rf-holdout/originals/dk3qn-20090913.wav",
+    "original_sha256": "816be787178f19254c9053e8ae8651eae4da9a484bf5fa52fa07a3421c052e36",
+    "partition": [
+      [
+        0,
+        4587520,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "pe0fko-20080524.wav",
+    "sha256": "b7ec0625d2ddcb6b546db3831cb4599d091fcc42bb78068a4de469f5e88e3fb7",
+    "frames": 172808191,
+    "rate": 96000,
+    "mode": "iq",
+    "channels": 2,
+    "streams": [
+      0
+    ],
+    "family": "quadrature",
+    "event": "pe0fko-20080524",
+    "original_path": "runs/local-carriers/rf-holdout/originals/pe0fko-20080524.wav",
+    "original_sha256": "b7ec0625d2ddcb6b546db3831cb4599d091fcc42bb78068a4de469f5e88e3fb7",
+    "partition": [
+      [
+        0,
+        172808191,
+        "test"
+      ]
+    ]
+  },
+  {
+    "file": "kc2lrc-20170821.wav",
+    "sha256": "f193b685c834d138464e42e34342a5085b2386bedf6aba287d3e15d7c22314a3",
+    "frames": 172666880,
+    "rate": 192000,
+    "mode": "iq",
+    "channels": 2,
+    "center_hz": 14091000,
+    "streams": [
+      0
+    ],
+    "family": "quadrature",
+    "event": "kc2lrc-20170821",
+    "original_path": "runs/local-carriers/rf-holdout/originals/kc2lrc-20170821.wav",
+    "original_sha256": "f193b685c834d138464e42e34342a5085b2386bedf6aba287d3e15d7c22314a3",
+    "partition": [
+      [
+        0,
+        172666880,
+        "test"
+      ]
+    ]
+  }
+]
