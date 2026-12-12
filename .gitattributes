@@ -17,3 +17,7 @@ benchmarks/greedy-field/**/*.md text eol=lf
 benchmarks/local-carriers/*.json text eol=lf
 benchmarks/local-carriers/*.md text eol=lf
 benchmarks/local-carriers/**/*.json text eol=lf
+benchmarks/field5/** text=auto eol=lf
+benchmarks/field5/**/*.gz binary
+benchmarks/field5/*.gz binary
+benchmarks/field5/*.zip binary
