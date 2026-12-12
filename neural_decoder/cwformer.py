@@ -62,6 +62,7 @@ class CWFormerConfig:
     timing_context: bool = False
     self_conditioning: bool = False
     future_context_frames: int = 0
+    causal_level: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -233,6 +234,9 @@ class CWFormer(nn.Module):
         from neural_decoder.phase_evidence import PHASE_FEATURES, WIDE_FEATURES, PhaseCorrection
         self.phase_correction = PhaseCorrection() if config.mel.n_mels == PHASE_FEATURES else None
         self.receiver_band = ReceiverBandAttention() if config.mel.n_mels in (WIDE_FEATURES, PHASE_FEATURES) else None
+        if config.causal_level:
+            from neural_decoder.level_control import LevelControlledReceiver
+            self.receiver_band = LevelControlledReceiver()
         from neural_decoder.carrier_encoder import CarrierEncoder
         self.carrier = (CarrierEncoder(config.conformer.d_model, config.channel_normalization, config.timing_context)
                         if config.mel.dual_aperture and config.mel.n_mels >= 264 else None)

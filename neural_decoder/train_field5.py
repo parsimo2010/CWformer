@@ -246,7 +246,14 @@ def train(args):
     args.reference_sha256 = reference_paths(args)
     prior = load_checkpoint(args.resume or args.init)
     args.profile = prior["profile"]
-    if args.profile not in ("receiver", "receiver-future") or prior["catalog_sha256"] != ORIGINAL:
+    if getattr(args, "level_control", False):
+        if args.profile not in ("receiver", "receiver-level"):
+            raise ValueError("Level control requires the receiver without additional lookahead")
+        args.profile = "receiver-level"
+    if (
+        args.profile not in ("receiver", "receiver-future", "receiver-level")
+        or prior["catalog_sha256"] != ORIGINAL
+    ):
         raise ValueError("Expected registered wide single acoustic weights and pinned original")
     model = make_model(args.profile, prior["model_state_dict"]).to(device)
     if device.type == "cuda" and torch.version.hip:
@@ -359,6 +366,7 @@ def train(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--arm", choices=ARMS, required=True)
+    p.add_argument("--level-control", action="store_true")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
