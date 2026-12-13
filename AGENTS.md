@@ -1,5 +1,19 @@
 # Working on CWformer
 
+## CW survey scope and usage
+
+For decoder improvement, start from the existing catalog. Mask reviewed time and frequency regions on the original recording clock before extracting candidates. Leave other frequencies at the same time eligible. Use one ordinary pass and one broader pass over uncovered regions for weak, irregular and extreme-speed CW. Once useful difficult examples are present, freeze the accepted set and move on to training and matched evaluation.
+
+Do not pursue exhaustive recall, repeated blind audits, extra search variants or parallel paid reviewers by default. A long deadline is a ceiling. If more work could change a decision, state what it would change and the proposed cost limit, then get approval before expanding. Keep logs local, return short summaries and reuse cached predictions. Report remaining gaps. Preserve uncertain or unreviewed status when the review budget ends.
+
+Keep detection and first readings independent of MorseDecode and CWformer predictions. Give reviewers anonymous audio and measured marks. Freeze their literal copies before comparison. Never use a production decoder to seed or resolve a reference.
+
+## Future work
+
+- TODO Evaluate a streaming ONNX export of v0.5.0 with selective INT8 quantization. Test layer groups, retain sensitive operations in floating point and compare with FP32 on the same CW-only splits. Measure sustained single-stream RTF below 1 and paced p95 below 800 ms on a physical Raspberry Pi 5. The current [Pi figures](docs/field5-results.md) are estimates.
+- TODO Prototype a mobile browser receiver with a MorseDecode-style interface. Try ONNX Runtime Web with WebAssembly and the quantized weights, microphone and file input, and persistent streaming state. Check accuracy, latency and sustained real-time performance on representative phones.
+- TODO Deploy a local LLM and adapt the MorseDecode `review-cw` skill for local blind readings. Evaluate Qwen4-35B-A3B and Qwen3.8-Flash-Next on a small existing blinded set. Keep each reading in a fresh context, preserve uncertainty and log the model and settings. Reserve Astra for reasoning and decisions. No automatic paid fallback.
+
 CWformer copies the intended Morse station from receiver audio and emits text while the operator is sending. The field v4 receiver descends from `runs/v3-publication/cwformer-field-v3-single.pt` in release `v0.3.0`. It deploys one acoustic network with framewise CTC argmax. On the frozen received-only holdout, it measured 66/942 display edits (7.01% CER), 0.188 single-stream RTF and 335 ms paced p95 final-mark-to-permanent-correct-character delay. Use the Windows CPU with two threads and 120 ms blocks to reproduce those measurements. The Raspberry Pi 5 figure is an estimate relative to this workstation. [Deployment and results](docs/field-greedy-results.md)
 
 Use all 1,174 clips of the published 20 m capture as the historical comparison. Its earlier results informed development. Preserve the capture-isolated natural and stress development partitions for selection and lock independent off-air sessions, literal references and acoustic endpoints before first scoring. Keep the receiver running through confirmed sender switches and report the first three incoming keyed symbols. The initial comparison tested word-gap supervision, measured sender timing and multiscale causal keying context. [Reference protocol and capture inventory](benchmarks/greedy-field/) · [Subsequent frontend and training decisions](benchmarks/receiver-views/design-review.md)
