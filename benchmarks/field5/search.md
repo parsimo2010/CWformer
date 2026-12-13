@@ -32,3 +32,7 @@ python benchmarks/field5/gap_review.py hdsdr WORK OUT hdsdr hdsdr-extra
 ```
 
 Provide only `OUT/audio` to fresh reviewers. The [cutting code](gap_review.py) validates the original waveform hash, extracts up to four seconds of actual signal on each side of the disputed event, and places that event at the exact midpoint. It preserves the key and source clocks in separate coordinator files. For an intra-symbol event ask for the enclosing mark sequence. For a gap ask for a physical spacing decision and the two neighboring mark sequences.
+
+## Incremental coherent drift pass
+
+The [five-pass HDSDR result](hdsdr-recall.json) accounts for all 22,032 timed character observations at both 10 and 18 Hz tolerance. The 69,096 extra windows include all three previously outside 10 Hz. To reproduce, pass `--drift` with the same command, retaining the additional `WORK/hdsdr-drift` folder. This is evidence of earlier-station recall. It provides no universal sensitivity bound for unseen, rapidly wandering, or marginally keyed transmissions.
