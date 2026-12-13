@@ -174,7 +174,8 @@ class OnlineCW:
         self.pending = np.empty(0, dtype=np.float32)
         self.finished = True
         response += self._part(tail)
-        if getattr(self.model, "future_context", None) is not None:
+        if (getattr(self.model, "future_context", None) is not None
+                or getattr(self.model, "mark_context", None) is not None):
             last = self.model.finish_future_context(self.state)
             if last is not None:
                 response += self._emit_scores(last)

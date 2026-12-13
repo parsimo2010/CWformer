@@ -18,13 +18,14 @@ from scipy.signal import firwin, resample_poly
 
 import vocab
 from neural_decoder.alphabet import EXTENDED_CODES, EXTENDED_PROSIGNS
+from neural_decoder.mark_context import OFFSETS
 from neural_decoder.mel_frontend import MelFrontendConfig, _create_mel_filterbank
 
 CODEC = {"AR": "+", "BT": "=", "AS": "&"}  # Same keyed patterns, one class per pattern.
 EXTRA_TOKENS = {tok: i for i, tok in enumerate(EXTENDED_CODES, vocab.num_classes)}
 EXTRA_BY_ID = {i: tok for tok, i in EXTRA_TOKENS.items()}
 VALID_DAYS = {"2026-11-19", "2026-11-20", "2026-12-05"}
-SPELLING_PROFILES = {"keycode", "context", "pcen", "rhythm", "interctc", "receiver", "phase", "receiver-future", "receiver-level", "receiver-quiet"}
+SPELLING_PROFILES = {"keycode", "context", "pcen", "rhythm", "interctc", "receiver", "phase", "receiver-future", "receiver-level", "receiver-quiet", *OFFSETS}
 EXTENDED_PROFILES = SPELLING_PROFILES | {"literal"}
 TEST_CAPTURE = "HDSDR_20261206_170425Z_14046kHz_RF.wav"
 
@@ -178,6 +179,8 @@ class StreamingResampler:
 
 
 def mel_config(profile):
+    if profile in OFFSETS:
+        profile = "receiver"
     if profile == "warm":
         return MelFrontendConfig(spec_augment=False)
     if profile in {"dual", "loop", "fine", "literal", "keytrack", *SPELLING_PROFILES}:
@@ -240,7 +243,8 @@ def _load_or_build_features(path, clips, profile, output, metadata, workers):
     clip_ids = [c.id for c in clips]
     shared_grid = {"loop": "dual", "literal": "dual", "keycode": "keytrack", "pcen": "keytrack",
                      "rhythm": "keytrack", "interctc": "keytrack", "receiver-future": "receiver",
-                     "receiver-level": "receiver", "receiver-quiet": "receiver"}
+                     "receiver-level": "receiver", "receiver-quiet": "receiver",
+                     **{p: "receiver" for p in OFFSETS}}
     identity = {"format": 1, "catalog": metadata["sha256"],
                 "profile": shared_grid.get(profile, profile), "ids": clip_ids}
     sidecar, array = output / "index.json", output / "features.npy"

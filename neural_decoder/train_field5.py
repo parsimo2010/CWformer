@@ -497,6 +497,8 @@ def reference_paths(args):
         refs += [BENCH / "consistency.md", Path("neural_decoder/survey_consistency.py")]
     if getattr(args, "background_rate", 0):
         refs += [BENCH / "backgrounds.md", Path("neural_decoder/receiver_background.py")]
+    if getattr(args, "mark_context", None):
+        refs += [BENCH / "mark-context.md", Path("neural_decoder/mark_context.py")]
     if getattr(args, "history_rate", 0):
         refs += [
             BENCH / "history.md",
@@ -616,14 +618,27 @@ def train(args):
     args.reference_sha256 = reference_paths(args)
     prior = load_checkpoint(args.resume or args.init)
     args.profile = prior["profile"]
-    if getattr(args, "level_control", False) or getattr(args, "quiet_control", False):
+    if getattr(args, "mark_context", None):
+        expected = "receiver-" + args.mark_context
+        if args.profile not in ("receiver-quiet", expected):
+            raise ValueError("Mark context starts from the calibrated low-level receiver")
+        args.profile = expected
+    elif getattr(args, "level_control", False) or getattr(args, "quiet_control", False):
         if args.profile not in ("receiver", "receiver-level", "receiver-quiet"):
             raise ValueError("Level control requires the receiver without additional lookahead")
         args.profile = (
             "receiver-quiet" if getattr(args, "quiet_control", False) else "receiver-level"
         )
     if (
-        args.profile not in ("receiver", "receiver-future", "receiver-level", "receiver-quiet")
+        args.profile
+        not in (
+            "receiver",
+            "receiver-future",
+            "receiver-level",
+            "receiver-quiet",
+            "receiver-history",
+            "receiver-aperture",
+        )
         or prior["catalog_sha256"] != ORIGINAL
     ):
         raise ValueError("Expected registered wide single acoustic weights and pinned original")
@@ -634,8 +649,14 @@ def train(args):
             layer.conv.depthwise_nhwc = True
     model.train()
     batches = Batches(args, model)
+    if getattr(args, "mark_context", None):
+        from neural_decoder.mark_context import parameters
+
+        groups = parameters(model, args.mark_rate)
+    else:
+        groups = learning_groups(model, getattr(args, "lower_rate", 1.0))
     opt = torch.optim.AdamW(
-        learning_groups(model, getattr(args, "lower_rate", 1.0)),
+        groups,
         lr=args.lr,
         weight_decay=0.01,
         foreach=device.type == "cuda",
@@ -661,6 +682,8 @@ def train(args):
             ("consistency_weight", 0.0),
             ("background_rate", 0.0),
             ("history_rate", 0.0),
+            ("mark_context", None),
+            ("mark_rate", 1.0),
             ("silence_history", False),
             ("path_weight", 0.0),
             ("lower_rate", 1.0),
@@ -832,6 +855,8 @@ def main():
     p.add_argument("--path-weight", type=float, default=0.0)
     p.add_argument("--background-rate", type=float, default=0.0)
     p.add_argument("--history-rate", type=float, default=0.0)
+    p.add_argument("--mark-context", choices=("history", "aperture"))
+    p.add_argument("--mark-rate", type=float, default=1.0)
     p.add_argument("--history-bank", type=Path)
     p.add_argument("--silence-history", action="store_true")
     p.add_argument(
@@ -872,6 +897,14 @@ def main():
         p.error("Use a path concentration weight in [0, 1]")
     if not 0.0 <= args.lower_rate <= 3.0:
         p.error("Use a lower-layer rate multiplier in [0, 3]")
+    if args.mark_context or args.mark_rate != 1:
+        if (
+            not args.mark_context
+            or args.level_control
+            or args.lower_rate != 1
+            or not 0 < args.mark_rate <= 100
+        ):
+            p.error("Mark context needs its own learning rate and the low-level receiver")
     if args.background_rate and (args.arm != "balanced" or not 0 <= args.background_rate <= 1):
         p.error("Use a valid negative replay probability during balanced refinement")
     if args.history_rate or args.history_bank or args.silence_history:

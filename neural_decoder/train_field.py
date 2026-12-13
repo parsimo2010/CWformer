@@ -22,6 +22,7 @@ from morse_generator import generate_sample, generate_text
 from qso_corpus import QSOCorpusGenerator
 from neural_decoder.conformer import ConformerConfig
 from neural_decoder.cwformer import CWFormer, CWFormerConfig
+from neural_decoder.mark_context import OFFSETS
 from neural_decoder.field_data import (EXTENDED_PROFILES, EXTRA_TOKENS, SPELLING_PROFILES,
                                        Features, cache_field, catalog, decode_token, encode_reference, mel_config)
 
@@ -41,8 +42,9 @@ def make_model(profile, weights=None):
                                    channel_normalization=profile == "pcen", timing_context=profile == "rhythm",
                                    self_conditioning=profile == "interctc", inference_chunk_ms=120,
                                    future_context_frames=8 if profile == "receiver-future" else 0,
-                                   causal_level=profile in {"receiver-level", "receiver-quiet"},
-                                   level_reference=2.75 if profile == "receiver-quiet" else 6.25))
+                                   causal_level=profile in {"receiver-level", "receiver-quiet", *OFFSETS},
+                                   mark_context_frames=OFFSETS.get(profile),
+                                   level_reference=2.75 if profile in {"receiver-quiet", *OFFSETS} else 6.25))
     if weights is not None:
         weights = dict(weights)
         missing = classes - weights["ctc_head.weight"].shape[0]
@@ -58,7 +60,7 @@ def make_model(profile, weights=None):
                 weights.setdefault("encoder.mid_logits." + name, weights["ctc_head." + name])
             weights.setdefault("encoder.mid_feedback.weight", model.encoder.mid_feedback.weight.detach())
         for key, tensor in model.state_dict().items():
-            if key.startswith(("spectral_residual.", "receiver_band.", "phase_correction.", "carrier.", "ctc_head.spelling.", "ctc_head.mix.", "lookahead.", "future_context.")) or key == "encoder.refine_gate":
+            if key.startswith(("spectral_residual.", "receiver_band.", "phase_correction.", "carrier.", "ctc_head.spelling.", "ctc_head.mix.", "lookahead.", "future_context.", "mark_context.")) or key == "encoder.refine_gate":
                 weights.setdefault(key, tensor)
         model.load_state_dict(weights, strict=True)
     return model

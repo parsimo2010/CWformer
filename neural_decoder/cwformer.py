@@ -64,6 +64,7 @@ class CWFormerConfig:
     future_context_frames: int = 0
     causal_level: bool = False
     level_reference: float = 6.25
+    mark_context_frames: Optional[int] = None
 
 
 # ---------------------------------------------------------------------------
@@ -267,6 +268,13 @@ class CWFormer(nn.Module):
         else:
             self.ctc_head = nn.Linear(config.conformer.d_model, config.num_classes)
 
+        self.mark_context = None
+        if config.mark_context_frames is not None:
+            from neural_decoder.mark_context import MarkContext
+            if self.receiver_band is None or self.future_context is not None:
+                raise ValueError("Mark context requires wide spectra and a causal encoder")
+            self.mark_context = MarkContext(config.mark_context_frames)
+
     def forward(
         self,
         audio: Tensor,
@@ -306,6 +314,8 @@ class CWFormer(nn.Module):
             mel = self.phase_correction(mel)
         if self.receiver_band is not None:
             mel, _ = self.receiver_band(mel)
+        if self.mark_context is not None:
+            mel = self.mark_context(mel, mel_lengths)
         # Conv subsampling (causal)
         x, out_lengths = self.subsampling(self.acoustic_frames(mel), mel_lengths)
 
@@ -377,6 +387,8 @@ class CWFormer(nn.Module):
         self,
         mel_chunk: Tensor,
         state: Dict[str, Any],
+        *,
+        finish_marks: bool = False,
     ) -> Tuple[Tensor, Dict[str, Any]]:
         """Process one chunk of mel frames through the causal model.
 
@@ -394,18 +406,26 @@ class CWFormer(nn.Module):
         # nothing to process, state is unchanged. Must guard here because
         # subsampling's Conv2d crashes if the time dim is smaller than the
         # kernel.
-        if mel_chunk.shape[1] == 0:
+        if mel_chunk.shape[1] == 0 and not finish_marks:
             return (
                 torch.zeros(0, mel_chunk.shape[0], self.config.num_classes,
                             device=mel_chunk.device),
                 dict(state),
             )
 
-        band_state = None
-        if self.phase_correction is not None:
-            mel_chunk = self.phase_correction(mel_chunk)
-        if self.receiver_band is not None:
-            mel_chunk, band_state = self.receiver_band(mel_chunk, state.get("band_state"))
+        band_state = state.get("band_state")
+        if not finish_marks:
+            if self.phase_correction is not None:
+                mel_chunk = self.phase_correction(mel_chunk)
+            if self.receiver_band is not None:
+                mel_chunk, band_state = self.receiver_band(mel_chunk, band_state)
+        if self.mark_context is not None:
+            mel_chunk, pending_marks = self.mark_context.stream(
+                mel_chunk, state.get("pending_marks"), finish=finish_marks
+            )
+            state = dict(state, pending_marks=pending_marks, band_state=band_state)
+            if not mel_chunk.shape[1]:
+                return mel_chunk.new_zeros((0, mel_chunk.shape[0], self.config.num_classes)), state
         # Conv subsampling (causal, streaming)
         x, new_sub_buf1, new_sub_buf2 = self.subsampling.forward_streaming(
             self.acoustic_frames(mel_chunk), state['sub_buf1'], state['sub_buf2'],
@@ -483,10 +503,19 @@ class CWFormer(nn.Module):
         }
         if self.future_context is not None:
             new_state["pending_encoder"] = pending
+        if self.mark_context is not None:
+            new_state["pending_marks"] = pending_marks
 
         return log_probs, new_state
 
     def finish_future_context(self, state):
+        if self.mark_context is not None:
+            pending = state.get("pending_marks")
+            if pending is None:
+                return None
+            last, final = self.forward_streaming(pending[1][:, :0], state, finish_marks=True)
+            state.update(final)
+            return last if len(last) else None
         pending = state.pop("pending_encoder", None)
         if pending is None:
             return None
