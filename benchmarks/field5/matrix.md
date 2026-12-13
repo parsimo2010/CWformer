@@ -10,8 +10,8 @@ Run this synthetic diagnostic on the two locked greedy checkpoints without using
 On Windows from the repository root with the study Python environment, run once per checkpoint. A mismatch with even one regenerated PCM hash fails the replay.
 
 ```powershell
-python benchmarks/field5/keying_matrix.py --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --out runs/field5/matrix-v4.json
-python benchmarks/field5/keying_matrix.py --checkpoint runs/field5/final/cwformer-field-greedy.pt --out runs/field5/matrix-chosen.json
+python benchmarks/field5/keying_matrix.py --checkpoint runs/greedy-risk/final/cwformer-field-greedy.pt --out runs/field5/final/matrix-v4.json
+python benchmarks/field5/keying_matrix.py --checkpoint runs/field5/final/cwformer-field-greedy.pt --out runs/field5/final/matrix-field5.json
 ```
 
 The design contains 24 distinct messages and 96 independently rendered sending traces. Level cells are paired observations. Do not treat the 480 rows as independent messages. This deliberately difficult single-carrier channel cannot measure the effect of real overlapping stations, sender switches or natural-language spacing. Keep these scores separate from the off-air benchmarks.

@@ -68,6 +68,17 @@ def include_training(files, root, selected, model):
     files.extend([HERE / "matrix.json", HERE / "matrix.md", HERE / "keying_matrix.py"])
     for name in ("handoffs-deployment.json", "handoffs-recorded.json"):
         files.append(final / name)
+    extra = read(final / "rescued.json")
+    require(
+        extra["script"] == sha256(HERE / "rescued.py")
+        and extra["registered"] == sha256(HERE / "rescued.md")
+        and extra["field5"] == lock["checkpoint"]
+        and extra["v4"] == sha256(Path("runs/greedy-risk/final/cwformer-field-greedy.pt"))
+        and extra["training_lock"] == sha256(frozen / "training-lock.json")
+        and len({r["id"] for r in extra["clips"]}) == len(extra["clips"]) == 592,
+        "Incomplete extra 20 m comparison",
+    )
+    files.extend((final / "rescued.json", HERE / "rescued.md", HERE / "rescued.py"))
     return lock["trials"]
 
 
@@ -108,7 +119,9 @@ def verify_replays(final, model):
 
 def include_matrix(files, final, model, baseline):
     """Check the two complete challenge replays against the registered manifest."""
-    expected = read(HERE / "matrix.json")["count"]
+    manifest = read(HERE / "matrix.json")
+    expected = [row["pcm"] for row in manifest["cases"]]
+    require(len(expected) == manifest["count"], "Incorrect challenge size")
     for name, checkpoint in (("v4", baseline), ("field5", model)):
         path = final / ("matrix-" + name + ".json")
         study = read(path)
@@ -116,7 +129,7 @@ def include_matrix(files, final, model, baseline):
             study["checkpoint"] == sha256(checkpoint)
             and study["script"] == sha256(HERE / "keying_matrix.py")
             and study["challenge"] == sha256(HERE / "matrix.json")
-            and len(study["predictions"]) == expected,
+            and [row["pcm"] for row in study["predictions"]] == expected,
             "Incomplete or changed synthetic challenge",
         )
         files.append(path)

@@ -62,7 +62,8 @@ def test_replays_validate_both_measurements_and_output(tmp_path):
 def test_reject_wrong_matrix_digest(tmp_path, monkeypatch):
     monkeypatch.setattr(art, "HERE", tmp_path)
     code = save(tmp_path / "keying_matrix.py", "source")
-    challenge = save(tmp_path / "matrix.json", dict(count=2))
+    cases = [dict(pcm="a"), dict(pcm="b")]
+    challenge = save(tmp_path / "matrix.json", dict(count=2, cases=cases))
     models = []
     for name in ("v4", "field5"):
         model = tmp_path / name
@@ -70,13 +71,13 @@ def test_reject_wrong_matrix_digest(tmp_path, monkeypatch):
         digest = save(model, "net " + name)
         save(
             tmp_path / ("matrix-" + name + ".json"),
-            dict(checkpoint=digest, script=code, challenge=challenge, predictions=["A", "T"]),
+            dict(checkpoint=digest, script=code, challenge=challenge, predictions=cases),
         )
     files = []
     art.include_matrix(files, tmp_path, models[1], models[0])
     assert len(files) == 2
     with pytest.raises(ValueError, match="challenge"):
         art.include_matrix([], tmp_path, models[0], models[1])
-    save(tmp_path / "matrix.json", dict(count=3))
+    save(tmp_path / "matrix.json", dict(count=3, cases=cases))
     with pytest.raises(ValueError, match="challenge"):
         art.include_matrix([], tmp_path, models[1], models[0])
