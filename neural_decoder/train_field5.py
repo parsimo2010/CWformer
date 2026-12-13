@@ -191,7 +191,9 @@ class Batches:
                 from neural_decoder.crop_edges import PartialEdges
 
                 self.cropper = PartialEdges(self.survey)
-            if getattr(args, "carrier_weight", 0) or getattr(args, "receiver_noise", 0):
+            if any(
+                getattr(args, k, 0) for k in ("carrier_weight", "receiver_noise", "tempo_rate")
+            ):
                 from neural_decoder.survey_objectives import CarrierTargets
 
                 self.carrier_targets = CarrierTargets(self.survey, self.hybrid.noise)
@@ -281,11 +283,20 @@ class Batches:
             if self.carrier_targets is not None:
                 self.carrier_targets.batch.clear()
                 enrich = seed_for(args.seed, step, 21)
+                tempo_rng = seed_for(args.seed, step, 73)
 
                 def perturb(audio, c, delta):
-                    return self.carrier_targets.perturb(
+                    audio = self.carrier_targets.perturb(
                         audio, c, delta, enrich, u, args.receiver_noise
                     )
+                    if getattr(args, "tempo_rate", 0):
+                        from neural_decoder.survey_tempo import vary
+
+                        batch = self.carrier_targets.batch
+                        audio, batch[-1] = vary(
+                            audio, c, batch[-1], tempo_rng, u, args.tempo_rate
+                        )
+                    return audio
 
             crop = None
             if self.cropper is not None:
@@ -415,6 +426,10 @@ def reference_paths(args):
         refs += [BENCH / "switches.md", Path("neural_decoder/survey_switches.py")]
         if Path("neural_decoder/survey_objectives.py") not in refs:
             refs.append(Path("neural_decoder/survey_objectives.py"))
+    if getattr(args, "tempo_rate", 0):
+        refs += [BENCH / "tempo.md", Path("neural_decoder/survey_tempo.py")]
+        if Path("neural_decoder/survey_objectives.py") not in refs:
+            refs.append(Path("neural_decoder/survey_objectives.py"))
     if getattr(args, "preload_intervals", None):
         refs += [
             Path(args.preload_intervals) / "index.json",
@@ -494,6 +509,7 @@ def train(args):
             ("receiver_noise", 0.0),
             ("edge_rate", 0.0),
             ("switch_rate", 0.0),
+            ("tempo_rate", 0.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -630,6 +646,7 @@ def main():
     p.add_argument("--receiver-noise", type=float, default=0.0)
     p.add_argument("--edge-rate", type=float, default=0.0)
     p.add_argument("--switch-rate", type=float, default=0.0)
+    p.add_argument("--tempo-rate", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -662,6 +679,12 @@ def main():
         p.error("Use --cycles only for coverage training")
     if args.switch_rate and (args.arm != "balanced" or not 0 <= args.switch_rate <= 1):
         p.error("Use a valid sender-switch probability in balanced refinement")
+    if args.tempo_rate and (
+        args.arm not in ("balanced", "inventory", "coverage")
+        or not 0 <= args.tempo_rate <= 1
+        or args.edge_rate
+    ):
+        p.error("Use tempo changes in the survey studies with full keys and no edge cuts")
     if args.edge_rate and (
         args.arm != "balanced" or args.carrier_weight or not 0 <= args.edge_rate <= 1
     ):
