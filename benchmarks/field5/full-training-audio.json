@@ -1,0 +1,1097 @@
+{
+  "batches": 25686,
+  "by_source": {
+    "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9": {
+      "characters": 3508,
+      "clips": 659,
+      "frames": 20644008,
+      "keys": 2834,
+      "low-snr": 197,
+      "nearby-carrier": 27,
+      "reviewed-marks": 659,
+      "slow": 19,
+      "stronger-neighbour": 11,
+      "unclassified": 384,
+      "uneven-elements": 44,
+      "varying-level": 28
+    },
+    "0ed586c290435ff36eeda3ec170459257351db90c2ffbfa8d7fac651067d7177": {
+      "characters": 18619,
+      "clips": 3455,
+      "competing-peak": 2,
+      "frames": 113602097,
+      "keys": 15460,
+      "low-snr": 873,
+      "nearby-carrier": 51,
+      "reviewed-marks": 3455,
+      "slow": 13,
+      "stronger-neighbour": 19,
+      "unclassified": 2218,
+      "uneven-elements": 280,
+      "varying-level": 116
+    },
+    "12c6682e1b2df5de3ad74ae7c3bbd4ccfe5f6662bb493887a384873fd0305701": {
+      "characters": 4334,
+      "clips": 776,
+      "fast": 3,
+      "frames": 15088094,
+      "keys": 3786,
+      "low-snr": 150,
+      "nearby-carrier": 20,
+      "reviewed-marks": 776,
+      "slow": 5,
+      "stronger-neighbour": 2,
+      "unclassified": 568,
+      "uneven-elements": 4,
+      "varying-level": 28
+    },
+    "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6": {
+      "characters": 225879,
+      "clips": 36593,
+      "competing-peak": 54,
+      "fast": 3073,
+      "frames": 762953220,
+      "keys": 191820,
+      "low-snr": 5857,
+      "nearby-carrier": 3313,
+      "reviewed-marks": 36593,
+      "slow": 207,
+      "stronger-neighbour": 828,
+      "unclassified": 23687,
+      "uneven-elements": 245,
+      "varying-level": 2046
+    },
+    "1bebb6b62aa728a3a7a0bc934d151ddca71629ca0a96124e88e9eabcb2023c60": {
+      "characters": 5834,
+      "clips": 776,
+      "fast": 512,
+      "frames": 12802393,
+      "keys": 4735,
+      "low-snr": 3,
+      "nearby-carrier": 176,
+      "reviewed-marks": 776,
+      "stronger-neighbour": 1,
+      "unclassified": 216,
+      "uneven-elements": 4,
+      "varying-level": 1
+    },
+    "1d213476de29cd5485ece961608aa35b47f26c6488f1a9d4aa07b8a9ccfb9285": {
+      "characters": 112,
+      "clips": 19,
+      "frames": 550636,
+      "keys": 94,
+      "low-snr": 7,
+      "reviewed-marks": 19,
+      "unclassified": 9,
+      "varying-level": 3
+    },
+    "1fa471d01121b875b7e319e342b01f37762392174bfd3ecf962767f73ffed7a1": {
+      "characters": 2,
+      "clips": 1,
+      "frames": 11905,
+      "keys": 2,
+      "reviewed-marks": 1,
+      "unclassified": 1
+    },
+    "2050c3daf1e828284a33393443d4ac856f4e3dc18babc026bfa32dc0e7b23335": {
+      "characters": 890,
+      "clips": 158,
+      "frames": 3939219,
+      "keys": 792,
+      "low-snr": 1,
+      "nearby-carrier": 10,
+      "reviewed-marks": 158,
+      "stronger-neighbour": 2,
+      "unclassified": 135,
+      "uneven-elements": 13
+    },
+    "2127534b588722e4b9c1be1eea470774ea8c22afd717aae9694ada5183e87cb8": {
+      "characters": 235,
+      "clips": 43,
+      "frames": 1276871,
+      "keys": 200,
+      "low-snr": 6,
+      "reviewed-marks": 43,
+      "unclassified": 34,
+      "varying-level": 3
+    },
+    "25955bf1ee154546728f7d25b642972c92624f9ea7f78482ad437567d5e05dcf": {
+      "characters": 9157,
+      "clips": 2089,
+      "fast": 58,
+      "frames": 28208117,
+      "keys": 8088,
+      "low-snr": 484,
+      "nearby-carrier": 47,
+      "reviewed-marks": 2089,
+      "stronger-neighbour": 10,
+      "unclassified": 1487,
+      "uneven-elements": 15,
+      "varying-level": 23
+    },
+    "2643d00ae718dded640dbbd92e7dbc93c2aa78f120e03bac200979d2d5d034fa": {
+      "characters": 16329,
+      "clips": 3095,
+      "competing-peak": 3,
+      "frames": 93619609,
+      "keys": 13351,
+      "low-snr": 1080,
+      "nearby-carrier": 127,
+      "reviewed-marks": 3095,
+      "stronger-neighbour": 51,
+      "unclassified": 1806,
+      "uneven-elements": 120,
+      "varying-level": 70
+    },
+    "2d89d6471c891058213a0dd81fcd980f9621fc04b94fe89277b976178e52db62": {
+      "characters": 9549,
+      "clips": 1292,
+      "competing-peak": 1,
+      "fast": 1246,
+      "frames": 17756725,
+      "keys": 7432,
+      "low-snr": 1,
+      "nearby-carrier": 305,
+      "reviewed-marks": 1292,
+      "stronger-neighbour": 2,
+      "unclassified": 38,
+      "uneven-elements": 3,
+      "varying-level": 1
+    },
+    "2f23e0560d6424f92e44539a26f1fef7c8b09f51276f7827f4e0fdea8015f2a6": {
+      "characters": 162,
+      "clips": 45,
+      "frames": 941988,
+      "keys": 132,
+      "low-snr": 26,
+      "nearby-carrier": 1,
+      "reviewed-marks": 45,
+      "slow": 1,
+      "unclassified": 18,
+      "uneven-elements": 1
+    },
+    "2f9cc6e431ef622bc9af07bae8f52cdc443f4d5060f0c9f0db8e2e81efa9a720": {
+      "characters": 5919,
+      "clips": 1417,
+      "competing-peak": 1,
+      "frames": 21450190,
+      "keys": 5282,
+      "low-snr": 166,
+      "nearby-carrier": 69,
+      "reviewed-marks": 1417,
+      "stronger-neighbour": 20,
+      "unclassified": 1088,
+      "uneven-elements": 9,
+      "varying-level": 104
+    },
+    "36b7a6f2dc451909046e2059685ab6698125d2d782c119b1fb542a1abd2166fa": {
+      "characters": 5682,
+      "clips": 973,
+      "fast": 17,
+      "frames": 17274383,
+      "keys": 4936,
+      "low-snr": 15,
+      "nearby-carrier": 207,
+      "reviewed-marks": 973,
+      "stronger-neighbour": 26,
+      "unclassified": 741,
+      "uneven-elements": 3,
+      "varying-level": 14
+    },
+    "3c5a8ebd1fc4e3171c9c56f42cbcd98284de4dd7f151655bc23b2827b2565b60": {
+      "characters": 677,
+      "clips": 112,
+      "frames": 1703071,
+      "keys": 545,
+      "low-snr": 2,
+      "nearby-carrier": 15,
+      "reviewed-marks": 112,
+      "unclassified": 95,
+      "uneven-elements": 1,
+      "varying-level": 1
+    },
+    "3e24490b88b82dbd8171a216166538d0a00873e865f0297049754c7bb6cad571": {
+      "characters": 274,
+      "clips": 40,
+      "frames": 883074,
+      "keys": 219,
+      "low-snr": 2,
+      "nearby-carrier": 3,
+      "reviewed-marks": 40,
+      "unclassified": 35
+    },
+    "40cb75ea39569dc7326d89ee4f1f206a9bd932bfd01404dbdf7a442953ad612e": {
+      "characters": 8928,
+      "clips": 1314,
+      "fast": 1163,
+      "frames": 16974123,
+      "keys": 7233,
+      "low-snr": 7,
+      "nearby-carrier": 186,
+      "reviewed-marks": 1314,
+      "unclassified": 125,
+      "uneven-elements": 3,
+      "varying-level": 13
+    },
+    "441e538ff68e07b6db411488062731a799fc4ca94dc6c364b55fa1f1ae5f4db2": {
+      "characters": 605,
+      "clips": 104,
+      "fast": 8,
+      "frames": 2689856,
+      "keys": 497,
+      "low-snr": 6,
+      "nearby-carrier": 6,
+      "reviewed-marks": 104,
+      "slow": 4,
+      "stronger-neighbour": 1,
+      "unclassified": 72,
+      "varying-level": 15
+    },
+    "47225582f8f43c160e0fff503d9d72c4cb7430bc8bd4268e51269334ac9d1b86": {
+      "characters": 793,
+      "clips": 217,
+      "fast": 2,
+      "frames": 2498041,
+      "keys": 727,
+      "low-snr": 9,
+      "nearby-carrier": 71,
+      "reviewed-marks": 217,
+      "stronger-neighbour": 3,
+      "unclassified": 141,
+      "uneven-elements": 1,
+      "varying-level": 2
+    },
+    "48193075c4d75c3a778044259b026e52d2ee05b28d4b9a51c425faa5ce00bbd4": {
+      "characters": 28944,
+      "clips": 5029,
+      "competing-peak": 3,
+      "frames": 152308560,
+      "keys": 23656,
+      "low-snr": 1678,
+      "nearby-carrier": 90,
+      "reviewed-marks": 5029,
+      "slow": 3,
+      "stronger-neighbour": 38,
+      "unclassified": 3004,
+      "uneven-elements": 249,
+      "varying-level": 131
+    },
+    "4c1a48fdb187f74d68cb50a654d5c2fc7ac53bbf23bbf659650805508bd6d6b3": {
+      "characters": 8141,
+      "clips": 1265,
+      "fast": 28,
+      "frames": 24026244,
+      "keys": 6996,
+      "low-snr": 30,
+      "nearby-carrier": 178,
+      "reviewed-marks": 1265,
+      "stronger-neighbour": 8,
+      "unclassified": 1040,
+      "uneven-elements": 13,
+      "varying-level": 3
+    },
+    "4d66a49c12c24ec09fbf66c26668ae900749cb93e443b290c88eda50ec137efc": {
+      "characters": 2126,
+      "clips": 542,
+      "fast": 2,
+      "frames": 7239549,
+      "keys": 1945,
+      "low-snr": 125,
+      "nearby-carrier": 14,
+      "reviewed-marks": 542,
+      "stronger-neighbour": 4,
+      "unclassified": 389,
+      "uneven-elements": 3,
+      "varying-level": 15
+    },
+    "4ee60fa2d438a2ddad737d70409a6c3004a743a1923eb4185180d063d60eb6ab": {
+      "characters": 1297,
+      "clips": 169,
+      "frames": 5616023,
+      "keys": 1095,
+      "low-snr": 17,
+      "nearby-carrier": 4,
+      "reviewed-marks": 169,
+      "stronger-neighbour": 1,
+      "unclassified": 128,
+      "uneven-elements": 23,
+      "varying-level": 5
+    },
+    "4f034931a6eef628b68c78d48fb1071bb227d94d94e4a52e0a670847fc2aca8d": {
+      "characters": 9352,
+      "clips": 2088,
+      "competing-peak": 3,
+      "fast": 56,
+      "frames": 30291638,
+      "keys": 8370,
+      "low-snr": 697,
+      "nearby-carrier": 133,
+      "reviewed-marks": 2088,
+      "stronger-neighbour": 44,
+      "unclassified": 1224,
+      "uneven-elements": 11,
+      "varying-level": 37
+    },
+    "5150cc378264b8e2da0a691c0101ee80e7ff0b3348ac0afa4119022adb1f3286": {
+      "characters": 6254,
+      "clips": 1463,
+      "competing-peak": 3,
+      "fast": 50,
+      "frames": 19515369,
+      "keys": 5682,
+      "low-snr": 372,
+      "nearby-carrier": 101,
+      "reviewed-marks": 1463,
+      "stronger-neighbour": 28,
+      "unclassified": 978,
+      "uneven-elements": 9,
+      "varying-level": 11
+    },
+    "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+      "characters": 30667,
+      "clips": 6432,
+      "competing-peak": 8,
+      "fast": 65,
+      "frames": 160493964,
+      "keys": 25519,
+      "low-snr": 1727,
+      "nearby-carrier": 160,
+      "reviewed-marks": 6432,
+      "slow": 149,
+      "stronger-neighbour": 44,
+      "unclassified": 3916,
+      "uneven-elements": 118,
+      "varying-level": 506
+    },
+    "641a6d55b290e6a68b0317b134e3cfc23183b9d98fe4fdf25bbdfe7da456dc2f": {
+      "characters": 249,
+      "clips": 49,
+      "frames": 1239055,
+      "keys": 200,
+      "low-snr": 9,
+      "reviewed-marks": 49,
+      "unclassified": 38,
+      "varying-level": 2
+    },
+    "6ebf29f3496c5db1f4d932cc898344b2921ba6c133c25270ae17bc964a8d6b0d": {
+      "characters": 2235,
+      "clips": 379,
+      "frames": 12365563,
+      "keys": 1803,
+      "low-snr": 90,
+      "nearby-carrier": 4,
+      "reviewed-marks": 379,
+      "stronger-neighbour": 1,
+      "unclassified": 289,
+      "uneven-elements": 5
+    },
+    "7103239150369d6c40e6511dde534b97a6e0bd14b502de2a0c4640519c8d6649": {
+      "characters": 57393,
+      "clips": 10534,
+      "competing-peak": 14,
+      "frames": 263810439,
+      "keys": 48020,
+      "low-snr": 3227,
+      "nearby-carrier": 719,
+      "reviewed-marks": 10534,
+      "slow": 10,
+      "stronger-neighbour": 227,
+      "unclassified": 6224,
+      "uneven-elements": 139,
+      "varying-level": 621
+    },
+    "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+      "characters": 7386,
+      "clips": 1579,
+      "competing-peak": 2,
+      "frames": 40099651,
+      "keys": 6203,
+      "low-snr": 772,
+      "nearby-carrier": 24,
+      "reviewed-marks": 1579,
+      "slow": 51,
+      "stronger-neighbour": 10,
+      "unclassified": 718,
+      "uneven-elements": 32,
+      "varying-level": 33
+    },
+    "76bcd750dcf42cfa3df30938e39913845129ed92646425fc7f6e970d325e3dd7": {
+      "characters": 3432,
+      "clips": 408,
+      "fast": 6,
+      "frames": 9237347,
+      "keys": 2913,
+      "nearby-carrier": 71,
+      "reviewed-marks": 408,
+      "unclassified": 332
+    },
+    "7f53db6b2534f5158ef8e91c2c097c9cb126090d2300d721d500a1e4dcf04f96": {
+      "characters": 7,
+      "clips": 1,
+      "frames": 38174,
+      "keys": 6,
+      "reviewed-marks": 1,
+      "unclassified": 1
+    },
+    "84de32052cff21b7aeb4f71563134b9f9a968a4ed981ec5e49e0fe95aac503c4": {
+      "characters": 3229,
+      "clips": 588,
+      "fast": 23,
+      "frames": 9637816,
+      "keys": 2870,
+      "low-snr": 8,
+      "nearby-carrier": 116,
+      "reviewed-marks": 588,
+      "stronger-neighbour": 8,
+      "unclassified": 453,
+      "uneven-elements": 1,
+      "varying-level": 9
+    },
+    "85b289c9f8353f6b5ca8904aa78054a13716df4317bcbac0e3fa0788e7706030": {
+      "characters": 17846,
+      "clips": 4475,
+      "competing-peak": 9,
+      "fast": 88,
+      "frames": 56189207,
+      "keys": 15919,
+      "low-snr": 1588,
+      "nearby-carrier": 1893,
+      "reviewed-marks": 4475,
+      "stronger-neighbour": 422,
+      "unclassified": 1781,
+      "uneven-elements": 34,
+      "varying-level": 28
+    },
+    "8a229b53d2ce76c744c2cbae18fd11cf9e0ccc9cbf453d194624890b13e77284": {
+      "characters": 7141,
+      "clips": 822,
+      "competing-peak": 1,
+      "fast": 637,
+      "frames": 15609380,
+      "keys": 5936,
+      "low-snr": 2,
+      "nearby-carrier": 93,
+      "reviewed-marks": 822,
+      "stronger-neighbour": 5,
+      "unclassified": 164,
+      "uneven-elements": 10
+    },
+    "8c1916570d90116d90fa1d8cac6806017fcbc9c966f43e102ca192b4a7e27b43": {
+      "characters": 3468,
+      "clips": 492,
+      "competing-peak": 1,
+      "fast": 16,
+      "frames": 11976961,
+      "keys": 2997,
+      "low-snr": 29,
+      "nearby-carrier": 29,
+      "reviewed-marks": 492,
+      "stronger-neighbour": 2,
+      "unclassified": 415,
+      "uneven-elements": 1,
+      "varying-level": 5
+    },
+    "8e86914e6c7b4fabaa05481e23fb9f350e37e6667c75d6a78fb5fc13402ec7d0": {
+      "characters": 244,
+      "clips": 54,
+      "frames": 1341900,
+      "keys": 204,
+      "low-snr": 17,
+      "reviewed-marks": 54,
+      "unclassified": 35,
+      "varying-level": 2
+    },
+    "91bbf913ab0bbfafc69841452478869cde02924e32b151918571302361853d6b": {
+      "characters": 19549,
+      "clips": 2663,
+      "fast": 2038,
+      "frames": 40269072,
+      "keys": 15938,
+      "low-snr": 135,
+      "nearby-carrier": 487,
+      "reviewed-marks": 2663,
+      "stronger-neighbour": 24,
+      "unclassified": 473,
+      "uneven-elements": 12,
+      "varying-level": 4
+    },
+    "9880b6d0b29bfba3e8c31746319661307b62f5a5ddaf85e98150093cfadff9c4": {
+      "characters": 294,
+      "clips": 53,
+      "frames": 1441102,
+      "keys": 246,
+      "low-snr": 2,
+      "nearby-carrier": 1,
+      "reviewed-marks": 53,
+      "unclassified": 47,
+      "uneven-elements": 3
+    },
+    "9dda3dc2c2d7ed5ca340775ab20e5bb30d7a0003f0accbd14e54cd632df70aa1": {
+      "characters": 5183,
+      "clips": 954,
+      "frames": 16964254,
+      "keys": 4530,
+      "low-snr": 22,
+      "nearby-carrier": 162,
+      "reviewed-marks": 954,
+      "stronger-neighbour": 38,
+      "unclassified": 718,
+      "uneven-elements": 57,
+      "varying-level": 13
+    },
+    "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63": {
+      "characters": 10411,
+      "clips": 1799,
+      "frames": 56825987,
+      "keys": 7946,
+      "low-snr": 679,
+      "nearby-carrier": 206,
+      "reviewed-marks": 1799,
+      "slow": 7,
+      "stronger-neighbour": 37,
+      "unclassified": 951,
+      "uneven-elements": 10,
+      "varying-level": 69
+    },
+    "a9ac46a4d3a89e8c5212e0ff51666ef75c3ee26bfea7f9ec3bca61f2206e4a0c": {
+      "characters": 2,
+      "clips": 1,
+      "frames": 10410,
+      "keys": 2,
+      "reviewed-marks": 1,
+      "unclassified": 1
+    },
+    "aa4b9671b32c4e08b10bc78769bb2fa9c6db1abcea44c6878b3571ba2b82f02d": {
+      "characters": 572,
+      "clips": 101,
+      "frames": 2408750,
+      "keys": 499,
+      "nearby-carrier": 2,
+      "reviewed-marks": 101,
+      "unclassified": 80,
+      "uneven-elements": 19
+    },
+    "aa50fb94789580c05c6b77c63431d413b8a83755e72a98a072f3da5c23c37433": {
+      "characters": 25678,
+      "clips": 5628,
+      "competing-peak": 5,
+      "fast": 77,
+      "frames": 81953957,
+      "keys": 22863,
+      "low-snr": 1662,
+      "nearby-carrier": 362,
+      "reviewed-marks": 5628,
+      "stronger-neighbour": 111,
+      "unclassified": 3589,
+      "uneven-elements": 35,
+      "varying-level": 63
+    },
+    "ac15d0015b30dacf40d73567e54bfe501f9f3b8f8a13970d4d76729d35f9bef0": {
+      "characters": 18277,
+      "clips": 1959,
+      "competing-peak": 1,
+      "fast": 1148,
+      "frames": 39171983,
+      "keys": 15101,
+      "low-snr": 77,
+      "nearby-carrier": 394,
+      "reviewed-marks": 1959,
+      "stronger-neighbour": 5,
+      "unclassified": 577,
+      "uneven-elements": 6,
+      "varying-level": 10
+    },
+    "b2ab80d1bba5904052b6cd3a44ac2bc3960e7aefc10cf424be7a60ecda1ec715": {
+      "characters": 12069,
+      "clips": 2297,
+      "competing-peak": 22,
+      "frames": 54368010,
+      "keys": 9833,
+      "low-snr": 591,
+      "nearby-carrier": 567,
+      "reviewed-marks": 2297,
+      "slow": 5,
+      "stronger-neighbour": 225,
+      "unclassified": 1170,
+      "uneven-elements": 14,
+      "varying-level": 181
+    },
+    "b3215c5ae23473bb014541c8edb9322c641e60aaa392ab09f8fcdaec4e29d3a4": {
+      "characters": 26308,
+      "clips": 5467,
+      "fast": 85,
+      "frames": 113440841,
+      "keys": 21231,
+      "low-snr": 1405,
+      "nearby-carrier": 84,
+      "reviewed-marks": 5467,
+      "slow": 49,
+      "stronger-neighbour": 15,
+      "unclassified": 3608,
+      "uneven-elements": 83,
+      "varying-level": 256
+    },
+    "bdf1661c3563ca82653e3b3c6278156c91d8cbdee584a784d199590e926b8bd0": {
+      "characters": 6809,
+      "clips": 1559,
+      "competing-peak": 2,
+      "fast": 26,
+      "frames": 21990347,
+      "keys": 6154,
+      "low-snr": 492,
+      "nearby-carrier": 107,
+      "reviewed-marks": 1559,
+      "stronger-neighbour": 25,
+      "unclassified": 948,
+      "uneven-elements": 14,
+      "varying-level": 11
+    },
+    "c694930d652523582f3b9fa94cc6eeef29b09689f6abe1b59bb3f6f3a3d46422": {
+      "characters": 486,
+      "clips": 94,
+      "frames": 2392629,
+      "keys": 417,
+      "low-snr": 11,
+      "nearby-carrier": 13,
+      "reviewed-marks": 94,
+      "unclassified": 60,
+      "uneven-elements": 11
+    },
+    "c9b74e121cc58edf0082ee85b6059ced738c411cc824daeeed07a703e16faf53": {
+      "characters": 12566,
+      "clips": 1635,
+      "competing-peak": 3,
+      "frames": 59433148,
+      "keys": 10326,
+      "low-snr": 329,
+      "nearby-carrier": 47,
+      "reviewed-marks": 1635,
+      "stronger-neighbour": 11,
+      "unclassified": 1081,
+      "uneven-elements": 7,
+      "varying-level": 195
+    },
+    "e934f32cff7e8af81d492f0776cf24370c8e9960dd9fb60f9c1c0374e94b2ba0": {
+      "characters": 16691,
+      "clips": 2350,
+      "frames": 72992775,
+      "keys": 13110,
+      "low-snr": 644,
+      "nearby-carrier": 31,
+      "reviewed-marks": 2350,
+      "stronger-neighbour": 11,
+      "unclassified": 1557,
+      "uneven-elements": 30,
+      "varying-level": 114
+    },
+    "ed8241c8035a71441c3d6dd2ccdff59f79cbbee837f6b57af875b47ed2064993": {
+      "characters": 9,
+      "clips": 3,
+      "frames": 46850,
+      "keys": 9,
+      "reviewed-marks": 3,
+      "unclassified": 3
+    },
+    "f476f3a74f23ff0350d088eacdf760381d8d850f23c8691e99f45f3230ee3d76": {
+      "characters": 7948,
+      "clips": 1503,
+      "competing-peak": 1,
+      "frames": 38710813,
+      "keys": 6336,
+      "low-snr": 573,
+      "nearby-carrier": 224,
+      "reviewed-marks": 1503,
+      "slow": 24,
+      "stronger-neighbour": 49,
+      "unclassified": 725,
+      "uneven-elements": 20,
+      "varying-level": 66
+    },
+    "f62538f6899dc4945cb63aae40da46fcc9ac50e5ab46d1aae8d9be0997566aa9": {
+      "characters": 34262,
+      "clips": 6474,
+      "competing-peak": 7,
+      "frames": 156332104,
+      "keys": 28911,
+      "low-snr": 1782,
+      "nearby-carrier": 225,
+      "reviewed-marks": 6474,
+      "slow": 6,
+      "stronger-neighbour": 61,
+      "unclassified": 4382,
+      "uneven-elements": 47,
+      "varying-level": 165
+    }
+  },
+  "clips": 124087,
+  "identity": "d5a3bed67ed3fee18fa46fa3d166bdd0bb50364156e1d0beaa3cd5918a8a0729",
+  "measures": {
+    "bandwidth_90_hz": {
+      "n": 124076,
+      "quantiles": [
+        23.438,
+        23.438,
+        54.688,
+        281.25,
+        375.0,
+        437.5,
+        554.688
+      ]
+    },
+    "character_wpm": {
+      "n": 124087,
+      "quantiles": [
+        11.6,
+        14.1,
+        19.6,
+        27.3,
+        34.5,
+        44.4,
+        54.5
+      ]
+    },
+    "crest_db": {
+      "n": 124076,
+      "quantiles": [
+        6.288,
+        7.276,
+        9.944,
+        11.347,
+        12.394,
+        13.952,
+        16.536
+      ]
+    },
+    "dah_dit_ratio": {
+      "n": 112842,
+      "quantiles": [
+        2.408,
+        2.625,
+        2.835,
+        2.943,
+        3.065,
+        3.565,
+        4.155
+      ]
+    },
+    "dit_ms": {
+      "n": 124087,
+      "quantiles": [
+        22.0,
+        27.0,
+        34.8,
+        44.0,
+        61.2,
+        85.0,
+        103.6
+      ]
+    },
+    "down_spread_db": {
+      "n": 88153,
+      "quantiles": [
+        0.1,
+        0.406,
+        2.121,
+        3.533,
+        5.848,
+        10.516,
+        14.401
+      ]
+    },
+    "down_to_up_db": {
+      "n": 124073,
+      "quantiles": [
+        2.777,
+        4.281,
+        7.323,
+        11.144,
+        18.225,
+        32.767,
+        40.822
+      ]
+    },
+    "duration_seconds": {
+      "n": 124076,
+      "quantiles": [
+        0.466,
+        0.626,
+        1.199,
+        1.967,
+        3.309,
+        7.796,
+        12.841
+      ]
+    },
+    "element_jitter_pct": {
+      "n": 108031,
+      "quantiles": [
+        0.0,
+        0.0,
+        1.4,
+        2.4,
+        3.6,
+        7.4,
+        11.1
+      ]
+    },
+    "farnsworth_ratio": {
+      "n": 18011,
+      "quantiles": [
+        0.825,
+        0.916,
+        0.955,
+        1.01,
+        1.211,
+        1.606,
+        1.974
+      ]
+    },
+    "gap_dbfs": {
+      "n": 124073,
+      "quantiles": [
+        -54.869,
+        -46.382,
+        -33.414,
+        -27.474,
+        -23.376,
+        -20.333,
+        -18.71
+      ]
+    },
+    "intra_mark_detune_mad_hz": {
+      "n": 123530,
+      "quantiles": [
+        0.034,
+        0.086,
+        0.361,
+        0.89,
+        1.833,
+        4.164,
+        7.303
+      ]
+    },
+    "key_dbfs": {
+      "n": 124073,
+      "quantiles": [
+        -38.781,
+        -27.207,
+        -18.219,
+        -14.747,
+        -11.503,
+        -6.457,
+        -4.999
+      ]
+    },
+    "letter_jitter_pct": {
+      "n": 51528,
+      "quantiles": [
+        0.0,
+        0.0,
+        0.6,
+        1.3,
+        5.4,
+        13.8,
+        19.4
+      ]
+    },
+    "letter_spacing_ratio": {
+      "n": 70799,
+      "quantiles": [
+        0.795,
+        0.913,
+        0.98,
+        1.006,
+        1.102,
+        1.467,
+        1.72
+      ]
+    },
+    "mark_level_span_db": {
+      "n": 88139,
+      "quantiles": [
+        0.1,
+        0.4,
+        2.1,
+        3.4,
+        5.7,
+        10.4,
+        14.3
+      ]
+    },
+    "peak_dbfs": {
+      "n": 124076,
+      "quantiles": [
+        -25.803,
+        -16.36,
+        -7.346,
+        -3.893,
+        -2.023,
+        -1.121,
+        -1.121
+      ]
+    },
+    "rms_dbfs": {
+      "n": 124076,
+      "quantiles": [
+        -37.357,
+        -27.548,
+        -18.899,
+        -15.575,
+        -13.48,
+        -9.594,
+        -8.064
+      ]
+    },
+    "snr_250hz_db": {
+      "n": 123941,
+      "quantiles": [
+        -1.5,
+        1.3,
+        5.5,
+        9.9,
+        17.2,
+        30.4,
+        35.7
+      ]
+    },
+    "successive_marks_median_db": {
+      "n": 88153,
+      "quantiles": [
+        0.035,
+        0.109,
+        0.445,
+        0.777,
+        1.158,
+        1.954,
+        2.856
+      ]
+    },
+    "successive_marks_p90_db": {
+      "n": 88153,
+      "quantiles": [
+        0.092,
+        0.282,
+        1.138,
+        1.898,
+        2.698,
+        4.525,
+        6.498
+      ]
+    },
+    "tone_hz": {
+      "n": 124087,
+      "quantiles": [
+        695.3,
+        699.2,
+        699.2,
+        699.2,
+        699.2,
+        701.2,
+        705.1
+      ]
+    },
+    "word_jitter_pct": {
+      "n": 8926,
+      "quantiles": [
+        0.0,
+        0.0,
+        0.8,
+        5.0,
+        12.0,
+        31.6,
+        49.8
+      ]
+    },
+    "word_spacing_ratio": {
+      "n": 23206,
+      "quantiles": [
+        0.693,
+        0.805,
+        0.877,
+        1.007,
+        1.331,
+        2.148,
+        3.291
+      ]
+    }
+  },
+  "quantiles": [
+    1,
+    5,
+    25,
+    50,
+    75,
+    95,
+    99
+  ],
+  "rate": 8000,
+  "removed": {
+    "earlier_cwformer_training": 5078,
+    "interference": 13,
+    "spot_check": 160
+  },
+  "reviews": {
+    "external": "7f2cb480fa951d9a667884a19d2ebaffa625e9ffcbbedcec82567a60dce425eb",
+    "hdsdr": "ff2598028bced265bee1c1895f4dc2ec9cd464e22d10ff57ef114e3e7e7733a0",
+    "hdsdr-burst": "9c91f175ba52f85c6da2d43ea57fc57f42bb3a4d1cab3b9bcf38286cc6e881d7",
+    "hdsdr-deep": "128bd165ec7878b8e316599e45203ac3b6677c304f53e91e75f4bedab278dda1",
+    "hdsdr-extra": "063b43f2ca94065bc61a7be206319f70ecc16474919b9587d37d00ff845c5b06",
+    "hdsdr-faint": "760268c8c0889d9385618d72bbee019e18e59c315369e3e04bf44a1f20905cc2",
+    "hdsdr-sweeps": "530fea687d41bc7dbdd55991f4a99057905da351db6149f23124a0db55f86d59",
+    "hdsdr-timing": "a76781d01708d0330c92fb5b7314cbcb2f7b3944fce87fe92ea894ab6d64a327",
+    "historical": "d12833ac13388f411680d9d40a6e4348493c0feeb123eb79005c0797c5dd107c",
+    "historical-extra": "d57417809f6ec09ed2f814d12a8e14e071149989568cacc36c2686c162a7b5f3",
+    "historical-sweeps": "1a6a422be674180291644e04427ad5a531ce9fee36d2ef12572ab62dfc2fb8e6",
+    "wide": "63ba80dfbe25fd8553e3017c026d433cbb282d785684cf3764c6c6a3099eb0c7",
+    "wide-sweeps": "ced1eaec182d57f1d21eb095152432b511ffadac5bc863c51fb287afe4dc3efd"
+  },
+  "samples": 2714657492,
+  "sources": 55,
+  "split": "train",
+  "stress": {
+    "jitter_gt_10": {
+      "clips": 1762,
+      "measured": 108031
+    },
+    "mark_span_gt_10": {
+      "clips": 5023,
+      "measured": 88139
+    },
+    "snr_le_0": {
+      "clips": 3053,
+      "measured": 123941
+    },
+    "snr_le_5": {
+      "clips": 27684,
+      "measured": 123941
+    },
+    "wpm_gt_40": {
+      "clips": 10427,
+      "measured": 124087
+    },
+    "wpm_gt_50": {
+      "clips": 2716,
+      "measured": 124087
+    },
+    "wpm_le_10": {
+      "clips": 553,
+      "measured": 124087
+    }
+  },
+  "totals": {
+    "characters": 704013,
+    "clips": 124087,
+    "competing-peak": 146,
+    "fast": 10427,
+    "frames": 2714657492,
+    "keys": 591951,
+    "low-snr": 27684,
+    "nearby-carrier": 11175,
+    "reviewed-marks": 124087,
+    "slow": 553,
+    "stronger-neighbour": 2430,
+    "unclassified": 73997,
+    "uneven-elements": 1762,
+    "varying-level": 5023
+  }
+}
