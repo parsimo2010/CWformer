@@ -202,6 +202,9 @@ def references(recipe, surveys, banks):
         if "external" in names:
             check(spot == "withhold-hist", "Earlier review exclusions are missing")
             spot = "withhold-external"
+        if "hdsdr-faint" in names:
+            check(spot == "withhold-external", "Earlier review exclusions are missing")
+            spot = "withhold-faint"
         check(
             withheld == Path(f"benchmarks/field5/{spot}.json"), "Missing post-review exclusions"
         )
