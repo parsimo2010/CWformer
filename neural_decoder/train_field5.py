@@ -163,6 +163,14 @@ class Batches:
         marks = MarkTargets(args.marks, field)
         self.hybrid.marks = marks.rows
         self.timing = SenderTimings(field.clips, marks.rows)
+        self.reception = None
+        if getattr(args, "reception_rate", 0):
+            from neural_decoder.field_reception import Reception
+
+            self.reception = Reception(
+                args.catalog.parent, field.clips, marks.rows, donors, self.hybrid.noise
+            )
+            args.reception_eligible = len(self.reception.guide)
         self.splices = KeyedSplices(
             args.catalog.parent, field.clips, marks.rows, self.hybrid.noise, donors=donors
         )
@@ -335,7 +343,16 @@ class Batches:
                     u["original:" + self.field.clips[i].capture] += 1
                     u["original_count"] += 1
             else:
-                rows, shape, _ = self.field.train_batch(rng, 12, 2048, pair_rate=0.17)
+                rows, shape, ids = self.field.train_batch(rng, 12, 2048, pair_rate=0.17)
+                if self.reception is not None:
+                    rows = self.reception.apply(
+                        rows,
+                        ids,
+                        seed_for(args.seed, step, 107),
+                        u,
+                        args.reception_rate,
+                        self.front,
+                    )
             rows = [(attenuate(x, gain, u, chance), y, txt) for x, y, txt in rows]
             block = pack(rows, pad_to=shape)
             u["field_wavs"] += len(rows)
@@ -447,7 +464,12 @@ def reference_paths(args):
         refs += [BENCH / "tempo.md", Path("neural_decoder/survey_tempo.py")]
         if Path("neural_decoder/survey_objectives.py") not in refs:
             refs.append(Path("neural_decoder/survey_objectives.py"))
-    if getattr(args, "competitor_rate", 0):
+    if getattr(args, "reception_rate", 0):
+        refs += [BENCH / "reception.md", Path("neural_decoder/field_reception.py")]
+        tempo_path = Path("neural_decoder/survey_tempo.py")
+        if tempo_path not in refs:
+            refs.append(tempo_path)
+    if getattr(args, "competitor_rate", 0) or getattr(args, "reception_rate", 0):
         refs += [BENCH / "competition.md", Path("neural_decoder/survey_competitor.py")]
         for item in ("survey_switches", "survey_objectives"):
             file = Path("neural_decoder") / (item + ".py")
@@ -534,6 +556,7 @@ def train(args):
             ("switch_rate", 0.0),
             ("tempo_rate", 0.0),
             ("competitor_rate", 0.0),
+            ("reception_rate", 0.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -672,6 +695,7 @@ def main():
     p.add_argument("--switch-rate", type=float, default=0.0)
     p.add_argument("--tempo-rate", type=float, default=0.0)
     p.add_argument("--competitor-rate", type=float, default=0.0)
+    p.add_argument("--reception-rate", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -704,6 +728,10 @@ def main():
         p.error("Use --cycles only for coverage training")
     if args.switch_rate and (args.arm != "balanced" or not 0 <= args.switch_rate <= 1):
         p.error("Use a valid sender-switch probability in balanced refinement")
+    if args.reception_rate and (
+        args.arm not in ("balanced", "coverage") or not 0 <= args.reception_rate <= 1
+    ):
+        p.error("Use alternate receptions only with sampled original clips")
     if args.tempo_rate and (
         args.arm not in ("balanced", "inventory", "coverage")
         or not 0 <= args.tempo_rate <= 1
