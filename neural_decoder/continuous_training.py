@@ -13,6 +13,7 @@ import torch
 import torch.nn.functional as F
 
 from neural_decoder.field_data import encode_reference
+from neural_decoder.interval_cache import load_bank, registered
 from neural_decoder.reviewed_training import split_review
 from neural_decoder.rf_pairs import sha256
 from neural_decoder.session_training import training_survey
@@ -113,13 +114,15 @@ def review_sources(additional=False):
 
 
 class ReviewedIntervals:
-    def __init__(self, additional=False):
+    def __init__(self, additional=False, bank=None):
         groups = defaultdict(lambda: defaultdict(list))
         self.quiet = []
-        for family, folder, windows, cases in review_sources(additional):
+        sources = list(review_sources(additional))
+        self.loaded = {} if bank is None else load_bank(bank, registered(sources), RATE)
+        for family, folder, windows, cases in sources:
             for name, w in windows.items():
                 path = folder / "blind" / (name + ".wav")
-                if sha256(path) != w.get("reader_sha256", w["sha256"]):
+                if path not in self.loaded and sha256(path) != w.get("reader_sha256", w["sha256"]):
                     raise ValueError(f"Changed training PCM {path}")
             for row in cases:
                 w = windows[row["window"]]
@@ -194,8 +197,8 @@ def audio(path):
     return signal
 
 
-def acoustic_example(part, front, history):
-    x = audio(part.path)
+def acoustic_example(part, front, history, signal=None):
+    x = audio(part.path) if signal is None else signal
     if not 0 <= part.start < part.stop <= len(x) + 1:
         raise ValueError(f"Training interval outside the review window {part.path}")
     # Align the control and context arms on the same 20 ms output grid.
@@ -205,6 +208,8 @@ def acoustic_example(part, front, history):
     required = part.stop + (LAG + 3) * STRIDE - last
     if required > 0:
         wave = np.pad(wave, (0, required))
+    elif not wave.flags.writeable:
+        wave = wave.copy()
     features = front(wave, RATE, field=False)
     lower = math.ceil((part.start - origin) / STRIDE) + LAG
     upper = math.ceil((part.stop - origin) / STRIDE) + LAG

@@ -7,8 +7,10 @@ import torch
 
 from neural_decoder import select_field5 as selection
 from neural_decoder.checkpoint_io import load_checkpoint
+from neural_decoder.continuous_training import RATE, review_sources
 from neural_decoder.field5_data import ROOT, SurveyAudio, read
 from neural_decoder.field_data import catalog
+from neural_decoder.interval_cache import load_bank, registered
 from neural_decoder.rf_pairs import sha256
 from neural_decoder.train_field5 import ORIGINAL, reference_paths
 
@@ -155,6 +157,11 @@ def references(recipe, surveys, banks):
     cfg.surveys = [Path(p) for p in cfg.surveys]
     cfg.catalog, cfg.marks = Path(cfg.catalog), Path(cfg.marks)
     check(reference_paths(cfg) == cfg.reference_sha256, "Training reference changed")
+    if getattr(cfg, "preload_intervals", None):
+        folder = Path(cfg.preload_intervals)
+        if ("interval", folder) not in banks:
+            load_bank(folder, registered(review_sources(additional=True)), RATE)
+            banks["interval", folder] = True
     if not cfg.surveys:
         return
     withheld = Path(cfg.withhold) if getattr(cfg, "withhold", None) else None

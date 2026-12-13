@@ -139,7 +139,9 @@ class Batches:
     def __init__(self, args, model):
         self.args = args
         self.usage = Counter()
-        self.reviewed = ReviewedIntervals(additional=True)
+        self.reviewed = ReviewedIntervals(
+            additional=True, bank=getattr(args, "preload_intervals", None)
+        )
         field = Field(args.catalog, args.profile, args.cache, 3, capture_balance=0.48)
         if field.meta["sha256"] != ORIGINAL:
             raise ValueError("Original field catalog changed")
@@ -232,11 +234,14 @@ class Batches:
                         u["confirmed_quiet_samples"] += part.stop - part.start
                 else:
                     part = self.reviewed.draw(rng)
+                signal = self.reviewed.loaded.get(part.path)
                 if rng.random() < 0.32:
-                    sample = cold_example(part, self.front)
+                    sample = cold_example(part, self.front, signal)
                     u["cold"] += 1
                 else:
-                    sample = acoustic_example(part, self.front, round(rng.uniform(1, 8) * 8000))
+                    sample = acoustic_example(
+                        part, self.front, round(rng.uniform(1, 8) * 8000), signal
+                    )
                     u["with_context"] += 1
                 x = attenuate(sample[0], gain, u, chance)
                 examples.append((x, *sample[1:]))
@@ -380,6 +385,11 @@ def reference_paths(args):
         refs += [BENCH / "objectives.md", Path("neural_decoder/survey_objectives.py")]
     if getattr(args, "edge_rate", 0):
         refs += [BENCH / "edges.md", Path("neural_decoder/crop_edges.py")]
+    if getattr(args, "preload_intervals", None):
+        refs += [
+            Path(args.preload_intervals) / "index.json",
+            Path("neural_decoder/interval_cache.py"),
+        ]
     return {p.as_posix(): sha256(p) for p in refs}
 
 
@@ -593,6 +603,7 @@ def main():
     p.add_argument("--surveys", type=Path, nargs="*", default=[])
     p.add_argument("--withhold", type=Path, help="Sealed spot check exclusions for later studies")
     p.add_argument("--bank", type=Path, help="Optional checked train-only PCM cache")
+    p.add_argument("--preload-intervals", type=Path, help="Verified continuous training WAV bank")
     p.add_argument(
         "--preload-pcm", action="store_true", help="Read and check the entire bank in RAM"
     )

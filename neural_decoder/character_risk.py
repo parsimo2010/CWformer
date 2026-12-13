@@ -11,8 +11,10 @@ from neural_decoder.field_data import decode_token
 from neural_decoder.train_field import distance, normalize
 
 
-def cold_example(part, front):
-    features = front(audio(part.path)[part.start : part.stop], RATE, field=True)
+def cold_example(part, front, signal=None):
+    x = audio(part.path) if signal is None else signal
+    wave = x[part.start : part.stop]
+    features = front(wave if wave.flags.writeable else wave.copy(), RATE, field=True)
     return features, part.tokens, (0, (len(features) + 1) // 2), []
 
 
