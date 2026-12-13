@@ -622,7 +622,14 @@ def train(args):
     args.profile = prior["profile"]
     if getattr(args, "mark_context", None):
         expected = "receiver-" + args.mark_context
-        if args.profile not in ("receiver-quiet", expected):
+        # The matched control transfers the original receiver into quiet
+        # level control at step zero. Allow the same transfer here.
+        transfer = (
+            not args.resume
+            and getattr(args, "quiet_control", False)
+            and args.profile in ("receiver", "receiver-level", "receiver-quiet")
+        )
+        if not transfer and args.profile not in ("receiver-quiet", expected):
             raise ValueError("Mark context starts from the calibrated low-level receiver")
         args.profile = expected
     elif getattr(args, "level_control", False) or getattr(args, "quiet_control", False):
