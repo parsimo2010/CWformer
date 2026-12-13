@@ -201,6 +201,11 @@ class Batches:
             args.extra_sha256 = self.survey.identity
             args.extra_sources = dict(self.survey.by_source)
             args.extra_removed = dict(self.survey.dropped)
+            if getattr(args, "history_rate", 0):
+                from neural_decoder.survey_context import ContextBank
+
+                self.context = ContextBank(Path(args.history_bank), self.survey)
+                args.history_sha256 = self.context.hash
             if getattr(args, "edge_rate", 0):
                 from neural_decoder.crop_edges import PartialEdges
 
@@ -301,6 +306,17 @@ class Batches:
                     rows.append((x, [], ""))
                     u["real_negatives"] += 1
                     u["cold"] += 1
+            if kind == "reviewed" and getattr(args, "history_rate", 0):
+                context_rng = seed_for(args.seed, step, 139)
+                if context_rng.random() < args.history_rate:
+                    for _ in range(2):
+                        i = int(context_rng.integers(len(self.survey.rows)))
+                        sample = self.context.draw(
+                            i, self.front, context_rng, u, history=not args.silence_history
+                        )
+                        x = attenuate(sample[0], context_rng, u, chance)
+                        examples.append((x, *sample[1:]))
+                        rows.append((x, [], ""))
             block = pack(rows, align=96)
         elif kind == "switch":
             for draw in range(3):
@@ -481,6 +497,12 @@ def reference_paths(args):
         refs += [BENCH / "consistency.md", Path("neural_decoder/survey_consistency.py")]
     if getattr(args, "background_rate", 0):
         refs += [BENCH / "backgrounds.md", Path("neural_decoder/receiver_background.py")]
+    if getattr(args, "history_rate", 0):
+        refs += [
+            BENCH / "history.md",
+            Path("neural_decoder/survey_context.py"),
+            Path(args.history_bank) / "index.json",
+        ]
     if getattr(args, "lower_rate", 1.0) != 1.0:
         refs += [BENCH / "lower-layers.md", Path("neural_decoder/field5_rates.py")]
     if getattr(args, "path_weight", 0):
@@ -638,6 +660,8 @@ def train(args):
             ("burst_rate", 0.0),
             ("consistency_weight", 0.0),
             ("background_rate", 0.0),
+            ("history_rate", 0.0),
+            ("silence_history", False),
             ("path_weight", 0.0),
             ("lower_rate", 1.0),
         ):
@@ -650,6 +674,7 @@ def train(args):
             "parent_sha256",
             "reference_sha256",
             "extra_sha256",
+            "history_sha256",
             "inventory_sha256",
             "lr",
             "profile",
@@ -806,6 +831,9 @@ def main():
     p.add_argument("--consistency-weight", type=float, default=0.0)
     p.add_argument("--path-weight", type=float, default=0.0)
     p.add_argument("--background-rate", type=float, default=0.0)
+    p.add_argument("--history-rate", type=float, default=0.0)
+    p.add_argument("--history-bank", type=Path)
+    p.add_argument("--silence-history", action="store_true")
     p.add_argument(
         "--lower-rate", type=float, default=1.0, help="Relative rate of the lower acoustic layers"
     )
@@ -846,6 +874,17 @@ def main():
         p.error("Use a lower-layer rate multiplier in [0, 3]")
     if args.background_rate and (args.arm != "balanced" or not 0 <= args.background_rate <= 1):
         p.error("Use a valid negative replay probability during balanced refinement")
+    if args.history_rate or args.history_bank or args.silence_history:
+        if (
+            args.arm != "balanced"
+            or not 0 < args.history_rate <= 1
+            or not args.history_bank
+            or not args.bank
+            or not args.surveys
+        ):
+            p.error(
+                "Use both train-only banks and a history rate in (0, 1] in balanced refinement"
+            )
     if args.consistency_weight and (
         args.arm not in ("balanced", "inventory", "coverage")
         or not 0 < args.consistency_weight <= 1

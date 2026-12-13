@@ -223,6 +223,19 @@ def references(recipe, surveys, banks):
         surveys[key] == (cfg.extra_sha256, cfg.extra_sources, cfg.extra_removed),
         "Survey training partition changed",
     )
+    if getattr(cfg, "history_rate", 0):
+        folder = Path(cfg.history_bank)
+        if folder not in banks:
+            index = read(folder / "index.json")
+            check(sha256(folder / "context.s16") == index["sha256"], "Receiver history changed")
+            banks[folder] = index
+        history = banks[folder]
+        check(
+            history["identity"] == cfg.extra_sha256
+            and history["sha256"] == cfg.history_sha256
+            and history["clips"] == sum(cfg.extra_sources.values()),
+            "Receiver context and training data differ",
+        )
     if cfg.bank:
         folder = Path(cfg.bank)
         if folder not in banks:
