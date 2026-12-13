@@ -29,6 +29,13 @@ class Bank:
         self.offsets = offsets
         self.hash = meta["sha256"]
 
+    def preload(self):
+        """Read the train-only file sequentially before shuffled access across a mount."""
+        if isinstance(self.data, np.memmap):
+            self.data = np.array(self.data, copy=True)
+            self.data.flags.writeable = False
+        self.verify()
+
     def read(self, i, c):
         x = self.data[self.offsets[i] : self.offsets[i + 1]]
         if c.split != "train" or c.frames != len(x) or hashlib.sha256(x).hexdigest() != c.sha:

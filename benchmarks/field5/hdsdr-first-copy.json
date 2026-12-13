@@ -1,0 +1,109 @@
+{
+  "metrics": {
+    "all": {
+      "gaps": 10916,
+      "keys": 18277,
+      "other_code": 1,
+      "other_gap": 110,
+      "same_both_codes": 9260,
+      "same_code": 16026,
+      "same_extent": 16027,
+      "same_gap": 9150
+    },
+    "few_marks": {
+      "gaps": 93,
+      "keys": 2724,
+      "other_code": 1,
+      "same_both_codes": 48,
+      "same_code": 2167,
+      "same_extent": 2168,
+      "same_gap": 48
+    },
+    "gt40": {
+      "gaps": 924,
+      "keys": 1262,
+      "other_gap": 7,
+      "same_both_codes": 795,
+      "same_code": 1103,
+      "same_extent": 1103,
+      "same_gap": 788
+    },
+    "gt50": {
+      "gaps": 924,
+      "keys": 1262,
+      "other_gap": 7,
+      "same_both_codes": 795,
+      "same_code": 1103,
+      "same_extent": 1103,
+      "same_gap": 788
+    },
+    "le10": {
+      "gaps": 19,
+      "keys": 25,
+      "same_both_codes": 15,
+      "same_code": 23,
+      "same_extent": 23,
+      "same_gap": 15
+    },
+    "middle": {
+      "gaps": 9880,
+      "keys": 14266,
+      "other_gap": 103,
+      "same_both_codes": 8402,
+      "same_code": 12733,
+      "same_extent": 12733,
+      "same_gap": 8299
+    },
+    "new-20m": {
+      "gaps": 3794,
+      "keys": 5892,
+      "other_gap": 31,
+      "same_both_codes": 3081,
+      "same_code": 5012,
+      "same_extent": 5012,
+      "same_gap": 3050
+    },
+    "new-40m": {
+      "gaps": 7122,
+      "keys": 12385,
+      "other_code": 1,
+      "other_gap": 79,
+      "same_both_codes": 6179,
+      "same_code": 11014,
+      "same_extent": 11015,
+      "same_gap": 6100
+    },
+    "uneven": {
+      "gaps": 323,
+      "keys": 513,
+      "other_gap": 17,
+      "same_both_codes": 176,
+      "same_code": 319,
+      "same_extent": 319,
+      "same_gap": 159
+    },
+    "unique": {
+      "gaps": 10916,
+      "keys": 18277,
+      "other_code": 1,
+      "other_gap": 110,
+      "same_both_codes": 9260,
+      "same_code": 16026,
+      "same_extent": 16027,
+      "same_gap": 9150
+    }
+  },
+  "parts": {
+    "hdsdr": "ff2598028bced265bee1c1895f4dc2ec9cd464e22d10ff57ef114e3e7e7733a0",
+    "hdsdr-extra": "063b43f2ca94065bc61a7be206319f70ecc16474919b9587d37d00ff845c5b06"
+  },
+  "prior": {
+    "benchmarks/local-carriers/new-20m-train.json": "fcea8a2f57442d0a4ca4f04d691c49297ad8774bc0581e18f8cbf2994bc86347",
+    "benchmarks/local-carriers/new-40m-train.json": "ac22f47b596c28f7ab2e3a9ac9774fb68ee16d834cfbad1d60d8c40f0236557e",
+    "benchmarks/receiver-views/new-20m-remaining.json": "bea5dcd828d4c8f4139171b84a1e07c1a6be1d31fb3ee5a53c0e2b4e92538501",
+    "benchmarks/receiver-views/new-20m-train.json": "42e7285726674f4b5c4795da2032c6f221b3f6a7b7eea9ecd7b7e451f6d4e901",
+    "benchmarks/receiver-views/new-40m-train.json": "a11cbc2c47803b92a94c33f500ea89235074116fdc39d45f73cc94578b271a09"
+  },
+  "sources": 2,
+  "withhold": "f18bf68c7389573f44fd0cc63dbfc4e695224306fd67b7c6b2df7e2d050d170e"
+}

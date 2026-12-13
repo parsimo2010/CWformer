@@ -146,13 +146,14 @@ class CarrierTargets:
             return interfere(x, marks, hz, ratio, rng, self.bank)
         return x
 
-    def loss(self, key, pitch):
-        if len(self.batch) != key.size(0):
+    def loss(self, key, pitch, *, annotations=None):
+        batch = self.batch if annotations is None else annotations
+        if len(batch) != key.size(0):
             raise ValueError("Carrier annotation mismatch")
         selected = np.zeros(tuple(key.shape), dtype="f")
         active = np.zeros_like(selected)
         carrier = []
-        for i, (marks, hz) in enumerate(self.batch):
+        for i, (marks, hz) in enumerate(batch):
             times = np.arange(key.size(1)) * 0.01 - 0.16
             center = np.searchsorted(marks.ravel(), times, side="right")
             active[i] = center % 2 == 1

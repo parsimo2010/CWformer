@@ -1,0 +1,128 @@
+{
+  "aggregate": {
+    "burst_10": 22029,
+    "burst_18": 22032,
+    "deep_10": 22029,
+    "deep_18": 22032,
+    "keys": 22032,
+    "overlap_10": 22029,
+    "overlap_18": 22032,
+    "primary_10": 21723,
+    "primary_18": 21955,
+    "transient_10": 22029,
+    "transient_18": 22032
+  },
+  "by_source": {
+    "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9": {
+      "keys": 0
+    },
+    "0ed586c290435ff36eeda3ec170459257351db90c2ffbfa8d7fac651067d7177": {
+      "keys": 0
+    },
+    "12c6682e1b2df5de3ad74ae7c3bbd4ccfe5f6662bb493887a384873fd0305701": {
+      "keys": 0
+    },
+    "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6": {
+      "keys": 0
+    },
+    "2643d00ae718dded640dbbd92e7dbc93c2aa78f120e03bac200979d2d5d034fa": {
+      "keys": 0
+    },
+    "441e538ff68e07b6db411488062731a799fc4ca94dc6c364b55fa1f1ae5f4db2": {
+      "keys": 0
+    },
+    "48193075c4d75c3a778044259b026e52d2ee05b28d4b9a51c425faa5ce00bbd4": {
+      "keys": 0
+    },
+    "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+      "burst_10": 14443,
+      "burst_18": 14446,
+      "deep_10": 14443,
+      "deep_18": 14446,
+      "keys": 14446,
+      "overlap_10": 14443,
+      "overlap_18": 14446,
+      "primary_10": 14275,
+      "primary_18": 14377,
+      "transient_10": 14443,
+      "transient_18": 14446
+    },
+    "6e8cce450d693b1cfa1e878abdc8e62111656f0d066a9a942e5211dc7469cb9b": {
+      "burst_10": 160,
+      "burst_18": 160,
+      "deep_10": 160,
+      "deep_18": 160,
+      "keys": 160,
+      "overlap_10": 160,
+      "overlap_18": 160,
+      "primary_10": 160,
+      "primary_18": 160,
+      "transient_10": 160,
+      "transient_18": 160
+    },
+    "7103239150369d6c40e6511dde534b97a6e0bd14b502de2a0c4640519c8d6649": {
+      "keys": 0
+    },
+    "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+      "burst_10": 7283,
+      "burst_18": 7283,
+      "deep_10": 7283,
+      "deep_18": 7283,
+      "keys": 7283,
+      "overlap_10": 7283,
+      "overlap_18": 7283,
+      "primary_10": 7145,
+      "primary_18": 7275,
+      "transient_10": 7283,
+      "transient_18": 7283
+    },
+    "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63": {
+      "keys": 0
+    },
+    "b2ab80d1bba5904052b6cd3a44ac2bc3960e7aefc10cf424be7a60ecda1ec715": {
+      "keys": 0
+    },
+    "be3e96d04df3781729a092702955ca8fa8b32f3277b5fd1d8dd68e02b3a7a16c": {
+      "burst_10": 143,
+      "burst_18": 143,
+      "deep_10": 143,
+      "deep_18": 143,
+      "keys": 143,
+      "overlap_10": 143,
+      "overlap_18": 143,
+      "primary_10": 143,
+      "primary_18": 143,
+      "transient_10": 143,
+      "transient_18": 143
+    },
+    "c9b74e121cc58edf0082ee85b6059ced738c411cc824daeeed07a703e16faf53": {
+      "keys": 0
+    },
+    "e934f32cff7e8af81d492f0776cf24370c8e9960dd9fb60f9c1c0374e94b2ba0": {
+      "keys": 0
+    },
+    "f476f3a74f23ff0350d088eacdf760381d8d850f23c8691e99f45f3230ee3d76": {
+      "keys": 0
+    },
+    "f62538f6899dc4945cb63aae40da46fcc9ac50e5ab46d1aae8d9be0997566aa9": {
+      "keys": 0
+    }
+  },
+  "earlier": {
+    "benchmarks/local-carriers/new-20m-train.json": "fcea8a2f57442d0a4ca4f04d691c49297ad8774bc0581e18f8cbf2994bc86347",
+    "benchmarks/local-carriers/new-40m-train.json": "ac22f47b596c28f7ab2e3a9ac9774fb68ee16d834cfbad1d60d8c40f0236557e",
+    "benchmarks/receiver-views/local-development.json": "d36e819e5abb1a9f7900021643c218576e9b5aae182d797861d5ebeebfbe5648",
+    "benchmarks/receiver-views/new-20m-remaining.json": "bea5dcd828d4c8f4139171b84a1e07c1a6be1d31fb3ee5a53c0e2b4e92538501",
+    "benchmarks/receiver-views/new-20m-train.json": "42e7285726674f4b5c4795da2032c6f221b3f6a7b7eea9ecd7b7e451f6d4e901",
+    "benchmarks/receiver-views/new-20m-valid.json": "795cbf28c71c7602c3bb358d776b68c6c92d75afa456cbf006e1c5935e379627",
+    "benchmarks/receiver-views/new-40m-train.json": "a11cbc2c47803b92a94c33f500ea89235074116fdc39d45f73cc94578b271a09",
+    "benchmarks/receiver-views/new-40m-valid.json": "a222b76c9041874283173ce55193fa024f8e6ff231d291a47bd0572338a0c399"
+  },
+  "sources": "f1f5c2097f0f282962e230c798be424e224b9bc841bb2ea9b70b57dc85b06187",
+  "surveys": {
+    "burst": "0952d7cec2d2ac3160f81e988b03c5de7328848f3fc15ce6d4c6798c728f15c0",
+    "deep": "3b22560d830a7a614e3dc8b8aaf68b93acbd0b10f89dd353d580414af7c70543",
+    "primary": "0406237e2a4084a648c4c59a743fbf149008b000a83e1c720f3b063697665b6b",
+    "transient": "862683e5ce8cbd66d60258d3d3c5cc767e2e013ea5a17b04c4408136267cfe12"
+  }
+}

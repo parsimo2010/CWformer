@@ -26,6 +26,9 @@ def test_bank(tmp_path):
     build(survey, out)
     bank = Bank(out, sha, [item])
     np.testing.assert_array_equal(bank.read(0, item), samples.astype("f") / 32768)
+    bank.preload()
+    assert not bank.data.flags.writeable and not isinstance(bank.data, np.memmap)
+    np.testing.assert_array_equal(bank.read(0, item), samples.astype("f") / 32768)
     with pytest.raises(ValueError, match="selection"):
         Bank(out, "different", [item])
     item.sha = "x"

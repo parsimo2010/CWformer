@@ -159,8 +159,11 @@ def references(recipe, surveys, banks):
         return
     withheld = Path(cfg.withhold) if getattr(cfg, "withhold", None) else None
     if cfg.arm in ("inventory", "balanced", "coverage"):
+        spot = (
+            "withhold-extra" if any(p.name == "hdsdr-extra" for p in cfg.surveys) else "withhold"
+        )
         check(
-            withheld == Path("benchmarks/field5/withhold.json"), "Missing post-review exclusions"
+            withheld == Path(f"benchmarks/field5/{spot}.json"), "Missing post-review exclusions"
         )
     key = (tuple(cfg.surveys), withheld)
     if key not in surveys:

@@ -5,6 +5,7 @@ import json
 import math
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -172,6 +173,8 @@ class Batches:
             )
             if getattr(args, "bank", None):
                 self.survey.use_bank(args.bank)
+                if getattr(args, "preload_pcm", False):
+                    self.survey.bank.preload()
                 args.audio_hash = self.survey.bank.hash
             args.extra_sha256 = self.survey.identity
             args.extra_sources = dict(self.survey.by_source)
@@ -380,6 +383,31 @@ def reference_paths(args):
     return {p.as_posix(): sha256(p) for p in refs}
 
 
+def training_stream(batches, start, args):
+    """Read in step order, with at most one pending CPU batch.
+
+    Only the producer advances the sampler, exposure counters and pitch guide.
+    Drain at every checkpoint so the usage ledger ends on the exact saved step.
+    """
+    prefetch = getattr(args, "prefetch", False)
+
+    def prepare(step):
+        batch = batches.next(step)
+        annotations = None
+        if args.carrier_weight and batch[0] in ("survey", "hard"):
+            annotations = tuple(batches.carrier_targets.batch)
+        return batch, annotations
+
+    future = None
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        for step in range(start + 1, args.steps + 1):
+            block, annotations = future.result() if future else prepare(step)
+            future = None
+            if prefetch and step < args.steps and step % args.save_every and step % 300:
+                future = pool.submit(prepare, step + 1)
+            yield step, block, annotations
+
+
 def train(args):
     device = torch.device(args.device)
     torch.set_num_threads(2)
@@ -473,8 +501,8 @@ def train(args):
 
         model.carrier.register_forward_hook(remember)
     t = time.perf_counter()
-    for step in range(start + 1, args.steps + 1):
-        kind, (x, lengths, target, counts), examples, rows = batches.next(step)
+    for step, block, annotations in training_stream(batches, start, args):
+        kind, (x, lengths, target, counts), examples, rows = block
         opt.zero_grad(set_to_none=True)
         progress = max(0, step - 160) / max(1, args.steps - 160)
         lr = args.lr * min(step / 160, 1) * (0.15 + 0.85 * (1 + math.cos(math.pi * progress)) / 2)
@@ -503,7 +531,9 @@ def train(args):
             if args.carrier_weight and kind in ("survey", "hard"):
                 if len(acoustic) != 1:
                     raise ValueError("Expected one acoustic projection")
-                loss = loss + args.carrier_weight * batches.carrier_targets.loss(*acoustic[0])
+                loss = loss + args.carrier_weight * batches.carrier_targets.loss(
+                    *acoustic[0], annotations=annotations
+                )
         loss.backward()
         torch.nn.utils.clip_grad_norm_(
             model.parameters(), 3.0, error_if_nonfinite=True, foreach=device.type == "cuda"
@@ -564,6 +594,12 @@ def main():
     p.add_argument("--withhold", type=Path, help="Sealed spot check exclusions for later studies")
     p.add_argument("--bank", type=Path, help="Optional checked train-only PCM cache")
     p.add_argument(
+        "--preload-pcm", action="store_true", help="Read and check the entire bank in RAM"
+    )
+    p.add_argument(
+        "--prefetch", action="store_true", help="Prepare the next batch during training"
+    )
+    p.add_argument(
         "--cache", type=Path, default=Path.home() / ".local/share/cw-field-cache/receiver-band"
     )
     p.add_argument("--resume", type=Path)
@@ -572,6 +608,8 @@ def main():
     p.add_argument("--seed", type=int, default=586132)
     p.add_argument("--lr", type=float, default=0.000009)
     args = p.parse_args()
+    if args.preload_pcm and not args.bank:
+        p.error("Preloading requires a checked PCM bank")
     if args.save_every < 1 or args.cycles < 1 or not 0 <= args.risk_weight <= 1:
         p.error("Invalid checkpoint interval, cycle count or risk weight")
     if args.arm != "coverage" and args.cycles != 1:
