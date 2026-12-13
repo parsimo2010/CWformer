@@ -1,0 +1,2470 @@
+{
+  "overlap": [
+    {
+      "band": "new-20m",
+      "hz": -7079.9844,
+      "id": "0c31bc17b6ee-001273",
+      "local_origin": 0,
+      "offset": 3990.4153541666665,
+      "other_keys": [
+        [
+          1.101,
+          "r12-243d8f19c2627b9a8810",
+          1,
+          -0.040154,
+          0.813696
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 0.723,
+      "stop": 1.2229999999999999,
+      "stream": 0,
+      "window": "0c31bc17b6ee"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7081.9844,
+      "id": "0c31bc17b6ee-011570",
+      "local_origin": 0,
+      "offset": 3990.4153541666665,
+      "other_keys": [
+        [
+          0.359,
+          "r12-35c63996a95f529b7f95",
+          2,
+          13.410896,
+          13.869996
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 13.267000000000001,
+      "stop": 13.6425,
+      "stream": 0,
+      "window": "0c31bc17b6ee"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7081.9844,
+      "id": "0c31bc17b6ee-014068",
+      "local_origin": 0,
+      "offset": 3990.4153541666665,
+      "other_keys": [
+        [
+          0.359,
+          "r12-35c63996a95f529b7f95",
+          2,
+          13.410896,
+          13.869996
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 13.643,
+      "stop": 14.017999999999999,
+      "stream": 0,
+      "window": "0c31bc17b6ee"
+    },
+    {
+      "band": "new-20m",
+      "hz": -1741.5312,
+      "id": "1328ae9d1beb-023441",
+      "local_origin": 0,
+      "offset": 4207.28575,
+      "other_keys": [
+        [
+          1.264,
+          "r12-24a225829b44f0e0f95f",
+          2,
+          22.90935,
+          23.08715
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 22.891,
+      "stop": 23.391,
+      "stream": 0,
+      "window": "1328ae9d1beb"
+    },
+    {
+      "band": "new-20m",
+      "hz": -1741.5312,
+      "id": "1328ae9d1beb-038943",
+      "local_origin": 0,
+      "offset": 4207.28575,
+      "other_keys": [
+        [
+          1.387,
+          "r12-0327dc7bf4e91f526bd3",
+          4,
+          38.1863,
+          38.7263
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 38.393,
+      "stop": 38.893,
+      "stream": 0,
+      "window": "1328ae9d1beb"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7079.9844,
+      "id": "179a40ad9f4f-002491",
+      "local_origin": 0,
+      "offset": 3339.804145833333,
+      "other_keys": [
+        [
+          0.594,
+          "r12-444e043e6d3feb3a73ea",
+          3,
+          5.257704,
+          5.589954
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 5.112,
+      "stop": 5.612,
+      "stream": 0,
+      "window": "179a40ad9f4f"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7079.9844,
+      "id": "179a40ad9f4f-006441",
+      "local_origin": 0,
+      "offset": 3339.804145833333,
+      "other_keys": [
+        [
+          0.594,
+          "r12-444e043e6d3feb3a73ea",
+          4,
+          5.786054,
+          5.984904
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 5.891,
+      "stop": 6.391,
+      "stream": 0,
+      "window": "179a40ad9f4f"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7079.9844,
+      "id": "179a40ad9f4f-006441",
+      "local_origin": 0,
+      "offset": 3339.804145833333,
+      "other_keys": [
+        [
+          0.594,
+          "r12-444e043e6d3feb3a73ea",
+          8,
+          8.679054,
+          9.401354
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 8.536000000000001,
+      "stop": 9.036,
+      "stream": 0,
+      "window": "179a40ad9f4f"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7081.9844,
+      "id": "179a40ad9f4f-026089",
+      "local_origin": 0,
+      "offset": 3339.804145833333,
+      "other_keys": [
+        [
+          0.468,
+          "r12-6bf1654e3ba2f06216cf",
+          3,
+          25.159754,
+          25.882054
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 25.539,
+      "stop": 26.038999999999998,
+      "stream": 0,
+      "window": "179a40ad9f4f"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7081.9844,
+      "id": "179a40ad9f4f-026089",
+      "local_origin": 0,
+      "offset": 3339.804145833333,
+      "other_keys": [
+        [
+          0.468,
+          "r12-6bf1654e3ba2f06216cf",
+          10,
+          30.428854,
+          31.145654
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 30.013,
+      "stop": 30.513,
+      "stream": 0,
+      "window": "179a40ad9f4f"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7077.9844,
+      "id": "179a40ad9f4f-032725",
+      "local_origin": 0,
+      "offset": 3339.804145833333,
+      "other_keys": [
+        [
+          3.532,
+          "r12-6bf1654e3ba2f06216cf",
+          14,
+          33.914804,
+          34.334604
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 33.589,
+      "stop": 34.089,
+      "stream": 0,
+      "window": "179a40ad9f4f"
+    },
+    {
+      "band": "new-20m",
+      "hz": -4615.1875,
+      "id": "1b83f339030f-002069",
+      "local_origin": 0,
+      "offset": 3903.6671875,
+      "other_keys": [
+        [
+          1.17,
+          "r12-b2aa95f296c36df472b4",
+          0,
+          0.848362,
+          1.751512
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 1.519,
+      "stop": 2.019,
+      "stream": 0,
+      "window": "1b83f339030f"
+    },
+    {
+      "band": "new-20m",
+      "hz": -4615.1875,
+      "id": "1b83f339030f-023485",
+      "local_origin": 0,
+      "offset": 3903.6671875,
+      "other_keys": [
+        [
+          1.277,
+          "r12-f0277088439e1f9d93d2",
+          2,
+          25.087412,
+          25.346812
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 24.830000000000002,
+      "stop": 25.33,
+      "stream": 0,
+      "window": "1b83f339030f"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13098.5625,
+      "id": "2764001664b2-000780",
+      "local_origin": 0,
+      "offset": 3773.5449583333334,
+      "other_keys": [
+        [
+          0.524,
+          "r12-b4c536d9a254d1cb6290",
+          9,
+          2.903492,
+          3.622542
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 2.7489999999999997,
+      "stop": 3.249,
+      "stream": 0,
+      "window": "2764001664b2"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13098.5625,
+      "id": "2764001664b2-003825",
+      "local_origin": 0,
+      "offset": 3773.5449583333334,
+      "other_keys": [
+        [
+          0.524,
+          "r12-b4c536d9a254d1cb6290",
+          9,
+          2.903492,
+          3.622542
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 3.275,
+      "stop": 3.7750000000000004,
+      "stream": 0,
+      "window": "2764001664b2"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13100.5625,
+      "id": "2764001664b2-028380",
+      "local_origin": 0,
+      "offset": 3773.5449583333334,
+      "other_keys": [
+        [
+          1.315,
+          "r12-bbd0bf2af1e8ede41ee2",
+          0,
+          27.723892,
+          28.156692
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 27.83,
+      "stop": 28.33,
+      "stream": 0,
+      "window": "2764001664b2"
+    },
+    {
+      "band": "new-20m",
+      "hz": -3000.0,
+      "id": "35c2a4a13eb6-000233",
+      "local_origin": 0,
+      "offset": 4207.28575,
+      "other_keys": [
+        [
+          0.445,
+          "r12-90471e1cd826bc0e06e7",
+          0,
+          -0.49875,
+          0.06455
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 0,
+      "stop": 0.183,
+      "stream": 0,
+      "window": "35c2a4a13eb6"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7080.125,
+      "id": "3730d7d0e856-002690",
+      "local_origin": 0,
+      "offset": 3383.178229166667,
+      "other_keys": [
+        [
+          0.841,
+          "r12-d2f8a3d08f09fd6b8eab",
+          9,
+          2.035771,
+          2.232671
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 2.14,
+      "stop": 2.64,
+      "stream": 0,
+      "window": "3730d7d0e856"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7080.125,
+      "id": "3730d7d0e856-008192",
+      "local_origin": 0,
+      "offset": 3383.178229166667,
+      "other_keys": [
+        [
+          0.269,
+          "r12-97da53de7a83f3a2dbc3",
+          5,
+          12.137071,
+          12.730471
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 11.722000000000001,
+      "stop": 12.222,
+      "stream": 0,
+      "window": "3730d7d0e856"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7080.125,
+      "id": "3730d7d0e856-012925",
+      "local_origin": 0,
+      "offset": 3383.178229166667,
+      "other_keys": [
+        [
+          0.269,
+          "r12-97da53de7a83f3a2dbc3",
+          5,
+          12.137071,
+          12.730471
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 12.375,
+      "stop": 12.875,
+      "stream": 0,
+      "window": "3730d7d0e856"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7082.125,
+      "id": "3730d7d0e856-039683",
+      "local_origin": 0,
+      "offset": 3383.178229166667,
+      "other_keys": [
+        [
+          0.862,
+          "r12-9744cae5401964cc0b76",
+          3,
+          42.845321,
+          43.569421
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 42.701,
+      "stop": 43.201,
+      "stream": 0,
+      "window": "3730d7d0e856"
+    },
+    {
+      "band": "new-20m",
+      "hz": -8540.9688,
+      "id": "3842b541ba20-041693",
+      "local_origin": 0,
+      "offset": 4163.911666666667,
+      "other_keys": [
+        [
+          0.204,
+          "r12-71e9e3caf8b432b9879f",
+          3,
+          40.830833,
+          41.207883
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 41.143,
+      "stop": 41.643,
+      "stream": 0,
+      "window": "3842b541ba20"
+    },
+    {
+      "band": "new-20m",
+      "hz": -8540.9688,
+      "id": "3842b541ba20-041693",
+      "local_origin": 0,
+      "offset": 4163.911666666667,
+      "other_keys": [
+        [
+          0.204,
+          "r12-71e9e3caf8b432b9879f",
+          7,
+          43.042583,
+          43.712883
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 42.867999999999995,
+      "stop": 43.368,
+      "stream": 0,
+      "window": "3842b541ba20"
+    },
+    {
+      "band": "new-20m",
+      "hz": -11990.1406,
+      "id": "398c8d8f5ae8-020738",
+      "local_origin": 0,
+      "offset": 3773.5449583333334,
+      "other_keys": [
+        [
+          0.953,
+          "r12-e2d24c6ac2618a9ce62d",
+          2,
+          19.558792,
+          20.204442
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 20.188,
+      "stop": 20.688,
+      "stream": 0,
+      "window": "398c8d8f5ae8"
+    },
+    {
+      "band": "new-20m",
+      "hz": -5985.2812,
+      "id": "415ea344148d-000887",
+      "local_origin": 0,
+      "offset": 3990.4153541666665,
+      "other_keys": [
+        [
+          0.746,
+          "r12-cd0e41e55bb90298c4ad",
+          1,
+          -0.148754,
+          0.666696
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 0.337,
+      "stop": 0.837,
+      "stream": 0,
+      "window": "415ea344148d"
+    },
+    {
+      "band": "new-20m",
+      "hz": -5985.2812,
+      "id": "415ea344148d-005452",
+      "local_origin": 0,
+      "offset": 3990.4153541666665,
+      "other_keys": [
+        [
+          0.746,
+          "r12-cd0e41e55bb90298c4ad",
+          8,
+          7.179896,
+          7.264246
+        ],
+        [
+          0.746,
+          "r12-cd0e41e55bb90298c4ad",
+          9,
+          7.410946,
+          7.932496
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 7.048,
+      "stop": 7.548,
+      "stream": 0,
+      "window": "415ea344148d"
+    },
+    {
+      "band": "new-20m",
+      "hz": -5985.2812,
+      "id": "415ea344148d-041043",
+      "local_origin": 0,
+      "offset": 3990.4153541666665,
+      "other_keys": [
+        [
+          0.667,
+          "r12-b46d8509efc531f85375",
+          2,
+          42.460596,
+          43.417246
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 42.303,
+      "stop": 42.803,
+      "stream": 0,
+      "window": "415ea344148d"
+    },
+    {
+      "band": "new-20m",
+      "hz": -5000.9062,
+      "id": "447f081db8ea-003092",
+      "local_origin": 0,
+      "offset": 3426.5523125,
+      "other_keys": [
+        [
+          1.016,
+          "r12-4b735a0ef95422379775",
+          10,
+          5.751888,
+          6.086137
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 5.609999999999999,
+      "stop": 5.926,
+      "stream": 0,
+      "window": "447f081db8ea"
+    },
+    {
+      "band": "new-20m",
+      "hz": -5000.9062,
+      "id": "447f081db8ea-006293",
+      "local_origin": 0,
+      "offset": 3426.5523125,
+      "other_keys": [
+        [
+          1.016,
+          "r12-4b735a0ef95422379775",
+          10,
+          5.751888,
+          6.086137
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 5.9265,
+      "stop": 6.243,
+      "stream": 0,
+      "window": "447f081db8ea"
+    },
+    {
+      "band": "new-20m",
+      "hz": -5000.9062,
+      "id": "447f081db8ea-012528",
+      "local_origin": 0,
+      "offset": 3426.5523125,
+      "other_keys": [
+        [
+          0.994,
+          "r12-4a210071ca861114c59f",
+          0,
+          11.196987,
+          12.069487
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 11.978,
+      "stop": 12.478,
+      "stream": 0,
+      "window": "447f081db8ea"
+    },
+    {
+      "band": "new-20m",
+      "hz": 18959.9375,
+      "id": "44c8460d9e3e-007653",
+      "local_origin": 0,
+      "offset": 3816.9190208333334,
+      "other_keys": [
+        [
+          1.14,
+          "r12-1b97d3cf75083cb23692",
+          5,
+          9.048229,
+          9.106079
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 8.825000000000001,
+      "stop": 9.325,
+      "stream": 0,
+      "window": "44c8460d9e3e"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7081.125,
+      "id": "465873741adb-031593",
+      "local_origin": 0,
+      "offset": 4163.911666666667,
+      "other_keys": [
+        [
+          1.236,
+          "r12-522e1a9e2886ec76523e",
+          2,
+          30.802683,
+          31.123383
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 31.043,
+      "stop": 31.543,
+      "stream": 0,
+      "window": "465873741adb"
+    },
+    {
+      "band": "new-20m",
+      "hz": 16007.8125,
+      "id": "4d2e47e124b6-028355",
+      "local_origin": 0,
+      "offset": 3816.9190208333334,
+      "other_keys": [
+        [
+          0.444,
+          "r12-0ecb48d63d9cae73a88a",
+          2,
+          28.153079,
+          28.213829
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 28.1625,
+      "stop": 28.305,
+      "stream": 0,
+      "window": "4d2e47e124b6"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7079.125,
+      "id": "561e6116e2ee-028312",
+      "local_origin": 0,
+      "offset": 3643.4227083333335,
+      "other_keys": [
+        [
+          0.737,
+          "r12-ac479577f12e964d9b75",
+          1,
+          27.001292,
+          27.856442
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 27.762,
+      "stop": 28.262,
+      "stream": 0,
+      "window": "561e6116e2ee"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7081.125,
+      "id": "561e6116e2ee-035240",
+      "local_origin": 0,
+      "offset": 3643.4227083333335,
+      "other_keys": [
+        [
+          0.923,
+          "r12-f8b1d602ecd9427131b7",
+          6,
+          39.981642,
+          40.705992
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 39.836999999999996,
+      "stop": 40.337,
+      "stream": 0,
+      "window": "561e6116e2ee"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7080.125,
+      "id": "568b1777a8d8-000915",
+      "local_origin": 0,
+      "offset": 3903.6671875,
+      "other_keys": [
+        [
+          0.783,
+          "r12-833fae5ed97d01233f8b",
+          2,
+          -0.396288,
+          0.717762
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 0.365,
+      "stop": 0.865,
+      "stream": 0,
+      "window": "568b1777a8d8"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7081.125,
+      "id": "568b1777a8d8-029936",
+      "local_origin": 0,
+      "offset": 3903.6671875,
+      "other_keys": [
+        [
+          0.293,
+          "r12-84328477c439e0627a4a",
+          0,
+          29.090862,
+          29.564362
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 29.386,
+      "stop": 29.886,
+      "stream": 0,
+      "window": "568b1777a8d8"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7080.125,
+      "id": "6090643ea417-012255",
+      "local_origin": 0,
+      "offset": 3686.7967916666666,
+      "other_keys": [
+        [
+          0.264,
+          "r12-5eb21fe0a2d6cf2534ed",
+          2,
+          11.330458,
+          11.797158
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 11.705,
+      "stop": 12.205,
+      "stream": 0,
+      "window": "6090643ea417"
+    },
+    {
+      "band": "new-20m",
+      "hz": -8996.0,
+      "id": "654aedac3953-000972",
+      "local_origin": 0,
+      "offset": 3947.0412708333333,
+      "other_keys": [
+        [
+          1.5,
+          "r12-040948265ed839d51d94",
+          0,
+          0.000829,
+          0.539279
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 0.422,
+      "stop": 0.9219999999999999,
+      "stream": 0,
+      "window": "654aedac3953"
+    },
+    {
+      "band": "new-20m",
+      "hz": -3009.0,
+      "id": "66a884d2adce-004984",
+      "local_origin": 0,
+      "offset": 3643.4227083333335,
+      "other_keys": [
+        [
+          0.549,
+          "r12-c0f49efeb7b38022b017",
+          0,
+          4.445842,
+          4.700792
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 4.434,
+      "stop": 4.934,
+      "stream": 0,
+      "window": "66a884d2adce"
+    },
+    {
+      "band": "new-20m",
+      "hz": -10050.8281,
+      "id": "72469ad1cdba-035655",
+      "local_origin": 0,
+      "offset": 3773.5449583333334,
+      "other_keys": [
+        [
+          0.607,
+          "r12-7231ac6fe56757734b60",
+          6,
+          35.912942,
+          36.356392
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 35.812999999999995,
+      "stop": 36.155,
+      "stream": 0,
+      "window": "72469ad1cdba"
+    },
+    {
+      "band": "new-20m",
+      "hz": -10050.8281,
+      "id": "72469ad1cdba-036549",
+      "local_origin": 0,
+      "offset": 3773.5449583333334,
+      "other_keys": [
+        [
+          0.607,
+          "r12-7231ac6fe56757734b60",
+          6,
+          35.912942,
+          36.356392
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 36.155,
+      "stop": 36.499,
+      "stream": 0,
+      "window": "72469ad1cdba"
+    },
+    {
+      "band": "new-20m",
+      "hz": 16009.8125,
+      "id": "78d6885a0dd0-026688",
+      "local_origin": 0,
+      "offset": 3339.804145833333,
+      "other_keys": [
+        [
+          1.048,
+          "r12-b48717b2d7580cc65315",
+          1,
+          26.092554,
+          26.514254
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 26.138,
+      "stop": 26.637999999999998,
+      "stream": 0,
+      "window": "78d6885a0dd0"
+    },
+    {
+      "band": "new-20m",
+      "hz": 16009.8125,
+      "id": "78d6885a0dd0-026688",
+      "local_origin": 0,
+      "offset": 3339.804145833333,
+      "other_keys": [
+        [
+          1.048,
+          "r12-b48717b2d7580cc65315",
+          4,
+          28.249104,
+          28.905404
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 28.087,
+      "stop": 28.5475,
+      "stream": 0,
+      "window": "78d6885a0dd0"
+    },
+    {
+      "band": "new-20m",
+      "hz": 16009.8125,
+      "id": "78d6885a0dd0-029059",
+      "local_origin": 0,
+      "offset": 3339.804145833333,
+      "other_keys": [
+        [
+          1.048,
+          "r12-b48717b2d7580cc65315",
+          4,
+          28.249104,
+          28.905404
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 28.5495,
+      "stop": 29.009,
+      "stream": 0,
+      "window": "78d6885a0dd0"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7079.125,
+      "id": "796ac0fb5789-023802",
+      "local_origin": 0,
+      "offset": 4120.537583333334,
+      "other_keys": [
+        [
+          0.664,
+          "r12-350d11037e5d58f89e3f",
+          2,
+          22.882067,
+          23.345767
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 23.252,
+      "stop": 23.752,
+      "stream": 0,
+      "window": "796ac0fb5789"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7079.125,
+      "id": "796ac0fb5789-023802",
+      "local_origin": 0,
+      "offset": 4120.537583333334,
+      "other_keys": [
+        [
+          0.664,
+          "r12-350d11037e5d58f89e3f",
+          9,
+          27.879567,
+          28.082217
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 27.737000000000002,
+      "stop": 28.237,
+      "stream": 0,
+      "window": "796ac0fb5789"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7032.125,
+      "id": "796ac0fb5789-038250",
+      "local_origin": 0,
+      "offset": 4120.537583333334,
+      "other_keys": [
+        [
+          44.499,
+          "r12-28a253f0805c5c78024d",
+          0,
+          37.115367,
+          38.008817
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 37.7,
+      "stop": 38.2,
+      "stream": 0,
+      "window": "796ac0fb5789"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7032.125,
+      "id": "796ac0fb5789-038250",
+      "local_origin": 0,
+      "offset": 4120.537583333334,
+      "other_keys": [
+        [
+          44.499,
+          "r12-28a253f0805c5c78024d",
+          1,
+          38.313567,
+          39.602867
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 38.897,
+      "stop": 38.9455,
+      "stream": 0,
+      "window": "796ac0fb5789"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7079.9844,
+      "id": "7a1f21cd4773-042408",
+      "local_origin": 0,
+      "offset": 3947.0412708333333,
+      "other_keys": [
+        [
+          1.101,
+          "r12-243d8f19c2627b9a8810",
+          1,
+          43.333929,
+          44.187779
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 43.189,
+      "stop": 43.37408333333333,
+      "stream": 0,
+      "window": "7a1f21cd4773"
+    },
+    {
+      "band": "new-20m",
+      "hz": -4001.9531,
+      "id": "812cac0420cc-020824",
+      "local_origin": 0,
+      "offset": 4120.537583333334,
+      "other_keys": [
+        [
+          2.368,
+          "r12-62b4a69e063b8f025fdb",
+          0,
+          19.717217,
+          20.584667
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 20.274,
+      "stop": 20.774,
+      "stream": 0,
+      "window": "812cac0420cc"
+    },
+    {
+      "band": "new-20m",
+      "hz": -10960.8906,
+      "id": "86b77906055f-000507",
+      "local_origin": 0,
+      "offset": 3426.5523125,
+      "other_keys": [
+        [
+          0.31,
+          "r12-9a960326a903fdc5f97d",
+          6,
+          -0.282062,
+          0.310138
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 0,
+      "stop": 0.457,
+      "stream": 0,
+      "window": "86b77906055f"
+    },
+    {
+      "band": "new-20m",
+      "hz": -10960.8906,
+      "id": "86b77906055f-009624",
+      "local_origin": 0,
+      "offset": 3426.5523125,
+      "other_keys": [
+        [
+          0.52,
+          "r12-8eb9a4fcead8dac21d6f",
+          0,
+          9.230538,
+          9.424637
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 9.074,
+      "stop": 9.574,
+      "stream": 0,
+      "window": "86b77906055f"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13098.5625,
+      "id": "87eece82c936-002156",
+      "local_origin": 0,
+      "offset": 3816.9190208333334,
+      "other_keys": [
+        [
+          0.618,
+          "r12-c8bb37db72dbc4c32c2d",
+          3,
+          1.489329,
+          1.948029
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 1.606,
+      "stop": 2.1060000000000003,
+      "stream": 0,
+      "window": "87eece82c936"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13098.5625,
+      "id": "87eece82c936-003260",
+      "local_origin": 0,
+      "offset": 3816.9190208333334,
+      "other_keys": [
+        [
+          0.618,
+          "r12-c8bb37db72dbc4c32c2d",
+          7,
+          4.118279,
+          4.820429
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 3.633,
+      "stop": 4.133,
+      "stream": 0,
+      "window": "87eece82c936"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13098.5625,
+      "id": "87eece82c936-005034",
+      "local_origin": 0,
+      "offset": 3816.9190208333334,
+      "other_keys": [
+        [
+          0.618,
+          "r12-c8bb37db72dbc4c32c2d",
+          7,
+          4.118279,
+          4.820429
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 4.484,
+      "stop": 4.984,
+      "stream": 0,
+      "window": "87eece82c936"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13098.5625,
+      "id": "87eece82c936-012595",
+      "local_origin": 0,
+      "offset": 3816.9190208333334,
+      "other_keys": [
+        [
+          0.651,
+          "r12-cdf2e6cda34f3ff17240",
+          3,
+          14.932529,
+          15.652329
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 14.722000000000001,
+      "stop": 15.222,
+      "stream": 0,
+      "window": "87eece82c936"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13098.5625,
+      "id": "87eece82c936-015879",
+      "local_origin": 0,
+      "offset": 3816.9190208333334,
+      "other_keys": [
+        [
+          0.651,
+          "r12-cdf2e6cda34f3ff17240",
+          3,
+          14.932529,
+          15.652329
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 15.329,
+      "stop": 15.828999999999999,
+      "stream": 0,
+      "window": "87eece82c936"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13098.5625,
+      "id": "87eece82c936-015879",
+      "local_origin": 0,
+      "offset": 3816.9190208333334,
+      "other_keys": [
+        [
+          0.651,
+          "r12-cdf2e6cda34f3ff17240",
+          9,
+          19.634779,
+          19.949529
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 19.467000000000002,
+      "stop": 19.788,
+      "stream": 0,
+      "window": "87eece82c936"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13098.5625,
+      "id": "87eece82c936-020159",
+      "local_origin": 0,
+      "offset": 3816.9190208333334,
+      "other_keys": [
+        [
+          0.651,
+          "r12-cdf2e6cda34f3ff17240",
+          9,
+          19.634779,
+          19.949529
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 19.788,
+      "stop": 20.108999999999998,
+      "stream": 0,
+      "window": "87eece82c936"
+    },
+    {
+      "band": "new-20m",
+      "hz": 16007.8125,
+      "id": "89dac978f07e-011488",
+      "local_origin": 0,
+      "offset": 4294.033916666666,
+      "other_keys": [
+        [
+          0.923,
+          "r12-c6bee8cb606d154f1fae",
+          0,
+          10.345833,
+          11.275283
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 10.938,
+      "stop": 11.437999999999999,
+      "stream": 0,
+      "window": "89dac978f07e"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7079.9844,
+      "id": "8dab950cffea-009904",
+      "local_origin": 0,
+      "offset": 3556.6745416666668,
+      "other_keys": [
+        [
+          1.213,
+          "r12-63159d0a4d93eaea4bb2",
+          4,
+          13.986158,
+          14.310758
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 13.842,
+      "stop": 14.342,
+      "stream": 0,
+      "window": "8dab950cffea"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7081.9844,
+      "id": "8dab950cffea-034440",
+      "local_origin": 0,
+      "offset": 3556.6745416666668,
+      "other_keys": [
+        [
+          0.374,
+          "r12-bdcbb9da7191cdb9a99a",
+          6,
+          41.290158,
+          41.962458
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 40.945,
+      "stop": 41.445,
+      "stream": 0,
+      "window": "8dab950cffea"
+    },
+    {
+      "band": "new-20m",
+      "hz": -1989.1875,
+      "id": "90ffe5caacba-000424",
+      "local_origin": 0,
+      "offset": 3383.178229166667,
+      "other_keys": [
+        [
+          0.909,
+          "r12-20eebc96cee6931ae7e3",
+          6,
+          -0.340329,
+          0.231471
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 0,
+      "stop": 0.374,
+      "stream": 0,
+      "window": "90ffe5caacba"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7709.0781,
+      "id": "99078f75d1ee-030476",
+      "local_origin": 0,
+      "offset": 4077.1635,
+      "other_keys": [
+        [
+          0.675,
+          "r12-65f563efe9e49f4ed864",
+          1,
+          29.7679,
+          30.2909
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 29.926,
+      "stop": 30.426,
+      "stream": 0,
+      "window": "99078f75d1ee"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7708.0781,
+      "id": "9fdd89dcd84a-021168",
+      "local_origin": 0,
+      "offset": 3643.4227083333335,
+      "other_keys": [
+        [
+          0.289,
+          "r12-a4ae6b511be201f1178c",
+          3,
+          23.450292,
+          23.872542
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 23.322,
+      "stop": 23.822,
+      "stream": 0,
+      "window": "9fdd89dcd84a"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7708.0781,
+      "id": "9fdd89dcd84a-034237",
+      "local_origin": 0,
+      "offset": 3643.4227083333335,
+      "other_keys": [
+        [
+          0.082,
+          "r12-18cd6bc49ce6ad3234c6",
+          5,
+          38.577992,
+          39.117892
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 38.449,
+      "stop": 38.949,
+      "stream": 0,
+      "window": "9fdd89dcd84a"
+    },
+    {
+      "band": "new-20m",
+      "hz": -10960.8906,
+      "id": "a46e8e440fd2-013685",
+      "local_origin": 0,
+      "offset": 4120.537583333334,
+      "other_keys": [
+        [
+          0.726,
+          "r12-717058f5bdd7e0423a6d",
+          3,
+          16.371867,
+          16.702567
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 16.23,
+      "stop": 16.73,
+      "stream": 0,
+      "window": "a46e8e440fd2"
+    },
+    {
+      "band": "new-20m",
+      "hz": -10960.8906,
+      "id": "ac0d5b768fa5-029585",
+      "local_origin": 0,
+      "offset": 4294.033916666666,
+      "other_keys": [
+        [
+          0.589,
+          "r12-e242b42b00c90a2f4763",
+          5,
+          32.665683,
+          33.389483
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 32.520999999999994,
+      "stop": 33.021,
+      "stream": 0,
+      "window": "ac0d5b768fa5"
+    },
+    {
+      "band": "new-20m",
+      "hz": -10960.8906,
+      "id": "ac0d5b768fa5-033584",
+      "local_origin": 0,
+      "offset": 4294.033916666666,
+      "other_keys": [
+        [
+          0.589,
+          "r12-e242b42b00c90a2f4763",
+          5,
+          32.665683,
+          33.389483
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 33.034,
+      "stop": 33.534000000000006,
+      "stream": 0,
+      "window": "ac0d5b768fa5"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7708.0781,
+      "id": "c09912856a39-000161",
+      "local_origin": 0,
+      "offset": 3903.6671875,
+      "other_keys": [
+        [
+          0.339,
+          "r12-98d315ec29e8315b7fb4",
+          5,
+          2.557513,
+          3.095662
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 2.423,
+      "stop": 2.923,
+      "stream": 0,
+      "window": "c09912856a39"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7660.0781,
+      "id": "c09912856a39-023477",
+      "local_origin": 0,
+      "offset": 3903.6671875,
+      "other_keys": [
+        [
+          0.955,
+          "r12-e465cf82de1f59520d3b",
+          2,
+          25.388013,
+          25.568313
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 24.972,
+      "stop": 25.472,
+      "stream": 0,
+      "window": "c09912856a39"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7708.0781,
+      "id": "c09912856a39-039504",
+      "local_origin": 0,
+      "offset": 3903.6671875,
+      "other_keys": [
+        [
+          0.462,
+          "r12-e09a2cbc4fe5bc21b812",
+          6,
+          41.725512,
+          42.741162
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 41.595,
+      "stop": 42.095,
+      "stream": 0,
+      "window": "c09912856a39"
+    },
+    {
+      "band": "new-20m",
+      "hz": 13007.8125,
+      "id": "c3236c31c075-041200",
+      "local_origin": 0,
+      "offset": 3296.4300625,
+      "other_keys": [
+        [
+          0.982,
+          "r12-cb3635e075336664c5d2",
+          2,
+          43.355587,
+          44.457487
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 43.126999999999995,
+      "stop": 43.37408333333333,
+      "stream": 0,
+      "window": "c3236c31c075"
+    },
+    {
+      "band": "new-20m",
+      "hz": -7081.9844,
+      "id": "d2841488770d-041646",
+      "local_origin": 0,
+      "offset": 3860.2931041666666,
+      "other_keys": [
+        [
+          1.077,
+          "r12-833fae5ed97d01233f8b",
+          2,
+          42.977796,
+          44.091846
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 42.827999999999996,
+      "stop": 43.328,
+      "stream": 0,
+      "window": "d2841488770d"
+    },
+    {
+      "band": "new-20m",
+      "hz": -12504.9062,
+      "id": "db5d2c44d7ad-001016",
+      "local_origin": 0,
+      "offset": 3600.048625,
+      "other_keys": [
+        [
+          1.051,
+          "r12-61a202aa7b73052836fe",
+          6,
+          -0.302925,
+          0.836925
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 0.466,
+      "stop": 0.966,
+      "stream": 0,
+      "window": "db5d2c44d7ad"
+    },
+    {
+      "band": "new-20m",
+      "hz": -12500.9062,
+      "id": "db5d2c44d7ad-009065",
+      "local_origin": 0,
+      "offset": 3600.048625,
+      "other_keys": [
+        [
+          1.018,
+          "r12-2af453d4f4af137d7327",
+          0,
+          7.864025,
+          8.827675
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 8.515,
+      "stop": 9.014999999999999,
+      "stream": 0,
+      "window": "db5d2c44d7ad"
+    },
+    {
+      "band": "new-20m",
+      "hz": -12504.9062,
+      "id": "db5d2c44d7ad-031553",
+      "local_origin": 0,
+      "offset": 3600.048625,
+      "other_keys": [
+        [
+          1.051,
+          "r12-fd7b4a1cd763a9036187",
+          5,
+          35.282675,
+          35.702175
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 35.144,
+      "stop": 35.644,
+      "stream": 0,
+      "window": "db5d2c44d7ad"
+    },
+    {
+      "band": "new-20m",
+      "hz": -3000.0,
+      "id": "f6578962cdb0-008712",
+      "local_origin": 0,
+      "offset": 4033.7894375,
+      "other_keys": [
+        [
+          0.292,
+          "r12-366f19eeb9d8b51ca1ff",
+          2,
+          9.602312,
+          9.654112
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 9.447000000000001,
+      "stop": 9.947,
+      "stream": 0,
+      "window": "f6578962cdb0"
+    },
+    {
+      "band": "new-20m",
+      "hz": -2491.2344,
+      "id": "f7240347e893-004251",
+      "local_origin": 0,
+      "offset": 3253.056,
+      "other_keys": [
+        [
+          1.593,
+          "r12-875e5b5648e8d41cfc17",
+          4,
+          5.66855,
+          6.3858
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 5.436,
+      "stop": 5.936,
+      "stream": 0,
+      "window": "f7240347e893"
+    },
+    {
+      "band": "new-20m",
+      "hz": -10049.6875,
+      "id": "f72a2ccd47d0-005620",
+      "local_origin": 0,
+      "offset": 3556.6745416666668,
+      "other_keys": [
+        [
+          0.463,
+          "r12-281bc6f00603561751f0",
+          2,
+          7.394608,
+          7.965008
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "right",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 7.2509999999999994,
+      "stop": 7.67725,
+      "stream": 0,
+      "window": "f72a2ccd47d0"
+    },
+    {
+      "band": "new-20m",
+      "hz": -10050.6875,
+      "id": "f72a2ccd47d0-008154",
+      "local_origin": 0,
+      "offset": 3556.6745416666668,
+      "other_keys": [
+        [
+          0.537,
+          "r12-281bc6f00603561751f0",
+          2,
+          7.394608,
+          7.965008
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-20m-valid.json",
+      "side": "left",
+      "source": "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8",
+      "start": 7.67725,
+      "stop": 8.104,
+      "stream": 0,
+      "window": "f72a2ccd47d0"
+    },
+    {
+      "band": "new-40m",
+      "hz": -17000.0469,
+      "id": "15e05c71048b-018866",
+      "local_origin": 0,
+      "offset": 5443.454104166667,
+      "other_keys": [
+        [
+          0.808,
+          "r12-5e3bf09a260f7ea624e4",
+          25,
+          19.551746,
+          20.007196
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 19.458000000000002,
+      "stop": 19.56935,
+      "stream": 0,
+      "window": "15e05c71048b"
+    },
+    {
+      "band": "new-40m",
+      "hz": 13487.2812,
+      "id": "2b36b99e3bd9-006139",
+      "local_origin": 0,
+      "offset": 5311.757645833333,
+      "other_keys": [
+        [
+          0.532,
+          "r12-da63f249188774aeeb80",
+          2,
+          7.524204,
+          8.506454
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 7.317,
+      "stop": 7.5565,
+      "stream": 0,
+      "window": "2b36b99e3bd9"
+    },
+    {
+      "band": "new-40m",
+      "hz": -2494.0938,
+      "id": "34c3e7a49358-003548",
+      "local_origin": 0,
+      "offset": 4741.0729375,
+      "other_keys": [
+        [
+          0.682,
+          "r12-1975e7b1278030b12828",
+          8,
+          10.974113,
+          11.994912
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 10.800500000000001,
+      "stop": 11.09115,
+      "stream": 0,
+      "window": "34c3e7a49358"
+    },
+    {
+      "band": "new-40m",
+      "hz": -17000.0469,
+      "id": "3b99aedb659b-001052",
+      "local_origin": 0,
+      "offset": 4872.769395833333,
+      "other_keys": [
+        [
+          0.423,
+          "r12-df3a328d66b96ddcde3c",
+          17,
+          0.566304,
+          0.776604
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "left",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 0.65375,
+      "stop": 1.0015,
+      "stream": 0,
+      "window": "3b99aedb659b"
+    },
+    {
+      "band": "new-40m",
+      "hz": 13487.2812,
+      "id": "460b9778f3a5-041448",
+      "local_origin": 0,
+      "offset": 5180.061166666666,
+      "other_keys": [
+        [
+          0.858,
+          "r12-03f0ca35c86ee01dd781",
+          5,
+          40.403533,
+          41.226983
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "left",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 41.18665,
+      "stop": 41.398,
+      "stream": 0,
+      "window": "460b9778f3a5"
+    },
+    {
+      "band": "new-40m",
+      "hz": 13488.2812,
+      "id": "4f463f318b72-001316",
+      "local_origin": 0,
+      "offset": 4916.668229166667,
+      "other_keys": [
+        [
+          0.219,
+          "r12-2342f9dc16f5630b8cc7",
+          3,
+          4.162671,
+          4.726671
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 3.977,
+      "stop": 4.2835,
+      "stream": 0,
+      "window": "4f463f318b72"
+    },
+    {
+      "band": "new-40m",
+      "hz": 13488.2812,
+      "id": "4f463f318b72-011397",
+      "local_origin": 0,
+      "offset": 4916.668229166667,
+      "other_keys": [
+        [
+          0.361,
+          "r12-34e6301055ac009b368b",
+          6,
+          10.941421,
+          11.172171
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "left",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 11.0535,
+      "stop": 11.347,
+      "stream": 0,
+      "window": "4f463f318b72"
+    },
+    {
+      "band": "new-40m",
+      "hz": -2495.0938,
+      "id": "5324f78f4432-021380",
+      "local_origin": 0,
+      "offset": 5311.757645833333,
+      "other_keys": [
+        [
+          0.263,
+          "r12-0b2206fda56058d25196",
+          2,
+          22.656704,
+          22.832654
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 22.5145,
+      "stop": 22.82325,
+      "stream": 0,
+      "window": "5324f78f4432"
+    },
+    {
+      "band": "new-40m",
+      "hz": 12693.4062,
+      "id": "5765a54330ba-037852",
+      "local_origin": 0,
+      "offset": 5355.656458333333,
+      "other_keys": [
+        [
+          189.947,
+          "r12-6dd5d2d725b3b2c4fa79",
+          0,
+          40.066442,
+          40.798442
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 39.936499999999995,
+      "stop": 40.13615,
+      "stream": 0,
+      "window": "5765a54330ba"
+    },
+    {
+      "band": "new-40m",
+      "hz": -17000.0469,
+      "id": "91678071b61c-025774",
+      "local_origin": 0,
+      "offset": 4609.376458333333,
+      "other_keys": [
+        [
+          0.49,
+          "r12-c716573ebf394f1aa7a6",
+          9,
+          26.307292,
+          26.624142
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 26.2285,
+      "stop": 26.336,
+      "stream": 0,
+      "window": "91678071b61c"
+    },
+    {
+      "band": "new-40m",
+      "hz": 2005.9062,
+      "id": "9a7866e60ff5-005638",
+      "local_origin": 0,
+      "offset": 5443.454104166667,
+      "other_keys": [
+        [
+          1.364,
+          "r12-af03e59df83931f0ce4f",
+          0,
+          5.005196,
+          5.459446
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "left",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 5.088,
+      "stop": 5.588,
+      "stream": 0,
+      "window": "9a7866e60ff5"
+    },
+    {
+      "band": "new-40m",
+      "hz": -16999.0469,
+      "id": "a0128f5f60d2-006556",
+      "local_origin": 0,
+      "offset": 5662.948229166666,
+      "other_keys": [
+        [
+          0.265,
+          "r12-3296d5aa74549fa11d45",
+          5,
+          6.985221,
+          7.307571
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 6.925,
+      "stop": 7.00325,
+      "stream": 0,
+      "window": "a0128f5f60d2"
+    },
+    {
+      "band": "new-40m",
+      "hz": -16980.0469,
+      "id": "a0128f5f60d2-015207",
+      "local_origin": 0,
+      "offset": 5662.948229166666,
+      "other_keys": [
+        [
+          1.513,
+          "r12-3d97975e21fb2d9c702f",
+          1,
+          15.857721,
+          16.143371
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 15.545,
+      "stop": 16.045,
+      "stream": 0,
+      "window": "a0128f5f60d2"
+    },
+    {
+      "band": "new-40m",
+      "hz": -972.6562,
+      "id": "ae685aceff33-037047",
+      "local_origin": 0,
+      "offset": 4828.870583333333,
+      "other_keys": [
+        [
+          1.237,
+          "r12-9e1ffb2743976b5b111d",
+          1,
+          35.744367,
+          36.566217
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "left",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 36.497,
+      "stop": 36.997,
+      "stream": 0,
+      "window": "ae685aceff33"
+    },
+    {
+      "band": "new-40m",
+      "hz": 2001.9062,
+      "id": "b8ada33c4025-022972",
+      "local_origin": 0,
+      "offset": 5267.8588125,
+      "other_keys": [
+        [
+          1.055,
+          "r12-1c7dcd823eef921a7ad9",
+          4,
+          24.544288,
+          25.212388
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 24.4175,
+      "stop": 24.64175,
+      "stream": 0,
+      "window": "b8ada33c4025"
+    },
+    {
+      "band": "new-40m",
+      "hz": -16999.0469,
+      "id": "d5ae1d6be95d-018372",
+      "local_origin": 0,
+      "offset": 5575.150583333333,
+      "other_keys": [
+        [
+          0.39,
+          "r12-5a071c7f605fdacca93e",
+          8,
+          19.308217,
+          19.343117
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 19.264,
+      "stop": 19.41225,
+      "stream": 0,
+      "window": "d5ae1d6be95d"
+    },
+    {
+      "band": "new-40m",
+      "hz": -16999.0469,
+      "id": "d5ae1d6be95d-031264",
+      "local_origin": 0,
+      "offset": 5575.150583333333,
+      "other_keys": [
+        [
+          0.439,
+          "r12-de69ac2c7c7c9cf15016",
+          1,
+          30.930217,
+          31.181217
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "left",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 31.16535,
+      "stop": 31.2135,
+      "stream": 0,
+      "window": "d5ae1d6be95d"
+    },
+    {
+      "band": "new-40m",
+      "hz": 4996.1875,
+      "id": "dda07910d1fe-014296",
+      "local_origin": 0,
+      "offset": 5706.847041666667,
+      "other_keys": [
+        [
+          1.309,
+          "r12-48bd5ed0e95a747e05ab",
+          3,
+          13.691508,
+          14.144358
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "left",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 14.0225,
+      "stop": 14.245999999999999,
+      "stream": 0,
+      "window": "dda07910d1fe"
+    },
+    {
+      "band": "new-40m",
+      "hz": -17000.0469,
+      "id": "f1a191bf84fc-000472",
+      "local_origin": 0,
+      "offset": 4565.477645833334,
+      "other_keys": [
+        [
+          0.53,
+          "r12-945848036467f653ebec",
+          10,
+          -0.059296,
+          0.341504
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "left",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 0,
+      "stop": 0.4225,
+      "stream": 0,
+      "window": "f1a191bf84fc"
+    },
+    {
+      "band": "new-40m",
+      "hz": -16999.0469,
+      "id": "f1d4e738c826-010026",
+      "local_origin": 0,
+      "offset": 5926.341166666667,
+      "other_keys": [
+        [
+          0.511,
+          "r12-8e72111056cef7f3b0df",
+          1,
+          10.994733,
+          11.309833
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 10.951500000000001,
+      "stop": 11.01775,
+      "stream": 0,
+      "window": "f1d4e738c826"
+    },
+    {
+      "band": "new-40m",
+      "hz": -17000.0469,
+      "id": "f4dc52b2644d-013038",
+      "local_origin": 0,
+      "offset": 5223.96,
+      "other_keys": [
+        [
+          0.587,
+          "r12-e01b071f42ec9cde00f1",
+          3,
+          12.54365,
+          12.91415
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "left",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 12.89565,
+      "stop": 12.988,
+      "stream": 0,
+      "window": "f4dc52b2644d"
+    },
+    {
+      "band": "new-40m",
+      "hz": -22291.9219,
+      "id": "f688e89af3b9-023227",
+      "local_origin": 0,
+      "offset": 4828.870583333333,
+      "other_keys": [
+        [
+          1.362,
+          "r12-0176939d3b005a94d37b",
+          3,
+          24.560517,
+          25.209167
+        ]
+      ],
+      "path": "benchmarks/receiver-views/new-40m-valid.json",
+      "side": "right",
+      "source": "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9",
+      "start": 24.239,
+      "stop": 24.5995,
+      "stream": 0,
+      "window": "f688e89af3b9"
+    }
+  ],
+  "references": {
+    "benchmarks/receiver-views/new-20m-valid.json": "795cbf28c71c7602c3bb358d776b68c6c92d75afa456cbf006e1c5935e379627",
+    "benchmarks/receiver-views/new-40m-valid.json": "a222b76c9041874283173ce55193fa024f8e6ff231d291a47bd0572338a0c399"
+  },
+  "split": "valid",
+  "summary": {
+    "new-20m-left": {
+      "keys_100": 44,
+      "keys_24": 43,
+      "keys_250": 44,
+      "keys_50": 44,
+      "seconds": 120.62775,
+      "windows": 363,
+      "within_100": 44,
+      "within_24": 43,
+      "within_250": 44,
+      "within_50": 44
+    },
+    "new-20m-quiet": {
+      "seconds": 260.24448,
+      "windows": 6
+    },
+    "new-20m-right": {
+      "keys_100": 39,
+      "keys_24": 38,
+      "keys_250": 39,
+      "keys_50": 39,
+      "seconds": 122.01273,
+      "windows": 363,
+      "within_100": 38,
+      "within_24": 37,
+      "within_250": 38,
+      "within_50": 38
+    },
+    "new-40m-left": {
+      "keys_100": 9,
+      "keys_24": 9,
+      "keys_250": 9,
+      "keys_50": 9,
+      "seconds": 95.09029,
+      "windows": 610,
+      "within_100": 9,
+      "within_24": 9,
+      "within_250": 9,
+      "within_50": 9
+    },
+    "new-40m-quiet": {
+      "seconds": 395.614,
+      "windows": 184
+    },
+    "new-40m-right": {
+      "keys_100": 12,
+      "keys_24": 12,
+      "keys_250": 13,
+      "keys_50": 12,
+      "seconds": 90.59209,
+      "windows": 627,
+      "within_100": 12,
+      "within_24": 12,
+      "within_250": 13,
+      "within_50": 12
+    }
+  },
+  "surveys": {
+    "hdsdr": "ff2598028bced265bee1c1895f4dc2ec9cd464e22d10ff57ef114e3e7e7733a0"
+  },
+  "withhold": "83e48fae9ba7d96b0f7d0eb7f5c9ba4c138cff5ab92807d9baea2c0a88285340"
+}

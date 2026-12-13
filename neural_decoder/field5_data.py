@@ -249,7 +249,9 @@ class SurveyAudio:
         rng.shuffle(self.batches)
         self.cycle = cycle
 
-    def draw(self, cursor, rng, front, *, augment=True, repeat_hard=False, perturb=None):
+    def draw(
+        self, cursor, rng, front, *, augment=True, repeat_hard=False, perturb=None, crop=None
+    ):
         if self.cycle == -1:
             self.plan(0)
         cycle, index = divmod(cursor, len(self.batches))
@@ -272,6 +274,9 @@ class SurveyAudio:
             if augment and rng.random() < 0.28:
                 db = rng.uniform(-33, -3)
                 audio *= np.float32(10 ** (db / 20))
-            result.append((front(audio, 8000), label, c.text))
+            text = c.text
+            if crop is not None:
+                audio, label, text = crop(audio, c, label)
+            result.append((front(audio, 8000), label, text))
             self.seen[c.capture] += 1
         return result, shape

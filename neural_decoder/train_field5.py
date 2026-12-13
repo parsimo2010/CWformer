@@ -159,6 +159,7 @@ class Batches:
         )
         self.survey = None
         self.carrier_targets = None
+        self.cropper = None
         if args.arm not in ("base", "measured"):
             if not args.surveys:
                 raise ValueError("New field training requires sealed additional reviews")
@@ -175,6 +176,10 @@ class Batches:
             args.extra_sha256 = self.survey.identity
             args.extra_sources = dict(self.survey.by_source)
             args.extra_removed = dict(self.survey.dropped)
+            if getattr(args, "edge_rate", 0):
+                from neural_decoder.crop_edges import PartialEdges
+
+                self.cropper = PartialEdges(self.survey)
             if getattr(args, "carrier_weight", 0) or getattr(args, "receiver_noise", 0):
                 from neural_decoder.survey_objectives import CarrierTargets
 
@@ -248,8 +253,15 @@ class Batches:
                         audio, c, delta, enrich, u, args.receiver_noise
                     )
 
+            crop = None
+            if self.cropper is not None:
+                edge_rng = seed_for(args.seed, step, 41)
+
+                def crop(audio, clip, labels):
+                    return self.cropper.example(audio, clip, labels, edge_rng, u, args.edge_rate)
+
             rows, shape = self.survey.draw(
-                u[kind], rng, self.front, repeat_hard=(kind == "hard"), perturb=perturb
+                u[kind], rng, self.front, repeat_hard=(kind == "hard"), perturb=perturb, crop=crop
             )
             block = pack(rows, pad_to=shape)
             u["new_wavs"] += len(rows)
@@ -363,6 +375,8 @@ def reference_paths(args):
         refs += [BENCH / "inventory.md", Path("neural_decoder/inventory.py")]
     if any(getattr(args, k, 0) for k in ("carrier_weight", "space_weight", "receiver_noise")):
         refs += [BENCH / "objectives.md", Path("neural_decoder/survey_objectives.py")]
+    if getattr(args, "edge_rate", 0):
+        refs += [BENCH / "edges.md", Path("neural_decoder/crop_edges.py")]
     return {p.as_posix(): sha256(p) for p in refs}
 
 
@@ -408,6 +422,7 @@ def train(args):
             ("carrier_weight", 0.0),
             ("space_weight", 0.0),
             ("receiver_noise", 0.0),
+            ("edge_rate", 0.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -540,6 +555,7 @@ def main():
     p.add_argument("--carrier-weight", type=float, default=0.0)
     p.add_argument("--space-weight", type=float, default=0.0)
     p.add_argument("--receiver-noise", type=float, default=0.0)
+    p.add_argument("--edge-rate", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -560,6 +576,12 @@ def main():
         p.error("Invalid checkpoint interval, cycle count or risk weight")
     if args.arm != "coverage" and args.cycles != 1:
         p.error("Use --cycles only for coverage training")
+    if args.edge_rate and (
+        args.arm != "balanced" or args.carrier_weight or not 0 <= args.edge_rate <= 1
+    ):
+        p.error(
+            "Use partial keys only for balanced refinement without time-aligned carrier supervision"
+        )
     if not all(
         0 <= k <= 1 for k in (args.space_weight, args.carrier_weight, args.receiver_noise)
     ):
