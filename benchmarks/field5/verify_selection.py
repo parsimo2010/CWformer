@@ -214,6 +214,9 @@ def references(recipe, surveys, banks):
         if "historical-timing" in names:
             check(spot == "withhold-hist-faint", "Earlier review exclusions are missing")
             spot = "withhold-hist-timing"
+        if "hdsdr-quiet" in names:
+            check(spot == "withhold-hist-timing", "Earlier review exclusions are missing")
+            spot = "withhold-quiet"
         check(
             withheld == Path(f"benchmarks/field5/{spot}.json"), "Missing post-review exclusions"
         )
