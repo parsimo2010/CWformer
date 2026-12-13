@@ -40,7 +40,7 @@ class Bank:
             raise ValueError("Cache file hash mismatch")
 
 
-def build(survey, out):
+def build(survey, out, reuse=None):
     out.mkdir(exist_ok=True, parents=True)
     clips = [c for _, c, _ in survey.rows]
     with FileLock(str(out / "write.lock"), timeout=0):
@@ -55,15 +55,20 @@ def build(survey, out):
             for i, (directory, c, _) in enumerate(survey.rows, 1):
                 if c.split != "train":
                     raise ValueError("Training bank cannot contain reserved recordings")
-                with wave.open(str(directory / "audio" / (c.id + ".wav")), "rb") as src:
-                    if (
-                        src.getnchannels(),
-                        src.getsampwidth(),
-                        src.getframerate(),
-                        src.getnframes(),
-                    ) != (1, 2, 8000, c.frames):
-                        raise ValueError(c.id)
-                    data = src.readframes(c.frames)
+                if reuse and c.sha in reuse:
+                    bank, index = reuse[c.sha]
+                    a, b = bank.offsets[index : index + 2]
+                    data = bank.data[a:b].tobytes()
+                else:
+                    with wave.open(str(directory / "audio" / (c.id + ".wav")), "rb") as src:
+                        if (
+                            src.getnchannels(),
+                            src.getsampwidth(),
+                            src.getframerate(),
+                            src.getnframes(),
+                        ) != (1, 2, 8000, c.frames):
+                            raise ValueError(c.id)
+                        data = src.readframes(c.frames)
                 if len(data) != c.frames * 2 or hashlib.sha256(data).hexdigest() != c.sha:
                     raise ValueError(c.id)
                 h.update(data)
@@ -95,15 +100,32 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("surveys", nargs="+", type=Path)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--withhold", type=Path)
+    ap.add_argument(
+        "--reuse-mixed", type=Path, help="Prior hdsdr + historical PCM cache without exclusions"
+    )
     ap.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     args = ap.parse_args()
     clips, _ = catalog(args.catalog)
     survey = SurveyAudio(
-        args.surveys, 586132, (c.sha for c in clips if c.split in {"train", "valid"})
+        args.surveys,
+        586132,
+        (c.sha for c in clips if c.split in {"train", "valid"}),
+        withhold=args.withhold,
     )
     survey.plan(0)
     print(len(survey.rows), len(survey.batches), dict(survey.dropped), flush=True)
-    build(survey, args.out)
+    reuse = {}
+    if args.reuse_mixed:
+        original = SurveyAudio(
+            [ROOT / "hdsdr", ROOT / "historical"],
+            586132,
+            (c.sha for c in clips if c.split in {"train", "valid"}),
+        )
+        original.use_bank(args.reuse_mixed)
+        original.bank.verify()
+        reuse = {c.sha: (original.bank, i) for i, (_, c, _) in enumerate(original.rows)}
+    build(survey, args.out, reuse)
 
 
 if __name__ == "__main__":

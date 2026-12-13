@@ -51,6 +51,7 @@ def inputs(plan, by_source):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("folders", type=Path, nargs="+")
+    ap.add_argument("--withhold", type=Path)
     ap.add_argument("--out", type=Path, default=HERE / "survey-training-audio.json")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
@@ -59,7 +60,12 @@ def main():
     )
     args = ap.parse_args()
     clips, _ = catalog(args.catalog)
-    s = SurveyAudio(args.folders, 586132, (c.sha for c in clips if c.split in {"train", "valid"}))
+    s = SurveyAudio(
+        args.folders,
+        586132,
+        (c.sha for c in clips if c.split in {"train", "valid"}),
+        withhold=args.withhold,
+    )
     s.plan(0)
     if args.bank:
         s.use_bank(args.bank)

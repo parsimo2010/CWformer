@@ -176,7 +176,7 @@ def is_difficult(c):
 class SurveyAudio:
     """Length-bucketed shuffle without replacement, followed by repeat cycles and hard replay."""
 
-    def __init__(self, folders, seed, previous_pcm=(), *, frame_budget=2048):
+    def __init__(self, folders, seed, previous_pcm=(), *, frame_budget=2048, withhold=None):
         registry = sources()
         covered = Previous(registry)
         self.rows = []
@@ -190,9 +190,21 @@ class SurveyAudio:
         self.buckets = defaultdict(list)
         self.hard = defaultdict(list)
         seen = set(previous_pcm)
+        pending = {}
+        if withhold:
+            withheld = read(withhold)["clips"]
+            pending = {r["id"]: r for r in withheld}
+            if not pending or len(pending) != len(withheld):
+                raise ValueError("Empty or repeated spot check exclusions")
         for folder in folders:
             self.reports[str(folder)] = sha256(folder / "lock.json")
             for c, ch in records(folder, registry):
+                if c.id in pending:
+                    row = pending.pop(c.id)
+                    if (c.sha, c.text, c.split) != (row["pcm_sha256"], row["text"], "train"):
+                        raise ValueError("Spot check exclusion changed")
+                    self.dropped["spot_check"] += 1
+                    continue
                 if c.split != "train":
                     continue
                 if c.sha in seen:
@@ -208,6 +220,8 @@ class SurveyAudio:
                 if is_difficult(c):
                     self.hard[shape].append(len(self.rows))
                 self.rows.append(feature)
+        if pending:
+            raise ValueError("Unmatched spot check exclusion")
         if not self.rows:
             raise ValueError("No eligible independently read training examples")
         self.identity = hashlib.sha256(

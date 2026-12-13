@@ -167,6 +167,7 @@ class Batches:
                 args.seed,
                 (c.sha for c in field.clips),
                 frame_budget=getattr(args, "frame_budget", 2048),
+                withhold=getattr(args, "withhold", None),
             )
             if getattr(args, "bank", None):
                 self.survey.use_bank(args.bank)
@@ -354,6 +355,8 @@ def reference_paths(args):
     ]
     refs += sorted(Path("recordings").glob("noise_*.wav"))
     refs += [folder / "lock.json" for folder in args.surveys]
+    if getattr(args, "withhold", None):
+        refs.append(Path(args.withhold))
     if args.arm in ("coverage", "balanced", "inventory"):
         refs += [BENCH / p for p in ("receiver-study.md", "coverage.md", "hdsdr-synthesis.json")]
     if args.arm == "inventory":
@@ -542,6 +545,7 @@ def main():
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
     p.add_argument("--init", type=Path, required=True)
     p.add_argument("--surveys", type=Path, nargs="*", default=[])
+    p.add_argument("--withhold", type=Path, help="Sealed spot check exclusions for later studies")
     p.add_argument("--bank", type=Path, help="Optional checked train-only PCM cache")
     p.add_argument(
         "--cache", type=Path, default=Path.home() / ".local/share/cw-field-cache/receiver-band"

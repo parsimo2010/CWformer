@@ -47,24 +47,19 @@ def references(root):
         reads = HERE / (split + "-reads.json.gz")
         refs.extend((ref_file, reads))
         turn_file = HERE / (split + "-whole-window-turns.json")
-        if read(turn_file)["manifest"] != sha256(ref_file) or read(turn_file)[
-            "reads"
-        ] != sha256(reads):
-            raise ValueError(
-                "Full-window handoffs differ from the independent readings"
-            )
+        if read(turn_file)["manifest"] != sha256(ref_file) or read(turn_file)["reads"] != sha256(
+            reads
+        ):
+            raise ValueError("Full-window handoffs differ from the independent readings")
         refs.append(turn_file)
         manifest = read(ref_file)
         sources = {r["id"]: r for r in selected}
         if (
             len(sources) != count
-            or set(sources)
-            != {w["source"] for w in manifest["reviewed_windows"].values()}
+            or set(sources) != {w["source"] for w in manifest["reviewed_windows"].values()}
             or manifest["reads_sha256"] != sha256(reads)
         ):
-            raise ValueError(
-                f"Missing independent reads or incorrect original dates for {split}"
-            )
+            raise ValueError(f"Missing independent reads or incorrect original dates for {split}")
         if manifest["reviewed_windows"] != read(root / split / "map.json"):
             raise ValueError("Review mapping changed")
         meta = {}
@@ -124,6 +119,11 @@ def main():
         action="store_true",
         help="Bind the extra-carrier acoustic study and RF holdout",
     )
+    study_mode.add_argument(
+        "--field5-study",
+        action="store_true",
+        help="Bind the expanded survey study, earlier comparisons and RF holdout",
+    )
     args = p.parse_args()
     root = args.root
     ref_lock = HERE / "reference-lock.json"
@@ -135,29 +135,36 @@ def main():
     if read(ref_lock) != verified:
         raise ValueError("A previously locked reference changed")
     aux = HERE / "conditions-lock.json"
-    if any(
-        sha256(HERE / name) != digest for name, digest in read(aux)["files"].items()
-    ):
-        raise ValueError(
-            "Received-mode annotations differ from their independent freeze"
-        )
+    if any(sha256(HERE / name) != digest for name, digest in read(aux)["files"].items()):
+        raise ValueError("Received-mode annotations differ from their independent freeze")
     study_root = Path("runs/greedy-risk") if args.risk_study else root
     protocol = (
-        HERE.parent / "greedy-risk/protocol.md"
-        if args.risk_study
-        else HERE / "protocol.md"
+        HERE.parent / "greedy-risk/protocol.md" if args.risk_study else HERE / "protocol.md"
     )
     previous = root / "selection.json"
     if args.local_study:
         study_root = Path("runs/local-carriers")
         protocol = HERE.parent / "local-carriers/acoustic-study.md"
         previous = Path("runs/greedy-risk/selection.json")
+    if args.field5_study:
+        study_root = Path("runs/field5")
+        protocol = HERE.parent / "field5/protocol.md"
+        previous = Path("runs/local-carriers/selection.json")
     selection = study_root / "selection.json"
     study = read(selection)
+    if args.field5_study:
+        sys.path.insert(0, str(HERE.parent / "field5"))
+        from verify_selection import verify_study
+
+        training = verify_study(study, args.checkpoint)
+    expected = (
+        len(training["candidates"])
+        if args.field5_study
+        else (7 if args.risk_study or args.local_study else 12)
+    )
     if (
         study["partial"]
-        or len(study["candidates"])
-        != (7 if args.risk_study or args.local_study else 12)
+        or len(study["candidates"]) != expected
         or study["protocol"] != sha256(protocol)
         or not study["previous_selection"]
         or "startup_development" not in study
@@ -165,12 +172,12 @@ def main():
         raise ValueError(
             "Complete all registered developmental comparisons and startup calibration"
         )
-    if (args.risk_study or args.local_study) and study["previous_selection"] != sha256(
-        previous
-    ):
+    if (args.risk_study or args.local_study or args.field5_study) and study[
+        "previous_selection"
+    ] != sha256(previous):
         raise ValueError("Earlier development selection changed before final freeze")
     received_lock = {}
-    if args.risk_study or args.local_study:
+    if args.risk_study or args.local_study or args.field5_study:
         sys.path.insert(0, str(HERE.parent / "greedy-risk"))
         from received_pool import reference
 
@@ -193,7 +200,9 @@ def main():
         check=True,
     )
     base = read(dest / "archive-lock.json")
-    if args.local_study:
+    if args.field5_study:
+        write_once(dest / "training-lock.json", training)
+    if args.local_study or args.field5_study:
         location = HERE.parent / "local-carriers"
         sys.path.insert(0, str(location))
         from rf_lock import verify
@@ -230,9 +239,7 @@ def main():
                 manifest=sha256(manifest),
                 condition_lock=sha256(aux) if name == "confirmation" else None,
                 spacing_audit=(
-                    sha256(HERE / "confirmation-spacing.json")
-                    if name == "confirmation"
-                    else None
+                    sha256(HERE / "confirmation-spacing.json") if name == "confirmation" else None
                 ),
                 spacing_reads=(
                     sha256(HERE / "confirmation-spacing-reads.json.gz")

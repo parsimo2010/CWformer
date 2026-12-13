@@ -32,7 +32,10 @@ def audit(args):
         from neural_decoder.survey_synthetic import recorded_sender
 
         plan = SurveyAudio(
-            args.surveys, 586132, (c.sha for c in clips if c.split in {"train", "valid"})
+            args.surveys,
+            586132,
+            (c.sha for c in clips if c.split in {"train", "valid"}),
+            withhold=getattr(args, "withhold", None),
         )
         timings = SurveyRhythms(plan)
         generator = recorded_sender
@@ -106,6 +109,7 @@ def main():
     p.add_argument("--count", type=int, default=2500)
     p.add_argument("--out", type=Path, default=HERE / "synthesis.json")
     p.add_argument("--surveys", nargs="+", type=Path)
+    p.add_argument("--withhold", type=Path)
     args = p.parse_args()
     if args.surveys and args.out.resolve() == HERE / "synthesis.json":
         p.error("Choose a separate output for the new training analysis")
