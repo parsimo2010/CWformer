@@ -22,6 +22,7 @@ from neural_decoder.continuous_training import (
 )
 from neural_decoder.field5_audio import keyed_waveform, rescale_features
 from neural_decoder.field5_data import BENCH, INPUTS, ROOT, SurveyAudio
+from neural_decoder.field5_rates import learning_groups, set_rate
 from neural_decoder.field_data import Features, encode_reference
 from neural_decoder.hybrid_audio import HybridAudio
 from neural_decoder.keyed_splices import KeyedSplices
@@ -480,6 +481,8 @@ def reference_paths(args):
         refs += [BENCH / "consistency.md", Path("neural_decoder/survey_consistency.py")]
     if getattr(args, "background_rate", 0):
         refs += [BENCH / "backgrounds.md", Path("neural_decoder/receiver_background.py")]
+    if getattr(args, "lower_rate", 1.0) != 1.0:
+        refs += [BENCH / "lower-layers.md", Path("neural_decoder/field5_rates.py")]
     if getattr(args, "burst_rate", 0):
         refs.append(BENCH / "short-bursts.md")
         refs += [
@@ -608,7 +611,10 @@ def train(args):
     model.train()
     batches = Batches(args, model)
     opt = torch.optim.AdamW(
-        model.parameters(), lr=args.lr, weight_decay=0.01, foreach=device.type == "cuda"
+        learning_groups(model, getattr(args, "lower_rate", 1.0)),
+        lr=args.lr,
+        weight_decay=0.01,
+        foreach=device.type == "cuda",
     )
     avg = average_for(model, args.ema_decay, prior if args.resume else None)
     start = 0
@@ -630,6 +636,7 @@ def train(args):
             ("burst_rate", 0.0),
             ("consistency_weight", 0.0),
             ("background_rate", 0.0),
+            ("lower_rate", 1.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -685,8 +692,7 @@ def train(args):
         opt.zero_grad(set_to_none=True)
         progress = max(0, step - 160) / max(1, args.steps - 160)
         lr = args.lr * min(step / 160, 1) * (0.15 + 0.85 * (1 + math.cos(math.pi * progress)) / 2)
-        for group in opt.param_groups:
-            group["lr"] = lr
+        set_rate(opt, lr)
         limits = torch.tensor([len(r[0]) for r in rows], device=device)
         reference = None
         if getattr(args, "consistency_weight", 0) and kind in ("survey", "hard"):
@@ -783,6 +789,9 @@ def main():
     p.add_argument("--burst-rate", type=float, default=0.0)
     p.add_argument("--consistency-weight", type=float, default=0.0)
     p.add_argument("--background-rate", type=float, default=0.0)
+    p.add_argument(
+        "--lower-rate", type=float, default=1.0, help="Relative rate of the lower acoustic layers"
+    )
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -814,6 +823,8 @@ def main():
         p.error("Invalid checkpoint interval, cycle count or risk weight")
     if args.arm != "coverage" and args.cycles != 1:
         p.error("Use --cycles only for coverage training")
+    if not 0.0 <= args.lower_rate <= 3.0:
+        p.error("Use a lower-layer rate multiplier in [0, 3]")
     if args.background_rate and (args.arm != "balanced" or not 0 <= args.background_rate <= 1):
         p.error("Use a valid negative replay probability during balanced refinement")
     if args.consistency_weight and (
