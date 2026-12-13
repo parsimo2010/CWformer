@@ -201,9 +201,15 @@ class SurveyAudio:
             for c, ch in records(folder, registry):
                 if c.id in pending:
                     row = pending.pop(c.id)
-                    if (c.sha, c.text, c.split) != (row["pcm_sha256"], row["text"], "train"):
+                    if "split" in row and row["decision"] != "alternate-modulation":
+                        raise ValueError("Only a modulation audit can exclude nontraining clips")
+                    if (c.sha, c.text, c.split) != (
+                        row["pcm_sha256"],
+                        row["text"],
+                        row.get("split", "train"),
+                    ):
                         raise ValueError("Spot check exclusion changed")
-                    self.dropped["spot_check"] += 1
+                    self.dropped["interference" if "split" in row else "spot_check"] += 1
                     continue
                 if c.split != "train":
                     continue

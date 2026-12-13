@@ -146,6 +146,16 @@ def test_blind_withhold(monkeypatch, tmp_path):
     assert original.identity != after.identity
     assert [c.id for _, c, _ in after.rows] == ["a", "c"]
     assert after.dropped["spot_check"] == 1
+    rows.append((SimpleNamespace(id="f", sha="x", text="EE", split="test"), {}))
+    rf = dict(id="f", pcm_sha256="x", text="EE", split="test", decision="alternate-modulation")
+    p.write_text(json.dumps(dict(clips=[clip, rf])))
+    selected = cfg.SurveyAudio([tmp_path], 42, withhold=p)
+    assert selected.identity == after.identity
+    assert selected.dropped["interference"] == 1
+    for wrong in [dict(rf, decision="disputed"), dict(rf, split="train")]:
+        p.write_text(json.dumps(dict(clips=[clip, wrong])))
+        with pytest.raises(ValueError):
+            cfg.SurveyAudio([tmp_path], 42, withhold=p)
     for entries in ([clip, clip], [dict(clip, text="E")], [dict(clip, id="d")]):
         p.write_text(json.dumps(dict(clips=entries)))
         with pytest.raises(ValueError):
