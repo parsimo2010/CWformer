@@ -235,7 +235,7 @@ class SurveyAudio:
         rng.shuffle(self.batches)
         self.cycle = cycle
 
-    def draw(self, cursor, rng, front, *, augment=True, repeat_hard=False):
+    def draw(self, cursor, rng, front, *, augment=True, repeat_hard=False, perturb=None):
         if self.cycle == -1:
             self.plan(0)
         cycle, index = divmod(cursor, len(self.batches))
@@ -249,8 +249,12 @@ class SurveyAudio:
         for i in indices:
             folder, c, label = self.rows[i]
             audio = self.bank.read(i, c) if self.bank else read_clip(folder, c)
+            delta = 0.0
             if augment and rng.random() < 0.66:
-                audio = translate(audio, rng.uniform(-237, 225))
+                delta = rng.uniform(-237, 225)
+                audio = translate(audio, delta)
+            if perturb is not None:
+                audio = perturb(audio, c, delta)
             if augment and rng.random() < 0.28:
                 db = rng.uniform(-33, -3)
                 audio *= np.float32(10 ** (db / 20))

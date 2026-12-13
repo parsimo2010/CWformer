@@ -158,6 +158,7 @@ class Batches:
             args.catalog.parent, field.clips, marks.rows, self.hybrid.noise
         )
         self.survey = None
+        self.carrier_targets = None
         if args.arm not in ("base", "measured"):
             if not args.surveys:
                 raise ValueError("New field training requires sealed additional reviews")
@@ -173,6 +174,10 @@ class Batches:
             args.extra_sha256 = self.survey.identity
             args.extra_sources = dict(self.survey.by_source)
             args.extra_removed = dict(self.survey.dropped)
+            if getattr(args, "carrier_weight", 0) or getattr(args, "receiver_noise", 0):
+                from neural_decoder.survey_objectives import CarrierTargets
+
+                self.carrier_targets = CarrierTargets(self.survey, self.hybrid.noise)
             if args.arm in ("coverage", "balanced", "inventory"):
                 from neural_decoder.survey_rhythm import SurveyRhythms
 
@@ -232,7 +237,19 @@ class Batches:
                 u["real_negatives"] += int(not part.ends)
             block = pack(rows, align=96)
         elif kind == "survey" or kind == "hard":
-            rows, shape = self.survey.draw(u[kind], rng, self.front, repeat_hard=(kind == "hard"))
+            perturb = None
+            if self.carrier_targets is not None:
+                self.carrier_targets.batch.clear()
+                enrich = seed_for(args.seed, step, 21)
+
+                def perturb(audio, c, delta):
+                    return self.carrier_targets.perturb(
+                        audio, c, delta, enrich, u, args.receiver_noise
+                    )
+
+            rows, shape = self.survey.draw(
+                u[kind], rng, self.front, repeat_hard=(kind == "hard"), perturb=perturb
+            )
             block = pack(rows, pad_to=shape)
             u["new_wavs"] += len(rows)
             u["new_keyed"] += sum(sum(i != 1 for i in r[1]) for r in rows)
@@ -341,6 +358,8 @@ def reference_paths(args):
         refs += [BENCH / p for p in ("receiver-study.md", "coverage.md", "hdsdr-synthesis.json")]
     if args.arm == "inventory":
         refs += [BENCH / "inventory.md", Path("neural_decoder/inventory.py")]
+    if any(getattr(args, k, 0) for k in ("carrier_weight", "space_weight", "receiver_noise")):
+        refs += [BENCH / "objectives.md", Path("neural_decoder/survey_objectives.py")]
     return {p.as_posix(): sha256(p) for p in refs}
 
 
@@ -383,6 +402,9 @@ def train(args):
             ("cycles", 1),
             ("save_every", 1500),
             ("risk_weight", 0.0),
+            ("carrier_weight", 0.0),
+            ("space_weight", 0.0),
+            ("receiver_noise", 0.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -425,6 +447,13 @@ def train(args):
         flush=True,
     )
     losses = []
+    acoustic = []
+    if args.carrier_weight:
+
+        def remember(module, inputs, output):
+            acoustic.append(output[1:3])
+
+        model.carrier.register_forward_hook(remember)
     t = time.perf_counter()
     for step in range(start + 1, args.steps + 1):
         kind, (x, lengths, target, counts), examples, rows = batches.next(step)
@@ -434,6 +463,7 @@ def train(args):
         for group in opt.param_groups:
             group["lr"] = lr
         limits = torch.tensor([len(r[0]) for r in rows], device=device)
+        acoustic.clear()
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
             logits = model.forward_features(x.to(device), limits)[0]
         rng = seed_for(args.seed, step, 9)
@@ -446,6 +476,16 @@ def train(args):
             risk = 0.2 if args.arm == "risk" else getattr(args, "risk_weight", 0.0)
             if risk:
                 loss = loss + risk * string_risk(logits, lengths, [row[1] for row in rows], rng)
+            if args.space_weight:
+                from neural_decoder.survey_objectives import contrast
+
+                loss = loss + args.space_weight * contrast(
+                    logits, lengths, [row[1] for row in rows], seed_for(args.seed, step, 22)
+                )
+            if args.carrier_weight and kind in ("survey", "hard"):
+                if len(acoustic) != 1:
+                    raise ValueError("Expected one acoustic projection")
+                loss = loss + args.carrier_weight * batches.carrier_targets.loss(*acoustic[0])
         loss.backward()
         torch.nn.utils.clip_grad_norm_(
             model.parameters(), 3.0, error_if_nonfinite=True, foreach=device.type == "cuda"
@@ -494,6 +534,9 @@ def main():
     p.add_argument("--frame-budget", type=int, default=2048)
     p.add_argument("--save-every", type=int, default=1500)
     p.add_argument("--risk-weight", type=float, default=0.0)
+    p.add_argument("--carrier-weight", type=float, default=0.0)
+    p.add_argument("--space-weight", type=float, default=0.0)
+    p.add_argument("--receiver-noise", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -513,6 +556,16 @@ def main():
         p.error("Invalid checkpoint interval, cycle count or risk weight")
     if args.arm != "coverage" and args.cycles != 1:
         p.error("Use --cycles only for coverage training")
+    if not all(
+        0 <= k <= 1 for k in (args.space_weight, args.carrier_weight, args.receiver_noise)
+    ):
+        p.error("Training perturbation probabilities and weights must be in [0, 1]")
+    if any((args.space_weight, args.carrier_weight, args.receiver_noise)) and args.arm not in (
+        "inventory",
+        "balanced",
+        "coverage",
+    ):
+        p.error("Keep the matched comparisons unchanged")
     if args.arm not in ("coverage", "balanced", "inventory") and (
         args.risk_weight or args.frame_budget != 2048
     ):
