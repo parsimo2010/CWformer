@@ -169,8 +169,11 @@ class Batches:
         self.hybrid.marks = marks.rows
         self.timing = SenderTimings(field.clips, marks.rows)
         self.reception = None
-        if getattr(args, "reception_rate", 0):
-            from neural_decoder.field_reception import Reception
+        if getattr(args, "reception_rate", 0) or getattr(args, "warp_rate", 0):
+            if getattr(args, "warp_rate", 0):
+                from neural_decoder.field_warp import Warped as Reception
+            else:
+                from neural_decoder.field_reception import Reception
 
             self.reception = Reception(
                 args.catalog.parent, field.clips, marks.rows, donors, self.hybrid.noise
@@ -402,7 +405,7 @@ class Batches:
                     ids,
                     seed_for(args.seed, step, 107),
                     u,
-                    args.reception_rate,
+                    args.reception_rate or getattr(args, "warp_rate", 0),
                     self.front,
                 )
             rows = [(attenuate(x, gain, u, chance), y, txt) for x, y, txt in rows]
@@ -570,7 +573,13 @@ def reference_paths(args):
         refs += [BENCH / "tempo.md", Path("neural_decoder/survey_tempo.py")]
         if Path("neural_decoder/survey_objectives.py") not in refs:
             refs.append(Path("neural_decoder/survey_objectives.py"))
-    if getattr(args, "reception_rate", 0):
+    if getattr(args, "warp_rate", 0):
+        refs += [
+            BENCH / "warped.md",
+            Path("neural_decoder/field_warp.py"),
+            Path("neural_decoder/hybrid_audio.py"),
+        ]
+    if getattr(args, "reception_rate", 0) or getattr(args, "warp_rate", 0):
         refs += [BENCH / "reception.md", Path("neural_decoder/field_reception.py")]
         tempo_path = Path("neural_decoder/survey_tempo.py")
         if tempo_path not in refs:
@@ -703,6 +712,7 @@ def train(args):
             ("tempo_rate", 0.0),
             ("competitor_rate", 0.0),
             ("reception_rate", 0.0),
+            ("warp_rate", 0.0),
             ("burst_rate", 0.0),
             ("pause_rate", 0.0),
             ("consistency_weight", 0.0),
@@ -883,6 +893,7 @@ def main():
     p.add_argument("--tempo-rate", type=float, default=0.0)
     p.add_argument("--competitor-rate", type=float, default=0.0)
     p.add_argument("--reception-rate", type=float, default=0.0)
+    p.add_argument("--warp-rate", type=float, default=0.0)
     p.add_argument("--burst-rate", type=float, default=0.0)
     p.add_argument("--pause-rate", type=float, default=0.0)
     p.add_argument("--consistency-weight", type=float, default=0.0)
@@ -976,6 +987,12 @@ def main():
         args.arm not in ("balanced", "coverage", "inventory") or not 0 <= args.burst_rate <= 1
     ):
         p.error("Use a valid short-passage probability with surveyed timing donors")
+    if args.warp_rate and (
+        args.reception_rate
+        or args.arm not in ("balanced", "coverage", "inventory")
+        or not 0 < args.warp_rate <= 1
+    ):
+        p.error("Use one training reception type with a valid rate")
     if args.reception_rate and (
         args.arm not in ("balanced", "coverage", "inventory") or not 0 <= args.reception_rate <= 1
     ):
