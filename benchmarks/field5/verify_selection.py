@@ -346,6 +346,14 @@ def verify_study(study, checkpoint):
             and row["parent"] != code,
             "Wrong trial path or parent",
         )
+        if recipe.get("second_init"):
+            second = Path(recipe["second_init"]).as_posix()
+            check(
+                hashes.get(second) == recipe["second_sha256"]
+                and hashes[second] not in (row["parent"], code)
+                and 0 < recipe["initial_fraction"] < 1,
+                "Inconsistent second parent",
+            )
         clean = {k: v for k, v in recipe.items() if k not in ("resume", "cache")}
         if label not in trials:
             references(recipe, surveys, banks)

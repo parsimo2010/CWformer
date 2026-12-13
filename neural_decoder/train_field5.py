@@ -522,6 +522,8 @@ def reference_paths(args):
         refs += [BENCH / "lower-layers.md", Path("neural_decoder/field5_rates.py")]
     if getattr(args, "path_weight", 0):
         refs += [BENCH / "concentration.md", Path("neural_decoder/path_concentration.py")]
+    if getattr(args, "second_init", None):
+        refs += [BENCH / "initialization.md", Path("neural_decoder/common_parent.py")]
     if getattr(args, "gap_weight", 0):
         refs += [BENCH / "reviewed-gaps.md", Path("neural_decoder/reviewed_gaps.py")]
         if Path("neural_decoder/survey_objectives.py") not in refs:
@@ -650,6 +652,16 @@ def train(args):
     args.parent_sha256 = sha256(args.init)
     args.reference_sha256 = reference_paths(args)
     prior = load_checkpoint(args.resume or args.init)
+    if getattr(args, "second_init", None):
+        from neural_decoder.common_parent import initialize
+
+        args.second_sha256 = sha256(args.second_init)
+        if args.second_sha256 == args.parent_sha256:
+            raise ValueError("Expected distinct parent checkpoints")
+        if not args.resume:
+            prior["model_state_dict"] = initialize(
+                prior, load_checkpoint(args.second_init), args.initial_fraction
+            )
     args.profile = prior["profile"]
     if getattr(args, "mark_context", None):
         expected = "receiver-" + args.mark_context
@@ -730,6 +742,7 @@ def train(args):
             ("path_weight", 0.0),
             ("neighbor_weight", 0.0),
             ("gap_weight", 0.0),
+            ("initial_fraction", 0.0),
             ("lower_rate", 1.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
@@ -739,6 +752,7 @@ def train(args):
             "arm",
             "steps",
             "parent_sha256",
+            "second_sha256",
             "reference_sha256",
             "extra_sha256",
             "history_sha256",
@@ -913,6 +927,8 @@ def main():
     p.add_argument("--path-weight", type=float, default=0.0)
     p.add_argument("--neighbor-weight", type=float, default=0.0)
     p.add_argument("--gap-weight", type=float, default=0.0)
+    p.add_argument("--second-init", type=Path)
+    p.add_argument("--initial-fraction", type=float, default=0.0)
     p.add_argument("--background-rate", type=float, default=0.0)
     p.add_argument("--history-rate", type=float, default=0.0)
     p.add_argument("--mark-context", choices=("history", "aperture"))
@@ -955,6 +971,13 @@ def main():
         p.error("Use --cycles only for coverage training")
     if not 0.0 <= args.path_weight <= 1.0:
         p.error("Use a path concentration weight in [0, 1]")
+    if args.second_init or args.initial_fraction:
+        if (
+            not args.second_init
+            or args.arm not in ("balanced", "inventory")
+            or not 0 < args.initial_fraction < 1
+        ):
+            p.error("Use a second parent and an initial fraction in (0, 1) for a continuation")
     if args.gap_weight and (
         not 0 <= args.gap_weight <= 1 or args.arm not in ("balanced", "inventory")
     ):
