@@ -92,7 +92,8 @@ def mix(target, other, db, rng):
 
 
 class HybridAudio:
-    def __init__(self, root, clips, noise_dir, extended=False, preserve_keying=False):
+    def __init__(self, root, clips, noise_dir, extended=False, preserve_keying=False, donors=None):
+        self.donors = donors
         self.tempo = keying_tempo if preserve_keying else change_tempo
         self.root = root
         self.extended = extended
@@ -113,7 +114,8 @@ class HybridAudio:
     @lru_cache(maxsize=512)
     def audio(self, index):
         c = self.clips[index]
-        return resample(read_clip(self.root, c), c.rate, 8000)
+        x = self.donors.read(c) if self.donors is not None else read_clip(self.root, c)
+        return resample(x, c.rate, 8000)
 
     def real(self, rng, limit, exclude=None):
         eligible = self.seconds <= limit

@@ -28,7 +28,8 @@ class Character:
 
 
 class KeyedSplices:
-    def __init__(self, root, clips, annotations, noise):
+    def __init__(self, root, clips, annotations, noise, donors=None):
+        self.donors = donors
         self.root = Path(root)
         self.noise = noise
         self.clips = {
@@ -76,7 +77,8 @@ class KeyedSplices:
     @lru_cache(maxsize=128)
     def baseband(self, clip_id):
         c = self.clips[clip_id]
-        wave = resample(read_clip(self.root, c), c.rate, RATE)
+        x = self.donors.read(c) if self.donors is not None else read_clip(self.root, c)
+        wave = resample(x, c.rate, RATE)
         pitch = self.annotations[clip_id]["pitch"]
         carrier = np.exp(-2j * np.pi * pitch * np.arange(len(wave)) / RATE)
         return sosfiltfilt(self.lowpass, hilbert(wave) * carrier).astype(np.complex64)

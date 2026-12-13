@@ -146,6 +146,11 @@ class Batches:
         if field.meta["sha256"] != ORIGINAL:
             raise ValueError("Original field catalog changed")
         self.field = field
+        donors = None
+        if getattr(args, "preload_donors", None):
+            from neural_decoder.donor_cache import Donors
+
+            donors = Donors(args.catalog.parent, field.clips).load(args.preload_donors)
         self.front = Features(model.config.mel)
         self.hybrid = HybridAudio(
             args.catalog.parent,
@@ -153,12 +158,13 @@ class Batches:
             Path("recordings"),
             extended=True,
             preserve_keying=True,
+            donors=donors,
         )
         marks = MarkTargets(args.marks, field)
         self.hybrid.marks = marks.rows
         self.timing = SenderTimings(field.clips, marks.rows)
         self.splices = KeyedSplices(
-            args.catalog.parent, field.clips, marks.rows, self.hybrid.noise
+            args.catalog.parent, field.clips, marks.rows, self.hybrid.noise, donors=donors
         )
         self.survey = None
         self.carrier_targets = None
@@ -390,6 +396,8 @@ def reference_paths(args):
             Path(args.preload_intervals) / "index.json",
             Path("neural_decoder/interval_cache.py"),
         ]
+    if getattr(args, "preload_donors", None):
+        refs += [Path(args.preload_donors) / "index.json", Path("neural_decoder/donor_cache.py")]
     return {p.as_posix(): sha256(p) for p in refs}
 
 
@@ -604,6 +612,7 @@ def main():
     p.add_argument("--withhold", type=Path, help="Sealed spot check exclusions for later studies")
     p.add_argument("--bank", type=Path, help="Optional checked train-only PCM cache")
     p.add_argument("--preload-intervals", type=Path, help="Verified continuous training WAV bank")
+    p.add_argument("--preload-donors", type=Path, help="Verified original training PCM bank")
     p.add_argument(
         "--preload-pcm", action="store_true", help="Read and check the entire bank in RAM"
     )
