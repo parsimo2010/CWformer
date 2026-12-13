@@ -1,0 +1,437 @@
+{
+  "catalog_sha256": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "marks_sha256": "9e19c46bcd1c3e3b6e09ddd42e2bbcdec6b92417c1bf2cc828dfeb31b1beb950",
+  "noise_sha256": {
+    "noise_20m_day.wav": "5a66a1107a3b1c6948dc455f3895d922b6cb246686bce0f435928252ab7ab5fe",
+    "noise_20m_night.wav": "4d52568e9db5073bfad1b94b420495d9d880fdd27bcc789d0ecec73bc35b16ad",
+    "noise_40m_day.wav": "bfd8517f50d2e125b53e6ceeb01a75e668624a1d62b05c90ab49a47dba2c85ad"
+  },
+  "seed": 675300,
+  "count": 4000,
+  "keyed_symbols": 43443,
+  "counts": {
+    "mode_combined": 604,
+    "pause_trials": 4000,
+    "word_pauses": 9666,
+    "fading": 1522,
+    "donor": 4000,
+    "hand": 1504,
+    "qrm": 946,
+    "delayed_path": 1163,
+    "stronger_neighbour": 86,
+    "recorded_noise": 2562,
+    "impulse_noise": 1029,
+    "set_at_or_below_0dB": 573,
+    "set_at_or_below_5dB": 1602,
+    "mode_hand": 603,
+    "mode_ordinary": 825,
+    "mode_fading": 502,
+    "mode_nearby": 529,
+    "mode_weak": 937
+  },
+  "settings": {
+    "peak_dbfs": {
+      "n": 4000,
+      "quantiles": [
+        -40.159,
+        -33.203,
+        -7.76,
+        -4.533,
+        -2.478,
+        -0.51,
+        -0.51
+      ]
+    },
+    "snr_db": {
+      "n": 4000,
+      "quantiles": [
+        -6.63,
+        -3.214,
+        2.008,
+        7.417,
+        14.135,
+        21.695,
+        26.887
+      ]
+    },
+    "width_hz": {
+      "n": 4000,
+      "quantiles": [
+        168.604,
+        190.999,
+        293.626,
+        441.101,
+        532.529,
+        818.985,
+        896.781
+      ]
+    },
+    "wpm": {
+      "n": 4000,
+      "quantiles": [
+        5.515,
+        7.918,
+        17.619,
+        28.313,
+        43.798,
+        62.793,
+        70.257
+      ]
+    }
+  },
+  "quantiles": [
+    1,
+    5,
+    25,
+    50,
+    75,
+    95,
+    99
+  ],
+  "stress": {
+    "snr_le_5": {
+      "clips": 1553,
+      "measured": 3988
+    },
+    "snr_le_0": {
+      "clips": 490,
+      "measured": 3988
+    },
+    "jitter_gt_10": {
+      "clips": 1017,
+      "measured": 3968
+    },
+    "wpm_le_10": {
+      "clips": 367,
+      "measured": 3999
+    },
+    "wpm_gt_40": {
+      "clips": 1193,
+      "measured": 3999
+    },
+    "wpm_gt_50": {
+      "clips": 626,
+      "measured": 3999
+    },
+    "mark_span_gt_10": {
+      "clips": 786,
+      "measured": 3901
+    }
+  },
+  "measures": {
+    "bandwidth_90_hz": {
+      "n": 4000,
+      "quantiles": [
+        15.625,
+        23.438,
+        109.375,
+        273.438,
+        453.125,
+        718.75,
+        882.812
+      ]
+    },
+    "character_wpm": {
+      "n": 3999,
+      "quantiles": [
+        5.5,
+        7.9,
+        17.4,
+        28.1,
+        43.2,
+        63.2,
+        70.61
+      ]
+    },
+    "crest_db": {
+      "n": 4000,
+      "quantiles": [
+        9.412,
+        10.559,
+        12.372,
+        13.394,
+        14.814,
+        19.385,
+        25.189
+      ]
+    },
+    "dah_dit_ratio": {
+      "n": 3969,
+      "quantiles": [
+        2.031,
+        2.333,
+        2.745,
+        2.921,
+        3.125,
+        3.913,
+        4.654
+      ]
+    },
+    "dit_ms": {
+      "n": 3999,
+      "quantiles": [
+        16.998,
+        19.0,
+        27.8,
+        42.8,
+        69.05,
+        152.2,
+        218.502
+      ]
+    },
+    "down_spread_db": {
+      "n": 3901,
+      "quantiles": [
+        1.329,
+        1.921,
+        3.38,
+        5.195,
+        9.392,
+        14.728,
+        17.976
+      ]
+    },
+    "down_to_up_db": {
+      "n": 3994,
+      "quantiles": [
+        1.033,
+        2.199,
+        5.045,
+        9.1,
+        15.291,
+        22.679,
+        28.041
+      ]
+    },
+    "duration_seconds": {
+      "n": 4000,
+      "quantiles": [
+        6.69,
+        6.69,
+        6.69,
+        6.69,
+        6.69,
+        6.69,
+        6.69
+      ]
+    },
+    "element_jitter_pct": {
+      "n": 3968,
+      "quantiles": [
+        0.567,
+        1.4,
+        2.8,
+        4.8,
+        10.3,
+        17.5,
+        20.9
+      ]
+    },
+    "farnsworth_ratio": {
+      "n": 2397,
+      "quantiles": [
+        0.787,
+        0.874,
+        0.997,
+        1.148,
+        1.381,
+        1.716,
+        1.865
+      ]
+    },
+    "gap_dbfs": {
+      "n": 3994,
+      "quantiles": [
+        -66.571,
+        -57.066,
+        -36.58,
+        -28.736,
+        -24.025,
+        -19.648,
+        -17.485
+      ]
+    },
+    "intra_mark_detune_mad_hz": {
+      "n": 3994,
+      "quantiles": [
+        0.155,
+        0.308,
+        1.089,
+        2.342,
+        4.143,
+        9.139,
+        13.608
+      ]
+    },
+    "key_dbfs": {
+      "n": 3994,
+      "quantiles": [
+        -54.146,
+        -46.532,
+        -24.087,
+        -18.366,
+        -14.747,
+        -10.311,
+        -8.001
+      ]
+    },
+    "letter_jitter_pct": {
+      "n": 3419,
+      "quantiles": [
+        0.0,
+        0.5,
+        1.7,
+        5.1,
+        11.0,
+        20.5,
+        28.364
+      ]
+    },
+    "letter_spacing_ratio": {
+      "n": 3714,
+      "quantiles": [
+        0.677,
+        0.812,
+        0.975,
+        1.086,
+        1.354,
+        1.613,
+        1.722
+      ]
+    },
+    "mark_level_span_db": {
+      "n": 3901,
+      "quantiles": [
+        1.3,
+        1.9,
+        3.3,
+        5.0,
+        9.1,
+        14.5,
+        17.7
+      ]
+    },
+    "peak_dbfs": {
+      "n": 4000,
+      "quantiles": [
+        -40.152,
+        -33.2,
+        -7.76,
+        -4.534,
+        -2.478,
+        -0.51,
+        -0.51
+      ]
+    },
+    "rms_dbfs": {
+      "n": 4000,
+      "quantiles": [
+        -54.16,
+        -47.061,
+        -23.445,
+        -18.462,
+        -15.901,
+        -12.984,
+        -11.434
+      ]
+    },
+    "snr_250hz_db": {
+      "n": 3988,
+      "quantiles": [
+        -6.613,
+        -2.6,
+        2.6,
+        7.6,
+        14.3,
+        21.7,
+        26.713
+      ]
+    },
+    "successive_marks_median_db": {
+      "n": 3901,
+      "quantiles": [
+        0.343,
+        0.532,
+        0.969,
+        1.455,
+        2.157,
+        4.244,
+        6.3
+      ]
+    },
+    "successive_marks_p90_db": {
+      "n": 3901,
+      "quantiles": [
+        0.898,
+        1.303,
+        2.337,
+        3.615,
+        5.335,
+        9.194,
+        12.65
+      ]
+    },
+    "tone_hz": {
+      "n": 4000,
+      "quantiles": [
+        460.9,
+        486.3,
+        605.5,
+        699.2,
+        785.2,
+        906.2,
+        927.7
+      ]
+    },
+    "word_jitter_pct": {
+      "n": 1694,
+      "quantiles": [
+        0.293,
+        0.865,
+        4.1,
+        9.5,
+        17.5,
+        30.2,
+        39.214
+      ]
+    },
+    "word_spacing_ratio": {
+      "n": 2470,
+      "quantiles": [
+        0.705,
+        0.774,
+        0.952,
+        1.127,
+        1.489,
+        2.143,
+        2.314
+      ]
+    }
+  },
+  "survey": "d5a3bed67ed3fee18fa46fa3d166bdd0bb50364156e1d0beaa3cd5918a8a0729",
+  "donors": {
+    "short_or_incomplete": 45114,
+    "used": 78973,
+    "word": 50696,
+    "below_11": 534,
+    "over_40": 6630,
+    "jitter_above_8": 2605,
+    "sources": 53,
+    "extreme": 9631
+  },
+  "locks": {
+    "runs\\field5\\hdsdr": "ff2598028bced265bee1c1895f4dc2ec9cd464e22d10ff57ef114e3e7e7733a0",
+    "runs\\field5\\historical": "d12833ac13388f411680d9d40a6e4348493c0feeb123eb79005c0797c5dd107c",
+    "runs\\field5\\hdsdr-extra": "063b43f2ca94065bc61a7be206319f70ecc16474919b9587d37d00ff845c5b06",
+    "runs\\field5\\hdsdr-sweeps": "530fea687d41bc7dbdd55991f4a99057905da351db6149f23124a0db55f86d59",
+    "runs\\field5\\historical-sweeps": "1a6a422be674180291644e04427ad5a531ce9fee36d2ef12572ab62dfc2fb8e6",
+    "runs\\field5\\hdsdr-deep": "128bd165ec7878b8e316599e45203ac3b6677c304f53e91e75f4bedab278dda1",
+    "runs\\field5\\wide": "63ba80dfbe25fd8553e3017c026d433cbb282d785684cf3764c6c6a3099eb0c7",
+    "runs\\field5\\wide-sweeps": "ced1eaec182d57f1d21eb095152432b511ffadac5bc863c51fb287afe4dc3efd",
+    "runs\\field5\\hdsdr-burst": "9c91f175ba52f85c6da2d43ea57fc57f42bb3a4d1cab3b9bcf38286cc6e881d7",
+    "runs\\field5\\historical-extra": "d57417809f6ec09ed2f814d12a8e14e071149989568cacc36c2686c162a7b5f3",
+    "runs\\field5\\external": "7f2cb480fa951d9a667884a19d2ebaffa625e9ffcbbedcec82567a60dce425eb",
+    "runs\\field5\\hdsdr-faint": "760268c8c0889d9385618d72bbee019e18e59c315369e3e04bf44a1f20905cc2",
+    "runs\\field5\\hdsdr-timing": "a76781d01708d0330c92fb5b7314cbcb2f7b3944fce87fe92ea894ab6d64a327"
+  }
+}
