@@ -1,0 +1,11 @@
+# Training uncertainty in the time of emission
+
+On the [carrier continuation](refinement.md) at update 1,500, 51 of 170 natural development edits occurred on clips with correct non-space text. There were 52 space deletions and 18 space insertions under the [fixed alignment](../../neural_decoder/development_audit.py). At 0.10 weight the existing space contrast compares alternative strings under CTC. A window in which several consecutive frames have a modest space probability can have high total CTC probability for a space even if no frame would emit one.
+
+For an acoustic model and supervised text, let the probability of a CTC path be the product of its frame probabilities. Let S be the sum of the probabilities of all paths for the transcript. The ordinary loss is −log(S). Let Q be the sum of the **squared** path probabilities. Compare training with a term −½ log(Q). This equals the ordinary loss plus half the order-two Rényi entropy of the paths conditional on the transcript. Use the same token count for normalization in both losses. Mix `--path-weight` of this term with one minus that fraction of ordinary CTC. A value of zero recovers ordinary training. On a quiet interval only the blank path is legal, making the two losses identical.
+
+The extra term favors concentrating probability on fewer correct alignments. It has no effect on output token costs at inference. There is a risk of reinforcing an incorrect emission time, particularly at low SNR. Evaluate natural audio, stress, the two additional local tail development sets, partial reviewed passages and word-spacing errors, keeping the [registered ranking](protocol.md).
+
+Use a normalized CTC operation and restore its missing scale per frame. For partial crops sum the alignment masses over all permitted edge-space variants, inside the exact original reviewed interval. Check both derivatives and objective against exhaustive enumeration of short sequences with repeated letters, quiet targets and context outside the loss interval.
+
+Compare a weight of 0.22 against the control [layers1](lower-layers.md), with the same lower rate of 1.0, same initialization, optimizer settings, data, auxiliary losses, seed and training length. Use the original greedy deployment path without any calibration of logits or changes in decoding.

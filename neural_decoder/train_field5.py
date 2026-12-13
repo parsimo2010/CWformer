@@ -483,6 +483,8 @@ def reference_paths(args):
         refs += [BENCH / "backgrounds.md", Path("neural_decoder/receiver_background.py")]
     if getattr(args, "lower_rate", 1.0) != 1.0:
         refs += [BENCH / "lower-layers.md", Path("neural_decoder/field5_rates.py")]
+    if getattr(args, "path_weight", 0):
+        refs += [BENCH / "concentration.md", Path("neural_decoder/path_concentration.py")]
     if getattr(args, "burst_rate", 0):
         refs.append(BENCH / "short-bursts.md")
         refs += [
@@ -636,6 +638,7 @@ def train(args):
             ("burst_rate", 0.0),
             ("consistency_weight", 0.0),
             ("background_rate", 0.0),
+            ("path_weight", 0.0),
             ("lower_rate", 1.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
@@ -711,6 +714,19 @@ def train(args):
             loss = F.ctc_loss(
                 logits.float(), target.to(device), lengths, counts, reduction="sum"
             ) / max(1, sum(counts))
+        if getattr(args, "path_weight", 0):
+            from neural_decoder.path_concentration import path_cost
+
+            concentrated = path_cost(
+                logits,
+                2.0,
+                examples=examples,
+                target=target.to(device),
+                lengths=lengths,
+                counts=counts,
+            )
+            loss = torch.lerp(loss, concentrated, args.path_weight)
+        if not examples:
             if reference is not None:
                 loss = loss + args.consistency_weight * consistency(
                     logits, reference, lengths, counts
@@ -788,6 +804,7 @@ def main():
     p.add_argument("--reception-rate", type=float, default=0.0)
     p.add_argument("--burst-rate", type=float, default=0.0)
     p.add_argument("--consistency-weight", type=float, default=0.0)
+    p.add_argument("--path-weight", type=float, default=0.0)
     p.add_argument("--background-rate", type=float, default=0.0)
     p.add_argument(
         "--lower-rate", type=float, default=1.0, help="Relative rate of the lower acoustic layers"
@@ -823,6 +840,8 @@ def main():
         p.error("Invalid checkpoint interval, cycle count or risk weight")
     if args.arm != "coverage" and args.cycles != 1:
         p.error("Use --cycles only for coverage training")
+    if not 0.0 <= args.path_weight <= 1.0:
+        p.error("Use a path concentration weight in [0, 1]")
     if not 0.0 <= args.lower_rate <= 3.0:
         p.error("Use a lower-layer rate multiplier in [0, 3]")
     if args.background_rate and (args.arm != "balanced" or not 0 <= args.background_rate <= 1):
