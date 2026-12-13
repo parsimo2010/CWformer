@@ -159,9 +159,16 @@ def references(recipe, surveys, banks):
         return
     withheld = Path(cfg.withhold) if getattr(cfg, "withhold", None) else None
     if cfg.arm in ("inventory", "balanced", "coverage"):
-        spot = (
-            "withhold-audit" if any(p.name == "hdsdr-extra" for p in cfg.surveys) else "withhold"
-        )
+        names = {p.name for p in cfg.surveys}
+        spot = "withhold"
+        if "hdsdr-extra" in names:
+            spot = "withhold-audit"
+        if names.intersection(("hdsdr-sweeps", "historical-sweeps")):
+            check(
+                {"hdsdr-sweeps", "historical-sweeps", "hdsdr-extra"} <= names,
+                "Incomplete drift study",
+            )
+            spot = "withhold-sweeps"
         check(
             withheld == Path(f"benchmarks/field5/{spot}.json"), "Missing post-review exclusions"
         )

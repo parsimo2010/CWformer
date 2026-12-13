@@ -34,3 +34,7 @@ Rebuild the anonymous cuts using `python benchmarks/field5/gap_review.py hdsdr W
 ## Faster bank loading on a mounted filesystem
 
 The initial inventory run loaded signed PCM once through a memory map. For subsequent runs `--preload-pcm` uses a sequential bulk read and optionally tries `CWFORMER_PCM_MIRROR` for a file named after the audio SHA-256 with suffix `.s16`. The canonical bank index, data length and selected clip order remain mandatory. Copy only this training bank into the cache. The entire loaded array must match its frozen checksum before the reader can consume it. Each draw still verifies the reference length, training split and exact PCM. Without the environment variable or if the mirror is absent the bulk read uses the registered bank. This optional training optimization leaves the greedy deployment receiver unchanged.
+
+## Independent checks on the drift pass
+
+The two additional pairs re-examined all 58 [HDSDR](https://github.com/parsimo2010/MorseDecode/tree/cdaba5b/benchmarks/cw/review/dec12/spot4) and 10 [earlier](https://github.com/parsimo2010/MorseDecode/tree/cdaba5b/benchmarks/cw/review/dec12/spot5) drift clips proposed for use. Retain 47 and eight respectively. Exclude all 13 disputed clips, bringing the cumulative [withhold list](withhold-sweeps.json) to 75. Keep earlier runs bound to their original inputs. Both new catalogs and the updated exclusions are required together for training with those sweeps.
