@@ -1,0 +1,22 @@
+{
+  "checkpoint": "25fd206ce7a5817a075396ae2c731dd690fd143d9ed701a3a767e0d57cae50ee",
+  "startup_silence_ms": 160,
+  "startup_protocol": "702fddce3d25f52bc550ef31b6cf83c50e90542741f0decf5e62ff7d614cd1b2",
+  "source": "6f1e72bc1da3378706cbeb9ba4c52eb1b070d3d611de7ee87ca1101dea6d15af",
+  "selection": "4a7bfb08048ed6d3a7479b4884bd6b37e3877979bb3ca6a8d6698c723c253097",
+  "reference_lock": "6ec8a0375d0351e25a67f9489679a9f75464025767be5eaec9803c1710b6c534",
+  "beam": 1,
+  "chunk_ms": 120,
+  "threads": 2,
+  "interop_threads": 1,
+  "torch": "2.11.0+cpu",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "soundfile": "0.14.0",
+  "libsndfile": "1.2.2",
+  "python": "3.12.10",
+  "runtime": "PyTorch CPU FP32",
+  "code_revision": "35ef4d32c0d8059c15494af711e6eacc56cd14d7",
+  "corpus": "archive",
+  "manifest": "52c98fd09edaa41fed5f2f8d192c6f3e6c2002bd3cd59d49f8f55335a1865568"
+}
