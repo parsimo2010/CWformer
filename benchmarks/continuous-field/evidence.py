@@ -39,6 +39,9 @@ def main():
         action="store_true",
         help="Verify the expanded real-carrier, splicing and bounded-attention comparison",
     )
+    mode.add_argument(
+        "--field5-study", action="store_true", help="Check the frozen recording study"
+    )
     args = p.parse_args()
     root = args.root
     final = root / "final"
@@ -47,8 +50,10 @@ def main():
     result = read(final / "results.json")
     if (
         selected["partial"]
-        or len(selected["candidates"])
-        != (7 if args.risk_study or args.local_study else 12)
+        or (
+            not args.field5_study
+            and len(selected["candidates"]) != (7 if args.risk_study or args.local_study else 12)
+        )
         or set(result) != {"confirmation", "replication", "20m"}
     ):
         raise ValueError("Incomplete continuous study")
@@ -61,14 +66,12 @@ def main():
         HERE / "reference-lock.json",
     ]
     files.extend(sorted((final / "frozen").glob("*-lock.json")))
-    if args.risk_study or args.local_study:
+    if args.risk_study or args.local_study or args.field5_study:
         sys.path.insert(0, str(HERE.parent / "greedy-risk"))
         from received_pool import measure, reference
 
         pooled = final / "received-results.json"
-        pooled.write_bytes(
-            (json.dumps(measure(final, reference()), indent=2) + "\n").encode()
-        )
+        pooled.write_bytes((json.dumps(measure(final, reference()), indent=2) + "\n").encode())
         files.extend(
             (
                 pooled,
@@ -103,12 +106,10 @@ def main():
             )
         )
     arms = (
-        ("mixed", "spacing", "risk")
-        if args.risk_study
-        else ("crop", "context", "context-marks")
+        ("mixed", "spacing", "risk") if args.risk_study else ("crop", "context", "context-marks")
     )
     steps = (1500, 4500) if args.risk_study else (1500, 3000, 4500)
-    if args.local_study:
+    if args.local_study or args.field5_study:
         arms, steps = ("expanded", "spliced", "future"), (3000, 6000)
         local = HERE.parent / "local-carriers"
         rf_lock = read(final / "frozen/rf-lock.json")
@@ -116,8 +117,7 @@ def main():
             rf_lock["checkpoint"] != sha256(model)
             or rf_lock["reference_lock"] != sha256(local / "rf-reference-lock.json")
             or rf_lock["manifest"] != sha256(local / "rf-reference.json")
-            or read(final / "rf-paced.json")["lock"]
-            != sha256(final / "frozen/rf-lock.json")
+            or read(final / "rf-paced.json")["lock"] != sha256(final / "frozen/rf-lock.json")
         ):
             raise ValueError("RF receiver, references or paced replay changed")
         files.extend(
@@ -151,6 +151,31 @@ def main():
                 "rf-uninterrupted-coverage.json",
             )
         )
+    if args.field5_study:
+        sys.path.insert(0, str(HERE.parent / "field5"))
+        from artifacts import include_matrix, include_training, verify_replays
+
+        training = include_training(files, root, selected, model)
+        verify_replays(final, model)
+        include_matrix(
+            files, final, model, Path("runs/greedy-risk/final/cwformer-field-greedy.pt")
+        )
+        arms = ()
+        import subprocess
+
+        comparison = final / "received-comparison.json"
+        subprocess.run(
+            [
+                sys.executable,
+                str(HERE.parent / "greedy-risk/received_comparison.py"),
+                "--root",
+                str(final),
+                "--out",
+                str(comparison),
+            ],
+            check=True,
+        )
+        files.append(comparison)
     for arm in arms:
         folder = root / "trials" / arm
         files.append(folder / "log.txt")
@@ -163,9 +188,7 @@ def main():
                 or st["args"]["arm"] != arm
                 or sha256(p) != snapshots[p.as_posix()]["sha256"]
             ):
-                raise ValueError(
-                    "Trained network differs from the registered development table"
-                )
+                raise ValueError("Trained network differs from the registered development table")
             curve.append(
                 dict(
                     step=step,
@@ -177,7 +200,7 @@ def main():
             )
         training[arm] = curve
     details = {}
-    if args.local_study:
+    if args.local_study or args.field5_study:
         rf = HERE.parent / "local-carriers/rf-reference.json"
         details["rf"] = dict(
             keyed=receiver.audit_stations(rf, final / "rf-paced.jsonl"),
@@ -199,14 +222,11 @@ def main():
             raise ValueError("Final package, selection or reference differs")
         for mode in ("unpaced", "paced"):
             files.extend(
-                final / (stem + "-" + mode + suffix)
-                for suffix in (".json", ".jsonl", ".txt")
+                final / (stem + "-" + mode + suffix) for suffix in (".json", ".jsonl", ".txt")
             )
         files.extend(final / (stem + s) for s in ("-eof-only.csv", "-misses.csv"))
         name = "conversation-continuous" if stem == "confirmation" else "continuous"
-        files.extend(
-            final / (name + s) for s in ("-turns.json", "-unpaced.txt", "-paced.txt")
-        )
+        files.extend(final / (name + s) for s in ("-turns.json", "-unpaced.txt", "-paced.txt"))
         c = final / (
             "conversation-released-comparison"
             if stem == "confirmation"
@@ -226,8 +246,7 @@ def main():
         if stem == "confirmation":
             aux = HERE / "conditions-lock.json"
             if sha256(aux) != which["condition_lock"] or any(
-                sha256(HERE / name) != digest
-                for name, digest in read(aux)["files"].items()
+                sha256(HERE / name) != digest for name, digest in read(aux)["files"].items()
             ):
                 raise ValueError("Received-mode reference changed after freeze")
             evaluated = final / "confirmation-station-reference.json"
@@ -249,9 +268,9 @@ def main():
         if stem == "confirmation":
             gap_audit = HERE / "confirmation-spacing.json"
             gap_reads = HERE / "confirmation-spacing-reads.json.gz"
-            if which["spacing_audit"] != sha256(gap_audit) or which[
-                "spacing_reads"
-            ] != sha256(gap_reads):
+            if which["spacing_audit"] != sha256(gap_audit) or which["spacing_reads"] != sha256(
+                gap_reads
+            ):
                 raise ValueError("Gap observations changed after freeze")
             with (final / "confirmation-unpaced.jsonl").open(encoding="utf8") as f:
                 outputs = {r["id"]: r["observed"] for r in map(json.loads, f)}
@@ -269,9 +288,7 @@ def main():
         details[stem]["continuous_time_and_symbol_matches"] = {
             k: v for k, v in coverage.items() if k != "keys"
         }
-    files.extend(
-        final / ("20m-unpaced" + suffix) for suffix in (".json", ".jsonl", ".txt")
-    )
+    files.extend(final / ("20m-unpaced" + suffix) for suffix in (".json", ".jsonl", ".txt"))
     details["historical"] = receiver.historical_comparison(
         Path("runs/strict-field/published-baseline/20m-published-convention.jsonl"),
         final / "20m-unpaced.jsonl",
@@ -282,37 +299,31 @@ def main():
             Path("runs/strict-field/historical-edge-audit/audit.json.gz"),
         )
     )
-    (final / "station-results.json").write_bytes(
-        (json.dumps(details, indent=2) + "\n").encode()
-    )
+    (final / "station-results.json").write_bytes((json.dumps(details, indent=2) + "\n").encode())
     (final / "training-results.json").write_bytes(
         (json.dumps(training, indent=2) + "\n").encode()
     )
     files.extend((final / "station-results.json", final / "training-results.json"))
     # Include prediction caches actually used by development ranking for each new network.
     cache = Path("runs/receiver-views/development-scores")
-    files.extend(
-        {
-            cache / cohort["cache"]
-            for r in selected["candidates"]
-            for cohort in r["development"].values()
-        }
-    )
+    if not args.field5_study:
+        files.extend(
+            {
+                cache / cohort["cache"]
+                for r in selected["candidates"]
+                for cohort in r["development"].values()
+            }
+        )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     tmp = args.out.with_suffix(".partial")
     # Reference manifests are located relative to this script, while run outputs
     # are located relative to the checkout. Use repository-relative ZIP names
     # for both so the digest ledger also works on a different host.
     checkout = HERE.parents[1]
-    members = {
-        (p.relative_to(checkout) if p.is_absolute() else p).as_posix(): p
-        for p in files
-    }
+    members = {(p.relative_to(checkout) if p.is_absolute() else p).as_posix(): p for p in files}
     checks = {name: sha256(members[name]) for name in sorted(members)}
     checks[model.as_posix()] = sha256(model)
-    with zipfile.ZipFile(
-        tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=7
-    ) as z:
+    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=7) as z:
         for name, path in sorted(members.items()):
             z.write(path, name)
         z.writestr("sha256.json", json.dumps(checks, indent=2))
