@@ -295,6 +295,8 @@ class Batches:
             block = pack(rows, align=96)
         elif kind == "survey" or kind == "hard":
             perturb = None
+            paired = getattr(args, "consistency_weight", 0)
+            reference_features = []
             if self.carrier_targets is not None:
                 self.carrier_targets.batch.clear()
                 enrich = seed_for(args.seed, step, 21)
@@ -302,6 +304,20 @@ class Batches:
                 rival_rng = seed_for(args.seed, step, 98)
 
                 def perturb(audio, c, delta):
+                    if paired:
+                        from neural_decoder.survey_consistency import reference
+
+                        marks, hz = self.carrier_targets.guide[c.id]
+                        reference_features.append(
+                            reference(
+                                audio,
+                                c,
+                                (marks, hz + delta),
+                                tempo_rng,
+                                args.tempo_rate,
+                                self.front,
+                            )
+                        )
                     audio = self.carrier_targets.perturb(
                         audio, c, delta, enrich, u, args.receiver_noise
                     )
@@ -334,6 +350,11 @@ class Batches:
                 u[kind], rng, self.front, repeat_hard=(kind == "hard"), perturb=perturb, crop=crop
             )
             block = pack(rows, pad_to=shape)
+            if paired:
+                from neural_decoder.survey_consistency import pack_reference
+
+                self.reference_features = pack_reference(reference_features, rows, shape)
+                u["paired_receptions"] += len(rows)
             u["new_wavs"] += len(rows)
             u["new_keyed"] += sum(sum(i != 1 for i in r[1]) for r in rows)
         elif kind in ("field", "original"):
@@ -442,6 +463,8 @@ def reference_paths(args):
     refs += [BENCH / (name + ".json") for name in INPUTS]
     if getattr(args, "ema_decay", 0.991) != 0.991:
         refs.append(BENCH / "slow-average.md")
+    if getattr(args, "consistency_weight", 0):
+        refs += [BENCH / "consistency.md", Path("neural_decoder/survey_consistency.py")]
     if getattr(args, "burst_rate", 0):
         refs.append(BENCH / "short-bursts.md")
         refs += [
@@ -519,6 +542,8 @@ def training_stream(batches, start, args):
         annotations = None
         if args.carrier_weight and batch[0] in ("survey", "hard"):
             annotations = tuple(batches.carrier_targets.batch)
+        if getattr(args, "consistency_weight", 0) and batch[0] in ("survey", "hard"):
+            annotations = annotations, batches.reference_features
         return batch, annotations
 
     future = None
@@ -588,6 +613,7 @@ def train(args):
             ("competitor_rate", 0.0),
             ("reception_rate", 0.0),
             ("burst_rate", 0.0),
+            ("consistency_weight", 0.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -646,6 +672,13 @@ def train(args):
         for group in opt.param_groups:
             group["lr"] = lr
         limits = torch.tensor([len(r[0]) for r in rows], device=device)
+        reference = None
+        if getattr(args, "consistency_weight", 0) and kind in ("survey", "hard"):
+            from neural_decoder.survey_consistency import consistency, predict_reference
+
+            annotations, paired = annotations
+            with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+                reference = predict_reference(model, paired.to(device), limits)
         acoustic.clear()
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
             logits = model.forward_features(x.to(device), limits)[0]
@@ -656,6 +689,10 @@ def train(args):
             loss = F.ctc_loss(
                 logits.float(), target.to(device), lengths, counts, reduction="sum"
             ) / max(1, sum(counts))
+            if reference is not None:
+                loss = loss + args.consistency_weight * consistency(
+                    logits, reference, lengths, counts
+                )
             risk = 0.2 if args.arm == "risk" else getattr(args, "risk_weight", 0.0)
             if risk:
                 loss = loss + risk * string_risk(logits, lengths, [row[1] for row in rows], rng)
@@ -728,6 +765,7 @@ def main():
     p.add_argument("--competitor-rate", type=float, default=0.0)
     p.add_argument("--reception-rate", type=float, default=0.0)
     p.add_argument("--burst-rate", type=float, default=0.0)
+    p.add_argument("--consistency-weight", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -759,6 +797,13 @@ def main():
         p.error("Invalid checkpoint interval, cycle count or risk weight")
     if args.arm != "coverage" and args.cycles != 1:
         p.error("Use --cycles only for coverage training")
+    if args.consistency_weight and (
+        args.arm not in ("balanced", "inventory", "coverage")
+        or not 0 < args.consistency_weight <= 1
+        or not (args.receiver_noise or args.competitor_rate)
+        or args.edge_rate
+    ):
+        p.error("Paired training requires added noise or rivals and identical key boundaries")
     if args.switch_rate and (args.arm != "balanced" or not 0 <= args.switch_rate <= 1):
         p.error("Use a valid sender-switch probability in balanced refinement")
     if args.burst_rate and (
