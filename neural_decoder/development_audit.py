@@ -5,6 +5,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from neural_decoder import verified_cw as cw
 from neural_decoder.field5_data import ROOT, read
 from neural_decoder.field_eval import tags
 from neural_decoder.select_field5 import identity, old_cohorts, tail_cohorts
@@ -72,8 +73,8 @@ def ranges(row):
         yield "short"
 
 
-def audit(folder, sets):
-    summary = read(folder / "summary.json")
+def audit(folder, sets, rules=None):
+    summary = read(folder / ("verified.json" if rules is not None else "summary.json"))
     if summary["sha256"] != folder.name:
         raise ValueError("Changed development summary")
     result = {}
@@ -84,8 +85,13 @@ def audit(folder, sets):
         if d["checkpoint"] != folder.name or d["features"] != identity(name, *items):
             raise ValueError("Wrong model or cached features")
         predictions = d["predictions"]
+        rows = items[1]
+        if rules is not None:
+            rows, predictions, counts, waivers = cw.evaluated(rows, predictions, rules[name])
+            if summary["changes"][name] != dict(counts=counts, waivers=waivers):
+                raise ValueError("Changed verified-CW overrides")
         groups = defaultdict(Counter)
-        for r in items[1]:
+        for r in rows:
             uid, text = (r["id"], r["text"]) if isinstance(r, dict) else (r.id, r.text)
             edits = edit_counts(normalize(text), normalize(predictions[uid]))
             for k in ranges(r):
@@ -102,7 +108,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("models", nargs="+", help="Exact checkpoint suffix, e.g. base/ema-1500.pt")
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--verified", action="store_true", help="Use the locked CW-only amendment")
     args = p.parse_args()
+    rules = cw.rules() if args.verified else None
     sets = old_cohorts() | tail_cohorts(ROOT / "hdsdr")
     paths = {read(t)["path"]: t.parent for t in (ROOT / "development").glob("*/summary.json")}
     result = []
@@ -110,7 +118,7 @@ def main():
         matches = [f for k, f in paths.items() if k.endswith("/" + name)]
         if len(matches) != 1:
             raise ValueError("Ambiguous or absent checkpoint " + name)
-        row = audit(matches[0], sets)
+        row = audit(matches[0], sets, rules)
         result.append(row)
         print(name)
         for key, g in row["breakdown"].items():
