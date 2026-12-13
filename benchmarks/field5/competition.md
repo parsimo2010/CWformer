@@ -1,0 +1,11 @@
+# Nearby stations on real receiver channels
+
+At step 9,000 in the [first inventory run](post-review.md), wider receiver development events improved from 469 to 420 edits, while the added adjacent station on the stress examples worsened from 51 to 70 edits on 563 characters. At step 13,500 those counts were 421 and 73. Compare a new, independent training perturbation. The station at the input of the single streaming receiver is still selected entirely by acoustic evidence.
+
+## Real competitors
+
+For a surveyed training clip of at least 0.85 seconds with a measured SNR of at least 3 dB, occasionally add another independently verified signal. Choose a different original recording uniformly from eligible sources. Select at random from its training clips with SNR at least 10 dB, length at least one second and at least three keyed symbols. Reject any identical PCM or held-out data. Apply only the first transmitter's text, keeping the original sequence and sample count. Vary this competitor independently of simulated traffic, receiver noise and target tempo changes.
+
+Preserve the target's first pulse. Start the added signal at 10 to 38% of the interval to the target's final key-up, delayed as necessary. Require at least 430 ms of overlap and at least one additional mark with 30 ms or 90% of its duration in the overlap. Choose the sign of the translation at random, subject to the frequency limits. Sample half of the absolute separations between 36 and 92 Hz and the other half between 92 and 225 Hz. Add the rival waveform with its accompanying actual noise, modulation and interference. Set the power on the rival's measured mark centers 2 to 13 dB below the target's, prior to truncation and edge tapering. Fade the rival over 4 to 45 ms on each end. Reduce the common gain only to prevent clipping. Preserve the target's original timing guides for auxiliary training, after any changes in tempo.
+
+Configure with `--competitor-rate`. Use a probability of 0.40 in the [timing1 comparison](refinement.md) with all other settings unchanged for the first trial. Use the registered development formula, reporting results on weak, noisy and adjacent-station conditions separately. The reference lock includes the synthesis and guide code. All examples are local to training and the interference source allocation remains in the checkpoint usage counters.

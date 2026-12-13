@@ -168,6 +168,7 @@ class Batches:
         )
         self.survey = None
         self.carrier_targets = None
+        self.competitors = None
         self.cropper = None
         if args.arm not in ("base", "measured"):
             if not args.surveys:
@@ -192,11 +193,17 @@ class Batches:
 
                 self.cropper = PartialEdges(self.survey)
             if any(
-                getattr(args, k, 0) for k in ("carrier_weight", "receiver_noise", "tempo_rate")
+                getattr(args, k, 0)
+                for k in ("carrier_weight", "receiver_noise", "tempo_rate", "competitor_rate")
             ):
                 from neural_decoder.survey_objectives import CarrierTargets
 
                 self.carrier_targets = CarrierTargets(self.survey, self.hybrid.noise)
+            if getattr(args, "competitor_rate", 0):
+                from neural_decoder.survey_competitor import Competitors
+
+                self.competitors = Competitors(self.survey, self.carrier_targets.guide)
+                args.competitor_eligible = sum(map(len, self.competitors.groups.values()))
             if getattr(args, "switch_rate", 0):
                 from neural_decoder.survey_switches import Switches
 
@@ -284,6 +291,7 @@ class Batches:
                 self.carrier_targets.batch.clear()
                 enrich = seed_for(args.seed, step, 21)
                 tempo_rng = seed_for(args.seed, step, 73)
+                rival_rng = seed_for(args.seed, step, 98)
 
                 def perturb(audio, c, delta):
                     audio = self.carrier_targets.perturb(
@@ -295,6 +303,15 @@ class Batches:
                         batch = self.carrier_targets.batch
                         audio, batch[-1] = vary(
                             audio, c, batch[-1], tempo_rng, u, args.tempo_rate
+                        )
+                    if self.competitors is not None:
+                        audio, _ = self.competitors.add(
+                            audio,
+                            c,
+                            self.carrier_targets.batch[-1],
+                            rival_rng,
+                            u,
+                            args.competitor_rate,
                         )
                     return audio
 
@@ -430,6 +447,12 @@ def reference_paths(args):
         refs += [BENCH / "tempo.md", Path("neural_decoder/survey_tempo.py")]
         if Path("neural_decoder/survey_objectives.py") not in refs:
             refs.append(Path("neural_decoder/survey_objectives.py"))
+    if getattr(args, "competitor_rate", 0):
+        refs += [BENCH / "competition.md", Path("neural_decoder/survey_competitor.py")]
+        for item in ("survey_switches", "survey_objectives"):
+            file = Path("neural_decoder") / (item + ".py")
+            if file not in refs:
+                refs.append(file)
     if getattr(args, "preload_intervals", None):
         refs += [
             Path(args.preload_intervals) / "index.json",
@@ -510,6 +533,7 @@ def train(args):
             ("edge_rate", 0.0),
             ("switch_rate", 0.0),
             ("tempo_rate", 0.0),
+            ("competitor_rate", 0.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -647,6 +671,7 @@ def main():
     p.add_argument("--edge-rate", type=float, default=0.0)
     p.add_argument("--switch-rate", type=float, default=0.0)
     p.add_argument("--tempo-rate", type=float, default=0.0)
+    p.add_argument("--competitor-rate", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -691,6 +716,11 @@ def main():
         p.error(
             "Use partial keys only for balanced refinement without time-aligned carrier supervision"
         )
+    if args.competitor_rate and (
+        args.arm not in ("balanced", "inventory", "coverage")
+        or not 0 <= args.competitor_rate <= 1
+    ):
+        p.error("Invalid probability or arm for a competing training signal")
     if not all(
         0 <= k <= 1 for k in (args.space_weight, args.carrier_weight, args.receiver_noise)
     ):
