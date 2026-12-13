@@ -522,6 +522,10 @@ def reference_paths(args):
         refs += [BENCH / "lower-layers.md", Path("neural_decoder/field5_rates.py")]
     if getattr(args, "path_weight", 0):
         refs += [BENCH / "concentration.md", Path("neural_decoder/path_concentration.py")]
+    if getattr(args, "gap_weight", 0):
+        refs += [BENCH / "reviewed-gaps.md", Path("neural_decoder/reviewed_gaps.py")]
+        if Path("neural_decoder/survey_objectives.py") not in refs:
+            refs.append(Path("neural_decoder/survey_objectives.py"))
     if getattr(args, "neighbor_weight", 0):
         refs += [BENCH / "neighbors.md", Path("neural_decoder/morse_neighbors.py")]
     if getattr(args, "pause_rate", 0):
@@ -562,7 +566,9 @@ def reference_paths(args):
     if args.arm == "inventory":
         refs += [BENCH / "inventory.md", Path("neural_decoder/inventory.py")]
     if any(getattr(args, k, 0) for k in ("carrier_weight", "space_weight", "receiver_noise")):
-        refs += [BENCH / "objectives.md", Path("neural_decoder/survey_objectives.py")]
+        refs.append(BENCH / "objectives.md")
+        if Path("neural_decoder/survey_objectives.py") not in refs:
+            refs.append(Path("neural_decoder/survey_objectives.py"))
     if getattr(args, "edge_rate", 0):
         refs += [BENCH / "edges.md", Path("neural_decoder/crop_edges.py")]
     if getattr(args, "switch_rate", 0):
@@ -723,6 +729,7 @@ def train(args):
             ("silence_history", False),
             ("path_weight", 0.0),
             ("neighbor_weight", 0.0),
+            ("gap_weight", 0.0),
             ("lower_rate", 1.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
@@ -795,6 +802,12 @@ def train(args):
         rng = seed_for(args.seed, step, 9)
         if examples:
             loss = partial_ctc(logits, examples)
+            if getattr(args, "gap_weight", 0):
+                from neural_decoder.reviewed_gaps import contrast as gap_loss
+
+                loss = loss + args.gap_weight * gap_loss(
+                    logits, examples, seed_for(args.seed, step, 182)
+                )
         else:
             loss = F.ctc_loss(
                 logits.float(), target.to(device), lengths, counts, reduction="sum"
@@ -899,6 +912,7 @@ def main():
     p.add_argument("--consistency-weight", type=float, default=0.0)
     p.add_argument("--path-weight", type=float, default=0.0)
     p.add_argument("--neighbor-weight", type=float, default=0.0)
+    p.add_argument("--gap-weight", type=float, default=0.0)
     p.add_argument("--background-rate", type=float, default=0.0)
     p.add_argument("--history-rate", type=float, default=0.0)
     p.add_argument("--mark-context", choices=("history", "aperture"))
@@ -941,6 +955,10 @@ def main():
         p.error("Use --cycles only for coverage training")
     if not 0.0 <= args.path_weight <= 1.0:
         p.error("Use a path concentration weight in [0, 1]")
+    if args.gap_weight and (
+        not 0 <= args.gap_weight <= 1 or args.arm not in ("balanced", "inventory")
+    ):
+        p.error("Use a reviewed gap weight in [0, 1] in balanced or inventory training")
     if args.neighbor_weight and (
         not 0 <= args.neighbor_weight <= 1 or args.arm not in ("balanced", "inventory")
     ):
