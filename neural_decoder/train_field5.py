@@ -373,9 +373,21 @@ class Batches:
                 elif kind == "echo":
                     from neural_decoder.survey_synthetic import recorded_sender
 
-                    y, lbl, info = recorded_sender(
+                    generator = recorded_sender
+                    if (
+                        getattr(args, "burst_rate", 0)
+                        and seed_for(seed, step, 119).random() < args.burst_rate
+                    ):
+                        from neural_decoder.survey_bursts import burst_sender
+
+                        generator = burst_sender
+                    y, lbl, info = generator(
                         seed, noise_bank=self.hybrid.noise, timings=self.rhythms
                     )
+                    if info["mode"] == "burst":
+                        u["synth_pace_changes"] += info["pace_changes"]
+                        u["synth_hesitations"] += info["hesitations"]
+                        u["synth_burst_samples"] += len(y)
                     sample_keys(info, u)
                 elif kind == "measured":
                     y, lbl, info = keyed_waveform(
@@ -430,6 +442,12 @@ def reference_paths(args):
     refs += [BENCH / (name + ".json") for name in INPUTS]
     if getattr(args, "ema_decay", 0.991) != 0.991:
         refs.append(BENCH / "slow-average.md")
+    if getattr(args, "burst_rate", 0):
+        refs.append(BENCH / "short-bursts.md")
+        refs += [
+            Path("neural_decoder") / (name + ".py")
+            for name in ("survey_bursts", "survey_synthetic", "field5_audio", "survey_rhythm")
+        ]
     refs += [
         Path("benchmarks/receiver-views") / (name + ".json")
         for name in (
@@ -569,6 +587,7 @@ def train(args):
             ("tempo_rate", 0.0),
             ("competitor_rate", 0.0),
             ("reception_rate", 0.0),
+            ("burst_rate", 0.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -708,6 +727,7 @@ def main():
     p.add_argument("--tempo-rate", type=float, default=0.0)
     p.add_argument("--competitor-rate", type=float, default=0.0)
     p.add_argument("--reception-rate", type=float, default=0.0)
+    p.add_argument("--burst-rate", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -741,6 +761,10 @@ def main():
         p.error("Use --cycles only for coverage training")
     if args.switch_rate and (args.arm != "balanced" or not 0 <= args.switch_rate <= 1):
         p.error("Use a valid sender-switch probability in balanced refinement")
+    if args.burst_rate and (
+        args.arm not in ("balanced", "coverage", "inventory") or not 0 <= args.burst_rate <= 1
+    ):
+        p.error("Use a valid short-passage probability with surveyed timing donors")
     if args.reception_rate and (
         args.arm not in ("balanced", "coverage", "inventory") or not 0 <= args.reception_rate <= 1
     ):

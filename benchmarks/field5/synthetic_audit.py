@@ -39,6 +39,10 @@ def audit(args):
         )
         timings = SurveyRhythms(plan)
         generator = recorded_sender
+        if getattr(args, "bursts", False):
+            from neural_decoder.survey_bursts import burst_sender
+
+            generator = burst_sender
         print(timings.counts, flush=True)
     bank = []
     noise = {}
@@ -71,6 +75,10 @@ def audit(args):
         rows.append({k: row.get(k) for k in MEASUREMENTS} | calibrated)
         settings.append({k: m[k] for k in ["wpm", "snr_db", "width_hz", "peak_dbfs"]})
         counts["mode_" + m["mode"]] += 1
+        if m["mode"] == "burst":
+            counts["changes"] += m["pace_changes"]
+            counts["hesitations"] += m["hesitations"]
+            counts["shorter_than_2s"] += int(len(audio) < 2 * SR)
         counts.update({k: int(m[k]) for k in ("fading", "donor", "hand")})
         counts["qrm"] += m["qrm"] is not None
         if args.surveys:
@@ -110,7 +118,10 @@ def main():
     p.add_argument("--out", type=Path, default=HERE / "synthesis.json")
     p.add_argument("--surveys", nargs="+", type=Path)
     p.add_argument("--withhold", type=Path)
+    p.add_argument("--bursts", action="store_true")
     args = p.parse_args()
+    if args.bursts and not args.surveys:
+        p.error("Short passages require observed training rhythms")
     if args.surveys and args.out.resolve() == HERE / "synthesis.json":
         p.error("Choose a separate output for the new training analysis")
     report = audit(args)

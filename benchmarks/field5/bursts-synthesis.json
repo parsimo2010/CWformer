@@ -1,0 +1,426 @@
+{
+  "catalog_sha256": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "marks_sha256": "9e19c46bcd1c3e3b6e09ddd42e2bbcdec6b92417c1bf2cc828dfeb31b1beb950",
+  "noise_sha256": {
+    "noise_20m_day.wav": "5a66a1107a3b1c6948dc455f3895d922b6cb246686bce0f435928252ab7ab5fe",
+    "noise_20m_night.wav": "4d52568e9db5073bfad1b94b420495d9d880fdd27bcc789d0ecec73bc35b16ad",
+    "noise_40m_day.wav": "bfd8517f50d2e125b53e6ceeb01a75e668624a1d62b05c90ab49a47dba2c85ad"
+  },
+  "seed": 693110,
+  "count": 3500,
+  "keyed_symbols": 14771,
+  "counts": {
+    "mode_burst": 3500,
+    "changes": 233,
+    "hesitations": 459,
+    "shorter_than_2s": 1330,
+    "fading": 1618,
+    "donor": 3500,
+    "hand": 1458,
+    "qrm": 1504,
+    "delayed_path": 1152,
+    "stronger_neighbour": 41,
+    "recorded_noise": 2231,
+    "impulse_noise": 896,
+    "set_at_or_below_0dB": 598,
+    "set_at_or_below_5dB": 1511
+  },
+  "settings": {
+    "peak_dbfs": {
+      "n": 3500,
+      "quantiles": [
+        -37.389,
+        -30.915,
+        -6.507,
+        -3.813,
+        -1.837,
+        -0.51,
+        -0.51
+      ]
+    },
+    "snr_db": {
+      "n": 3500,
+      "quantiles": [
+        -6.218,
+        -4.15,
+        1.213,
+        7.884,
+        14.747,
+        22.498,
+        28.5
+      ]
+    },
+    "width_hz": {
+      "n": 3500,
+      "quantiles": [
+        140.0,
+        150.602,
+        297.242,
+        390.864,
+        486.161,
+        632.529,
+        722.052
+      ]
+    },
+    "wpm": {
+      "n": 3500,
+      "quantiles": [
+        5.131,
+        7.327,
+        15.767,
+        21.967,
+        37.646,
+        68.829,
+        79.737
+      ]
+    }
+  },
+  "quantiles": [
+    1,
+    5,
+    25,
+    50,
+    75,
+    95,
+    99
+  ],
+  "stress": {
+    "snr_le_5": {
+      "clips": 1176,
+      "measured": 2891
+    },
+    "snr_le_0": {
+      "clips": 425,
+      "measured": 2891
+    },
+    "jitter_gt_10": {
+      "clips": 609,
+      "measured": 2314
+    },
+    "wpm_le_10": {
+      "clips": 300,
+      "measured": 3266
+    },
+    "wpm_gt_40": {
+      "clips": 778,
+      "measured": 3266
+    },
+    "wpm_gt_50": {
+      "clips": 457,
+      "measured": 3266
+    },
+    "mark_span_gt_10": {
+      "clips": 323,
+      "measured": 1970
+    }
+  },
+  "measures": {
+    "bandwidth_90_hz": {
+      "n": 3500,
+      "quantiles": [
+        15.625,
+        23.438,
+        125.0,
+        257.812,
+        398.438,
+        585.938,
+        711.016
+      ]
+    },
+    "character_wpm": {
+      "n": 3266,
+      "quantiles": [
+        5.4,
+        7.9,
+        16.4,
+        23.5,
+        39.3,
+        68.975,
+        82.8
+      ]
+    },
+    "crest_db": {
+      "n": 3500,
+      "quantiles": [
+        9.077,
+        10.193,
+        11.671,
+        12.624,
+        13.799,
+        18.262,
+        23.78
+      ]
+    },
+    "dah_dit_ratio": {
+      "n": 2625,
+      "quantiles": [
+        1.926,
+        2.31,
+        2.755,
+        2.933,
+        3.187,
+        4.033,
+        4.757
+      ]
+    },
+    "dit_ms": {
+      "n": 3266,
+      "quantiles": [
+        14.5,
+        17.425,
+        30.5,
+        51.0,
+        73.2,
+        152.375,
+        223.0
+      ]
+    },
+    "down_spread_db": {
+      "n": 1983,
+      "quantiles": [
+        1.02,
+        1.704,
+        3.276,
+        5.233,
+        8.676,
+        14.206,
+        18.044
+      ]
+    },
+    "down_to_up_db": {
+      "n": 2909,
+      "quantiles": [
+        0.697,
+        1.759,
+        4.638,
+        9.152,
+        15.232,
+        22.883,
+        27.708
+      ]
+    },
+    "duration_seconds": {
+      "n": 3500,
+      "quantiles": [
+        0.748,
+        0.938,
+        1.585,
+        2.463,
+        3.952,
+        6.596,
+        6.67
+      ]
+    },
+    "element_jitter_pct": {
+      "n": 2314,
+      "quantiles": [
+        0.0,
+        1.3,
+        2.9,
+        5.2,
+        10.5,
+        17.535,
+        22.174
+      ]
+    },
+    "farnsworth_ratio": {
+      "n": 519,
+      "quantiles": [
+        0.775,
+        0.868,
+        0.986,
+        1.103,
+        1.3,
+        1.705,
+        1.919
+      ]
+    },
+    "gap_dbfs": {
+      "n": 2909,
+      "quantiles": [
+        -62.883,
+        -53.166,
+        -33.756,
+        -26.328,
+        -21.979,
+        -17.859,
+        -15.541
+      ]
+    },
+    "intra_mark_detune_mad_hz": {
+      "n": 2880,
+      "quantiles": [
+        0.104,
+        0.241,
+        0.879,
+        2.078,
+        4.366,
+        9.585,
+        14.801
+      ]
+    },
+    "key_dbfs": {
+      "n": 2909,
+      "quantiles": [
+        -50.811,
+        -43.049,
+        -20.997,
+        -16.323,
+        -12.871,
+        -9.037,
+        -6.841
+      ]
+    },
+    "letter_jitter_pct": {
+      "n": 1210,
+      "quantiles": [
+        0.0,
+        0.7,
+        2.2,
+        4.6,
+        10.575,
+        21.155,
+        30.364
+      ]
+    },
+    "letter_spacing_ratio": {
+      "n": 1646,
+      "quantiles": [
+        0.709,
+        0.8,
+        0.96,
+        1.026,
+        1.201,
+        1.517,
+        1.631
+      ]
+    },
+    "mark_level_span_db": {
+      "n": 1970,
+      "quantiles": [
+        1.0,
+        1.7,
+        3.2,
+        5.0,
+        8.4,
+        14.055,
+        18.0
+      ]
+    },
+    "peak_dbfs": {
+      "n": 3500,
+      "quantiles": [
+        -37.381,
+        -30.913,
+        -6.507,
+        -3.813,
+        -1.837,
+        -0.51,
+        -0.51
+      ]
+    },
+    "rms_dbfs": {
+      "n": 3500,
+      "quantiles": [
+        -50.419,
+        -44.128,
+        -20.69,
+        -16.784,
+        -14.589,
+        -12.185,
+        -11.012
+      ]
+    },
+    "snr_250hz_db": {
+      "n": 2891,
+      "quantiles": [
+        -8.11,
+        -3.5,
+        2.05,
+        7.8,
+        14.2,
+        21.95,
+        27.02
+      ]
+    },
+    "successive_marks_median_db": {
+      "n": 1983,
+      "quantiles": [
+        0.292,
+        0.493,
+        0.983,
+        1.549,
+        2.282,
+        4.371,
+        6.076
+      ]
+    },
+    "successive_marks_p90_db": {
+      "n": 1983,
+      "quantiles": [
+        0.712,
+        1.196,
+        2.301,
+        3.636,
+        5.334,
+        9.312,
+        12.124
+      ]
+    },
+    "tone_hz": {
+      "n": 3500,
+      "quantiles": [
+        466.78,
+        511.7,
+        679.7,
+        699.2,
+        716.8,
+        882.8,
+        931.6
+      ]
+    },
+    "word_jitter_pct": {
+      "n": 282,
+      "quantiles": [
+        0.0,
+        1.1,
+        6.275,
+        13.8,
+        21.7,
+        37.19,
+        47.008
+      ]
+    },
+    "word_spacing_ratio": {
+      "n": 562,
+      "quantiles": [
+        0.703,
+        0.764,
+        0.962,
+        1.191,
+        1.568,
+        2.499,
+        3.003
+      ]
+    }
+  },
+  "survey": "4368a6fd365a0a9a6c8809327c82ff002629b0444b9fd0ee130c196ba3ea425b",
+  "donors": {
+    "short_or_incomplete": 32128,
+    "used": 64011,
+    "word": 41681,
+    "below_11": 523,
+    "over_40": 2501,
+    "jitter_above_8": 2119,
+    "sources": 30,
+    "extreme": 5034
+  },
+  "locks": {
+    "runs\\field5\\hdsdr": "ff2598028bced265bee1c1895f4dc2ec9cd464e22d10ff57ef114e3e7e7733a0",
+    "runs\\field5\\historical": "d12833ac13388f411680d9d40a6e4348493c0feeb123eb79005c0797c5dd107c",
+    "runs\\field5\\hdsdr-extra": "063b43f2ca94065bc61a7be206319f70ecc16474919b9587d37d00ff845c5b06",
+    "runs\\field5\\hdsdr-sweeps": "530fea687d41bc7dbdd55991f4a99057905da351db6149f23124a0db55f86d59",
+    "runs\\field5\\historical-sweeps": "1a6a422be674180291644e04427ad5a531ce9fee36d2ef12572ab62dfc2fb8e6",
+    "runs\\field5\\hdsdr-deep": "128bd165ec7878b8e316599e45203ac3b6677c304f53e91e75f4bedab278dda1"
+  }
+}
