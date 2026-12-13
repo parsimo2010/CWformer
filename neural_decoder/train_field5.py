@@ -195,6 +195,15 @@ class Batches:
                 from neural_decoder.survey_objectives import CarrierTargets
 
                 self.carrier_targets = CarrierTargets(self.survey, self.hybrid.noise)
+            if getattr(args, "switch_rate", 0):
+                from neural_decoder.survey_switches import Switches
+
+                self.switches = Switches(
+                    self.survey,
+                    self.hybrid.noise,
+                    self.carrier_targets.guide if self.carrier_targets else None,
+                )
+                args.switch_eligible = self.switches.eligible
             if args.arm in ("coverage", "balanced", "inventory"):
                 from neural_decoder.survey_rhythm import SurveyRhythms
 
@@ -226,6 +235,12 @@ class Batches:
             kind, shape, indexes = self.inventory.take(step)
         else:
             kind = kind_for(args.seed, step, args.arm)
+            if (
+                kind == "reviewed"
+                and getattr(args, "switch_rate", 0)
+                and seed_for(args.seed, step, 64).random() < args.switch_rate
+            ):
+                kind = "switch"
         chance = 0.18 if args.arm == "refine" else 0.29
         examples = []
         rows = []
@@ -255,6 +270,11 @@ class Batches:
                 u["reviewed:" + part.source] += 1
                 u["reviewed_keyed"] += len(part.ends)
                 u["real_negatives"] += int(not part.ends)
+            block = pack(rows, align=96)
+        elif kind == "switch":
+            for draw in range(3):
+                pcm, label, text = self.switches.example(seed_for(args.seed, step, 65 + draw), u)
+                rows.append((self.front(pcm, 8000), label, text))
             block = pack(rows, align=96)
         elif kind == "survey" or kind == "hard":
             perturb = None
@@ -391,6 +411,10 @@ def reference_paths(args):
         refs += [BENCH / "objectives.md", Path("neural_decoder/survey_objectives.py")]
     if getattr(args, "edge_rate", 0):
         refs += [BENCH / "edges.md", Path("neural_decoder/crop_edges.py")]
+    if getattr(args, "switch_rate", 0):
+        refs += [BENCH / "switches.md", Path("neural_decoder/survey_switches.py")]
+        if Path("neural_decoder/survey_objectives.py") not in refs:
+            refs.append(Path("neural_decoder/survey_objectives.py"))
     if getattr(args, "preload_intervals", None):
         refs += [
             Path(args.preload_intervals) / "index.json",
@@ -469,6 +493,7 @@ def train(args):
             ("space_weight", 0.0),
             ("receiver_noise", 0.0),
             ("edge_rate", 0.0),
+            ("switch_rate", 0.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -604,6 +629,7 @@ def main():
     p.add_argument("--space-weight", type=float, default=0.0)
     p.add_argument("--receiver-noise", type=float, default=0.0)
     p.add_argument("--edge-rate", type=float, default=0.0)
+    p.add_argument("--switch-rate", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -634,6 +660,8 @@ def main():
         p.error("Invalid checkpoint interval, cycle count or risk weight")
     if args.arm != "coverage" and args.cycles != 1:
         p.error("Use --cycles only for coverage training")
+    if args.switch_rate and (args.arm != "balanced" or not 0 <= args.switch_rate <= 1):
+        p.error("Use a valid sender-switch probability in balanced refinement")
     if args.edge_rate and (
         args.arm != "balanced" or args.carrier_weight or not 0 <= args.edge_rate <= 1
     ):

@@ -1,0 +1,38 @@
+{
+  "bank": "e997b2fc9eff89b342c8990daff137ca16b44d029975190efc740d07026203c1",
+  "duration_seconds": {
+    "max": 10.579375,
+    "median": 6.391875000000001,
+    "min": 2.73175,
+    "q10": 4.5416125,
+    "q90": 8.5197625
+  },
+  "eligible": 52530,
+  "exposures": {
+    "abrupt_pitch": 283,
+    "abrupt_speed": 608,
+    "adjacent_during_switch": 399,
+    "sender_changes": 1024,
+    "similar_pitch": 514,
+    "switch_keys": 9060,
+    "weaker_incoming": 350
+  },
+  "inputs": {
+    "runs\\field5\\hdsdr": "ff2598028bced265bee1c1895f4dc2ec9cd464e22d10ff57ef114e3e7e7733a0",
+    "runs\\field5\\hdsdr-deep": "128bd165ec7878b8e316599e45203ac3b6677c304f53e91e75f4bedab278dda1",
+    "runs\\field5\\hdsdr-extra": "063b43f2ca94065bc61a7be206319f70ecc16474919b9587d37d00ff845c5b06",
+    "runs\\field5\\hdsdr-sweeps": "530fea687d41bc7dbdd55991f4a99057905da351db6149f23124a0db55f86d59",
+    "runs\\field5\\historical": "d12833ac13388f411680d9d40a6e4348493c0feeb123eb79005c0797c5dd107c",
+    "runs\\field5\\historical-sweeps": "1a6a422be674180291644e04427ad5a531ce9fee36d2ef12572ab62dfc2fb8e6"
+  },
+  "mean_power_dbfs": {
+    "max": -9.835599899291992,
+    "median": -24.160536766052246,
+    "min": -41.506813049316406,
+    "q10": -33.36615409851074,
+    "q90": -14.879644966125488
+  },
+  "seed": 785382,
+  "source": "4368a6fd365a0a9a6c8809327c82ff002629b0444b9fd0ee130c196ba3ea425b",
+  "sources": 30
+}
