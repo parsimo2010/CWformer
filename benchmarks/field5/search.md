@@ -36,3 +36,5 @@ Provide only `OUT/audio` to fresh reviewers. The [cutting code](gap_review.py) v
 ## Incremental coherent drift pass
 
 The [five-pass HDSDR result](hdsdr-recall.json) accounts for all 22,032 timed character observations at both 10 and 18 Hz tolerance. The 69,096 extra windows include all three previously outside 10 Hz. To reproduce, pass `--drift` with the same command, retaining the additional `WORK/hdsdr-drift` folder. This is evidence of earlier-station recall. It provides no universal sensitivity bound for unseen, rapidly wandering, or marginally keyed transmissions.
+
+The [five-pass external result](external-recall.json) covers 24,756 of 24,767 earlier timed characters at 10 Hz tolerance and all 24,767 at 18 Hz. In this set the added 39,857 drift candidates left those totals unchanged. They can still cover transmissions missing from the previous transcripts. The older reference annotations determine this denominator, so real weak-signal completeness must also be checked by independent known-signal additions.

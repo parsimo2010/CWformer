@@ -7,6 +7,7 @@ review and clip order. Each draw checks the original signed-PCM SHA-256.
 import argparse
 import hashlib
 import json
+import os
 import wave
 from pathlib import Path
 
@@ -32,9 +33,22 @@ class Bank:
     def preload(self):
         """Read the train-only file sequentially before shuffled access across a mount."""
         if isinstance(self.data, np.memmap):
-            self.data = np.array(self.data, copy=True)
-            self.data.flags.writeable = False
-        self.verify()
+            path = Path(self.data.filename)
+            mirror = os.environ.get("CWFORMER_PCM_MIRROR")
+            if mirror:
+                candidate = Path(mirror) / (self.hash + ".s16")
+                if candidate.is_file():
+                    path = candidate
+            if path.stat().st_size != self.data.nbytes:
+                raise ValueError("Cache length changed")
+            # A single bulk read avoids random page faults across a WSL mount.
+            data = np.fromfile(path, dtype="<i2")
+            if data.nbytes != self.data.nbytes or hashlib.sha256(data).hexdigest() != self.hash:
+                raise ValueError("Cache file hash mismatch")
+            data.flags.writeable = False
+            self.data = data
+        else:
+            self.verify()
 
     def read(self, i, c):
         x = self.data[self.offsets[i] : self.offsets[i + 1]]
