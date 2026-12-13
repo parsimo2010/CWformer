@@ -432,9 +432,19 @@ class Batches:
                         from neural_decoder.survey_bursts import burst_sender
 
                         generator = burst_sender
+                    elif (
+                        getattr(args, "pause_rate", 0)
+                        and seed_for(seed, step, 123).random() < args.pause_rate
+                    ):
+                        from neural_decoder.survey_spacing import spaced_sender
+
+                        generator = spaced_sender
                     y, lbl, info = generator(
                         seed, noise_bank=self.hybrid.noise, timings=self.rhythms
                     )
+                    if info.get("varied_words"):
+                        u["synth_pause_trials"] += 1
+                        u["synth_varied_words"] += sum(k["word_before"] for k in info["keys"])
                     if info["mode"] == "burst":
                         u["synth_pace_changes"] += info["pace_changes"]
                         u["synth_hesitations"] += info["hesitations"]
@@ -511,6 +521,12 @@ def reference_paths(args):
         refs += [BENCH / "concentration.md", Path("neural_decoder/path_concentration.py")]
     if getattr(args, "neighbor_weight", 0):
         refs += [BENCH / "neighbors.md", Path("neural_decoder/morse_neighbors.py")]
+    if getattr(args, "pause_rate", 0):
+        refs.append(BENCH / "word-pauses.md")
+        refs += [
+            Path("neural_decoder") / (name + ".py")
+            for name in ("survey_spacing", "survey_synthetic", "field5_audio", "survey_rhythm")
+        ]
     if getattr(args, "burst_rate", 0):
         refs.append(BENCH / "short-bursts.md")
         refs += [
@@ -688,6 +704,7 @@ def train(args):
             ("competitor_rate", 0.0),
             ("reception_rate", 0.0),
             ("burst_rate", 0.0),
+            ("pause_rate", 0.0),
             ("consistency_weight", 0.0),
             ("background_rate", 0.0),
             ("history_rate", 0.0),
@@ -867,6 +884,7 @@ def main():
     p.add_argument("--competitor-rate", type=float, default=0.0)
     p.add_argument("--reception-rate", type=float, default=0.0)
     p.add_argument("--burst-rate", type=float, default=0.0)
+    p.add_argument("--pause-rate", type=float, default=0.0)
     p.add_argument("--consistency-weight", type=float, default=0.0)
     p.add_argument("--path-weight", type=float, default=0.0)
     p.add_argument("--neighbor-weight", type=float, default=0.0)
@@ -948,6 +966,12 @@ def main():
         p.error("Paired training requires added noise or rivals and identical key boundaries")
     if args.switch_rate and (args.arm != "balanced" or not 0 <= args.switch_rate <= 1):
         p.error("Use a valid sender-switch probability in balanced refinement")
+    if args.pause_rate and (
+        not 0 < args.pause_rate <= 1
+        or args.arm not in ("balanced", "coverage", "inventory")
+        or args.burst_rate
+    ):
+        p.error("Vary full-length word pauses separately with surveyed timing donors")
     if args.burst_rate and (
         args.arm not in ("balanced", "coverage", "inventory") or not 0 <= args.burst_rate <= 1
     ):

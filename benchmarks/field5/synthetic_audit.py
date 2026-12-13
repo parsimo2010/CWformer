@@ -39,6 +39,10 @@ def audit(args):
         )
         timings = SurveyRhythms(plan)
         generator = recorded_sender
+        if getattr(args, "pauses", False):
+            from neural_decoder.survey_spacing import spaced_sender
+
+            generator = spaced_sender
         if getattr(args, "bursts", False):
             from neural_decoder.survey_bursts import burst_sender
 
@@ -79,6 +83,9 @@ def audit(args):
             counts["changes"] += m["pace_changes"]
             counts["hesitations"] += m["hesitations"]
             counts["shorter_than_2s"] += int(len(audio) < 2 * SR)
+        if m.get("varied_words"):
+            counts["pause_trials"] += 1
+            counts["word_pauses"] += sum(k["word_before"] for k in m["keys"])
         counts.update({k: int(m[k]) for k in ("fading", "donor", "hand")})
         counts["qrm"] += m["qrm"] is not None
         if args.surveys:
@@ -118,8 +125,12 @@ def main():
     p.add_argument("--out", type=Path, default=HERE / "synthesis.json")
     p.add_argument("--surveys", nargs="+", type=Path)
     p.add_argument("--withhold", type=Path)
-    p.add_argument("--bursts", action="store_true")
+    style = p.add_mutually_exclusive_group()
+    style.add_argument("--bursts", action="store_true")
+    style.add_argument("--pauses", action="store_true")
     args = p.parse_args()
+    if args.pauses and not args.surveys:
+        p.error("Word variation requires surveyed donor clocks")
     if args.bursts and not args.surveys:
         p.error("Short passages require observed training rhythms")
     if args.surveys and args.out.resolve() == HERE / "synthesis.json":
