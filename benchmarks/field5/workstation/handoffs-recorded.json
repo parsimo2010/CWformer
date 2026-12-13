@@ -1,0 +1,211 @@
+{
+  "seed": 431619,
+  "partition": "development replay",
+  "catalog_sha256": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "checkpoint_sha256": "25fd206ce7a5817a075396ae2c731dd690fd143d9ed701a3a767e0d57cae50ee",
+  "startup_silence_ms": 160,
+  "threads": 2,
+  "interop_threads": 1,
+  "chunk_ms": 120,
+  "april_sha256": null,
+  "results": {
+    "v3": {
+      "all": {
+        "sessions": 4,
+        "switches": 4,
+        "characters": 299,
+        "edits": 12,
+        "prefix_symbols": 12,
+        "prefix_edits": 1,
+        "prefix_exact": 3,
+        "cold_prefix_edits": 0,
+        "cold_prefix_exact": 4,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 0
+      },
+      "development-on-air": {
+        "sessions": 4,
+        "switches": 4,
+        "characters": 299,
+        "edits": 12,
+        "prefix_symbols": 12,
+        "prefix_edits": 1,
+        "prefix_exact": 3,
+        "cold_prefix_edits": 0,
+        "cold_prefix_exact": 4,
+        "no_matching_symbol": 0,
+        "leading_unmatched_symbols": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "development-on-air/00-044640",
+      "rate": 8000,
+      "seconds": 26.58,
+      "turns": [
+        {
+          "source": "K9UIY",
+          "text": "VY TIRENG <BT> SOWL C S U HW IT GOES TMW <AR> NF7N K9UIY K",
+          "pitch_hz": 747,
+          "wpm": null,
+          "start": 0,
+          "end": 190240,
+          "recording_id": "utah-20261119-044640",
+          "source_start": 11360,
+          "source_end": 201600
+        },
+        {
+          "source": "NF7N",
+          "text": "D NF7N",
+          "pitch_hz": 833,
+          "wpm": null,
+          "start": 190240,
+          "end": 212640,
+          "recording_id": "utah-20261119-044640",
+          "source_start": 201600,
+          "source_end": 224000
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "VY TIRENG <BT> SOWL C S U HWITGS TMW <AR> NF7N K9UIY K D RF7N",
+          "handoffs": [
+            {
+              "prefix": "DNF",
+              "errors": 1,
+              "cold_errors": 0,
+              "cold_text": "D NF7N"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "development-on-air/01-044904",
+      "rate": 8000,
+      "seconds": 32.87,
+      "turns": [
+        {
+          "source": "K3PR",
+          "text": "Q DE K3PR K3PR CQ DE K3PR K",
+          "pitch_hz": 700,
+          "wpm": null,
+          "start": 0,
+          "end": 208800,
+          "recording_id": "utah-20261119-044904",
+          "source_start": 0,
+          "source_end": 208800
+        },
+        {
+          "source": "W2GLN",
+          "text": "K3PR K3PR",
+          "pitch_hz": 584,
+          "wpm": null,
+          "start": 208800,
+          "end": 262960,
+          "recording_id": "utah-20261119-044904",
+          "source_start": 208800,
+          "source_end": 262960
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "Q DE K3PR K3PR CQ DE K3PR K K3PR K3PR",
+          "handoffs": [
+            {
+              "prefix": "K3P",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "K3PR K3PR"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "development-on-air/02-044904",
+      "rate": 8000,
+      "seconds": 51.57,
+      "turns": [
+        {
+          "source": "W2GLN",
+          "text": "W2GLN W2GLN K",
+          "pitch_hz": 584,
+          "wpm": null,
+          "start": 0,
+          "end": 81840,
+          "recording_id": "utah-20261119-044904",
+          "source_start": 274960,
+          "source_end": 356800
+        },
+        {
+          "source": "K3PR",
+          "text": "RR W2GLN DE K3PR GE TNX CALL UR 57N 57N QTH TRENTON , TX TRENT",
+          "pitch_hz": 700,
+          "wpm": null,
+          "start": 81840,
+          "end": 412560,
+          "recording_id": "utah-20261119-044904",
+          "source_start": 356800,
+          "source_end": 687520
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": "W2 GLN \"2 GLN K RR W2GLN DE K3PR GE TNX CALL UR 5 7N 57N QTH TREN TON , TX TR EN T",
+          "handoffs": [
+            {
+              "prefix": "RRW",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "RR W2GLN DE K3PR GE TNX CALL UR 5 7N 57N QTH TREN TON , TX TR EN T"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "development-on-air/03-124156",
+      "rate": 8000,
+      "seconds": 62.01,
+      "turns": [
+        {
+          "source": "N8CT",
+          "text": ", DID YOU GET A CHANCE TO LOOK AT PAULS VIDEO OF HIS TRACKING PLANES PROGRAM? BK",
+          "pitch_hz": 743,
+          "wpm": null,
+          "start": 0,
+          "end": 344720,
+          "recording_id": "utah-20261119-124156",
+          "source_start": 714720,
+          "source_end": 1059440
+        },
+        {
+          "source": "WA3UCR",
+          "text": "R RYES I DID, VERY IMPRESSIVE ES HE IS A",
+          "pitch_hz": 743,
+          "wpm": null,
+          "start": 344720,
+          "end": 496080,
+          "recording_id": "utah-20261119-124156",
+          "source_start": 1059440,
+          "source_end": 1210800
+        }
+      ],
+      "decoders": {
+        "v3": {
+          "text": ", DID YOU GET A CHANCE TO LOOK AT PAULS VIDEO OF HIS TRACKING PLANES PROGRAM? BK R RYES I DID, VERY IMPRESSIVE ES HE IS A",
+          "handoffs": [
+            {
+              "prefix": "RRY",
+              "errors": 0,
+              "cold_errors": 0,
+              "cold_text": "R RYES I DID, VERY IMPRESSIVE ES HE IS A"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

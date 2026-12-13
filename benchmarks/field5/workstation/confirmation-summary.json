@@ -1,0 +1,65 @@
+{
+  "unpaced": {
+    "cases": 298,
+    "seconds": 779.88125,
+    "elapsed": 235.70281559971045,
+    "edits": 53,
+    "characters": 1503,
+    "cer": 0.03526280771789754,
+    "edit_types": {
+      "insertions": 10,
+      "deletions": 28,
+      "substitutions": 15
+    },
+    "rtf": 0.3022291093672408
+  },
+  "cold_model_load_seconds": 0.22300940001150593,
+  "rtf_including_one_cold_model_load": 0.30251506238894954,
+  "paced": {
+    "cases": 298,
+    "seconds": 779.88125,
+    "elapsed": 812.0731943001156,
+    "edits": 53,
+    "characters": 1503,
+    "cer": 0.03526280771789754,
+    "edit_types": {
+      "insertions": 10,
+      "deletions": 28,
+      "substitutions": 15
+    },
+    "statuses": {
+      "timed": 968,
+      "eof_only": 245,
+      "substitution": 15,
+      "insertion": 4,
+      "deletion": 10
+    },
+    "reference_keyed": 1238,
+    "negative_lags": 0,
+    "correct_in_stream_within_800_ms": 968,
+    "latency_ms_p50_p95_p99": [
+      291.44329999965635,
+      390.3322750161692,
+      418.6914609952192
+    ],
+    "handoffs": 3,
+    "complete_prefixes": 3,
+    "exact_three_symbol_prefixes": 3,
+    "shorter_prefixes": []
+  },
+  "same_copy": true,
+  "gates": {
+    "cer_below_9_percent": true,
+    "rtf_below_one": true,
+    "paced_p95_below_800_ms": true
+  },
+  "all_three": true,
+  "pi5_cpu_estimate": {
+    "workstation_to_pi_slowdown": 3.794904458598726,
+    "estimated_rtf": 1.146930594656064,
+    "simulated_p95_ms": 4018.849173645094,
+    "assumption": "Constant x86-to-AArch64 slowdown applied to full block work, two threads; paced arrivals and queueing simulated. No device timing.",
+    "workstation_proxy": "https://browser.geekbench.com/v6/cpu/13643863",
+    "pi5_proxy": "https://browser.geekbench.com/v6/cpu/11949508"
+  }
+}

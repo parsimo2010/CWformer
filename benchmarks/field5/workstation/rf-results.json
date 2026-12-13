@@ -1,0 +1,85 @@
+{
+  "unpaced": {
+    "cases": 322,
+    "seconds": 633.5341458333334,
+    "elapsed": 171.29778569974587,
+    "edits": 49,
+    "characters": 1529,
+    "cer": 0.032047089601046436,
+    "edit_types": {
+      "insertions": 2,
+      "deletions": 19,
+      "substitutions": 28
+    },
+    "rtf": 0.27038445650695825
+  },
+  "cold_model_load_seconds": 0.3077933000167832,
+  "rtf_including_one_cold_model_load": 0.27087029188306405,
+  "paced": {
+    "cases": 322,
+    "seconds": 633.5341458333334,
+    "elapsed": 664.8988519997802,
+    "edits": 49,
+    "characters": 1529,
+    "cer": 0.032047089601046436,
+    "edit_types": {
+      "insertions": 2,
+      "deletions": 19,
+      "substitutions": 28
+    },
+    "statuses": {
+      "timed": 1015,
+      "eof_only": 297,
+      "deletion": 14,
+      "substitution": 28
+    },
+    "reference_keyed": 1354,
+    "negative_lags": 0,
+    "correct_in_stream_within_800_ms": 1015,
+    "latency_ms_p50_p95_p99": [
+      259.9514000080987,
+      373.6916800060783,
+      433.11786000086744
+    ],
+    "handoffs": 0,
+    "complete_prefixes": 0,
+    "exact_three_symbol_prefixes": 0,
+    "shorter_prefixes": []
+  },
+  "same_copy": true,
+  "gates": {
+    "cer_below_9_percent": true,
+    "rtf_below_one": true,
+    "paced_p95_below_800_ms": true
+  },
+  "all_three": true,
+  "pi5_cpu_estimate": {
+    "workstation_to_pi_slowdown": 3.794904458598726,
+    "estimated_rtf": 1.0260831795340493,
+    "simulated_p95_ms": 583.8685219872629,
+    "assumption": "Constant x86-to-AArch64 slowdown applied to full block work, two threads; paced arrivals and queueing simulated. No device timing.",
+    "workstation_proxy": "https://browser.geekbench.com/v6/cpu/13643863",
+    "pi5_proxy": "https://browser.geekbench.com/v6/cpu/11949508"
+  },
+  "uninterrupted_windows": {
+    "lock": "2e1b9f55a37bb8e716f7fdf8ec1c1881bf2137c0ef7e8f8fe77fa535c88f6ef0",
+    "windows": 15,
+    "seconds": 1366.72,
+    "rtf": 0.19801892691998635,
+    "handoffs": 0,
+    "full_window_prefix_hits": 0,
+    "passage_prefix_hits": 0,
+    "all_independently_measured_prefixes": 0,
+    "all_independently_measured_prefix_hits": 0
+  },
+  "uninterrupted_timing": {
+    "verified_keys": 1354,
+    "matched_within_800ms": 1310,
+    "quiet_seconds_after_800ms": 0.0,
+    "false_commits_in_reviewed_quiet": 0
+  },
+  "cer_percent_original_session_bootstrap_95": [
+    2.4366152878263603,
+    3.835765376465471
+  ]
+}
