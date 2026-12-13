@@ -142,6 +142,10 @@ class Batches:
         self.reviewed = ReviewedIntervals(
             additional=True, bank=getattr(args, "preload_intervals", None)
         )
+        if getattr(args, "background_rate", 0):
+            from neural_decoder.receiver_background import Backgrounds
+
+            self.backgrounds = Backgrounds(self.reviewed)
         field = Field(args.catalog, args.profile, args.cache, 3, capture_balance=0.48)
         if field.meta["sha256"] != ORIGINAL:
             raise ValueError("Original field catalog changed")
@@ -287,6 +291,15 @@ class Batches:
                 u["reviewed:" + part.source] += 1
                 u["reviewed_keyed"] += len(part.ends)
                 u["real_negatives"] += int(not part.ends)
+            if kind == "reviewed" and getattr(args, "background_rate", 0):
+                negative = seed_for(args.seed, step, 131)
+                if negative.random() < args.background_rate:
+                    sample = self.backgrounds.draw(negative, u, self.front)
+                    x = attenuate(sample[0], negative, u, chance)
+                    examples.append((x, *sample[1:]))
+                    rows.append((x, [], ""))
+                    u["real_negatives"] += 1
+                    u["cold"] += 1
             block = pack(rows, align=96)
         elif kind == "switch":
             for draw in range(3):
@@ -465,6 +478,8 @@ def reference_paths(args):
         refs.append(BENCH / "slow-average.md")
     if getattr(args, "consistency_weight", 0):
         refs += [BENCH / "consistency.md", Path("neural_decoder/survey_consistency.py")]
+    if getattr(args, "background_rate", 0):
+        refs += [BENCH / "backgrounds.md", Path("neural_decoder/receiver_background.py")]
     if getattr(args, "burst_rate", 0):
         refs.append(BENCH / "short-bursts.md")
         refs += [
@@ -614,6 +629,7 @@ def train(args):
             ("reception_rate", 0.0),
             ("burst_rate", 0.0),
             ("consistency_weight", 0.0),
+            ("background_rate", 0.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
                 raise ValueError("Resume changed " + name)
@@ -766,6 +782,7 @@ def main():
     p.add_argument("--reception-rate", type=float, default=0.0)
     p.add_argument("--burst-rate", type=float, default=0.0)
     p.add_argument("--consistency-weight", type=float, default=0.0)
+    p.add_argument("--background-rate", type=float, default=0.0)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--catalog", type=Path, default=ROOT / "dec06/corpus.json")
     p.add_argument("--marks", type=Path, default=Path("runs/v3-marks.json"))
@@ -797,6 +814,8 @@ def main():
         p.error("Invalid checkpoint interval, cycle count or risk weight")
     if args.arm != "coverage" and args.cycles != 1:
         p.error("Use --cycles only for coverage training")
+    if args.background_rate and (args.arm != "balanced" or not 0 <= args.background_rate <= 1):
+        p.error("Use a valid negative replay probability during balanced refinement")
     if args.consistency_weight and (
         args.arm not in ("balanced", "inventory", "coverage")
         or not 0 < args.consistency_weight <= 1

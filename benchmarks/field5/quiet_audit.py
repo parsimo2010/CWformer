@@ -101,9 +101,9 @@ def negatives(split, edges=False):
     return rows
 
 
-def confirmed(folders, split, search):
+def confirmed(folders, split, search, withhold=HERE / "withhold.json"):
     index = defaultdict(list)
-    discard = {r["id"] for r in load(HERE / "withhold.json")["clips"]}
+    discard = {r["id"] for r in load(withhold)["clips"]}
     for d in folders:
         receipt = load(d / "lock.json")
         for kind in ("catalog", "evidence"):
@@ -158,9 +158,9 @@ def match(row, index):
     return sorted(matched)
 
 
-def audit(split, folders):
+def audit(split, folders, withhold=HERE / "withhold.json"):
     rows = negatives(split) + negatives(split, edges=True)
-    data = confirmed(folders, split, {r["source"] for r in rows})
+    data = confirmed(folders, split, {r["source"] for r in rows}, withhold)
     summary = defaultdict(Counter)
     ledger = []
     for row in rows:
@@ -179,7 +179,7 @@ def audit(split, folders):
         split=split,
         surveys={d.name: stamp(d / "lock.json") for d in folders},
         references={p.as_posix(): stamp(p) for _, p in contexts(split)},
-        withhold=stamp(HERE / "withhold.json"),
+        withhold=stamp(withhold),
         summary=summary,
         overlap=ledger,
     )
@@ -192,6 +192,7 @@ if __name__ == "__main__":
     p.add_argument("folders", nargs="+", type=Path)
     p.add_argument("--split", required=True, choices=["train", "valid"])
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--withhold", type=Path, default=HERE / "withhold.json")
     args = p.parse_args()
-    result = audit(args.split, args.folders)
+    result = audit(args.split, args.folders, args.withhold)
     args.out.write_bytes((json.dumps(result, indent=2, sort_keys=True) + "\n").encode())
