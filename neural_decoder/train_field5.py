@@ -509,6 +509,8 @@ def reference_paths(args):
         refs += [BENCH / "lower-layers.md", Path("neural_decoder/field5_rates.py")]
     if getattr(args, "path_weight", 0):
         refs += [BENCH / "concentration.md", Path("neural_decoder/path_concentration.py")]
+    if getattr(args, "neighbor_weight", 0):
+        refs += [BENCH / "neighbors.md", Path("neural_decoder/morse_neighbors.py")]
     if getattr(args, "burst_rate", 0):
         refs.append(BENCH / "short-bursts.md")
         refs += [
@@ -686,6 +688,7 @@ def train(args):
             ("mark_rate", 1.0),
             ("silence_history", False),
             ("path_weight", 0.0),
+            ("neighbor_weight", 0.0),
             ("lower_rate", 1.0),
         ):
             if original.get(name, default) != getattr(args, name, default):
@@ -788,6 +791,12 @@ def train(args):
                 loss = loss + args.space_weight * contrast(
                     logits, lengths, [row[1] for row in rows], seed_for(args.seed, step, 22)
                 )
+            if getattr(args, "neighbor_weight", 0):
+                from neural_decoder.morse_neighbors import contrast as neighbor_loss
+
+                loss = loss + args.neighbor_weight * neighbor_loss(
+                    logits, lengths, [row[1] for row in rows], seed_for(args.seed, step, 130)
+                )
             if args.carrier_weight and kind in ("survey", "hard"):
                 if len(acoustic) != 1:
                     raise ValueError("Expected one acoustic projection")
@@ -853,6 +862,7 @@ def main():
     p.add_argument("--burst-rate", type=float, default=0.0)
     p.add_argument("--consistency-weight", type=float, default=0.0)
     p.add_argument("--path-weight", type=float, default=0.0)
+    p.add_argument("--neighbor-weight", type=float, default=0.0)
     p.add_argument("--background-rate", type=float, default=0.0)
     p.add_argument("--history-rate", type=float, default=0.0)
     p.add_argument("--mark-context", choices=("history", "aperture"))
@@ -895,6 +905,10 @@ def main():
         p.error("Use --cycles only for coverage training")
     if not 0.0 <= args.path_weight <= 1.0:
         p.error("Use a path concentration weight in [0, 1]")
+    if args.neighbor_weight and (
+        not 0 <= args.neighbor_weight <= 1 or args.arm not in ("balanced", "inventory")
+    ):
+        p.error("Use a neighbor weight in [0, 1] in balanced or inventory training")
     if not 0.0 <= args.lower_rate <= 3.0:
         p.error("Use a lower-layer rate multiplier in [0, 3]")
     if args.mark_context or args.mark_rate != 1:
