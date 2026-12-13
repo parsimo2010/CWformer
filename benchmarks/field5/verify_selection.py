@@ -187,6 +187,9 @@ def references(recipe, surveys, banks):
         if "hdsdr-deep" in names:
             check(spot == "withhold-sweeps", "Earlier review exclusions are missing")
             spot = "withhold-deep"
+        if "wide" in names:
+            check(spot == "withhold-deep", "Earlier review exclusions are missing")
+            spot = "withhold-wide"
         check(
             withheld == Path(f"benchmarks/field5/{spot}.json"), "Missing post-review exclusions"
         )
