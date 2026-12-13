@@ -1,0 +1,664 @@
+{
+  "audit": "e0b2bdbdaa854a4c55b58ec79c444e6fe032fa371f3b30c4619be7d7c4f09923",
+  "clips": [
+    {
+      "decision": "uncertain",
+      "id": "r12-08055db6732dd22439df",
+      "part": "hdsdr",
+      "pcm_sha256": "5a0f18989dea61a6641a9ce50f9b6120cb795ffb9e9869604f8d9257d75286f2",
+      "text": "KE"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-43d4c70d19f298d36270",
+      "part": "hdsdr",
+      "pcm_sha256": "c79c3e52823330727282b7228732389ac5af7738fc3812f22f64ac88a4d4182f",
+      "text": "B M"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-64e25f55c1812972eaf0",
+      "part": "hdsdr",
+      "pcm_sha256": "7f6b52d6e8500e8c3b094d40d921a86f680f78278cde1f24962588538ae442ad",
+      "text": "FG"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-15ec98d0b51f8f37f38a",
+      "part": "hdsdr",
+      "pcm_sha256": "07b484ca8b563be3eff3be92aef77669173092c195b5575463a5e32b6f8e625d",
+      "text": "SP K"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-456e1075c421c2ac9535",
+      "part": "hdsdr",
+      "pcm_sha256": "b922b30dbdd9630571d13343c4440bdfb0a9e012fc3614af591b02f83c845dba",
+      "text": "5C"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-035bd7a84cb7cdf436a9",
+      "part": "hdsdr",
+      "pcm_sha256": "08ae113357c336497d758e3a416d62ab0d4886a0950ea033e1f6a4dc3cd36be9",
+      "text": "0 9"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-e12bdd5fb2c55aafe53b",
+      "part": "historical",
+      "pcm_sha256": "9a657319396cc0e03fd5d0eb027c0cb39d97b0632748f35da089dbe63d11bf95",
+      "text": "SNV"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-f06d4f22547f82c06240",
+      "part": "hdsdr",
+      "pcm_sha256": "8a3e53168f667c7c1113d216f5c972b4853af155847fe54c06b8c806efc0bbc2",
+      "text": "OI"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-fc26550b5f6927b33c5a",
+      "part": "historical",
+      "pcm_sha256": "203fdd7ad85ab5a61b41910b0fbbcfbb0dec46e07e5fc69517ca33b1d84ae4ea",
+      "text": "L ES MNI"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-7f2b65552e0b13b99df9",
+      "part": "hdsdr",
+      "pcm_sha256": "31e4917ae1bf27bcdce83c4b899202858297fcea74d9c3a6d0328bcbd261bb13",
+      "text": "W0D"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-a0d2dd84b6698292c66f",
+      "part": "hdsdr",
+      "pcm_sha256": "1392022cea280ee767eb83dfad26cc9c9ad84e78758fb439e7f122c652b7e240",
+      "text": "DH W7UDH"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-093bcbff005e0fd03ddc",
+      "part": "historical",
+      "pcm_sha256": "29e8a704c5b4cb6a524ef9a1549feb71a4eafdaaf81270ef59995f12bc7f4054",
+      "text": "TJ AA 7T"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-fd54d81432226df6d946",
+      "part": "hdsdr",
+      "pcm_sha256": "78fa1506620e2ff6e1af1ac59ecc2014d07a631132f1ed0a8198751c9fa436dc",
+      "text": "EW9"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-5c5f09c1dadd413a22f8",
+      "part": "historical",
+      "pcm_sha256": "7c5b40a0ced2bb8e8a0537328c7e6dc389818708e802aa6e89ab3c70c79af591",
+      "text": "I D"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-31fd2304f07c749a16df",
+      "part": "hdsdr-extra",
+      "pcm_sha256": "b521d80c99c7da1701bd7b5eaa03ff2e530a998c87f21f0c74697efe45b3a2c3",
+      "text": "7M"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-ec6e28d3dae8e0c46f53",
+      "part": "hdsdr-extra",
+      "pcm_sha256": "8198b75cf026b2def0dca1ed302f4d2f0e76fa7ac4e23e12d30c0c802f308383",
+      "text": "59"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-b9b34c032a8a99446ff0",
+      "part": "hdsdr-extra",
+      "pcm_sha256": "9ef4cc217831890145303dba983a506d32b10284257d7ae8bdc8e21b5aa547d1",
+      "text": "29"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-0a7bb6c89c894a53d5ff",
+      "part": "hdsdr-extra",
+      "pcm_sha256": "62a5a618f8c7c8a0871b3492b7673acc217e10ddc23e57abe2551c033db28539",
+      "text": "73"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-0aa10eb99599b56313f0",
+      "part": "hdsdr",
+      "pcm_sha256": "2e3d9d16d803dca8baea07a1139c4aa6fad197db00883b6017ec851219ba19c7",
+      "text": "HIANHEE RARE DX DXS"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-0c73db0f89571cbf42fc",
+      "part": "hdsdr",
+      "pcm_sha256": "067e0701ead8b9b5d1f4ca096943351721bfb5a3e312e2e6bac465bd3cc4ef7c",
+      "text": "QRZ <BT> 73N9FGCDEKL7"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-0e0064085e677df96075",
+      "part": "hdsdr",
+      "pcm_sha256": "c7d5be5801481fd6a8bac8469b04a928426f100d01ded185a4cd21b9bd21cd67",
+      "text": "D MA T T IN TIDLO T"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-1be826295681b87dd016",
+      "part": "hdsdr",
+      "pcm_sha256": "a14a872a9c5c6c30db86bf15c2f04c6bc6ac0ffbf0c92feb0f1fe8cf5c91c840",
+      "text": "AN HOA BUT LAR"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-24c823a8d2b536ecb902",
+      "part": "hdsdr",
+      "pcm_sha256": "14497943cef01321a44eecb6351ce7c79923cf29871de2de17950665650e64df",
+      "text": "K 1SP DE MW3K<KN>"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-43c055d521b10b66f214",
+      "part": "hdsdr",
+      "pcm_sha256": "f846a1ae78de9ca635c10109476a6eddc59978ac1886d325086794cf63250577",
+      "text": "N9F"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-459bbd2f08adc8b5f221",
+      "part": "hdsdr",
+      "pcm_sha256": "6bebe447031668947ad3d644e7bae1190c0c89ed0c490aea889b84b7668b7d35",
+      "text": "K1SP"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-492b6373623c2bd473ac",
+      "part": "hdsdr",
+      "pcm_sha256": "02ffba29e324d7e46cf89e1c566f4356111dd9b230dce5d5849de9272038b582",
+      "text": "EK1SP KA"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-4aee6b314b8134d99899",
+      "part": "hdsdr",
+      "pcm_sha256": "9d713b1550b22b588e21f3c931f4c778fd93edddf976b6a9a6fded24d8cc1878",
+      "text": "8 0 OR 75 METEAS"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-4b23205267b7b8bc4930",
+      "part": "hdsdr",
+      "pcm_sha256": "3e49e000da254ae795f97b1e51e7db8c46612e08f2c3a8081c109d2d3c57312c",
+      "text": "SST CQSST"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-4d25333fcdae377e4180",
+      "part": "hdsdr",
+      "pcm_sha256": "adf1336467fced1daefab7a442fd5b5eb6855010603eb0fb150a1b4db43af47f",
+      "text": "WITH Q SB D"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-515d265ed09ed54fa815",
+      "part": "hdsdr",
+      "pcm_sha256": "1b2991983e1f5ac3bea12677c7b3a7361b06cc385c0a41e82cbdcf97b0e49e35",
+      "text": "D ERI"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-55f96f067a0f39ecb16a",
+      "part": "hdsdr",
+      "pcm_sha256": "1ccf20865ca302af22b0c2476f7e1ed51e64858a410383a85bae8bcd2c58876d",
+      "text": "0 5"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-6018a87a71b7e08dc64c",
+      "part": "hdsdr",
+      "pcm_sha256": "c742536511703cee9faea131d390968b6918043a4bf24f9ce826999b2fc50c5a",
+      "text": "6PW AA6P W"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-60289f1336e8d0b3d54c",
+      "part": "hdsdr",
+      "pcm_sha256": "99aa73776504d02d1980c28cb94de85811bcc9799f4db503668cec3dc0e90f23",
+      "text": "ITTLE MORE IMPORT NT T"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-653f0be6ac515597d90b",
+      "part": "hdsdr",
+      "pcm_sha256": "73c8d13ffa319c8737e230fcd11950159d9768180737a6ea327f1a40071373fd",
+      "text": "B K"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-65d56bc3391343dcdc23",
+      "part": "hdsdr",
+      "pcm_sha256": "76f2fad5e90b6fcaaa2bf9e312a43f486ab6c38cf0e096dc2b4bd720c0d20578",
+      "text": "LIVE"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-6b9425a607979f43811b",
+      "part": "hdsdr",
+      "pcm_sha256": "8222965cdf12b89b1eded0c7906ad6e5587b16b1200e06fa862bc4b658901602",
+      "text": "180 5"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-6e39a17c3e4c25350a47",
+      "part": "hdsdr",
+      "pcm_sha256": "36ac9a7945ab0d2400d1c676217853f5a103aeaafb499aebfcdbe03ee5398be8",
+      "text": "H 7N 5 7N"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-70a9a45c75dd79146d2e",
+      "part": "hdsdr",
+      "pcm_sha256": "fedf5e5eb7fa4cfe0a4b82d62908f56fde970bc69eae9e6c21b294ca3aa8511b",
+      "text": "PO TA AA6PW"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-794377403f64fcb6da02",
+      "part": "hdsdr",
+      "pcm_sha256": "5c744ddc23f66b93ff030c678883ceb88087fcbb075fb1b9702f2648e804fd3e",
+      "text": "6PW AA6P W"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-7b47f991856821b9ae8f",
+      "part": "hdsdr",
+      "pcm_sha256": "6c472a459e679aa7fb930717ef6425478f631dda7a49d79f6b011a620d4b8919",
+      "text": "KO6 NUS"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-7f4e2c50bdf6f3cfcb9e",
+      "part": "hdsdr",
+      "pcm_sha256": "fb50171117846e683d0ffc0d9adf4eb76c28e35114d538f299f6558f14d98aaa",
+      "text": "ANT?BK BK"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-80fe875da1546c87269b",
+      "part": "hdsdr",
+      "pcm_sha256": "f32c51e27e9b5771dc7ec0b095d8cc16af5177aee8247ffbc7dac2b3fe0b5780",
+      "text": "51"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-9f79c75beddcc9d4e9c9",
+      "part": "hdsdr",
+      "pcm_sha256": "fab5d789c52ebcf069b71a700a3834633fa1700397f7cf5a38ec8e696def6364",
+      "text": "BKGA UR 55N 55NIDID D"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-a2d3ec1350569892af3e",
+      "part": "hdsdr",
+      "pcm_sha256": "d2fdcba01aeb0f5c588bd8823198e330f15c59159d2c5e5f82c266e036f514fa",
+      "text": "HE VERTICAL <BT>ITWRKS B"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-a8f53ae71a77b7408b83",
+      "part": "hdsdr",
+      "pcm_sha256": "4f5cf32d783b38baa22d9328502cd16d29f6ab0cf7461bebbe1231b9b3dc2d52",
+      "text": "5DFP N"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-b0b47dad4c079f41b821",
+      "part": "hdsdr",
+      "pcm_sha256": "2a5342c361fea6117b344b3cae3990d1ec6adbc5f5a122cfa9c69dd55b9934dc",
+      "text": "6PW AA6P W"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-bf57780653a947edaa4a",
+      "part": "hdsdr",
+      "pcm_sha256": "1eef4dca3dca1b81d055b90c0b1fca7c6111a7ba0dc423434b57c489f2daae8c",
+      "text": "W7HJ L DE KC"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-c017935587eeb5e04c06",
+      "part": "hdsdr",
+      "pcm_sha256": "b383747fd42b30cb7d972d32a0cea9d83737890592c6b6494e9403a1f35990db",
+      "text": "RO"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-c11f7ef245253282a40b",
+      "part": "hdsdr",
+      "pcm_sha256": "220e6404961c439ff2427814bcb435589b1a54f8c8e54e379b06ccea15c38d27",
+      "text": "ST 55N 55N MYNAME NAME IS"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-c1c254416c64490279f6",
+      "part": "hdsdr",
+      "pcm_sha256": "08f3736de12d5f7cab493ebe643efbf65ef99427a5769a1d45e127e4b8ee0cb8",
+      "text": "WW3KDEK1SP QSL ES"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-c1d8cf36bbff9f104d40",
+      "part": "hdsdr",
+      "pcm_sha256": "faac961b98570f4d90d2be9d5df4b1fbbdf911d666f4d491ac4a9d6178262925",
+      "text": "OT IS SMALL ES MINE IS S"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-c8b261dc704d82dfad60",
+      "part": "hdsdr",
+      "pcm_sha256": "ec6fad7a2aba2ed8d9226511d4e09ee07df20f404aac176ebe00b8486bbd763e",
+      "text": "AA6P W"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-c9e5ef92389a515f3707",
+      "part": "hdsdr",
+      "pcm_sha256": "c2531d40bd8a1066cd5c308a2b41782f3f027424524a45164da6d7552bcfd436",
+      "text": "ROM IL"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-d24a6f94ac914c1562c4",
+      "part": "hdsdr",
+      "pcm_sha256": "bd15a8691092e098702249f1d6af84cb41b399f563a72ad1417415465523142e",
+      "text": "EWA6"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-dc72f3d0d02aae57b74e",
+      "part": "hdsdr",
+      "pcm_sha256": "734de6284594028bca307e131183a6dcaa7c0ed462145ab7a02946d24fbcf3a6",
+      "text": "ETUP FER"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-ded302f2b462e39b5d94",
+      "part": "hdsdr",
+      "pcm_sha256": "829c88a34a4c958a5a79aae45fad4244fec500e7fc8af92121895205e5c0587a",
+      "text": "WUD U REC"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-e0ec70cfef95d247dcad",
+      "part": "hdsdr",
+      "pcm_sha256": "55f948cb5329dad448c77d8134ea66d6be918978f4438f80dd30526ce976ed1b",
+      "text": "73ESGEDE"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-e4c2606914595df0ace6",
+      "part": "hdsdr",
+      "pcm_sha256": "76897fb7892cc9349b6fd90691d75ed6753369e207797b6e4ef3484109d79f50",
+      "text": "RS <BT> HW JI2 M"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-ee0fd7e44a459fc69cb7",
+      "part": "hdsdr",
+      "pcm_sha256": "674b6de5b8152b4925bd60bcde154a25a54111d1ee9948d9fe2f7cbf64c637d9",
+      "text": "BKUR 449 44N TUEE"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-eefd58061fc8747e6407",
+      "part": "hdsdr",
+      "pcm_sha256": "d46c1d077d582d805c892d15b967c4005cbff9cfebc3f0cd9546f907000df96e",
+      "text": "NZ0TGE"
+    },
+    {
+      "decision": "conflict",
+      "id": "r12-f9ca01c0eecb1e2920b5",
+      "part": "hdsdr",
+      "pcm_sha256": "3ce9ac161998bfe6ff0f24c249bbe65a10ea1026427b55263fa933a7a5ee522c",
+      "text": "MEISNICKNI"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-ff0fcb3985bb8d12c46b",
+      "part": "hdsdr",
+      "pcm_sha256": "9b9ef028328d08ed2a3b1f1f7b0ab31c30f2ed19abfe5625dee570c8c027c4cf",
+      "text": "9 BT BT NICE TO GET U"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-0361ba484907c5eca62a",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "000c0fd0811b8b92ab7e6866ec4ead8098215c1ff97e540cfec95a7f9b8df2b1",
+      "text": "AI"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-7565e006cb745c42fb27",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "281af3991b81ef35048c61c84eae28defc32883e891bf9e9de5f540854d7497e",
+      "text": "S B"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-2bee584ac98b323cba04",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "85d251e69126d3ee99ccfdd5200a99f34bb048e1b0134c772cd91a2beace177e",
+      "text": "RR T"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-185537990eac33526e11",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "9d8682e536f86bd9bc41a83b91ffd3994ed5dadeaec3ad11e5009db3776f1475",
+      "text": "CQ"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-2d45835f13e03c497c4e",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "b71cf335e1b9abbb901b6cfca38c071500210d7830508442f5d2aa139543877a",
+      "text": "EA TN"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-4b18fcdbfbd731df7771",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "b1ebed7f803fe138cc7ab553e0f91612170392de7861fa4c3fb1a61d1196b215",
+      "text": "OM N"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-330b43eab1ba6550ed6f",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "804344c6c93a33b180bf47770af75be574afa0fed4866a3fe301ab0e1ec952f5",
+      "text": "ER"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-d59ab942461db7b8495b",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "742b9b3048080e113a4575751f96f7803f56fdb1c9963e832407c9887927c376",
+      "text": "NA N"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-88b6557f9eee8f806d70",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "a1d4c7fe1f9067652929a093913efbf12ebb080576957b86c20a8c5bf6474f3d",
+      "text": "FERT"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-ce0eed5f21acaae24a31",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "7944136a61b2597d0839be3629bfa096810b752875567c157b5ad82d038b81b3",
+      "text": "WA"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-a7e08e96d1ea2867ba54",
+      "part": "hdsdr-sweeps",
+      "pcm_sha256": "c716670c8d5e90354c2a9b391715aa1be5380c43b546b028b87d41a659e5c771",
+      "text": "W K"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-cab9677635e31ee88b86",
+      "part": "historical-sweeps",
+      "pcm_sha256": "0ab730389e978df8f2f1540ee636e297668bc9442709116b8f49db8f707859b2",
+      "text": "EE2"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-104cf516fe408eb522db",
+      "part": "historical-sweeps",
+      "pcm_sha256": "4f9c7222da4c646cd9b0800176c3a7aa38e301e467f0cfd920a303c4d9fd0d9b",
+      "text": "0 T"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-b4b9360420d8f9e6746e",
+      "part": "hdsdr-deep",
+      "pcm_sha256": "ebfbfffd8763eb10046f771af45b740a0afc3e03ae0fcb3a18bd4f8776a945fb",
+      "text": "CQ"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-123df77796d5c3ef8589",
+      "part": "hdsdr-deep",
+      "pcm_sha256": "15d78315e3591be072e17b371d6d01c5124fb17825dca71104f9e9a3e2a19f02",
+      "text": "BK"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-62f85180f88e7a67e2e3",
+      "part": "hdsdr-deep",
+      "pcm_sha256": "fac044bda8a3433e9600a780f3919ba574adc6abbe0d1c6dbb71f37f085f3ce2",
+      "text": "X N"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-0c36b9139ece0d73fbb3",
+      "part": "hdsdr-deep",
+      "pcm_sha256": "c4104e5a751e5f77e29bad00fe2217c3ad6bd12de8dc1babb9aad10adc1bfa99",
+      "text": "864"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-f8dd0b6e4cda976c1c70",
+      "part": "hdsdr-deep",
+      "pcm_sha256": "2364fcfc71170adc04ba1e06c0a1dc7bd8d33884df509b6323f41e2ceb98542e",
+      "text": "D 2"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-29f661fc2a414206d6f4",
+      "part": "hdsdr-deep",
+      "pcm_sha256": "a5e30328fcdab521c41ea9b6b81c9ad9e34c8a6ac721d43bb23ea8a1b76033e5",
+      "text": "Y0"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-5ef24bae942879e42fff",
+      "part": "wide",
+      "pcm_sha256": "005020c5972ebb0708b196d6991dac9defabd1600693beb37ff1cda8f64bfe15",
+      "text": "EST"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-8bcf7f62194aa063e568",
+      "part": "wide",
+      "pcm_sha256": "dbd46866186a698a39f635ac97fe78b33b2e5fe2c02291dadecbd0262c086bd0",
+      "text": "W G"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-2938ac3e4c47f2b09875",
+      "part": "wide",
+      "pcm_sha256": "45159868f60f11b32d2afccfc4174bdbe3283fb2a1993d6a30af59852d4b2032",
+      "text": "T K"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-c339dba86a11fdf5e7ec",
+      "part": "wide",
+      "pcm_sha256": "f09b5a9c9ddaaaa12b6c6167d2131101247074f2620e45d47e5d920f661ae6c2",
+      "text": "CQ T"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-481b31b9f21d6d4bd79b",
+      "part": "wide",
+      "pcm_sha256": "c43ff71d92c24c90bf120133af4d6768ddcc3947858507d28384096c3a6c474a",
+      "text": "DE KND"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-1b761352dcdf9439fc0e",
+      "part": "wide",
+      "pcm_sha256": "6697d3e9aeff1665ca3ecd0e12887475f54f3049cc6c7d054ce5646db55d8204",
+      "text": "A A"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-024ad852d040b1449198",
+      "part": "wide",
+      "pcm_sha256": "f15a36202be5abf6839708e5891475337d82bbd3196897209fd94cf0f9ebeac9",
+      "text": "Q TE"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-ad00ec46ec1003a251bb",
+      "part": "wide",
+      "pcm_sha256": "730f2a6546d168307239c32ee53a8ff4d5b574f7a9fe4d0a50e69ddca83c73c6",
+      "text": "SEG"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-c1948af15edd1dbf2712",
+      "part": "wide",
+      "pcm_sha256": "3bd013edb83f35c38750f74cf23a31fa3f8727910e1dfe8f461edf10ec25b92a",
+      "text": "N NA"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-10a67ceac60fd72f19d8",
+      "part": "wide",
+      "pcm_sha256": "a29ae66e8e3fa1661c1b07f9666e9ddff53d95f0b77f40aa3fd16252c109b296",
+      "text": "IF WT"
+    },
+    {
+      "decision": "disputed",
+      "id": "r12-8f9486cdc5e9e27c9332",
+      "part": "wide",
+      "pcm_sha256": "4f91105059a6a9cb338eedc00941db0efc2889c366ac38a998a68cae22394d64",
+      "text": "NI"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-ec2753509f4ce4b557da",
+      "part": "wide",
+      "pcm_sha256": "db0370cb431f73461183c95af0a8f57b741811be52ab2109da09b72266460d0a",
+      "text": "H 7 T"
+    },
+    {
+      "decision": "uncertain",
+      "id": "r12-54b7e920edc9671535cb",
+      "part": "wide",
+      "pcm_sha256": "4d3b490e6b8ba16891b74a84f31469ef834d40123fb09dbc2685cc019cc02a24",
+      "text": "Q T"
+    }
+  ],
+  "previous": "58249ff6e69a91d6cca24708e1638a18ed62a4d15eb958e6e8b6768bdf03ffb0"
+}
