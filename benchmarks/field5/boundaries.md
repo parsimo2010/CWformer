@@ -14,3 +14,14 @@ Make a [symmetric context cut](gap_review.py) from the verified survey channel, 
 For new benchmark material retain copy at these challenged positions only where both readers are confident, agree exactly on the disputed relation and required adjacent patterns, and independently support the new reading. Record the exclusions individually. Preserve the raw candidate and prior decisions in full. The decisions cannot change the existing locked regression targets. Earlier training annotations and already completed experiments remain identified by their own hashes. Report earlier unsolved conflicts separately, including whether the underlying interval was already skipped to prevent duplicate training. Do not infer a population error rate from this sample of disagreements.
 
 Reproduce by running the [matching](copy_recall.py) and [packing](gap_review.py) commands in [search.md](search.md) with `--withhold benchmarks/field5/withhold-timing.json`. In order, the local groups are `hdsdr hdsdr-extra hdsdr-sweeps hdsdr-deep hdsdr-burst hdsdr-faint hdsdr-timing`. Use group and part `external` for hosted recordings. Keep each audio directory private and separate from the key and source files.
+
+## Results of the four independent copies
+
+The [sealed copies and event decisions](https://github.com/parsimo2010/MorseDecode/tree/main/benchmarks/cw/review/dec12/boundaries) support the two new pulse patterns and 61 word boundary decisions. In 47 cases at least one copy had limited confidence. Eleven additional cases lacked agreement with the survey despite two confident readings. Withhold each whole new clip with any unresolved position.
+
+| Audio | Events | Supported | Uncertain | Disputed | Affected clips | Withhold |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Local | 53 | 42 | 11 | 0 | 42 | 8 |
+| Hosted | 68 | 21 | 36 | 11 | 54 | 40 |
+
+The earlier overlap check in [Previous.overlap](../../neural_decoder/field5_data.py) already removed all 96 new copies, including all 48 exclusions, from supervised learning on this survey. The [full audit](full-audio.md) and its training inventory are unaffected. Earlier supervised runs retain the original annotations, including instances where this investigation supports the newer interpretation. No solution was inferred for positions where the reviewers disagreed. This study concerns training sources only.
