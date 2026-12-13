@@ -34,7 +34,9 @@ def main():
     parser.add_argument("--selection", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--catalog", type=Path, default=Path("data/morsedecode-cw/corpus.json"))
-    parser.add_argument("--challenge", type=Path, default=Path("runs/v3-challenge-valid/cases.json"))
+    parser.add_argument(
+        "--challenge", type=Path, default=Path("runs/v3-challenge-valid/cases.json")
+    )
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     report = json.loads(args.selection.read_bytes())
@@ -57,12 +59,29 @@ def main():
             for ms, text in copies.items():
                 guesses[ms][split][name] = text
     options = []
+    if "scoring" in report:
+        from neural_decoder import verified_cw as cw
+        from neural_decoder.select_field5 import scoring_lock
+
+        if report["scoring"] != scoring_lock():
+            raise ValueError("Startup scoring amendment mismatch")
+        rules = cw.rules()
     for ms, outputs in guesses.items():
         scores = {split: score(subset, outputs[split])["all"] for split, _, subset in parts}
+        retained = {}
+        if "scoring" in report:
+            retained["strict"] = scores
+            scores = {}
+            for split, _, subset in parts:
+                cases, predictions, _, _ = cw.evaluated(subset, outputs[split], rules[split])
+                scores[split] = score(cases, predictions)["all"]
         objective = 0.7 * scores["natural"]["cer"] + 0.3 * scores["stress"]["cer"]
-        options.append({"startup_silence_ms": ms, "scores": scores, "objective": objective})
+        options.append(
+            {"startup_silence_ms": ms, "scores": scores, "objective": objective, **retained}
+        )
     choice = min(
-        options, key=lambda r: (r["objective"], r["scores"]["natural"]["cer"], r["startup_silence_ms"])
+        options,
+        key=lambda r: (r["objective"], r["scores"]["natural"]["cer"], r["startup_silence_ms"]),
     )
     row["startup_silence_ms"] = choice["startup_silence_ms"]
     report["startup_development"] = {

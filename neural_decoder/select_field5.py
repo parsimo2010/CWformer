@@ -11,6 +11,7 @@ import soundfile as sf
 import torch
 from filelock import FileLock
 
+from neural_decoder import verified_cw as cw
 from neural_decoder.checkpoint_io import load_checkpoint
 from neural_decoder.field5_data import BENCH, LOCAL, ROOT, read, records, sources
 from neural_decoder.field_challenge import load_challenge
@@ -211,6 +212,52 @@ def objective(metrics):
     return result
 
 
+def scoring_lock():
+    return dict(
+        amendment=sha256(cw.RULE),
+        scorer=sha256(Path(cw.__file__)),
+        edges=sha256(cw.EVIDENCE),
+        extraction=sha256(BENCH / "edge_evidence.py"),
+    )
+
+
+def rescore(row, sets, rules, target):
+    metrics, strict, changes = {}, {}, {}
+    for name, items in sets.items():
+        code = identity(name, *items)
+        cache = target / (code + ".json")
+        if row["predictions"].get(name) != cache.name:
+            raise ValueError("Missing original predictions")
+        data = read(cache)
+        if data["checkpoint"] != row["sha256"] or data["features"] != code:
+            raise ValueError("Prediction identity changed")
+        if rules[name]["manifest"] != sha256(items[0]):
+            raise ValueError("Rule references changed")
+        m, s, delta = cw.paired(name, items, data["predictions"], rules[name], summarize)
+        if s != row["development"][name]:
+            raise ValueError("Original score did not reproduce")
+        metrics[name] = m
+        strict[name] = s
+        changes[name] = delta
+    if set(strict) != set(row["development"]) or any(
+        row[k] != v for k, v in objective(strict).items()
+    ):
+        raise ValueError("Original objective did not reproduce")
+    result = dict(
+        row,
+        development=metrics,
+        strict=dict(development=strict, **objective(strict)),
+        changes=changes,
+        scoring=scoring_lock(),
+        **objective(metrics),
+    )
+    dest = target / "verified.json"
+    tmp = dest.with_suffix(".tmp")
+    tmp.write_bytes((json.dumps(result, indent=2) + "\n").encode())
+    tmp.replace(dest)
+    return result
+
+
 def score_one(path, sets, prior=None, verify=False):
     code = sha256(path)
     target = ROOT / "development" / code
@@ -308,6 +355,9 @@ def main():
     p.add_argument("--verify", action="store_true")
     p.add_argument("--tails", type=Path)
     p.add_argument("--select", action="store_true")
+    p.add_argument(
+        "--rescore", action="store_true", help="Reconcile every complete cache without selecting"
+    )
     args = p.parse_args()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -320,7 +370,12 @@ def main():
         return
     previous = read(CONTROL)["candidates"] if CONTROL.exists() else [read(V4)["neural"]]
     files = args.checkpoints or [Path(r["path"]) for r in previous]
-    if args.select:
+    if args.select and args.rescore:
+        p.error("Choose selection or a cache-only check")
+    revised = (
+        cw.rules() if args.select or args.rescore or cw.EVIDENCE.exists() and args.tails else None
+    )
+    if args.select or args.rescore:
         if not args.tails or not CONTROL.exists():
             p.error("The final comparison requires the prior study and both local tails")
         files = [Path(r["path"]) for r in previous] + list(
@@ -331,7 +386,25 @@ def main():
     for path in files:
         code = sha256(path)
         with FileLock(str(path) + ".field5.lock"):
-            rows.append(score_one(path, sets, prior.get(code), args.verify))
+            target = ROOT / "development" / code
+            if args.rescore:
+                if not (target / "summary.json").exists():
+                    print("pending", path, flush=True)
+                    continue
+                row = read(target / "summary.json")
+                if row["sha256"] != code or Path(row["path"]) != path:
+                    raise ValueError("Wrong checkpoint cache")
+                if set(row["development"]) != set(sets):
+                    print("incomplete", path, flush=True)
+                    continue
+            else:
+                row = score_one(path, sets, prior.get(code), args.verify)
+            if revised:
+                row = rescore(row, sets, revised, target)
+                print("verified", path, row["strict"]["objective"], row["objective"], flush=True)
+            rows.append(row)
+    if args.rescore:
+        print("replayed", len(rows), "of", len(files), flush=True)
     if not args.select:
         return
     if len({r["sha256"] for r in rows}) != len(rows) or not any(r["survey"] for r in rows):
@@ -345,6 +418,7 @@ def main():
         selection_code=sha256(Path(__file__)),
         inputs={k: sha256(v[0]) for k, v in sets.items()},
         previous_selection=sha256(CONTROL),
+        scoring=scoring_lock(),
         catalog=sha256(ROOT / "dec06/corpus.json"),
     )
     path = ROOT / "selection.json"

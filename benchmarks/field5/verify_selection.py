@@ -258,6 +258,8 @@ def verify_study(study, checkpoint):
     torch.set_num_threads(2)
     sets = selection.old_cohorts()
     sets.update(selection.tail_cohorts(ROOT / "hdsdr"))
+    check(study["scoring"] == selection.scoring_lock(), "Changed CW scoring contract")
+    rules = selection.cw.rules()
     check(
         study["inputs"] == {k: sha256(v[0]) for k, v in sets.items()}
         and study["catalog"] == ORIGINAL
@@ -297,6 +299,8 @@ def verify_study(study, checkpoint):
             "Checkpoint identity changed",
         )
         metrics = {}
+        strict = {}
+        changes = {}
         evidence = {}
         for name, items in sets.items():
             identity = selection.identity(name, *items)
@@ -309,9 +313,15 @@ def verify_study(study, checkpoint):
                 and row["predictions"][name] == f.name,
                 "Wrong cached development copy",
             )
-            metrics[name] = selection.summarize(name, items, data["predictions"])
+            check(sha256(items[0]) == rules[name]["manifest"], "Unmatched eligibility")
+            metrics[name], strict[name], changes[name] = selection.cw.paired(
+                name, items, data["predictions"], rules[name], selection.summarize
+            )
         check(
-            metrics == row["development"]
+            row["scoring"] == study["scoring"]
+            and row["strict"] == dict(development=strict, **selection.objective(strict))
+            and changes == row["changes"]
+            and metrics == row["development"]
             and all(row[k] == v for k, v in selection.objective(metrics).items()),
             "Inconsistent development scores",
         )
