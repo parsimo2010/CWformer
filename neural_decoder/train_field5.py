@@ -339,20 +339,21 @@ class Batches:
         elif kind in ("field", "original"):
             if kind == "original":
                 rows = [self.field.row(i) for i in indexes]
+                ids = [self.field.clips[i].id for i in indexes]
                 for i in indexes:
                     u["original:" + self.field.clips[i].capture] += 1
                     u["original_count"] += 1
             else:
                 rows, shape, ids = self.field.train_batch(rng, 12, 2048, pair_rate=0.17)
-                if self.reception is not None:
-                    rows = self.reception.apply(
-                        rows,
-                        ids,
-                        seed_for(args.seed, step, 107),
-                        u,
-                        args.reception_rate,
-                        self.front,
-                    )
+            if self.reception is not None:
+                rows = self.reception.apply(
+                    rows,
+                    ids,
+                    seed_for(args.seed, step, 107),
+                    u,
+                    args.reception_rate,
+                    self.front,
+                )
             rows = [(attenuate(x, gain, u, chance), y, txt) for x, y, txt in rows]
             block = pack(rows, pad_to=shape)
             u["field_wavs"] += len(rows)
@@ -427,6 +428,8 @@ def reference_paths(args):
         BENCH / "training.md",
     ]
     refs += [BENCH / (name + ".json") for name in INPUTS]
+    if getattr(args, "ema_decay", 0.991) != 0.991:
+        refs.append(BENCH / "slow-average.md")
     refs += [
         Path("benchmarks/receiver-views") / (name + ".json")
         for name in (
@@ -510,6 +513,15 @@ def training_stream(batches, start, args):
             yield step, block, annotations
 
 
+def average_for(model, decay, prior=None):
+    """Resume the running weight average without changing its time constant."""
+    if not 0 < decay < 1:
+        raise ValueError("Use a decay strictly between zero and one")
+    if prior is not None and prior["args"].get("ema_decay", 0.991) != decay:
+        raise ValueError("Resume changed ema_decay")
+    return MovingAverage(model, decay, prior["ema"] if prior is not None else None)
+
+
 def train(args):
     device = torch.device(args.device)
     torch.set_num_threads(2)
@@ -540,7 +552,7 @@ def train(args):
     opt = torch.optim.AdamW(
         model.parameters(), lr=args.lr, weight_decay=0.01, foreach=device.type == "cuda"
     )
-    avg = MovingAverage(model, 0.991, prior["ema"] if args.resume else None)
+    avg = average_for(model, args.ema_decay, prior if args.resume else None)
     start = 0
     if args.resume:
         original = prior["args"]
@@ -719,6 +731,7 @@ def main():
     p.add_argument("--steps", type=int, default=4500)
     p.add_argument("--seed", type=int, default=586132)
     p.add_argument("--lr", type=float, default=0.000009)
+    p.add_argument("--ema-decay", type=float, default=0.991)
     args = p.parse_args()
     if args.preload_pcm and not args.bank:
         p.error("Preloading requires a checked PCM bank")
@@ -729,9 +742,11 @@ def main():
     if args.switch_rate and (args.arm != "balanced" or not 0 <= args.switch_rate <= 1):
         p.error("Use a valid sender-switch probability in balanced refinement")
     if args.reception_rate and (
-        args.arm not in ("balanced", "coverage") or not 0 <= args.reception_rate <= 1
+        args.arm not in ("balanced", "coverage", "inventory") or not 0 <= args.reception_rate <= 1
     ):
-        p.error("Use alternate receptions only with sampled original clips")
+        p.error("Use alternate receptions only with training arms that revisit original clips")
+    if args.ema_decay != 0.991 and args.arm not in ("balanced", "coverage", "inventory"):
+        p.error("Keep the registered averaging schedule for matched training")
     if args.tempo_rate and (
         args.arm not in ("balanced", "inventory", "coverage")
         or not 0 <= args.tempo_rate <= 1
