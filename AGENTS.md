@@ -10,6 +10,7 @@ Keep detection and first readings independent of MorseDecode and CWformer predic
 
 ## Future work
 
+- TODO Test whether adding lower-confidence local NemoChonk transcriptions improves robustness to weak signals, irregular fists, fades and interference. Retain the model-estimated confidence, unresolved characters, recording provenance and acoustic evidence. Compare a verified-only baseline with matched-budget training that includes the additional model-labeled clips (for example around 75% estimated confidence); consider confidence-aware sampling, loss weighting and masking uncertain symbols. Treat confidence as uncalibrated until measured. Keep all model-labeled clips in training partitions and use frozen independently verified references for evaluation. Determine the training policy in a later experiment.
 - The [streaming v5 export and Chrome receiver](docs/web.md) use selective INT8 and persistent state. TODO Measure sustained single-stream RTF below 1 and paced p95 mark-to-character delay below 800 ms on a physical Raspberry Pi 5. The [previous Pi figures](docs/field5-results.md) are estimates.
 - TODO Check microphone accuracy, sustained speed and latency on representative physical Android phones. Desktop Chrome and simulated capture cannot establish phone performance.
 - Use only the local NemoChonk model served by `~/Start-NemoChonk.cmd` for blind readings with the installed `review-cw` skill. Keep each reading in a fresh context, preserve uncertainty and log the model and settings locally. No Codex, subagent or paid fallback.
