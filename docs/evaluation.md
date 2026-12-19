@@ -69,3 +69,14 @@ Run the existing independent synthetic renderer on each released checkpoint with
 | Extended symbols | 632 | 3 | 6 |
 
 Extended symbols regressed by three edits. Combined impairments remain difficult, with about half the characters wrong. These synthetic scores complement the locked off-air test.
+
+## Blind operator comparison
+
+Use the RF report produced above. The preparation command samples eight passages per source with seed 20261219, from verified references of at least four display characters. It uses no predictions for selection. Keep the private answer key with the coordinator.
+
+```bash
+python -m evaluation.operator runs/operator --report runs/rf.json
+python -m evaluation.operator runs/operator --responses responses.csv
+```
+
+Give only `operator.zip` to an experienced CW operator who has not seen the references or receiver output. Request a single normal-speed pass, the completed CSV, experience and listening setup. Freeze their responses before comparison. Run the second command with the returned CSV. It compares both readers on the same passages, reports character, word and subgroup errors and lists ambiguous rows separately. Keep the uncertainty count alongside the scores. This short, balanced sample is not an estimate of performance on the entire corpus. No human baseline has yet been collected.
