@@ -1,0 +1,79 @@
+* { box-sizing:border-box }
+:root { font:16px/1.5 system-ui,sans-serif; color:#172f30; background:#f3f5f4; --muted:#556b69; --edge:#d6dedd }
+body,h1,h2,p,dl,dd,pre { margin:0 }
+[hidden] { display:none !important }
+header,main { width:min(920px,92%); margin:auto }
+header,.bar,footer,.actions,.status { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { padding:22px 0; border-bottom:1px solid var(--edge) }
+a { color:inherit; text-decoration:none }
+a:hover { text-decoration:underline }
+.brand,.source,button,footer span,.signal,.tools { display:inline-flex; align-items:center; gap:8px }
+.brand { font-weight:750; font-size:22px; letter-spacing:-.9px; gap:11px }
+svg { height:19px; width:19px; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.source { font-size:14px; font-weight:600; gap:4px }
+.source svg,footer svg { width:16px }
+.intro { margin:30px 0 23px }
+h1 { font-size:clamp(28px,5vw,38px); letter-spacing:-.045em; line-height:1.18; margin-bottom:7px }
+p,footer,.status { color:var(--muted) }
+section { background:white; border:1px solid var(--edge); border-radius:18px; box-shadow:0 2px 4px #15393506; overflow:hidden }
+.radio { display:grid; grid-template-columns:1.22fr 1fr; padding:10px }
+.screen { background:#0c302e; border-radius:12px; padding:20px 22px; color:#e9fffa; display:flex; flex-direction:column; justify-content:space-between; gap:16px }
+.screen .bar,dd,pre { font-family:ui-monospace,Consolas,"Liberation Mono",monospace }
+.screen .bar { font-size:14px }
+.signal { color:#95edc9; min-width:0; font-size:12px; text-transform:uppercase; letter-spacing:1px }
+#source { text-overflow:ellipsis; overflow:hidden; white-space:nowrap }
+i { background:currentColor; width:7px; height:7px; border-radius:50%; flex:none }
+.active i { box-shadow:0 0 0 4px #7af5c02b }
+canvas { width:100%; height:113px; display:block }
+dl { display:flex; justify-content:space-between; gap:6px }
+dt { font-size:13px; color:#afd0c9 }
+dd { font-size:22px; margin-top:3px; line-height:1.25 }
+small { font-size:13px; color:#afd0c9 }
+.controls { padding:11px 15px 7px 24px; display:flex; flex-direction:column; min-width:0 }
+label { font-weight:600; font-size:14px }
+button,select { font:600 15px system-ui; color:inherit; border:1px solid #cbd5d3; background:white; border-radius:9px; height:46px; justify-content:center; cursor:pointer; padding:0 12px }
+button:hover:enabled { background:#eaf2ee }
+button:disabled { opacity:.55; cursor:default }
+button:focus-visible,select:focus-visible { outline:3px solid #47afae; outline-offset:2px }
+select { font-weight:400; width:100%; margin:6px 0 15px }
+.actions { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+button.primary { color:white; background:#08765a; grid-column:span 2; border:0; font-size:16px; height:50px }
+button.primary:hover:enabled { background:#095f4c }
+#stop,#stop:hover { background:#a43727 }
+.status { margin-top:12px; font-size:13px; min-height:25px }
+.status.error { color:#ad3423 }
+.copy { margin-top:20px; padding:14px 24px 20px }
+h2 { font-size:19px; letter-spacing:-.5px }
+.tools button { border:0; height:38px; font-size:14px; padding:0 8px; color:#31645c }
+pre { border-top:1px solid #e2e8e6; margin-top:10px; padding:18px 0; font-size:clamp(20px,3vw,26px); line-height:1.5; min-height:150px; max-height:40vh; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere }
+pre:empty:before { content:"Waiting for a signal…"; color:#70817e; font-size:17px }
+.uncertain { text-decoration:underline dashed #bd6e19; text-underline-offset:4px }
+#legend,footer { font-size:13px }
+footer { padding:18px 3px 30px; flex-wrap:wrap }
+@media(max-width:780px) {
+  header,main { width:min(540px,94%) }
+  header { padding:12px 0 }
+  .brand { font-size:20px }
+  .intro { margin:19px 4px 16px }
+  .intro p { font-size:14px }
+  .radio { display:block; padding:6px }
+  .screen { gap:9px; padding:13px 15px }
+  canvas { height:71px }
+  dd { font-size:18px }
+  dt { font-size:12px }
+  .controls { padding:12px 9px 4px }
+  select { height:41px; margin:4px 0 10px }
+  .actions { gap:8px }
+  .actions button { padding:0 4px; font-size:14px }
+  .status { margin-top:6px }
+  .copy { margin-top:12px; padding:8px 15px 12px }
+  h2 { font-size:17px }
+  pre { min-height:114px; margin-top:5px; padding:12px 0 }
+  footer { gap:6px; font-size:12px }
+}
+@media(max-width:370px) {
+  .tools { gap:0 }
+  .tools button { padding:0 5px }
+  .actions button { gap:5px }
+  dt { font-size:11px }
+}

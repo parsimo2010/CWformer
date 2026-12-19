@@ -1,5 +1,9 @@
 # CWformer
 
+**[Open the live decoder in Chrome](https://parsimo2010.github.io/CWformer/)** · [Phone testing and ONNX setup](docs/web.md) · [Evaluate recordings](docs/evaluation.md)
+
+Choose **Try sample** to check the decoder without granting microphone access. Field v5 runs locally in a Web Worker using ONNX Runtime Web and WebAssembly. The initial download is about 50 MB.
+
 CWformer copies a CW station from receiver audio and emits text while the operator is sending. Field v5 uses one wideband acoustic Conformer with greedy CTC. It accepts native-rate receiver audio from files, sound devices and PCM pipes.
 
 ## Run the field v5 receiver
@@ -227,11 +231,9 @@ CWformer/
 └── recordings/                  # Real HF band noise recordings for augmentation
 ```
 
-## Future work
+## Regression checks
 
-Open items I'd like to get to (help welcome):
-
-- **CI.** GitHub Actions that at minimum runs `tests/test_streaming_equivalence.py` on a tiny synthetic checkpoint and verifies `tests/diagnostic/` scripts still import. A full benchmark in CI would be great eventually but needs a trained model fixture.
+[CPU CI](.github/workflows/streaming.yml) runs on pushes and pull requests. It imports the diagnostics, builds a deterministic checkpoint, checks full versus streaming inference and exercises silence resets, chunk boundaries, finalization, ONNX export and deployed sample copy. It requires no training run or release download.
 
 ## Authorship
 

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f4">
+  <title>CWformer · Live Morse decoder</title>
+  <link rel="icon" href="web/icon.svg">
+  <link rel="stylesheet" href="web/style.css">
+  <script type="module" src="web/app.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="web/icon.svg" width="36" height="36" alt="">CWformer</a>
+    <a class="source" href="https://github.com/parsimo2010/CWformer">GitHub
+      <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Live Morse decoder</h1>
+      <p>Listen to a radio with your microphone or decode a recording.</p>
+    </div>
+    <section class="radio" aria-label="Receiver">
+      <div class="screen">
+        <div class="bar"><span class="signal"><i></i><span id="source">Sample preview</span></span><span id="time">00:00</span></div>
+        <canvas id="scope" aria-label="Audio amplitude over time"></canvas>
+        <dl>
+          <div><dt>Input level</dt><dd id="level">— <small>dBFS</small></dd></div>
+          <div title="Processing time divided by audio duration. Below 1 is faster than real time."><dt>Real-time factor</dt><dd id="rtf">—</dd></div>
+          <div title="95th percentile processing time per 120 ms audio block"><dt>Block p95</dt><dd id="latency">— <small>ms</small></dd></div>
+        </dl>
+      </div>
+      <div class="controls">
+        <label for="device">Microphone</label>
+        <select id="device"><option value="">System default</option></select>
+        <div class="actions">
+          <button id="listen" class="primary" disabled><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></svg>Start listening</button>
+          <button id="stop" class="primary" hidden><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="currentColor" rx="2"/></svg>Stop</button>
+          <input id="file" type="file" accept="audio/*,.wav,.flac,.mp3,.m4a,.ogg" hidden>
+          <button id="open" disabled><svg viewBox="0 0 24 24"><path d="M3 18V5h6l2 3h10v3M3 19l3-8h16l-3 8z"/></svg>Open file</button>
+          <button id="sample" disabled><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Try sample</button>
+        </div>
+        <div class="status"><span id="status" role="status">Loading receiver · 50 MB on first visit…</span><button id="reload" hidden>Retry</button></div>
+      </div>
+    </section>
+    <section class="copy">
+      <div class="bar"><h2>Decoded text</h2><div class="tools">
+        <button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy</button>
+        <button id="clear" disabled>Clear</button>
+      </div></div>
+      <pre id="text" role="log" aria-label="Decoded text" tabindex="0"></pre>
+      <p id="legend" hidden><span class="uncertain">Underlined</span> characters have low confidence.</p>
+    </section>
+    <footer>
+      <span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Audio stays on this device</span>
+      <a href="https://github.com/parsimo2010/CWformer/blob/master/docs/web.md">Field v5 · INT8 · WASM</a>
+    </footer>
+  </main>
+</body>
+</html>

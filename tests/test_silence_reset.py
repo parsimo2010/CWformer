@@ -12,13 +12,14 @@ Skipped if no checkpoint is present at ``checkpoints_cwformer/best_model.pt``.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
 import pytest
 
 
-CHECKPOINT_PATH = Path("checkpoints_cwformer/best_model.pt")
+CHECKPOINT_PATH = Path(os.environ.get("CW_TEST_CHECKPOINT", "checkpoints_cwformer/best_model.pt"))
 
 
 def _make_dit_tone(sample_rate: int, duration_sec: float, freq: float = 600.0,

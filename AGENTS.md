@@ -10,9 +10,9 @@ Keep detection and first readings independent of MorseDecode and CWformer predic
 
 ## Future work
 
-- TODO Evaluate a streaming ONNX export of v0.5.0 with selective INT8 quantization. Test layer groups, retain sensitive operations in floating point and compare with FP32 on the same CW-only splits. Measure sustained single-stream RTF below 1 and paced p95 below 800 ms on a physical Raspberry Pi 5. The current [Pi figures](docs/field5-results.md) are estimates.
-- TODO Prototype a mobile browser receiver with a MorseDecode-style interface. Try ONNX Runtime Web with WebAssembly and the quantized weights, microphone and file input, and persistent streaming state. Check accuracy, latency and sustained real-time performance on representative phones.
-- TODO Deploy a local LLM and adapt the MorseDecode `review-cw` skill for local blind readings. Evaluate Qwen4-35B-A3B and Qwen3.8-Flash-Next on a small existing blinded set. Keep each reading in a fresh context, preserve uncertainty and log the model and settings. Reserve Astra for reasoning and decisions. No automatic paid fallback.
+- The [streaming v5 export and Chrome receiver](docs/web.md) use selective INT8 and persistent state. TODO Measure sustained single-stream RTF below 1 and paced p95 mark-to-character delay below 800 ms on a physical Raspberry Pi 5. The [previous Pi figures](docs/field5-results.md) are estimates.
+- TODO Check microphone accuracy, sustained speed and latency on representative physical Android phones. Desktop Chrome and simulated capture cannot establish phone performance.
+- Use only the local NemoChonk model served by `~/Start-NemoChonk.cmd` for blind readings with the installed `review-cw` skill. Keep each reading in a fresh context, preserve uncertainty and log the model and settings locally. No Codex, subagent or paid fallback.
 
 CWformer copies the intended Morse station from receiver audio and emits text while the operator is sending. The field v4 receiver descends from `runs/v3-publication/cwformer-field-v3-single.pt` in release `v0.3.0`. It deploys one acoustic network with framewise CTC argmax. On the frozen received-only holdout, it measured 66/942 display edits (7.01% CER), 0.188 single-stream RTF and 335 ms paced p95 final-mark-to-permanent-correct-character delay. Use the Windows CPU with two threads and 120 ms blocks to reproduce those measurements. The Raspberry Pi 5 figure is an estimate relative to this workstation. [Deployment and results](docs/field-greedy-results.md)
 
