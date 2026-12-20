@@ -8,6 +8,47 @@ Do not pursue exhaustive recall, repeated blind audits, extra search variants or
 
 Keep detection and first readings independent of MorseDecode and CWformer predictions. Give reviewers anonymous audio and measured marks. Freeze their literal copies before comparison. Never use a production decoder to seed or resolve a reference.
 
+## Resuming the paused local CW review and archive screen
+
+The Windows workstation's local review work is in `../field5/local-review-database` relative to the CWformer repository. The database and audio are local, outside the Git checkout. Screening uses 16 of 32 logical processors (50% affinity); the live review host stays on the same processors and NemoChonk runs on the GPU. New candidates join a single SQLite priority queue immediately, with common ranking weights for both the original and newly screened candidates. The next request selects the highest-ranked eligible clip. Keep the existing acoustic gates, confidence exclusions, rolling yield cutoff, and local-only blind review protocol.
+
+The work is paused as of 2026-12-20. The completed checkpoint contains 117,376 of 2,315,825 archive windows screened, 5,769 newly screened candidates, and 6,420 pending ranked reviews. The current clip and archive chunk were committed before stopping the workers and local model server. The exact progress is in `corpus.sqlite3`, with live summaries in `full-screen-status.json` and `live-priority-status.json`. These are persistent working files; do not rebuild the database, reset cursors, re-review accepted clips, or recreate the ranked queue.
+
+To resume from the paused checkpoint, run the following in **Windows PowerShell from the CWformer repository**. Verify the stored PIDs in the first command; if a worker is already running, reuse it instead of launching a duplicate. The model should be served at the expected local endpoint before starting review.
+
+```powershell
+$reviewDir = (Resolve-Path '../field5/local-review-database').Path
+Set-Location $reviewDir
+Get-Process -Id (Get-Content full-screen.pid),(Get-Content live-priority.pid) -ErrorAction SilentlyContinue
+$launcher = Join-Path $env:USERPROFILE 'Start-NemoChonk.cmd'
+if (-not (Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue)) {
+    Start-Process -FilePath $env:ComSpec -ArgumentList @('/c', ('"{0}"' -f $launcher)) -WindowStyle Hidden
+}
+# Wait for the local model server to load; review also checks the expected model.
+do {
+    try { $models = Invoke-RestMethod 'http://127.0.0.1:8080/v1/models' -TimeoutSec 10 }
+    catch { $models = $null; Start-Sleep -Seconds 10 }
+} until ($models.data)
+$models.data | Select-Object id
+
+# Clear only the explicit manual pause markers; preserve an automatic yield-tail stop.
+foreach ($name in @('STOP', 'SCREEN-STOP')) {
+    if ((Test-Path -LiteralPath $name) -and
+        ((Get-Content -LiteralPath $name -Raw).Trim() -eq 'manual pause requested')) {
+        Remove-Item -LiteralPath $name
+    }
+}
+$python = (Get-Command python).Source
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$screen = Start-Process -FilePath $python -ArgumentList @('-u','full_screen.py','--workers','16','--cpu-percent','50','--chunk','128') -WorkingDirectory $reviewDir -RedirectStandardOutput "full-screen-$stamp.log" -RedirectStandardError "full-screen-$stamp.err" -WindowStyle Hidden -PassThru
+Set-Content full-screen.pid $screen.Id
+$review = Start-Process -FilePath $python -ArgumentList @('-u','live_priority_review.py') -WorkingDirectory $reviewDir -RedirectStandardOutput "live-priority-$stamp.log" -RedirectStandardError "live-priority-$stamp.err" -WindowStyle Hidden -PassThru
+Set-Content live-priority.pid $review.Id
+python status.py
+```
+
+Reserve the existing `ranked-review-yield-tail` marker and cutoff in `live-priority-control.json` if the reviewer stopped on low yield. The live runner resumes above that cutoff when stronger candidates appear. A manual pause can be requested by writing `manual pause requested` to both `STOP` and `SCREEN-STOP`. Wait until both stored worker PIDs exit before stopping the specifically identified NemoChonk `loom-serve.exe` process on port 8080 to release GPU memory. Do not terminate an in-flight review. The scanner writes its completion report to `full-screen-report.md` and the current queue can be inspected with `SELECT id, rank FROM live_priority_queue ORDER BY rank DESC, id`.
+
 ## Future work
 
 - TODO Test whether adding lower-confidence local NemoChonk transcriptions improves robustness to weak signals, irregular fists, fades and interference. Retain the model-estimated confidence, unresolved characters, recording provenance and acoustic evidence. Compare a verified-only baseline with matched-budget training that includes the additional model-labeled clips (for example around 75% estimated confidence); consider confidence-aware sampling, loss weighting and masking uncertain symbols. Treat confidence as uncalibrated until measured. Keep all model-labeled clips in training partitions and use frozen independently verified references for evaluation. Determine the training policy in a later experiment.
